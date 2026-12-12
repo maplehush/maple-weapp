@@ -1,0 +1,17 @@
+<!-- index.wxml -->
+<view
+  class="m-checkbox {{disabled || groupDisabled ? 'm-checkbox--disabled' : ''}} m-class"
+  style="{{customStyle}}"
+  aria-role="checkbox"
+  aria-checked="{{!!_innerValue}}"
+  aria-disabled="{{disabled || groupDisabled}}"
+  bindtap="onTap"
+>
+  <view class="m-checkbox__box m-checkbox__box--{{shape}} {{_innerValue ? 'm-checkbox__box--checked' : ''}}">
+    <m-icon wx:if="{{_innerValue}}" name="check" size="24rpx" color="#ffffff" />
+  </view>
+  <view class="m-checkbox__label">
+    <block wx:if="{{label}}">{{label}}</block>
+    <block wx:else><slot /></block>
+  </view>
+</view>

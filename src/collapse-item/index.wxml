@@ -1,0 +1,19 @@
+<view class="m-collapse-item {{disabled ? 'm-collapse-item--disabled' : ''}} m-class" style="{{customStyle}}">
+  <view
+    class="m-collapse-item__header"
+    hover-class="{{disabled ? '' : 'm-collapse-item__header--hover'}}"
+    bindtap="onToggle"
+  >
+    <view class="m-collapse-item__title">{{title}}</view>
+    <view class="m-collapse-item__right">
+      <view wx:if="{{value}}" class="m-collapse-item__value">{{value}}</view>
+      <view class="m-collapse-item__arrow {{expanded ? 'm-collapse-item__arrow--open' : ''}}">
+        <m-icon name="chevron-down" size="30rpx" color="var(--m-text-color-placeholder, #a1a1aa)" />
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{expanded}}" class="m-collapse-item__body">
+    <slot />
+  </view>
+</view>

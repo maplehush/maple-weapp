@@ -1,0 +1,36 @@
+<m-popup
+  visible="{{visible}}"
+  placement="bottom"
+  safe-area-inset-bottom="{{false}}"
+  close-on-overlay-click="{{closeOnOverlayClick}}"
+  theme="{{theme}}"
+  theme-vars="{{themeVars}}"
+  bind:close="onClose"
+>
+  <view class="m-action-sheet m-theme-{{theme}} m-class" style="{{varsStyle}} {{customStyle}}">
+    <view wx:if="{{description}}" class="m-action-sheet__desc">{{description}}</view>
+
+    <view class="m-action-sheet__list">
+      <view
+        wx:for="{{items}}"
+        wx:key="label"
+        class="m-action-sheet__item {{item.danger ? 'm-action-sheet__item--danger' : ''}} {{item.disabled ? 'm-action-sheet__item--disabled' : ''}}"
+        aria-role="button"
+        aria-disabled="{{item.disabled}}"
+        hover-class="{{item.disabled ? '' : 'm-action-sheet__item--hover'}}"
+        data-index="{{index}}"
+        bindtap="onSelect"
+      >
+        <view class="m-action-sheet__label">{{item.label}}</view>
+        <view wx:if="{{item.subname}}" class="m-action-sheet__subname">{{item.subname}}</view>
+      </view>
+    </view>
+
+    <block wx:if="{{showCancel}}">
+      <view class="m-action-sheet__gap" />
+      <view class="m-action-sheet__cancel" hover-class="m-action-sheet__item--hover" bindtap="onCancel">
+        {{cancelText}}
+      </view>
+    </block>
+  </view>
+</m-popup>

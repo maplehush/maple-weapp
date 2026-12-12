@@ -1,0 +1,78 @@
+@mixin m-ellipsis($lines: 1) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  @if $lines == 1 {
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: $lines;
+  }
+}
+
+@mixin m-hairline-bottom($color: var(--m-border-level-1-color), $position: relative) {
+  @if $position {
+    position: $position;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background-color: $color;
+    transform: scaleY(0.5);
+    transform-origin: 0 100%;
+    pointer-events: none;
+  }
+}
+
+@mixin m-hairline-top($color: var(--m-border-level-1-color), $position: relative) {
+  @if $position {
+    position: $position;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background-color: $color;
+    transform: scaleY(0.5);
+    transform-origin: 0 0;
+    pointer-events: none;
+  }
+}
+
+@mixin m-hairline-right($color: var(--m-border-level-1-color), $position: relative) {
+  @if $position {
+    position: $position;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background-color: $color;
+    transform: scaleX(0.5);
+    transform-origin: 100% 0;
+    pointer-events: none;
+  }
+}
+
+@mixin m-glass-surface($bg: var(--m-bg-color-glass)) {
+  background-color: $bg;
+  backdrop-filter: blur(20px) saturate(160%);
+}
+
+@mixin m-safe-area-bottom($extra: 0px) {
+  padding-bottom: calc(#{$extra} + env(safe-area-inset-bottom));
+}

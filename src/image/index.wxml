@@ -1,0 +1,17 @@
+<view class="m-image m-class" style="{{computedRadius ? 'border-radius:' + computedRadius + ';' : ''}} {{customStyle}}">
+  <view wx:if="{{!loaded && !failed && placeholder === 'mesh'}}" class="m-image__mesh" />
+
+  <view wx:if="{{failed}}" class="m-image__error">
+    <m-icon name="image" size="44rpx" color="var(--m-text-color-placeholder, #a1a1aa)" />
+  </view>
+
+  <image
+    wx:if="{{src && !failed}}"
+    class="m-image__img {{loaded ? 'm-image__img--loaded' : ''}}"
+    src="{{src}}"
+    mode="{{mode}}"
+    lazy-load="{{lazyLoad}}"
+    bindload="onLoad"
+    binderror="onError"
+  />
+</view>

@@ -1,0 +1,74 @@
+.uc-page {
+  padding-bottom: calc(56rpx + env(safe-area-inset-bottom));
+}
+
+.uc-head {
+  padding: 28rpx 32rpx 32rpx;
+
+  &__title {
+    font-size: 42rpx;
+    font-weight: 800;
+    color: var(--m-text-color-primary);
+  }
+
+  &__desc {
+    margin-top: 8rpx;
+    font-size: 24rpx;
+    color: var(--m-text-color-secondary);
+  }
+}
+
+.uc-list {
+  background-color: var(--m-bg-color-container);
+  border-top: 1rpx solid var(--m-border-level-1-color);
+  border-bottom: 1rpx solid var(--m-border-level-1-color);
+}
+
+.uc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 28rpx 32rpx;
+  border-bottom: 1rpx solid var(--m-border-level-1-color);
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &--hover {
+    background-color: var(--m-bg-color-secondarycontainer);
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__top {
+    display: flex;
+    align-items: center;
+    gap: 12rpx;
+  }
+
+  &__name {
+    font-size: 29rpx;
+    font-weight: 600;
+    color: var(--m-text-color-primary);
+  }
+
+  &__tag {
+    padding: 2rpx 10rpx;
+    border-radius: 8rpx;
+    background-color: rgb(var(--m-primary-rgb) / 10%);
+    color: var(--m-primary-color);
+    font-size: 20rpx;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  &__desc {
+    margin-top: 6rpx;
+    font-size: 23rpx;
+    color: var(--m-text-color-secondary);
+  }
+}

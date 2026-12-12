@@ -1,0 +1,46 @@
+<view class="m-swiper m-class" style="{{customStyle}}">
+  <swiper
+    class="m-swiper__track"
+    style="height: {{computedHeight}};"
+    current="{{innerCurrent}}"
+    autoplay="{{autoplay && normalizedList.length > 1}}"
+    interval="{{interval}}"
+    circular="{{circular && normalizedList.length > 1}}"
+    previous-margin="{{previousMargin}}"
+    next-margin="{{nextMargin}}"
+    bindchange="onChange"
+  >
+    <swiper-item
+      wx:for="{{normalizedList}}"
+      wx:key="url"
+      class="m-swiper__item"
+      data-index="{{index}}"
+      bindtap="onItemTap"
+    >
+      <view
+        class="m-swiper__card {{peek && innerCurrent !== index ? 'm-swiper__card--inactive' : ''}}"
+        style="border-radius: {{computedRadius}};"
+      >
+        <image class="m-swiper__img" src="{{item.url}}" mode="aspectFill" />
+        <view wx:if="{{item.title}}" class="m-swiper__caption">{{item.title}}</view>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 圆点 / 胶囊条指示器 -->
+  <view
+    wx:if="{{(indicator === 'dots' || indicator === 'dots-bar') && normalizedList.length > 1}}"
+    class="m-swiper__dots"
+  >
+    <view
+      wx:for="{{normalizedList}}"
+      wx:key="url"
+      class="m-swiper__dot {{indicator === 'dots-bar' && innerCurrent === index ? 'm-swiper__dot--bar' : ''}} {{innerCurrent === index ? 'm-swiper__dot--active' : ''}}"
+    />
+  </view>
+
+  <!-- 右下角数字指示器 -->
+  <view wx:elif="{{indicator === 'fraction' && normalizedList.length > 1}}" class="m-swiper__fraction">
+    {{innerCurrent + 1}} / {{normalizedList.length}}
+  </view>
+</view>

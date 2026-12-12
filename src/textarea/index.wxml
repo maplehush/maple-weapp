@@ -1,0 +1,21 @@
+<view
+  class="m-textarea {{bordered ? 'm-textarea--bordered' : ''}} {{disabled ? 'm-textarea--disabled' : ''}} m-class"
+  style="{{customStyle}}"
+>
+  <view wx:if="{{label}}" class="m-textarea__label">{{label}}</view>
+
+  <textarea
+    class="m-textarea__control"
+    value="{{_innerValue}}"
+    placeholder="{{placeholder}}"
+    placeholder-class="m-textarea__placeholder"
+    maxlength="{{maxlength}}"
+    auto-height="{{autoHeight}}"
+    disabled="{{disabled}}"
+    bindinput="onInput"
+    bindfocus="onFocus"
+    bindblur="onBlur"
+  />
+
+  <view wx:if="{{showCount && maxlength > 0}}" class="m-textarea__count">{{count}} / {{maxlength}}</view>
+</view>

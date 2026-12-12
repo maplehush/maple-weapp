@@ -1,0 +1,33 @@
+@keyframes m-skeleton-pulse {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.45;
+  }
+}
+
+.m-skeleton {
+  display: block;
+
+  &__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 20rpx;
+
+    &--animated {
+      animation: m-skeleton-pulse 1.2s ease-in-out infinite alternate;
+    }
+  }
+
+  &__row {
+    height: var(--m-skeleton-row-height, 28rpx);
+    border-radius: var(--m-skeleton-radius, 10rpx);
+    background-color: var(--m-skeleton-bg, var(--m-bg-color-secondarycontainer, #f3f3f4));
+
+    &:last-child {
+      width: 65%;
+    }
+  }
+}

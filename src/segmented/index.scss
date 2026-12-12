@@ -1,0 +1,62 @@
+.m-segmented {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 6rpx;
+  border-radius: var(--m-segmented-radius, var(--m-radius-round, 999rpx));
+  background-color: var(--m-segmented-bg, var(--m-bg-color-secondarycontainer, #f3f3f4));
+  border: 2rpx solid var(--m-border-level-1-color, rgb(24 24 27 / 8%));
+
+  &__slider {
+    position: absolute;
+    top: 6rpx;
+    bottom: 6rpx;
+    left: 6rpx;
+    border-radius: var(--m-segmented-radius, var(--m-radius-round, 999rpx));
+    background-color: var(--m-segmented-active-bg, var(--m-primary-color, #2563eb));
+    transition: transform 0.26s cubic-bezier(0.34, 1.36, 0.64, 1);
+    z-index: 1;
+  }
+
+  &__item {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--m-segmented-height, 60rpx);
+    font-size: var(--m-segmented-font-size, var(--m-font-size-s, 24rpx));
+    font-weight: 600;
+    color: var(--m-segmented-color, var(--m-text-color-secondary, #52525b));
+    transition: color 0.2s ease;
+
+    &--active {
+      color: var(--m-segmented-active-color, var(--m-text-color-anti, #fff));
+    }
+  }
+
+  &--inline {
+    // 等宽轨道按最长标签确定自然宽度，与滑块的等分定位一致。
+    display: inline-grid;
+    grid-template-columns: repeat(var(--m-segmented-columns, 1), 1fr);
+    width: auto;
+
+    .m-segmented__item {
+      padding: 0 22rpx;
+      white-space: nowrap;
+    }
+  }
+
+  &--lg {
+    --m-segmented-height: 64rpx;
+    --m-segmented-font-size: 28rpx;
+  }
+
+  &--sm {
+    --m-segmented-height: 52rpx;
+    --m-segmented-font-size: 24rpx;
+  }
+}

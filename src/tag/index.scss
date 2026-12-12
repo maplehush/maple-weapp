@@ -1,0 +1,118 @@
+.m-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  box-sizing: border-box;
+  height: var(--m-tag-height, 44rpx);
+  padding: 0 var(--m-tag-padding-x, 16rpx);
+  border-radius: var(--m-tag-radius, 10rpx);
+  border: 2rpx solid transparent;
+  font-size: var(--m-tag-font-size, var(--m-font-size-s, 24rpx));
+  font-weight: 500;
+  line-height: 1;
+
+  &--small {
+    --m-tag-height: 36rpx;
+    --m-tag-padding-x: 12rpx;
+    --m-tag-font-size: var(--m-font-size-xs, 20rpx);
+  }
+
+  &--large {
+    --m-tag-height: 52rpx;
+    --m-tag-padding-x: 20rpx;
+    --m-tag-font-size: var(--m-font-size-base, 28rpx);
+  }
+
+  &--round {
+    border-radius: var(--m-radius-round, 999rpx);
+  }
+
+  /* light（浅底） */
+  &--default.m-tag--light {
+    color: var(--m-text-color-secondary, #52525b);
+    background-color: var(--m-bg-color-secondarycontainer, #f3f3f4);
+  }
+
+  &--primary.m-tag--light {
+    color: var(--m-primary-color, #2563eb);
+    background-color: var(--m-primary-color-light, rgb(37 99 235 / 12%));
+  }
+
+  &--success.m-tag--light {
+    color: var(--m-success-color, #10b981);
+    background-color: rgb(16 185 129 / 12%);
+  }
+
+  &--warning.m-tag--light {
+    color: var(--m-warning-color, #f59e0b);
+    background-color: rgb(245 158 11 / 12%);
+  }
+
+  &--danger.m-tag--light {
+    color: var(--m-error-color, #ef4444);
+    background-color: rgb(239 68 68 / 12%);
+  }
+
+  /* dark（深底实心） */
+  &--default.m-tag--dark {
+    color: var(--m-text-color-anti, #fff);
+    background-color: var(--m-text-color-secondary, #52525b);
+  }
+
+  &--primary.m-tag--dark {
+    color: var(--m-text-color-anti, #fff);
+    background-color: var(--m-primary-color, #2563eb);
+  }
+
+  &--success.m-tag--dark {
+    color: var(--m-text-color-anti, #fff);
+    background-color: var(--m-success-color, #10b981);
+  }
+
+  &--warning.m-tag--dark {
+    color: var(--m-text-color-anti, #fff);
+    background-color: var(--m-warning-color, #f59e0b);
+  }
+
+  &--danger.m-tag--dark {
+    color: var(--m-text-color-anti, #fff);
+    background-color: var(--m-error-color, #ef4444);
+  }
+
+  /* outline（描边） */
+  &--outline {
+    background-color: transparent;
+  }
+
+  &--default.m-tag--outline {
+    color: var(--m-text-color-secondary, #52525b);
+    border-color: var(--m-border-level-2-color, rgb(24 24 27 / 14%));
+  }
+
+  &--primary.m-tag--outline {
+    color: var(--m-primary-color, #2563eb);
+    border-color: var(--m-primary-color, #2563eb);
+  }
+
+  &--success.m-tag--outline {
+    color: var(--m-success-color, #10b981);
+    border-color: var(--m-success-color, #10b981);
+  }
+
+  &--warning.m-tag--outline {
+    color: var(--m-warning-color, #f59e0b);
+    border-color: var(--m-warning-color, #f59e0b);
+  }
+
+  &--danger.m-tag--outline {
+    color: var(--m-error-color, #ef4444);
+    border-color: var(--m-error-color, #ef4444);
+  }
+
+  &__close {
+    display: inline-flex;
+    align-items: center;
+    opacity: 0.75;
+  }
+}

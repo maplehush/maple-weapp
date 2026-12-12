@@ -1,0 +1,19 @@
+<view
+  wx:if="{{theme === 'circle'}}"
+  class="m-progress m-progress--circle m-progress--{{status}} m-class"
+  style="width: {{computedSize}}; height: {{computedSize}}; --m-progress-percent: {{clamped}}; --m-progress-stroke: {{computedStroke}}; {{color ? '--m-progress-color:' + color + ';' : ''}} {{trackColor ? '--m-progress-track-color:' + trackColor + ';' : ''}} {{customStyle}}"
+>
+  <view class="m-progress__ring" />
+  <view wx:if="{{showInfo}}" class="m-progress__circle-text">{{clamped}}%</view>
+</view>
+
+<view
+  wx:else
+  class="m-progress m-progress--line m-progress--{{status}} m-class"
+  style="{{color ? '--m-progress-color:' + color + ';' : ''}} {{trackColor ? '--m-progress-track-color:' + trackColor + ';' : ''}} {{customStyle}}"
+>
+  <view class="m-progress__track" style="height: {{computedStroke}};">
+    <view class="m-progress__bar" style="width: {{clamped}}%;" />
+  </view>
+  <view wx:if="{{showInfo}}" class="m-progress__text">{{clamped}}%</view>
+</view>

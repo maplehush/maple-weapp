@@ -1,0 +1,10 @@
+<view class="m-badge {{standalone ? 'm-badge--standalone' : ''}} m-class" style="{{customStyle}}">
+  <slot />
+  <view
+    wx:if="{{visible}}"
+    class="m-badge__content {{dot ? 'm-badge__content--dot' : ''}}"
+    style="{{color ? 'background-color:' + color + ';' : ''}} {{offsetStyle}}"
+  >
+    {{dot ? '' : displayCount}}
+  </view>
+</view>

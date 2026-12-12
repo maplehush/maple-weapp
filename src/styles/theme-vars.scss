@@ -1,0 +1,84 @@
+@mixin m-theme-light-vars {
+  /* 色阶基于继承的品牌色，明暗容器不会覆盖宿主品牌。 */
+  --m-primary-color-active: rgb(var(--m-primary-rgb, 37 99 235) / 88%);
+  --m-primary-color-disabled: rgb(var(--m-primary-rgb, 37 99 235) / 45%);
+  --m-primary-color-light: rgb(var(--m-primary-rgb, 37 99 235) / 12%);
+  --m-primary-color-hover: var(--m-primary-color-active);
+
+  /* 2. 功能色阶 */
+  --m-error-color: #ef4444;
+  --m-error-color-disabled: #fca5a5;
+  --m-success-color: #10b981;
+  --m-warning-color: #f59e0b;
+
+  /* 3. 中性背景阶（明确区分页面底、卡片底、次级底、控件灰底、控件禁用底） */
+  --m-bg-color-page: #f7f7f8;
+  --m-bg-color-container: #fff;
+  --m-bg-color-secondarycontainer: #f3f3f4;
+  --m-bg-color-component: #dcdce0;
+  --m-bg-color-component-disabled: #e4e4e7;
+  --m-bg-color-glass: rgb(250 249 247 / 82%);
+
+  /* 4. 文字与边框阶 */
+  --m-text-color-primary: #18181b;
+  --m-text-color-secondary: #52525b;
+  --m-text-color-placeholder: #a1a1aa;
+  --m-text-color-disabled: #c4c4cc;
+  --m-text-color-anti: #fff;
+  --m-border-level-1-color: rgb(24 24 27 / 8%);
+  --m-border-level-2-color: rgb(24 24 27 / 14%);
+
+  /* 5. 圆角与字号阶梯 */
+  --m-radius-small: 12rpx;
+  --m-radius-default: 18rpx;
+  --m-radius-large: 24rpx;
+  --m-radius-extra-large: 32rpx;
+  --m-radius-round: 999rpx;
+  --m-font-size-xs: 20rpx;
+  --m-font-size-s: 24rpx;
+  --m-font-size-base: 28rpx;
+  --m-font-size-m: 32rpx;
+  --m-font-size-l: 36rpx;
+  --m-bg-color-mask: rgb(0 0 0 / 50%);
+  --m-error-rgb: 239 68 68;
+  --m-success-rgb: 16 185 129;
+  --m-warning-rgb: 245 158 11;
+  --m-shadow-sm: 0 4rpx 16rpx rgb(0 0 0 / 6%);
+  --m-shadow-md: 0 16rpx 40rpx rgb(0 0 0 / 12%);
+  --m-z-navbar: 100;
+  --m-z-tabbar: 120;
+  --m-z-popup: 1000;
+  --m-z-toast: 2000;
+}
+
+@mixin m-theme-dark-vars {
+  @include m-theme-light-vars;
+
+  /* 1. 主题色阶 */
+  --m-primary-color-disabled: rgb(var(--m-primary-rgb, 37 99 235) / 40%);
+  --m-primary-color-light: rgb(var(--m-primary-rgb, 37 99 235) / 16%);
+
+  /* 2. 功能色阶 */
+  --m-error-color: #f87171;
+  --m-error-color-disabled: #7f1d1d;
+
+  /* 3. 中性背景阶 */
+  --m-bg-color-page: #111114;
+  --m-bg-color-container: #1a1a20;
+  --m-bg-color-secondarycontainer: #24242c;
+  --m-bg-color-component: #4b4b52;
+  --m-bg-color-component-disabled: #2e2e35;
+  --m-bg-color-glass: rgb(17 17 20 / 82%);
+
+  /* 4. 文字与边框阶 */
+  --m-text-color-primary: #f4f4f5;
+  --m-text-color-secondary: #a1a1aa;
+  --m-text-color-placeholder: #71717a;
+  --m-text-color-disabled: #52525b;
+  --m-border-level-1-color: rgb(255 255 255 / 8%);
+  --m-border-level-2-color: rgb(255 255 255 / 14%);
+  --m-bg-color-mask: rgb(0 0 0 / 68%);
+  --m-error-rgb: 248 113 113;
+  --m-shadow-sm: 0 4rpx 16rpx rgb(0 0 0 / 32%);
+  --m-shadow-md: 0 20rpx 48rpx rgb(0 0 0 / 54%);
+}

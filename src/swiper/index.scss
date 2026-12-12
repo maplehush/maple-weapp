@@ -1,0 +1,89 @@
+.m-swiper {
+  position: relative;
+  width: 100%;
+
+  &__track {
+    width: 100%;
+  }
+
+  &__item {
+    box-sizing: border-box;
+    padding: 0 8rpx;
+  }
+
+  &__card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--m-bg-color-secondarycontainer, #f3f3f4);
+    transition:
+      transform 0.28s ease,
+      opacity 0.28s ease;
+
+    &--inactive {
+      transform: scale(0.92);
+      opacity: 0.78;
+    }
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 28rpx 24rpx 20rpx;
+    background: linear-gradient(to top, rgb(0 0 0 / 62%), transparent);
+    color: #fff;
+    font-size: var(--m-font-size-s, 24rpx);
+    font-weight: 600;
+  }
+
+  &__dots {
+    position: absolute;
+    left: 50%;
+    bottom: 20rpx;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 10rpx;
+    z-index: 2;
+  }
+
+  &__dot {
+    width: 12rpx;
+    height: 12rpx;
+    border-radius: 999rpx;
+    background-color: rgb(255 255 255 / 48%);
+    transition:
+      width 0.24s ease,
+      background-color 0.24s ease;
+
+    &--active {
+      background-color: var(--m-swiper-dot-active-color, var(--m-primary-color, #2563eb));
+    }
+
+    &--bar {
+      width: 32rpx;
+    }
+  }
+
+  &__fraction {
+    position: absolute;
+    right: 24rpx;
+    bottom: 20rpx;
+    padding: 6rpx 18rpx;
+    border-radius: 999rpx;
+    background-color: rgb(0 0 0 / 52%);
+    color: #fff;
+    font-size: 20rpx;
+    font-weight: 600;
+    z-index: 2;
+  }
+}

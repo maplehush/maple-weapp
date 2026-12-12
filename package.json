@@ -1,36 +1,48 @@
 {
   "name": "maple-weapp",
-  "version": "0.1.0",
-  "description": "A lightweight UI component library for native WeChat Mini Programs.",
-  "main": "index.js",
-  "miniprogram": "packages",
+  "version": "1.0.0",
+  "description": "纯原生微信小程序 UI 组件库（TypeScript + 三级 CSS Token + 暗黑模式 + 零运行时依赖）",
+  "miniprogram": "dist",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "sideEffects": false,
   "files": [
-    "index.js",
-    "packages"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
+  "scripts": {
+    "dev": "node scripts/build.mjs --watch",
+    "build": "node scripts/build.mjs",
+    "pack:check": "npm run build && npm pack --dry-run",
+    "prepublishOnly": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "build:icons": "node scripts/build-icons.mjs",
+    "docs:readme": "node scripts/generate-readmes.mjs"
+  },
   "keywords": [
     "wechat",
-    "weapp",
     "miniprogram",
+    "weapp",
     "ui",
     "components",
-    "skyline"
+    "maple-weapp"
   ],
   "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "miniprogram-api-typings": "^5.3.1",
+    "sass": "^1.80.0",
+    "typescript": "~5.9.0",
+    "fonteditor-core": "^2.6.3",
+    "lucide-static": "^1.89.0",
+    "prettier": "^3.10.2"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/maplehush/maple-weapp.git"
-  },
-  "bugs": {
-    "url": "https://github.com/maplehush/maple-weapp/issues"
-  },
-  "homepage": "https://github.com/maplehush/maple-weapp",
-  "devDependencies": {
-    "miniprogram-api-typings": "^5.2.3"
-  },
-  "scripts": {
-    "typecheck": "tsc --noEmit",
-    "test": "tsc -p tsconfig.test.json && node --test .test-dist/tests/*.test.js",
-    "release:check": "npm run typecheck && npm test && npm pack --dry-run"
   }
 }

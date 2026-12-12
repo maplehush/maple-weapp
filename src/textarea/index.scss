@@ -1,0 +1,41 @@
+.m-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--m-textarea-padding, 24rpx 32rpx);
+  background-color: var(--m-textarea-bg, var(--m-bg-color-container, #fff));
+
+  &--bordered {
+    border-radius: var(--m-radius-default, 18rpx);
+    border: 2rpx solid var(--m-border-level-2-color, rgb(24 24 27 / 14%));
+  }
+
+  &__label {
+    margin-bottom: 16rpx;
+    font-size: var(--m-font-size-base, 28rpx);
+    font-weight: 600;
+    color: var(--m-text-color-primary, #18181b);
+  }
+
+  &__control {
+    width: 100%;
+    min-height: var(--m-textarea-min-height, 160rpx);
+    font-size: var(--m-font-size-base, 28rpx);
+    line-height: 1.55;
+    color: var(--m-text-color-primary, #18181b);
+  }
+
+  &__placeholder {
+    color: var(--m-text-color-placeholder, #a1a1aa);
+  }
+
+  &__count {
+    margin-top: 12rpx;
+    font-size: var(--m-font-size-xs, 20rpx);
+    color: var(--m-text-color-placeholder, #a1a1aa);
+    text-align: right;
+  }
+
+  &--disabled {
+    opacity: 0.55;
+  }
+}

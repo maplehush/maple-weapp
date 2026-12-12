@@ -1,0 +1,66 @@
+.m-privacy {
+  padding: 40rpx 36rpx 32rpx;
+  background-color: var(--m-bg-color-container, #fff);
+  color: var(--m-text-color-primary, #18181b);
+
+  &__title {
+    font-size: var(--m-font-size-m, 32rpx);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  &__body {
+    margin-top: 22rpx;
+    font-size: var(--m-font-size-s, 24rpx);
+    line-height: 1.65;
+    color: var(--m-text-color-secondary, #52525b);
+  }
+
+  &__link {
+    color: var(--m-primary-color, #2563eb);
+    font-weight: 600;
+  }
+
+  &__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20rpx;
+    margin-top: 36rpx;
+  }
+
+  &__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 80rpx;
+    padding: 0 16rpx;
+
+    // 覆盖微信 style: v2 的原生宽度与自动外边距。
+    &.m-privacy__btn {
+      width: 100%;
+      margin: 0;
+    }
+
+    border-radius: var(--m-radius-round, 999rpx);
+    font-size: var(--m-font-size-base, 28rpx);
+    font-weight: 600;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+
+    &::after {
+      border: none;
+    }
+
+    &--cancel {
+      background-color: var(--m-bg-color-secondarycontainer, #f3f3f4);
+      color: var(--m-text-color-secondary, #52525b);
+    }
+
+    &--confirm {
+      background-color: var(--m-primary-color, #2563eb);
+      color: var(--m-text-color-anti, #fff);
+    }
+  }
+}

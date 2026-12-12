@@ -1,0 +1,4 @@
+<!-- index.wxml -->
+<view class="m-radio-group m-class" style="{{customStyle}}">
+  <slot />
+</view>

@@ -1,0 +1,34 @@
+<view class="m-navbar-wrap m-class" style="{{customStyle}}">
+  <view
+    class="m-navbar {{fixed ? 'm-navbar--fixed' : ''}} {{glass && variant !== 'overlay' && variant !== 'solid' ? 'm-navbar--glass' : ''}} {{variant === 'overlay' ? 'm-navbar--overlay' : ''}} {{bordered && variant !== 'overlay' ? 'm-navbar--bordered' : ''}}"
+    style="padding-top: {{statusBarHeight}}px; z-index: {{zIndex}}; --m-navbar-safe-side: {{capsuleRightPadding}}px;"
+  >
+    <view class="m-navbar__inner" style="height: {{navBarHeight}}px; padding-right: {{capsuleRightPadding}}px;">
+      <view class="m-navbar__left m-class-left">
+        <view
+          wx:if="{{showBack}}"
+          class="m-navbar__back {{variant === 'overlay' ? 'm-navbar__back--overlay' : ''}}"
+          hover-class="m-navbar__back--hover"
+          bindtap="onBack"
+        >
+          <m-icon name="chevron-left" size="46rpx" color="var(--m-navbar-color, currentColor)" />
+        </view>
+        <slot name="left" />
+      </view>
+
+      <view class="m-navbar__title m-navbar__title--{{titleAlign === 'left' ? 'left' : 'center'}} m-class-title">
+        <block wx:if="{{title}}">
+          <view class="m-navbar__title-text">{{title}}</view>
+          <view wx:if="{{subtitle}}" class="m-navbar__subtitle">{{subtitle}}</view>
+        </block>
+        <block wx:else><slot name="title" /></block>
+      </view>
+      <view class="m-navbar__right"><slot name="right" /></view>
+    </view>
+
+    <!-- 胶囊正下方扩展槽（吸顶分类条 / 搜索条等） -->
+    <slot name="bottom" />
+  </view>
+
+  <view wx:if="{{fixed && placeholder}}" class="m-navbar__placeholder" style="height: {{totalHeight}}px;" />
+</view>

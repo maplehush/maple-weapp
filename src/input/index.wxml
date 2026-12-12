@@ -1,0 +1,41 @@
+<view
+  class="m-input {{bordered ? 'm-input--bordered' : ''}} {{status === 'error' ? 'm-input--error' : ''}} {{disabled ? 'm-input--disabled' : ''}} m-class"
+  style="{{customStyle}}"
+>
+  <view class="m-input__main">
+    <view wx:if="{{prefixIcon}}" class="m-input__prefix">
+      <m-icon name="{{prefixIcon}}" size="34rpx" color="var(--m-text-color-secondary, #52525b)" />
+    </view>
+
+    <view wx:if="{{label}}" class="m-input__label m-class-label">{{label}}</view>
+
+    <input
+      class="m-input__control m-input__control--{{align}} m-class-input"
+      value="{{_innerValue}}"
+      type="{{type}}"
+      password="{{password && !showPassword}}"
+      placeholder="{{placeholder}}"
+      placeholder-class="m-input__placeholder"
+      disabled="{{disabled}}"
+      maxlength="{{maxlength}}"
+      bindinput="onInput"
+      bindfocus="onFocus"
+      bindblur="onBlur"
+      bindconfirm="onConfirm"
+    />
+
+    <view wx:if="{{clearable && !disabled && _innerValue}}" class="m-input__action" catchtap="onClear">
+      <m-icon name="circle-x" size="32rpx" color="var(--m-text-color-placeholder, #a1a1aa)" />
+    </view>
+
+    <view wx:if="{{password && !disabled}}" class="m-input__action" catchtap="onTogglePassword">
+      <m-icon name="{{showPassword ? 'eye' : 'eye-off'}}" size="34rpx" color="var(--m-text-color-secondary, #52525b)" />
+    </view>
+
+    <view class="m-input__suffix">
+      <slot name="suffix" />
+    </view>
+  </view>
+
+  <view wx:if="{{tips}}" class="m-input__tips">{{tips}}</view>
+</view>

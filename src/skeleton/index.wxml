@@ -1,0 +1,10 @@
+<view class="m-skeleton m-class" style="{{customStyle}}">
+  <view
+    wx:if="{{loading}}"
+    class="m-skeleton__rows {{animated ? 'm-skeleton__rows--animated' : ''}}"
+    aria-label="正在加载"
+  >
+    <view wx:for="{{rowKeys}}" wx:key="*this" class="m-skeleton__row" />
+  </view>
+  <block wx:else><slot /></block>
+</view>

@@ -1,0 +1,39 @@
+.m-badge {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+
+  &__content {
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 10;
+    box-sizing: border-box;
+    min-width: var(--m-badge-height, 32rpx);
+    height: var(--m-badge-height, 32rpx);
+    padding: 0 10rpx;
+    border-radius: var(--m-radius-round, 999rpx);
+    background-color: var(--m-badge-bg, var(--m-error-color, #ef4444));
+    color: var(--m-badge-color, var(--m-text-color-anti, #fff));
+    font-size: var(--m-badge-font-size, 20rpx);
+    font-weight: 700;
+    line-height: var(--m-badge-height, 32rpx);
+    text-align: center;
+    white-space: nowrap;
+    transform: translate(50%, -50%);
+
+    &--dot {
+      min-width: var(--m-badge-dot-size, 16rpx);
+      width: var(--m-badge-dot-size, 16rpx);
+      height: var(--m-badge-dot-size, 16rpx);
+      padding: 0;
+    }
+  }
+}
+
+.m-badge--standalone .m-badge__content {
+  position: static;
+  transform: none;
+}

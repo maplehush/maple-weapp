@@ -1,0 +1,46 @@
+@keyframes m-loading-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.m-loading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14rpx;
+  color: var(--m-loading-color, var(--m-primary-color, #2563eb));
+
+  &--vertical {
+    flex-direction: column;
+    gap: 16rpx;
+  }
+
+  &__spinner {
+    box-sizing: border-box;
+    border-radius: 50%;
+    animation: m-loading-rotate 0.85s linear infinite;
+
+    &--circular {
+      border: 4rpx solid rgb(var(--m-primary-rgb, 37 99 235) / 18%);
+      border-top-color: currentcolor;
+    }
+
+    &--aurora {
+      background: conic-gradient(from 0deg, transparent 0deg, currentcolor 140deg, #38bdf8 260deg, #f472b6 360deg);
+      /* stylelint-disable property-no-vendor-prefix -- WebView mask fallback. */
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6rpx), #000 calc(100% - 4rpx));
+      /* stylelint-enable property-no-vendor-prefix */
+      mask: radial-gradient(farthest-side, transparent calc(100% - 6rpx), #000 calc(100% - 4rpx));
+    }
+  }
+
+  &__text {
+    font-size: var(--m-font-size-s, 24rpx);
+    color: var(--m-text-color-secondary, #52525b);
+  }
+}

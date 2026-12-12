@@ -1,0 +1,30 @@
+<m-config-provider theme="{{theme}}" theme-vars="{{themeVars}}">
+  <m-navbar title="{{title}}" show-back="{{true}}" />
+
+  <view class="uc-page">
+    <view class="uc-head">
+      <view class="uc-head__title">{{title}}</view>
+      <view class="uc-head__desc">{{desc}}</view>
+    </view>
+
+    <view class="uc-list">
+      <view
+        wx:for="{{items}}"
+        wx:key="id"
+        class="uc-row"
+        hover-class="uc-row--hover"
+        data-id="{{item.id}}"
+        bindtap="onOpenDetail"
+      >
+        <view class="uc-row__body">
+          <view class="uc-row__top">
+            <view class="uc-row__name">{{item.name}}</view>
+            <view class="uc-row__tag">{{item.tag}}</view>
+          </view>
+          <view class="uc-row__desc">{{item.desc}}</view>
+        </view>
+        <m-icon name="chevron-right" size="28rpx" color="var(--m-text-color-placeholder)" />
+      </view>
+    </view>
+  </view>
+</m-config-provider>

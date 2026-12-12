@@ -1,0 +1,20 @@
+<view
+  class="m-segmented m-segmented--{{size}} {{inline ? 'm-segmented--inline' : ''}} m-class"
+  style="--m-segmented-columns: {{options.length || 1}}; {{customStyle}}"
+>
+  <view
+    wx:if="{{options.length > 0}}"
+    class="m-segmented__slider"
+    style="width: calc((100% - 12rpx) / {{options.length}}); transform: translate3d({{activeIndex * 100}}%, 0, 0);"
+  />
+  <view
+    wx:for="{{options}}"
+    wx:key="value"
+    class="m-segmented__item {{activeIndex === index ? 'm-segmented__item--active' : ''}}"
+    data-value="{{item.value}}"
+    data-index="{{index}}"
+    bindtap="onSelect"
+  >
+    {{item.label}}
+  </view>
+</view>

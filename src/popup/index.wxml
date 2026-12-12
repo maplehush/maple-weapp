@@ -1,0 +1,16 @@
+<root-portal wx:if="{{visible}}" enable="{{true}}">
+  <view
+    class="m-popup m-popup--{{placement}} m-theme-{{theme}} m-class"
+    style="z-index: {{zIndex}}; {{varsStyle}} {{customStyle}}"
+    catchtouchmove="noop"
+  >
+    <view wx:if="{{overlay}}" class="m-popup__overlay" bindtap="onOverlayTap" />
+    <view
+      class="m-popup__panel m-popup__panel--{{placement}} {{round ? 'm-popup__panel--round' : 'm-popup__panel--square'}} {{safeAreaInsetBottom && placement === 'bottom' ? 'm-popup__panel--safe' : ''}} m-class-content"
+      catchtap="noop"
+    >
+      <view wx:if="{{showHandle && placement === 'bottom'}}" class="m-popup__handle" />
+      <slot />
+    </view>
+  </view>
+</root-portal>

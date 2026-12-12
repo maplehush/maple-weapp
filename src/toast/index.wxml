@@ -1,0 +1,19 @@
+<root-portal wx:if="{{visible}}" enable="{{true}}">
+  <view
+    class="m-toast-host m-theme-{{portalTheme}} m-class"
+    style="top: {{topOffset}}px; z-index: {{zIndex}}; {{portalVarsStyle}}{{customStyle}}"
+  >
+    <view
+      class="m-toast {{description ? 'm-toast--multiline' : 'm-toast--pill'}} {{active ? 'm-toast--active' : ''}}"
+      bindtap="hide"
+    >
+      <view class="m-toast__badge m-toast__badge--{{theme}}">
+        <m-icon name="{{iconName}}" size="24rpx" spin="{{theme === 'loading'}}" />
+      </view>
+      <view class="m-toast__body">
+        <text class="m-toast__title">{{title}}</text>
+        <text wx:if="{{description}}" class="m-toast__desc">{{description}}</text>
+      </view>
+    </view>
+  </view>
+</root-portal>

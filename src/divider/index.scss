@@ -1,0 +1,41 @@
+.m-divider {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: var(--m-divider-margin, 24rpx 0);
+  color: var(--m-divider-color, var(--m-text-color-placeholder, #a1a1aa));
+  font-size: var(--m-font-size-s, 24rpx);
+
+  &__line {
+    flex: 1;
+    height: 0;
+    border-top: 1rpx solid var(--m-divider-line-color, var(--m-border-level-2-color, rgb(24 24 27 / 14%)));
+  }
+
+  &--dashed {
+    .m-divider__line {
+      border-top-style: dashed;
+    }
+  }
+
+  &__content {
+    padding: 0 24rpx;
+    white-space: nowrap;
+
+    &--slot:empty {
+      padding: 0;
+    }
+  }
+
+  &--left {
+    .m-divider__line--left {
+      flex: 0 0 48rpx;
+    }
+  }
+
+  &--right {
+    .m-divider__line--right {
+      flex: 0 0 48rpx;
+    }
+  }
+}

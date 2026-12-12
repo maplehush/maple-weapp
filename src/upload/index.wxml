@@ -1,0 +1,34 @@
+<view
+  class="m-upload {{disabled ? 'm-upload--disabled' : ''}} m-class"
+  style="--m-upload-cols: {{gridColumns}}; {{customStyle}}"
+>
+  <view wx:for="{{files}}" wx:key="url" class="m-upload__item" data-index="{{index}}" bindtap="onPreview">
+    <image class="m-upload__img" src="{{item.url}}" mode="aspectFill" />
+
+    <view wx:if="{{item.status === 'uploading' || item.status === 'failed'}}" class="m-upload__mask">
+      <m-icon
+        wx:if="{{item.status === 'uploading'}}"
+        name="loader-circle"
+        size="36rpx"
+        color="#ffffff"
+        spin="{{true}}"
+      />
+      <m-icon wx:else name="circle-alert" size="36rpx" color="#ffffff" />
+      <view wx:if="{{item.message}}" class="m-upload__mask-text">{{item.message}}</view>
+    </view>
+
+    <view wx:if="{{deletable && !disabled}}" class="m-upload__del" data-index="{{index}}" catchtap="onRemove">
+      <m-icon name="x" size="22rpx" color="#ffffff" />
+    </view>
+  </view>
+
+  <view
+    wx:if="{{files.length < maxCount}}"
+    class="m-upload__add"
+    hover-class="{{disabled ? '' : 'm-upload__add--hover'}}"
+    bindtap="onChoose"
+  >
+    <m-icon name="image" size="42rpx" color="var(--m-text-color-placeholder, #a1a1aa)" />
+    <view wx:if="{{addText}}" class="m-upload__add-text">{{addText}}</view>
+  </view>
+</view>

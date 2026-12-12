@@ -1,0 +1,1 @@
+<view class="m-cell-group m-class" style="{{customStyle}}"><slot /></view>

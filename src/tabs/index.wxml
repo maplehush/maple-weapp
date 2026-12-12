@@ -1,0 +1,25 @@
+<scroll-view
+  class="m-tabs m-class"
+  style="{{customStyle}}"
+  scroll-x="{{true}}"
+  scroll-with-animation="{{true}}"
+  scroll-into-view="{{scrollIntoView}}"
+  enhanced="{{true}}"
+  show-scrollbar="{{false}}"
+>
+  <view class="m-tabs__list">
+    <view id="m-tabs-start" class="m-tabs__start" />
+    <view
+      wx:for="{{options}}"
+      wx:key="value"
+      id="m-tab-{{index}}"
+      class="m-tabs__item {{_innerValue === item.value ? 'm-tabs__item--active' : ''}} {{item.disabled ? 'm-tabs__item--disabled' : ''}}"
+      data-value="{{item.value}}"
+      data-disabled="{{item.disabled}}"
+      data-index="{{index}}"
+      bindtap="onSelect"
+    >
+      {{item.label}}
+    </view>
+  </view>
+</scroll-view>
