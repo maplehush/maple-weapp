@@ -1,0 +1,27 @@
+<m-popup
+  visible="{{innerVisible}}"
+  placement="center"
+  close-on-overlay-click="{{false}}"
+  theme="{{theme || portalTheme}}"
+  theme-vars="{{theme ? themeVars : portalVarsStyle}}"
+>
+  <view class="m-privacy m-class" style="{{customStyle}}">
+    <view class="m-privacy__title">{{title}}</view>
+    <view class="m-privacy__body">
+      {{desc}}
+      <text class="m-privacy__link" bindtap="onOpenContract">{{protocolName}}</text>
+      。{{subDesc}}
+    </view>
+    <view class="m-privacy__actions">
+      <button class="m-privacy__btn m-privacy__btn--cancel" bindtap="onDisagree">{{cancelText}}</button>
+      <button
+        id="m-privacy-agree-btn"
+        class="m-privacy__btn m-privacy__btn--confirm"
+        open-type="agreePrivacyAuthorization"
+        bindagreeprivacyauthorization="onAgree"
+      >
+        {{confirmText}}
+      </button>
+    </view>
+  </view>
+</m-popup>

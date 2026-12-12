@@ -1,0 +1,58 @@
+<m-config-provider theme="{{theme}}" theme-vars="{{themeVars}}">
+  <m-navbar title="我的" show-back="{{false}}" />
+
+  <view class="us-page">
+    <!-- 组件库名片与统计 -->
+    <view class="us-card">
+      <view class="us-card__title">maple-weapp</view>
+      <view class="us-card__sub">零业务耦合 · 纯原生 TS + Sass 微信小程序 UI 库</view>
+      <view class="us-stats">
+        <view class="us-stat">
+          <view class="us-stat__num">{{stats.groupCount}}</view>
+          <view class="us-stat__label">一级分类</view>
+        </view>
+        <view class="us-stat">
+          <view class="us-stat__num">{{stats.componentCount}}</view>
+          <view class="us-stat__label">已收录组件</view>
+        </view>
+        <view class="us-stat">
+          <view class="us-stat__num">v1.0.0</view>
+          <view class="us-stat__label">发包基线</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 外观设置 -->
+    <view class="us-section">外观设置</view>
+    <view class="us-panel">
+      <view class="us-row">
+        <view>
+          <view class="us-row__title">暗夜深色模式</view>
+          <view class="us-row__desc">实时切换全站语义 Token 与状态栏反白</view>
+        </view>
+        <m-switch value="{{theme === 'dark'}}" bind:change="onToggleDark" />
+      </view>
+
+      <view class="us-colors">
+        <view class="us-row__title">主题色（--m-primary-color）</view>
+        <view class="us-color-grid">
+          <view
+            wx:for="{{presets}}"
+            wx:key="key"
+            class="us-color-pill {{primaryKey === item.key ? 'us-color-pill--active' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="onSelectPrimary"
+          >
+            <view class="us-color-dot" style="background-color: {{item.color}};" />
+            <view>{{item.label}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <m-tabbar value="settings" fixed="{{true}}" bordered="{{true}}" bind:change="onTabChange">
+    <m-tabbar-item value="components" icon="layout-grid" label="组件" />
+    <m-tabbar-item value="settings" icon="sliders-horizontal" label="我的" />
+  </m-tabbar>
+</m-config-provider>

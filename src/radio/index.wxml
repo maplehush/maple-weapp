@@ -1,0 +1,17 @@
+<!-- index.wxml -->
+<view
+  class="m-radio {{disabled || groupDisabled ? 'm-radio--disabled' : ''}} m-class"
+  style="{{customStyle}}"
+  aria-role="radio"
+  aria-checked="{{checked}}"
+  aria-disabled="{{disabled || groupDisabled}}"
+  bindtap="onTap"
+>
+  <view class="m-radio__dot {{checked ? 'm-radio__dot--checked' : ''}}">
+    <view wx:if="{{checked}}" class="m-radio__inner" />
+  </view>
+  <view class="m-radio__label">
+    <block wx:if="{{label}}">{{label}}</block>
+    <block wx:else><slot /></block>
+  </view>
+</view>

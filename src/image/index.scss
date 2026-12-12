@@ -1,0 +1,49 @@
+@keyframes m-image-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.m-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--m-image-bg, var(--m-bg-color-secondarycontainer, #f3f3f4));
+
+  &__mesh {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 22% 24%, rgb(var(--m-primary-rgb, 37 99 235) / 24%), transparent 56%),
+      radial-gradient(circle at 80% 30%, rgb(56 189 248 / 20%), transparent 54%),
+      radial-gradient(circle at 52% 82%, rgb(244 114 182 / 18%), transparent 58%);
+    animation: m-image-breathe 2s ease-in-out infinite;
+  }
+
+  &__error {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.28s ease;
+
+    &--loaded {
+      opacity: 1;
+    }
+  }
+}

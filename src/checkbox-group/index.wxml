@@ -1,0 +1,4 @@
+<!-- index.wxml -->
+<view class="m-checkbox-group m-class" style="{{customStyle}}">
+  <slot />
+</view>

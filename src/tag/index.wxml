@@ -1,0 +1,10 @@
+<view
+  class="m-tag m-tag--{{theme}} m-tag--{{variant}} m-tag--{{size}} m-tag--{{shape}} m-class"
+  style="{{customStyle}}"
+  bindtap="onTap"
+>
+  <view class="m-tag__text"><slot /></view>
+  <view wx:if="{{closable}}" class="m-tag__close" catchtap="onClose">
+    <m-icon name="x" size="22rpx" />
+  </view>
+</view>

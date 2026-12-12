@@ -1,0 +1,20 @@
+<view
+  wx:if="{{isImg && mask}}"
+  class="m-icon m-icon--mask {{spin ? 'm-icon--spin' : ''}} m-class"
+  style="width: {{computedSize}}; height: {{computedSize}}; {{color ? 'color:' + color + ';' : ''}} -webkit-mask-image: {{maskImage}}; mask-image: {{maskImage}}; {{customStyle}}"
+  bindtap="onTap"
+/>
+<image
+  wx:elif="{{isImg}}"
+  class="m-icon m-icon--img {{spin ? 'm-icon--spin' : ''}} m-class"
+  src="{{name}}"
+  mode="aspectFit"
+  style="width: {{computedSize}}; height: {{computedSize}}; {{customStyle}}"
+  bindtap="onTap"
+/>
+<text
+  wx:else
+  class="m-icon {{prefix === 'm-icon' ? 'm-icon-glyph' : prefix}} {{prefix}}-{{name}} {{spin ? 'm-icon--spin' : ''}} m-class"
+  style="font-size: {{computedSize}}; {{color ? 'color:' + color + ';' : ''}} {{customStyle}}"
+  bindtap="onTap"
+/>

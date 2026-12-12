@@ -1,0 +1,15 @@
+@use './theme-vars' as *;
+
+page {
+  --m-primary-color: #2563eb;
+  --m-primary-rgb: 37 99 235;
+}
+
+page,
+.m-theme-light {
+  @include m-theme-light-vars;
+}
+
+.m-theme-dark {
+  @include m-theme-dark-vars;
+}

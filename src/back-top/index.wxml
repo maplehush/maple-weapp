@@ -1,0 +1,10 @@
+<view
+  wx:if="{{visible}}"
+  class="m-back-top m-back-top--{{theme}} {{fixed ? 'm-back-top--fixed' : ''}} m-class"
+  style="{{fixed ? 'bottom:' + bottom + '; right:' + right + '; z-index:' + zIndex + ';' : ''}} {{customStyle}}"
+  hover-class="m-back-top--hover"
+  bindtap="onTap"
+>
+  <m-icon name="{{icon}}" size="34rpx" color="var(--m-back-top-color, var(--m-text-color-primary, #18181b))" />
+  <view wx:if="{{text}}" class="m-back-top__text">{{text}}</view>
+</view>

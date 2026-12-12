@@ -1,0 +1,17 @@
+<view wx:if="{{!closed}}" class="m-notice-bar m-notice-bar--{{theme}} m-class" style="{{customStyle}}" bindtap="onTap">
+  <view wx:if="{{prefixIcon}}" class="m-notice-bar__prefix">
+    <m-icon name="{{prefixIcon}}" size="30rpx" color="currentColor" />
+  </view>
+
+  <view class="m-notice-bar__content">
+    <block wx:if="{{content}}">{{content}}</block>
+    <block wx:else><slot /></block>
+  </view>
+
+  <view wx:if="{{closable}}" class="m-notice-bar__suffix" catchtap="onClose">
+    <m-icon name="x" size="28rpx" color="currentColor" />
+  </view>
+  <view wx:elif="{{isLink}}" class="m-notice-bar__suffix">
+    <m-icon name="chevron-right" size="28rpx" />
+  </view>
+</view>

@@ -1,0 +1,6 @@
+.m-collapse {
+  width: 100%;
+  background-color: var(--m-collapse-bg, var(--m-bg-color-container, #fff));
+  border-top: 1rpx solid var(--m-border-level-1-color, rgb(24 24 27 / 8%));
+  border-bottom: 1rpx solid var(--m-border-level-1-color, rgb(24 24 27 / 8%));
+}

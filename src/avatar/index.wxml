@@ -1,0 +1,14 @@
+<view
+  class="m-avatar m-avatar--{{shape}} m-class"
+  style="width: {{computedSize}}; height: {{computedSize}}; {{customStyle}}"
+  bindtap="onTap"
+>
+  <image wx:if="{{src && !failed}}" class="m-avatar__img" src="{{src}}" mode="aspectFill" binderror="onError" />
+  <view wx:elif="{{alt}}" class="m-avatar__text">{{alt}}</view>
+  <m-icon
+    wx:else
+    name="{{icon}}"
+    size="{{computedIconSize}}"
+    color="var(--m-avatar-color, var(--m-primary-color, #2563eb))"
+  />
+</view>

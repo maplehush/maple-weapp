@@ -1,0 +1,41 @@
+@use './font';
+
+@keyframes m-icon-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.m-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+  color: inherit;
+
+  &--img {
+    display: inline-block;
+  }
+
+  &--mask {
+    display: inline-block;
+    background-color: currentcolor;
+    /* stylelint-disable property-no-vendor-prefix -- Keep WebView mask fallbacks. */
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    /* stylelint-enable property-no-vendor-prefix */
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+  }
+
+  &--spin {
+    animation: m-icon-spin 0.9s linear infinite;
+  }
+}

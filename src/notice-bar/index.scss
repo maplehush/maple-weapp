@@ -1,0 +1,43 @@
+.m-notice-bar {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 76rpx;
+  padding: 16rpx 28rpx;
+  font-size: var(--m-font-size-s, 24rpx);
+  line-height: 1.45;
+
+  &--primary {
+    color: var(--m-primary-color, #2563eb);
+    background-color: var(--m-primary-color-light, rgb(37 99 235 / 12%));
+  }
+
+  &--warning {
+    color: var(--m-warning-color, #d97706);
+    background-color: rgb(var(--m-warning-rgb, 245 158 11) / 12%);
+  }
+
+  &--error {
+    color: var(--m-error-color, #ef4444);
+    background-color: rgb(var(--m-error-rgb, 239 68 68) / 12%);
+  }
+
+  &--default {
+    color: var(--m-text-color-secondary, #52525b);
+    background-color: var(--m-bg-color-secondarycontainer, #f3f3f4);
+  }
+
+  &__prefix,
+  &__suffix {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  &__content {
+    flex: 1;
+    min-width: 0;
+  }
+}

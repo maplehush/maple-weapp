@@ -1,0 +1,35 @@
+.m-tabbar-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  height: var(--m-tabbar-height, 104rpx);
+  color: var(--m-tabbar-color, var(--m-text-color-placeholder, #a1a1aa));
+  font-size: 20rpx;
+  font-weight: 600;
+
+  &--active {
+    color: var(--m-tabbar-active-color, var(--m-primary-color, #2563eb));
+  }
+}
+
+.m-tabbar-item {
+  min-width: 0;
+  padding: 12rpx 16rpx;
+  box-sizing: border-box;
+
+  &--hover {
+    opacity: 0.75;
+  }
+
+  &--disabled {
+    opacity: 0.45;
+  }
+
+  &__label {
+    font-size: 22rpx;
+    line-height: 1.4;
+  }
+}

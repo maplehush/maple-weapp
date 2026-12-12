@@ -1,0 +1,29 @@
+.m-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: var(--m-avatar-bg, var(--m-primary-color-light, rgb(37 99 235 / 12%)));
+  color: var(--m-avatar-color, var(--m-primary-color, #2563eb));
+
+  &--circle {
+    border-radius: 50%;
+  }
+
+  &--round {
+    border-radius: var(--m-avatar-radius, 24%);
+  }
+
+  &__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__text {
+    font-size: var(--m-font-size-base, 28rpx);
+    font-weight: 700;
+    line-height: 1;
+  }
+}

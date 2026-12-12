@@ -1,0 +1,13 @@
+<view
+  class="m-tabbar-item {{active ? 'm-tabbar-item--active' : ''}} {{disabled ? 'm-tabbar-item--disabled' : ''}} m-class"
+  style="{{customStyle}}"
+  aria-role="tab"
+  aria-selected="{{active}}"
+  aria-disabled="{{disabled}}"
+  bindtap="onTap"
+  hover-class="m-tabbar-item--hover"
+>
+  <m-icon wx:if="{{icon}}" name="{{icon}}" size="40rpx" />
+  <view wx:if="{{label}}" class="m-tabbar-item__label">{{label}}</view>
+  <slot />
+</view>

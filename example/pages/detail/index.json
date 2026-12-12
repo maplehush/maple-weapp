@@ -1,0 +1,9 @@
+{
+  "usingComponents": {
+    "m-image": "maple-weapp/image/index",
+    "m-switch": "maple-weapp/switch/index",
+    "m-cell": "maple-weapp/cell/index",
+    "m-cell-group": "maple-weapp/cell-group/index",
+    "m-skeleton": "maple-weapp/skeleton/index"
+  }
+}

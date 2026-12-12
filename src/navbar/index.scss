@@ -1,0 +1,120 @@
+.m-navbar {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: var(--m-navbar-bg, var(--m-bg-color-container, #fff));
+  color: var(--m-navbar-color, var(--m-text-color-primary, #18181b));
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+
+  &--fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+
+  &--glass {
+    background-color: var(--m-navbar-glass-bg, var(--m-bg-color-glass, rgb(250 249 247 / 82%)));
+    backdrop-filter: blur(24px) saturate(180%);
+  }
+
+  &--bordered {
+    border-bottom: 1rpx solid var(--m-navbar-border-color, var(--m-border-level-1-color, rgb(24 24 27 / 8%)));
+  }
+
+  &__inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    padding-left: 24rpx;
+  }
+
+  &__left {
+    display: flex;
+    align-items: center;
+    gap: 8rpx;
+    flex-shrink: 0;
+    z-index: 2;
+  }
+
+  &__back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 68rpx;
+    height: 68rpx;
+    margin-left: -12rpx;
+    border-radius: 50%;
+
+    &--overlay {
+      margin-left: 0;
+      background-color: rgb(255 255 255 / 14%);
+      backdrop-filter: blur(12px);
+    }
+
+    &--hover {
+      opacity: 0.72;
+    }
+  }
+
+  &__title {
+    box-sizing: border-box;
+    min-width: 0;
+    font-size: var(--m-navbar-title-size, var(--m-font-size-m, 32rpx));
+    font-weight: 700;
+    color: inherit;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.m-navbar {
+  &--overlay {
+    background-color: var(--m-navbar-bg, transparent);
+    color: var(--m-navbar-color, #fff);
+  }
+
+  &__title--center {
+    position: absolute;
+    left: 50%;
+    max-width: calc(100% - 2 * var(--m-navbar-safe-side, 96px));
+    transform: translateX(-50%);
+    text-align: center;
+  }
+
+  &__title--left {
+    flex: 1;
+    padding: 0 12rpx;
+    text-align: left;
+  }
+
+  &__title-text,
+  &__subtitle {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__subtitle {
+    margin-top: 4rpx;
+    font-size: var(--m-font-size-xs, 20rpx);
+    line-height: 1.2;
+    font-weight: 400;
+    color: var(--m-navbar-subtitle-color, var(--m-text-color-secondary, #52525b));
+  }
+
+  &__right {
+    z-index: 2;
+    margin-left: auto;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  &__placeholder {
+    background-color: transparent;
+  }
+}

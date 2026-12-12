@@ -1,0 +1,45 @@
+.m-stepper {
+  --m-stepper-size: 56rpx;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+
+  &--small {
+    --m-stepper-size: 46rpx;
+  }
+
+  &__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--m-stepper-size);
+    height: var(--m-stepper-size);
+    border-radius: 12rpx;
+    background-color: var(--m-stepper-btn-bg, var(--m-bg-color-secondarycontainer, #f3f3f4));
+    color: var(--m-text-color-primary, #18181b);
+    font-size: 32rpx;
+    font-weight: 600;
+    line-height: 1;
+
+    &--disabled {
+      color: var(--m-text-color-disabled, #c4c4cc);
+      opacity: 0.55;
+    }
+  }
+
+  &__input {
+    width: 72rpx;
+    height: var(--m-stepper-size);
+    border-radius: 12rpx;
+    background-color: var(--m-stepper-input-bg, var(--m-bg-color-secondarycontainer, #f3f3f4));
+    font-size: var(--m-font-size-base, 28rpx);
+    font-weight: 600;
+    color: var(--m-text-color-primary, #18181b);
+    text-align: center;
+  }
+
+  &--disabled {
+    opacity: 0.55;
+  }
+}

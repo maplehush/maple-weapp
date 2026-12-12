@@ -1,0 +1,84 @@
+.m-progress {
+  --m-progress-color: var(--m-primary-color, #2563eb);
+  --m-progress-track-color: var(--m-bg-color-component, #dcdce0);
+
+  &--success {
+    --m-progress-color: var(--m-success-color, #10b981);
+  }
+
+  &--warning {
+    --m-progress-color: var(--m-warning-color, #f59e0b);
+  }
+
+  &--error {
+    --m-progress-color: var(--m-error-color, #ef4444);
+  }
+
+  &--line {
+    display: flex;
+    align-items: center;
+    gap: 16rpx;
+    width: 100%;
+  }
+
+  &__track {
+    flex: 1;
+    overflow: hidden;
+    border-radius: var(--m-radius-round, 999rpx);
+    background-color: var(--m-progress-track-color);
+  }
+
+  &__bar {
+    height: 100%;
+    border-radius: var(--m-radius-round, 999rpx);
+    background-color: var(--m-progress-color);
+    transition: width 0.25s ease;
+  }
+
+  &__text {
+    flex-shrink: 0;
+    min-width: 68rpx;
+    font-size: var(--m-font-size-s, 24rpx);
+    font-weight: 600;
+    color: var(--m-text-color-secondary, #52525b);
+    text-align: right;
+  }
+
+  &--circle {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(
+      var(--m-progress-color) calc(var(--m-progress-percent, 0) * 1%),
+      var(--m-progress-track-color) 0
+    );
+    /* stylelint-disable property-no-vendor-prefix -- Keep WebView mask fallback. */
+    -webkit-mask: radial-gradient(
+      farthest-side,
+      transparent calc(100% - var(--m-progress-stroke, 12rpx)),
+      #000 calc(100% - var(--m-progress-stroke, 12rpx) + 1px)
+    );
+
+    /* stylelint-enable property-no-vendor-prefix */
+    mask: radial-gradient(
+      farthest-side,
+      transparent calc(100% - var(--m-progress-stroke, 12rpx)),
+      #000 calc(100% - var(--m-progress-stroke, 12rpx) + 1px)
+    );
+  }
+
+  &__circle-text {
+    position: relative;
+    z-index: 1;
+    font-size: var(--m-font-size-base, 28rpx);
+    font-weight: 700;
+    color: var(--m-text-color-primary, #18181b);
+  }
+}

@@ -1,0 +1,12 @@
+<view
+  class="m-divider m-divider--{{align}} {{dashed ? 'm-divider--dashed' : ''}} m-class"
+  style="{{customStyle}}"
+  aria-role="separator"
+>
+  <view class="m-divider__line m-divider__line--left" />
+  <view wx:if="{{content}}" class="m-divider__content">{{content}}</view>
+  <view wx:else class="m-divider__content m-divider__content--slot">
+    <slot />
+  </view>
+  <view class="m-divider__line m-divider__line--right" />
+</view>

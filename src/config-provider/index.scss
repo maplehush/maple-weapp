@@ -1,0 +1,21 @@
+@use '../styles/theme-vars' as *;
+
+.m-config-provider {
+  display: block;
+  min-height: 100vh;
+  width: 100%;
+  background-color: var(--m-bg-color-page, #f7f7f8);
+  color: var(--m-text-color-primary, #18181b);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+  box-sizing: border-box;
+
+  &.m-theme-light {
+    @include m-theme-light-vars;
+  }
+
+  &.m-theme-dark {
+    @include m-theme-dark-vars;
+  }
+}

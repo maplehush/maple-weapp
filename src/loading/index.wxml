@@ -1,0 +1,7 @@
+<view class="m-loading m-loading--{{layout}} m-class" style="{{customStyle}}">
+  <view
+    class="m-loading__spinner m-loading__spinner--{{theme}}"
+    style="width: {{computedSize}}; height: {{computedSize}}; {{color ? 'color:' + color + ';' : ''}}"
+  />
+  <view wx:if="{{text}}" class="m-loading__text">{{text}}</view>
+</view>

@@ -1,0 +1,11 @@
+<wxs module="themeStyle">
+  function resolve(vars, objectStyle) { return typeof vars === 'string' ? vars : objectStyle; } module.exports = {
+  resolve: resolve };
+</wxs>
+
+<view
+  class="m-config-provider m-theme-{{theme}} m-class"
+  style="{{themeStyle.resolve(themeVars, varsStyle)}};{{customStyle}}"
+>
+  <slot />
+</view>

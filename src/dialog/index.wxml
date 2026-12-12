@@ -1,0 +1,41 @@
+<root-portal wx:if="{{innerVisible}}" enable="{{true}}">
+  <view class="m-dialog-portal m-theme-{{innerTheme}}" style="{{innerThemeVars}}">
+    <view
+      class="m-dialog-mask m-dialog-mask--show"
+      style="z-index: {{zIndex}};"
+      catchtouchmove="noop"
+      bindtap="onOverlayTap"
+    >
+      <view class="m-dialog m-class" style="{{customStyle}}" catchtap="noop">
+        <view class="m-dialog__body">
+          <view class="m-dialog__top"><slot name="top" /></view>
+          <view wx:if="{{innerTitle}}" class="m-dialog__title m-class-title">{{innerTitle}}</view>
+          <view wx:if="{{innerContent}}" class="m-dialog__content m-class-content">{{innerContent}}</view>
+          <slot name="content" />
+          <slot />
+        </view>
+        <view
+          class="m-dialog__actions {{innerButtonLayout === 'vertical' || !innerShowCancel ? 'm-dialog__actions--vertical' : ''}}"
+        >
+          <view
+            wx:if="{{innerShowCancel}}"
+            class="m-dialog__btn m-dialog__btn--cancel m-class-cancel"
+            hover-class="m-dialog__btn--hover"
+            hover-stay-time="60"
+            bindtap="onCancel"
+          >
+            {{innerCancelText}}
+          </view>
+          <view
+            class="m-dialog__btn m-dialog__btn--confirm {{innerConfirmTheme === 'danger' ? 'm-dialog__btn--danger' : ''}} m-class-confirm"
+            hover-class="m-dialog__btn--hover"
+            hover-stay-time="60"
+            bindtap="onConfirm"
+          >
+            {{innerConfirmText}}
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</root-portal>

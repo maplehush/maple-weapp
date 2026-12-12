@@ -1,0 +1,167 @@
+.m-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+
+  // 对齐微信 style: v2 的原生按钮选择器优先级。
+  &.m-button {
+    width: auto;
+    margin: 0;
+  }
+
+  padding: 0 var(--m-button-padding-x, 32rpx);
+  height: var(--m-button-height, 80rpx);
+  line-height: 1;
+  font-size: var(--m-button-font-size, var(--m-font-size-base, 28rpx));
+  font-weight: 600;
+  border-radius: var(--m-button-radius, var(--m-radius-default, 18rpx));
+  border: 2rpx solid transparent;
+  background-color: transparent;
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease,
+    background-color 0.16s ease;
+
+  &::after {
+    border: none;
+  }
+
+  &--hover {
+    opacity: 0.82;
+    transform: scale(0.985);
+  }
+
+  /* 尺寸 */
+  &--small {
+    --m-button-height: 64rpx;
+    --m-button-padding-x: 24rpx;
+    --m-button-font-size: var(--m-font-size-s, 24rpx);
+  }
+
+  &--large {
+    --m-button-height: 92rpx;
+    --m-button-padding-x: 40rpx;
+    --m-button-font-size: var(--m-font-size-m, 32rpx);
+  }
+
+  /* 形状 */
+  &--round {
+    border-radius: var(--m-radius-round, 999rpx);
+  }
+
+  &.m-button--circle {
+    width: var(--m-button-height, 80rpx);
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  &.m-button--block {
+    display: flex;
+    width: 100%;
+  }
+
+  /* 主题 × 变体：base（填充） */
+  &--default.m-button--base {
+    color: var(--m-button-default-color, var(--m-text-color-primary, #18181b));
+    background-color: var(--m-button-default-bg, var(--m-bg-color-container, #fff));
+    border-color: var(--m-button-default-border, var(--m-border-level-2-color, rgb(24 24 27 / 14%)));
+  }
+
+  &--primary.m-button--base {
+    color: var(--m-button-primary-color, var(--m-text-color-anti, #fff));
+    background-color: var(--m-button-primary-bg, var(--m-primary-color, #2563eb));
+    border-color: var(--m-button-primary-bg, var(--m-primary-color, #2563eb));
+  }
+
+  &--danger.m-button--base {
+    color: var(--m-button-danger-color, var(--m-text-color-anti, #fff));
+    background-color: var(--m-button-danger-bg, var(--m-error-color, #ef4444));
+    border-color: var(--m-button-danger-bg, var(--m-error-color, #ef4444));
+  }
+
+  /* 主题 × 变体：outline（描边） */
+  &--outline {
+    background-color: transparent;
+  }
+
+  &--default.m-button--outline {
+    color: var(--m-text-color-primary, #18181b);
+    border-color: var(--m-border-level-2-color, rgb(24 24 27 / 14%));
+  }
+
+  &--primary.m-button--outline {
+    color: var(--m-primary-color, #2563eb);
+    border-color: var(--m-primary-color, #2563eb);
+  }
+
+  &--danger.m-button--outline {
+    color: var(--m-error-color, #ef4444);
+    border-color: var(--m-error-color, #ef4444);
+  }
+
+  /* 主题 × 变体：text（纯文字） */
+  &--text {
+    background-color: transparent;
+    border-color: transparent;
+    padding-left: 16rpx;
+    padding-right: 16rpx;
+  }
+
+  &--default.m-button--text {
+    color: var(--m-text-color-primary, #18181b);
+  }
+
+  &--primary.m-button--text {
+    color: var(--m-primary-color, #2563eb);
+  }
+
+  &--danger.m-button--text {
+    color: var(--m-error-color, #ef4444);
+  }
+
+  /* 禁用态（消费独立色阶，不靠整体 opacity 发糊） */
+  &--disabled {
+    cursor: not-allowed;
+
+    &.m-button--primary.m-button--base {
+      background-color: var(--m-primary-color-disabled, #93c5fd);
+      border-color: var(--m-primary-color-disabled, #93c5fd);
+    }
+
+    &.m-button--danger.m-button--base {
+      background-color: var(--m-error-color-disabled, #fca5a5);
+      border-color: var(--m-error-color-disabled, #fca5a5);
+    }
+
+    &.m-button--default.m-button--base {
+      color: var(--m-text-color-disabled, #c4c4cc);
+      background-color: var(--m-bg-color-component-disabled, #e4e4e7);
+      border-color: transparent;
+    }
+
+    &.m-button--outline,
+    &.m-button--text {
+      color: var(--m-text-color-disabled, #c4c4cc);
+      border-color: var(--m-bg-color-component-disabled, #e4e4e7);
+    }
+
+    &.m-button--text {
+      border-color: transparent;
+    }
+  }
+
+  &--loading {
+    opacity: 0.78;
+  }
+
+  &__content {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}

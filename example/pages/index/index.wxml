@@ -1,0 +1,38 @@
+<m-config-provider theme="{{theme}}" theme-vars="{{themeVars}}">
+  <m-navbar title="maple-weapp" show-back="{{false}}" />
+
+  <view class="up-home">
+    <view class="up-home__head">
+      <view class="up-home__title">组件库</view>
+      <view class="up-home__sub">纯原生微信小程序 UI 组件库 · 点击分类查看</view>
+    </view>
+
+    <view class="up-cat-list">
+      <view
+        wx:for="{{groups}}"
+        wx:key="id"
+        class="up-cat-item"
+        hover-class="up-cat-item--hover"
+        data-id="{{item.id}}"
+        bindtap="onOpenGroup"
+      >
+        <view class="up-cat-item__icon">
+          <m-icon name="{{item.icon}}" size="36rpx" color="var(--m-primary-color)" />
+        </view>
+        <view class="up-cat-item__body">
+          <view class="up-cat-item__top">
+            <view class="up-cat-item__title">{{item.title}}</view>
+            <view class="up-cat-item__count">{{item.items.length}}</view>
+          </view>
+          <view class="up-cat-item__desc">{{item.desc}}</view>
+        </view>
+        <m-icon name="chevron-right" size="28rpx" color="var(--m-text-color-placeholder)" />
+      </view>
+    </view>
+  </view>
+
+  <m-tabbar value="components" fixed="{{true}}" bordered="{{true}}" bind:change="onTabChange">
+    <m-tabbar-item value="components" icon="layout-grid" label="组件" />
+    <m-tabbar-item value="settings" icon="sliders-horizontal" label="我的" />
+  </m-tabbar>
+</m-config-provider>

@@ -1,0 +1,23 @@
+<view class="m-search m-class" style="{{customStyle}}">
+  <view class="m-search__box m-search__box--{{shape}} {{disabled ? 'm-search__box--disabled' : ''}}">
+    <m-icon name="search" size="30rpx" color="var(--m-text-color-placeholder, #a1a1aa)" />
+
+    <input
+      class="m-search__input"
+      value="{{_innerValue}}"
+      placeholder="{{placeholder}}"
+      placeholder-class="m-search__placeholder"
+      confirm-type="search"
+      focus="{{focus}}"
+      disabled="{{disabled}}"
+      bindinput="onInput"
+      bindconfirm="onConfirm"
+    />
+
+    <view wx:if="{{clearable && !disabled && _innerValue}}" class="m-search__clear" catchtap="onClear">
+      <m-icon name="circle-x" size="30rpx" color="var(--m-text-color-placeholder, #a1a1aa)" />
+    </view>
+  </view>
+
+  <view wx:if="{{action}}" class="m-search__action" bindtap="onActionTap">{{action}}</view>
+</view>

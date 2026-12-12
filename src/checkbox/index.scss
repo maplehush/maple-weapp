@@ -1,0 +1,41 @@
+/* index.scss */
+.m-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 16rpx;
+
+  &__box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: var(--m-checkbox-size, 40rpx);
+    height: var(--m-checkbox-size, 40rpx);
+    border-radius: 10rpx;
+    border: 3rpx solid var(--m-border-level-2-color, rgb(24 24 27 / 22%));
+    background-color: var(--m-bg-color-container, #fff);
+    flex-shrink: 0;
+    transition:
+      background-color 0.18s ease,
+      border-color 0.18s ease;
+
+    &--round {
+      border-radius: 50%;
+    }
+
+    &--checked {
+      background-color: var(--m-checkbox-checked-color, var(--m-primary-color, #2563eb));
+      border-color: var(--m-checkbox-checked-color, var(--m-primary-color, #2563eb));
+    }
+  }
+
+  &__label {
+    font-size: var(--m-font-size-base, 28rpx);
+    color: var(--m-text-color-primary, #18181b);
+    line-height: 1.4;
+  }
+
+  &--disabled {
+    opacity: 0.48;
+  }
+}

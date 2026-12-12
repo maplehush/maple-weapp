@@ -1,0 +1,34 @@
+<button
+  class="m-button m-button--{{theme}} m-button--{{variant}} m-button--{{size}} m-button--{{shape}} {{block ? 'm-button--block' : ''}} {{disabled ? 'm-button--disabled' : ''}} {{loading ? 'm-button--loading' : ''}} m-class"
+  style="{{customStyle}}"
+  hover-class="{{disabled || loading ? '' : 'm-button--hover'}}"
+  hover-stay-time="70"
+  disabled="{{disabled || loading}}"
+  open-type="{{disabled || loading ? '' : openType}}"
+  bindtap="onTap"
+  bindchooseavatar="onChooseAvatar"
+  bindgetphonenumber="onNativeEvent"
+  bindgetuserinfo="onNativeEvent"
+  bindcontact="onNativeEvent"
+  binderror="onNativeEvent"
+  bindopensetting="onNativeEvent"
+  bindlaunchapp="onNativeEvent"
+  bindagreeprivacyauthorization="onNativeEvent"
+>
+  <m-icon
+    wx:if="{{loading}}"
+    m-class="m-button__icon m-class-icon"
+    name="loader-circle"
+    size="{{size === 'small' ? '26rpx' : '32rpx'}}"
+    spin="{{true}}"
+  />
+  <m-icon
+    wx:elif="{{icon}}"
+    m-class="m-button__icon m-class-icon"
+    name="{{icon}}"
+    size="{{size === 'small' ? '26rpx' : '32rpx'}}"
+  />
+  <view class="m-button__content m-class-content">
+    <slot />
+  </view>
+</button>
