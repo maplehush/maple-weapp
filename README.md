@@ -17,6 +17,17 @@ npm run build
 - `npm run docs:readme` 补齐组件文档，默认保留已有文件。
 - `npm run pack:check` 构建并检查 npm 包清单。
 
+## Web 文档站
+
+文档站位于 `docs/`，依赖独立安装。启动和构建时会从本仓库的 `src/*/README.md` 生成组件页面。
+
+```sh
+npm run docs:install
+npm run docs:dev
+```
+
+访问 [本地文档站](http://localhost:5173/)。修改组件说明后可运行 `npm run docs:sync`。生产构建使用 `npm run docs:build`，使用 `npm run docs:preview` 预览构建结果。
+
 ## 宿主接入
 
 安装 `maple-weapp` 后，在微信开发者工具中构建 npm。在页面 JSON 中按需注册组件：

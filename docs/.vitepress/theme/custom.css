@@ -1,0 +1,45 @@
+:root {
+  --vp-c-brand-1: #2563eb;
+  --vp-c-brand-2: #1d4ed8;
+  --vp-c-brand-3: #3b82f6;
+  --vp-c-brand-soft: rgba(37, 99, 235, 0.12);
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+  --vp-home-hero-image-background-image: radial-gradient(
+    circle,
+    rgba(37, 99, 235, 0.24) 0%,
+    rgba(37, 99, 235, 0.05) 55%,
+    transparent 75%
+  );
+  --vp-home-hero-image-filter: blur(44px);
+}
+
+.dark {
+  --vp-c-brand-1: #3b82f6;
+  --vp-c-brand-2: #60a5fa;
+  --vp-c-brand-3: #2563eb;
+  --vp-c-brand-soft: rgba(59, 130, 246, 0.18);
+}
+
+.VPHero .VPImage {
+  border-radius: 36px;
+  box-shadow: 0 24px 56px -14px rgba(37, 99, 235, 0.28);
+  animation: mapleLogoFloat 5.2s ease-in-out infinite;
+}
+
+@keyframes mapleLogoFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .VPHero .VPImage {
+    animation: none;
+  }
+}

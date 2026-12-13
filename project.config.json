@@ -33,7 +33,7 @@
   "libVersion": "2.32.3",
   "simulatorPluginLibVersion": {},
   "packOptions": {
-    "ignore": [],
+    "ignore": [{ "value": "docs", "type": "folder" }],
     "include": []
   },
   "editorSetting": {}

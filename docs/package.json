@@ -1,0 +1,21 @@
+{
+  "name": "maple-weapp-docs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-docs.mjs",
+    "dev": "npm run sync && vitepress dev . --port 5173",
+    "build": "npm run sync && vitepress build .",
+    "preview": "vitepress preview . --port 4173",
+    "typecheck": "npm run sync && vue-tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "sass": "^1.80.0",
+    "typescript": "~5.9.0",
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.0",
+    "vue-tsc": "^3.1.0"
+  }
+}
