@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>maple-weapp — 微信小程序原生 UI 组件库 | ui.maplehush.cn</title>
+  <style>
+    /* ==========================================================================
+       1. 文档站设计 Token（严格锁定默认蓝 #2563EB，仅支持文档阅读深浅色切换）
+       ========================================================================== */
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f8fafc;
+      --bg-mute: #f1f5f9;
+      --panel-bg: #f8fafc;
+      --surface: #ffffff;
+      --glass: rgba(255, 255, 255, 0.86);
+      --border: #e2e8f0;
+      --border-soft: #f1f5f9;
+      --text: #0f172a;
+      --text-2: #475569;
+      --text-3: #94a3b8;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-tint: rgba(37, 99, 235, 0.10);
+      --primary-border: rgba(37, 99, 235, 0.22);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px -8px rgba(15, 23, 42, 0.10);
+      --shadow-lg: 0 24px 56px -14px rgba(15, 23, 42, 0.20);
+      --nav-h: 60px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0d1017;
+      --bg-soft: #131722;
+      --bg-mute: #1b2030;
+      --panel-bg: #111520;
+      --surface: #151a26;
+      --glass: rgba(13, 16, 23, 0.86);
+      --border: #232a3b;
+      --border-soft: #1b2130;
+      --text: #f1f5f9;
+      --text-2: #94a3b8;
+      --text-3: #64748b;
+      --code-bg: #080a0f;
+      --code-text: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #3b82f6;
+      --primary-tint: rgba(37, 99, 235, 0.18);
+      --primary-border: rgba(59, 130, 246, 0.34);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 12px 30px -8px rgba(0, 0, 0, 0.50);
+      --shadow-lg: 0 28px 60px -14px rgba(0, 0, 0, 0.72);
+    }
+
+    /* ==========================================================================
+       2. 小程序模拟器内部 --m-* Token（默认浅色 + 默认蓝 #2563EB）
+       ========================================================================== */
+    .phone-screen {
+      --m-primary: #2563eb;
+      --m-primary-rgb: 37, 99, 235;
+      --m-success: #10b981;
+      --m-warning: #f59e0b;
+      --m-danger: #ef4444;
+      --m-bg-page: #f7f7f8;
+      --m-bg-card: #ffffff;
+      --m-bg-subtle: #f1f3f6;
+      --m-text-1: #18181b;
+      --m-text-2: #52525b;
+      --m-text-3: #a1a1aa;
+      --m-border: rgba(24, 24, 27, 0.08);
+      --m-border-strong: rgba(24, 24, 27, 0.16);
+      --m-radius: 10px;
+    }
+
+    .studio-preview-scope[data-studio-theme="dark"] {
+      --m-bg-page: #111114;
+      --m-bg-card: #1b1b20;
+      --m-bg-subtle: #27272f;
+      --m-text-1: #f4f4f5;
+      --m-text-2: #a1a1aa;
+      --m-text-3: #71717a;
+      --m-border: rgba(255, 255, 255, 0.09);
+      --m-border-strong: rgba(255, 255, 255, 0.18);
+    }
+
+    /* ==========================================================================
+       3. 基础复位
+       ========================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; border: none; background: transparent; color: inherit; }
+    input, textarea { font-family: inherit; }
+    code, pre { font-family: var(--font-mono); }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-3); }
+
+    /* ==========================================================================
+       4. 顶部导航栏 (60px, sticky)
+       ========================================================================== */
+    .topbar {
+      position: sticky; top: 0; z-index: 100;
+      height: var(--nav-h);
+      background: var(--glass);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 20px; gap: 16px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .brand-btn { display: flex; align-items: center; gap: 9px; padding: 4px 6px; border-radius: 10px; transition: background 0.16s; }
+    .brand-btn:hover { background: var(--bg-mute); }
+    .brand-logo {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      display: flex; align-items: center; justify-content: center; color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.30);
+    }
+    .brand-name { font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; }
+    .badge-ver {
+      font-size: 11px; font-weight: 600; font-family: var(--font-mono);
+      padding: 2px 7px; border-radius: 99px;
+      background: var(--primary-tint); color: var(--primary);
+    }
+    .badge-domain {
+      font-size: 11px; font-family: var(--font-mono); color: var(--text-3);
+      padding: 2px 9px; border-radius: 99px; border: 1px solid var(--border);
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .badge-domain .dot { width: 6px; height: 6px; border-radius: 50%; background: #10b981; }
+
+    .search-trigger {
+      flex: 0 1 280px; height: 36px; padding: 0 10px 0 12px;
+      border-radius: 10px; border: 1px solid var(--border);
+      background: var(--bg-soft); color: var(--text-3);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 13px; transition: all 0.16s;
+    }
+    .search-trigger:hover { border-color: var(--primary); color: var(--text-2); }
+    .search-trigger-left { display: flex; align-items: center; gap: 8px; overflow: hidden; white-space: nowrap; }
+    .kbd {
+      font-size: 11px; font-family: var(--font-mono); font-weight: 600;
+      padding: 2px 6px; border-radius: 6px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text-2);
+    }
+
+    .topbar-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .nav-tabs { display: flex; align-items: center; gap: 2px; margin-right: 4px; }
+    .nav-tab {
+      padding: 6px 12px; border-radius: 8px; font-size: 13.5px; font-weight: 500;
+      color: var(--text-2); transition: all 0.15s;
+    }
+    .nav-tab:hover { color: var(--text); background: var(--bg-mute); }
+    .nav-tab.active { color: var(--primary); background: var(--primary-tint); font-weight: 600; }
+    .divider-v { width: 1px; height: 18px; background: var(--border); margin: 0 4px; }
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      color: var(--text-2); transition: all 0.15s; border: 1px solid transparent;
+    }
+    .icon-btn:hover { background: var(--bg-mute); color: var(--text); }
+    .icon-btn.bordered { border-color: var(--border); background: var(--bg-soft); }
+
+    /* ==========================================================================
+       5. 视图切换
+       ========================================================================== */
+    .view-section { display: none; }
+    .view-section.active { display: block; animation: fadeIn 0.18s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ==========================================================================
+       6. VIEW 1: 首页 (简洁克制，无小手机、无快速接入)
+       ========================================================================== */
+    .home-wrap { max-width: 1180px; margin: 0 auto; padding: 56px 24px 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; margin-bottom: 84px; }
+    .hero-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 600;
+      background: var(--primary-tint); color: var(--primary);
+      border: 1px solid var(--primary-border); margin-bottom: 20px;
+    }
+    .hero-title {
+      font-size: clamp(32px, 4.2vw, 48px); font-weight: 800; line-height: 1.18;
+      letter-spacing: -0.03em; margin: 0 0 18px;
+    }
+    .hero-title .accent { color: var(--primary); }
+    .hero-desc { font-size: 15.5px; color: var(--text-2); line-height: 1.75; margin: 0 0 28px; max-width: 540px; }
+    .hero-desc code {
+      font-size: 13.5px; padding: 1px 6px; border-radius: 6px;
+      background: var(--bg-mute); color: var(--text);
+    }
+
+    .npm-bar {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 10px 14px; border-radius: 12px;
+      background: var(--bg-soft); border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 13.5px; margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .npm-bar .prompt { color: var(--primary); font-weight: 700; user-select: none; }
+    .npm-copy-btn {
+      padding: 4px 9px; border-radius: 7px; font-size: 12px; font-family: var(--font-sans);
+      background: var(--surface); border: 1px solid var(--border); color: var(--text-2);
+      display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s;
+    }
+    .npm-copy-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn-primary {
+      height: 44px; padding: 0 22px; border-radius: 11px;
+      background: var(--primary); color: #fff; font-size: 14.5px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.50); transition: all 0.16s;
+    }
+    .btn-primary:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      height: 44px; padding: 0 22px; border-radius: 11px;
+      background: var(--surface); color: var(--text); font-size: 14.5px; font-weight: 600;
+      border: 1px solid var(--border);
+      display: inline-flex; align-items: center; gap: 8px; transition: all 0.16s;
+    }
+    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-tint); }
+
+    /* Hero 右侧：maple-weapp 几何品牌 Logo 视觉 */
+    .hero-logo-stage {
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      min-height: 360px; user-select: none;
+    }
+    .hero-logo-glow {
+      position: absolute; width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.22) 0%, rgba(37, 99, 235, 0.05) 52%, transparent 74%);
+      filter: blur(22px); pointer-events: none;
+    }
+    .hero-logo-ring {
+      position: absolute; border-radius: 50%; pointer-events: none;
+      border: 1px dashed rgba(37, 99, 235, 0.22);
+    }
+    .hero-logo-ring.r1 { width: 276px; height: 276px; }
+    .hero-logo-ring.r2 { width: 344px; height: 344px; border-style: solid; border-color: rgba(37, 99, 235, 0.10); }
+    .hero-logo-card {
+      position: relative; z-index: 2; width: 216px; height: 216px; border-radius: 52px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(239, 246, 255, 0.78));
+      border: 1px solid rgba(37, 99, 235, 0.22);
+      box-shadow: 0 24px 56px -14px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      display: flex; align-items: center; justify-content: center;
+      animation: logoFloat 5.2s ease-in-out infinite;
+    }
+    html[data-theme="dark"] .hero-logo-card {
+      background: linear-gradient(145deg, rgba(30, 41, 59, 0.88), rgba(15, 23, 42, 0.94));
+      border-color: rgba(59, 130, 246, 0.34);
+      box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .hero-logo-caption {
+      position: relative; z-index: 2; margin-top: 22px;
+      font-size: 12px; font-family: var(--font-mono); font-weight: 600;
+      color: var(--text-3); letter-spacing: 0.06em;
+    }
+    @keyframes logoFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+
+    .section-head { text-align: center; margin-bottom: 36px; }
+    .section-head h2 { font-size: 26px; font-weight: 800; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .section-head p { font-size: 14.5px; color: var(--text-2); margin: 0; }
+    .bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .bento-card {
+      padding: 22px; border-radius: 16px; background: var(--surface);
+      border: 1px solid var(--border); transition: all 0.2s;
+    }
+    .bento-card:hover { border-color: var(--primary-border); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .bento-icon {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: var(--primary-tint); color: var(--primary);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+    }
+    .bento-card h3 { font-size: 15.5px; font-weight: 700; margin: 0 0 6px; }
+    .bento-card p { font-size: 13.5px; color: var(--text-2); margin: 0; line-height: 1.65; }
+    .bento-card code { font-size: 12px; padding: 1px 5px; border-radius: 5px; background: var(--bg-mute); color: var(--text); }
+
+    .site-footer {
+      border-top: 1px solid var(--border); padding: 26px 24px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; font-size: 13px; color: var(--text-3); max-width: 1180px; margin: 0 auto;
+    }
+    .footer-links { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .footer-links button { font-size: 13px; color: var(--text-2); transition: color 0.15s; }
+    .footer-links button:hover { color: var(--primary); }
+
+    /* ==========================================================================
+       7. 通用代码块
+       ========================================================================== */
+    .code-box {
+      border-radius: 12px; overflow: hidden; background: var(--code-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08); margin: 14px 0;
+    }
+    .code-box-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 14px; background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .code-lang { font-size: 11.5px; font-family: var(--font-mono); color: #94a3b8; font-weight: 600; text-transform: uppercase; }
+    .code-tabs { display: flex; gap: 4px; }
+    .code-tab-btn {
+      padding: 4px 10px; border-radius: 6px; font-size: 12px; font-family: var(--font-mono);
+      color: #94a3b8; transition: all 0.15s;
+    }
+    .code-tab-btn.active { background: rgba(255, 255, 255, 0.14); color: #fff; font-weight: 600; }
+    .copy-code-btn {
+      padding: 4px 9px; border-radius: 6px; font-size: 11.5px; color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.06); display: inline-flex; align-items: center; gap: 5px;
+      transition: all 0.15s;
+    }
+    .copy-code-btn:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
+    .code-box pre {
+      margin: 0; padding: 14px 16px; overflow-x: auto; font-size: 12.8px;
+      line-height: 1.65; color: var(--code-text); tab-size: 2;
+    }
+
+    /* ==========================================================================
+       8. VIEW 2: 指南 (Guide)
+       ========================================================================== */
+    .guide-layout {
+      max-width: 1180px; margin: 0 auto; display: grid;
+      grid-template-columns: 244px minmax(0, 1fr); gap: 36px; padding: 28px 24px 72px;
+    }
+    .guide-sidebar { position: sticky; top: calc(var(--nav-h) + 24px); align-self: start; }
+    .guide-nav-item {
+      width: 100%; text-align: left; padding: 9px 14px; border-radius: 9px;
+      font-size: 13.5px; font-weight: 500; color: var(--text-2);
+      display: flex; align-items: center; gap: 9px; margin-bottom: 4px; transition: all 0.15s;
+    }
+    .guide-nav-item:hover { background: var(--bg-mute); color: var(--text); }
+    .guide-nav-item.active { background: var(--primary-tint); color: var(--primary); font-weight: 600; }
+    .guide-content { min-width: 0; max-width: 820px; }
+    .guide-content h1 { font-size: 28px; font-weight: 800; margin: 0 0 10px; letter-spacing: -0.02em; }
+    .guide-content h2 { font-size: 18px; font-weight: 700; margin: 28px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+    .guide-content p { font-size: 14.5px; color: var(--text-2); margin: 0 0 14px; }
+    .guide-content code { font-size: 13px; padding: 1px 6px; border-radius: 5px; background: var(--bg-mute); color: var(--text); }
+    .quick-steps {
+      border-radius: 14px; border: 1px solid var(--border); background: var(--bg-soft);
+      padding: 20px; margin: 18px 0 26px;
+    }
+    .steps-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .step-tab {
+      padding: 6px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text-2); transition: all 0.15s;
+    }
+    .step-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .token-tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 0; }
+    .token-tier-card { padding: 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-soft); }
+    .token-tier-card .tier-tag { font-size: 11px; font-weight: 700; color: var(--primary); font-family: var(--font-mono); margin-bottom: 6px; }
+    .token-tier-card .tier-var { font-size: 12px; font-family: var(--font-mono); background: var(--surface); padding: 5px 8px; border-radius: 6px; border: 1px solid var(--border); margin-top: 8px; display: block; }
+    .callout-box {
+      padding: 14px 16px; border-radius: 12px; border: 1px solid var(--primary-border);
+      background: var(--primary-tint); font-size: 13.5px; color: var(--text); margin: 18px 0;
+    }
+
+    /* ==========================================================================
+       9. VIEW 3: 主题工坊 (Theme Studio — 独立保留，演示 <m-config-provider>)
+       ========================================================================== */
+    .studio-layout {
+      max-width: 1180px; margin: 0 auto; display: grid;
+      grid-template-columns: minmax(0, 1fr) 396px; gap: 32px; padding: 28px 24px 72px; align-items: start;
+    }
+    .studio-panel { padding: 24px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); }
+    .studio-group { margin-bottom: 22px; }
+    .studio-label { font-size: 13px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; }
+    .studio-swatches { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .studio-swatch {
+      height: 36px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--bg-soft); display: inline-flex; align-items: center; gap: 8px;
+      font-size: 12.5px; font-weight: 600; transition: all 0.15s;
+    }
+    .studio-swatch.active { border-color: var(--primary); background: var(--primary-tint); color: var(--primary); }
+    .swatch-circle { width: 14px; height: 14px; border-radius: 50%; }
+    .seg-btns { display: flex; gap: 8px; }
+    .seg-btn {
+      flex: 1; height: 38px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--bg-soft); font-size: 13px; font-weight: 600; color: var(--text-2);
+    }
+    .seg-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* ==========================================================================
+       10. VIEW 4: 严丝合缝的三栏组件文档 (.docs-layout)
+       ========================================================================== */
+    .docs-layout {
+      display: grid;
+      grid-template-columns: 244px minmax(0, 1fr) 416px;
+      min-height: calc(100vh - var(--nav-h));
+      width: 100%;
+      max-width: 1560px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    /* 左栏：组件目录 */
+    .comp-sidebar {
+      position: sticky; top: var(--nav-h);
+      height: calc(100vh - var(--nav-h));
+      overflow-y: auto;
+      border-right: 1px solid var(--border);
+      background: var(--bg);
+      display: flex; flex-direction: column;
+    }
+    .comp-filter-wrap { padding: 14px 14px 10px; border-bottom: 1px solid var(--border-soft); position: sticky; top: 0; background: var(--bg); z-index: 2; }
+    .comp-filter-box { position: relative; }
+    .comp-filter-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--text-3); pointer-events: none; }
+    .comp-filter-input {
+      width: 100%; height: 34px; padding: 0 10px 0 32px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg-soft);
+      color: var(--text); font-size: 12.5px; outline: none; transition: border-color 0.15s;
+    }
+    .comp-filter-input:focus { border-color: var(--primary); }
+    .comp-nav-scroll { padding: 8px 10px 28px; }
+    .comp-cat-title {
+      font-size: 11.5px; font-weight: 700; color: var(--text-3);
+      padding: 12px 10px 6px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .comp-nav-btn {
+      width: 100%; text-align: left; padding: 7px 10px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 13px; color: var(--text-2); margin-bottom: 2px; transition: all 0.14s;
+    }
+    .comp-nav-btn:hover { background: var(--bg-mute); color: var(--text); }
+    .comp-nav-btn.active { background: var(--primary-tint); color: var(--primary); font-weight: 600; }
+    .comp-nav-btn .en { font-weight: 600; }
+    .comp-nav-btn .zh { font-size: 12px; opacity: 0.82; }
+
+    /* 中栏：组件正文 */
+    .comp-doc { min-width: 0; padding: 36px 44px 80px; }
+    .comp-header { margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .comp-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .comp-title { font-size: 28px; font-weight: 800; margin: 0; letter-spacing: -0.02em; }
+    .comp-tag-pill {
+      font-size: 12px; font-family: var(--font-mono); font-weight: 600;
+      padding: 3px 9px; border-radius: 7px; background: var(--primary-tint); color: var(--primary);
+    }
+    .comp-cat-pill {
+      font-size: 11.5px; padding: 3px 9px; border-radius: 7px;
+      background: var(--bg-mute); color: var(--text-2); font-weight: 500;
+    }
+    .comp-summary { font-size: 14.5px; color: var(--text-2); margin: 0 0 14px; }
+    .comp-anchors { display: flex; gap: 8px; flex-wrap: wrap; }
+    .anchor-chip {
+      font-size: 12px; padding: 4px 11px; border-radius: 99px;
+      border: 1px solid var(--border); color: var(--text-2); background: var(--bg-soft); transition: all 0.15s;
+    }
+    .anchor-chip:hover { border-color: var(--primary); color: var(--primary); }
+    .doc-tip {
+      padding: 11px 14px; border-radius: 10px; font-size: 13px;
+      background: var(--primary-tint); color: var(--primary);
+      border: 1px solid var(--primary-border);
+      display: flex; align-items: center; gap: 8px; margin: 14px 0 22px;
+    }
+    .doc-h2 { font-size: 18px; font-weight: 700; margin: 28px 0 12px; }
+
+    .api-table-wrap { overflow-x: auto; border-radius: 11px; border: 1px solid var(--border); margin: 12px 0 22px; }
+    .api-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+    .api-table th {
+      background: var(--bg-soft); color: var(--text-2); font-weight: 600;
+      padding: 10px 14px; border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    .api-table td { padding: 10px 14px; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
+    .api-table tr:last-child td { border-bottom: none; }
+    .prop-name { font-family: var(--font-mono); font-weight: 600; color: var(--text); font-size: 12.5px; }
+    .prop-type { font-family: var(--font-mono); color: var(--primary); font-size: 12px; }
+    .prop-def { font-family: var(--font-mono); color: var(--text-2); font-size: 12px; }
+    .color-chip {
+      display: inline-block; width: 11px; height: 11px; border-radius: 3px;
+      border: 1px solid rgba(0, 0, 0, 0.15); vertical-align: -1px; margin-right: 5px;
+    }
+
+    /* 右栏：固定手机模拟器面板（无任何主题切换器） */
+    .phone-panel {
+      position: sticky; top: var(--nav-h);
+      height: calc(100vh - var(--nav-h));
+      border-left: 1px solid var(--border);
+      background: var(--panel-bg);
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      padding: 20px 24px 24px; gap: 14px; overflow-y: auto; box-sizing: border-box;
+    }
+    .phone-utility-bar {
+      width: 356px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+    }
+    .util-btn {
+      height: 32px; padding: 0 12px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text-2);
+      font-size: 12.5px; font-weight: 500;
+      display: inline-flex; align-items: center; gap: 6px;
+      box-shadow: var(--shadow-sm); transition: all 0.15s;
+    }
+    .util-btn:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* 手机外壳 & 内部屏幕 */
+    .phone-frame {
+      width: 356px; flex-shrink: 0;
+      height: min(690px, calc(100vh - 140px)); min-height: 540px;
+      border-radius: 44px; border: 10px solid #18181b;
+      background: #f7f7f8; position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+      box-shadow: 0 22px 48px -12px rgba(15, 23, 42, 0.24), 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+    .phone-screen {
+      position: relative; flex: 1; overflow: hidden;
+      display: flex; flex-direction: column;
+      background: var(--m-bg-page); color: var(--m-text-1);
+    }
+    .wx-statusbar {
+      height: 36px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; font-weight: 700; position: relative; flex-shrink: 0;
+      background: var(--m-bg-card); color: var(--m-text-1);
+    }
+    .dynamic-island {
+      position: absolute; left: 50%; top: 7px; transform: translateX(-50%);
+      width: 84px; height: 22px; border-radius: 99px; background: #09090b;
+    }
+    .wx-navbar {
+      height: 44px; padding: 0 12px; display: flex; align-items: center; justify-content: space-between;
+      background: var(--m-bg-card); border-bottom: 1px solid var(--m-border); flex-shrink: 0; position: relative;
+    }
+    .wx-nav-title {
+      position: absolute; left: 50%; transform: translateX(-50%);
+      font-size: 15px; font-weight: 600; max-width: 156px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .wx-capsule {
+      height: 28px; width: 76px; border-radius: 99px;
+      border: 1px solid var(--m-border-strong); background: rgba(128, 128, 128, 0.06);
+      display: flex; align-items: center; justify-content: space-evenly; font-size: 11px;
+    }
+    .wx-capsule-div { width: 1px; height: 14px; background: var(--m-border-strong); }
+    .phone-body {
+      flex: 1; overflow-y: auto; overflow-x: hidden; padding: 14px 14px 36px;
+      position: relative; scroll-behavior: smooth;
+    }
+    .wx-home-bar {
+      position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%);
+      width: 108px; height: 4px; border-radius: 99px; background: var(--m-text-1); opacity: 0.22;
+      pointer-events: none; z-index: 40;
+    }
+
+    /* 手机内部弹层与 Toast（严格限定在 .phone-screen 内） */
+    .phone-toast-layer {
+      position: absolute; top: 88px; left: 16px; right: 16px; z-index: 50;
+      display: flex; justify-content: center; pointer-events: none;
+    }
+    .phone-toast {
+      padding: 9px 15px; border-radius: 99px; max-width: 100%;
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(16px);
+      border: 1px solid var(--m-border-strong); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+      display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600;
+      color: var(--m-text-1); animation: toastDrop 0.2s ease;
+    }
+    @keyframes toastDrop { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .phone-overlay {
+      position: absolute; inset: 0; z-index: 45; display: none;
+    }
+    .phone-overlay.open { display: flex; }
+    .phone-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.45); backdrop-filter: blur(2px); }
+    .phone-sheet {
+      position: relative; z-index: 1; background: var(--m-bg-card); color: var(--m-text-1);
+      width: 100%; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.20);
+    }
+    .phone-sheet.bottom { margin-top: auto; border-radius: 20px 20px 0 0; padding: 14px 16px 26px; animation: slideUp 0.22s ease; }
+    .phone-sheet.pagesheet { margin-top: auto; height: 84%; border-radius: 22px 22px 0 0; padding: 12px 16px 26px; display: flex; flex-direction: column; animation: slideUp 0.24s ease; }
+    .phone-sheet.center { margin: auto 22px; border-radius: 16px; overflow: hidden; animation: fadeIn 0.18s ease; }
+    .phone-sheet.top { margin-bottom: auto; border-radius: 0 0 20px 20px; padding: 48px 16px 18px; }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .spin { animation: spin 0.9s linear infinite; }
+    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+    .skeleton-bar {
+      background: linear-gradient(90deg, var(--m-bg-subtle) 25%, var(--m-border) 50%, var(--m-bg-subtle) 75%);
+      background-size: 200% 100%; animation: shimmer 1.3s infinite; border-radius: 6px;
+    }
+
+    /* ==========================================================================
+       11. 模拟器内部 maple-weapp H5 组件原子样式
+       ========================================================================== */
+    .mp-head { margin-bottom: 14px; }
+    .mp-head-row { display: flex; align-items: center; gap: 8px; }
+    .mp-h1 { font-size: 18px; font-weight: 700; margin: 0; }
+    .mp-tag { font-size: 11px; font-family: var(--font-mono); padding: 2px 7px; border-radius: 6px; background: rgba(var(--m-primary-rgb), 0.12); color: var(--m-primary); font-weight: 600; }
+    .mp-sub { font-size: 12px; color: var(--m-text-2); margin: 4px 0 0; }
+    .mp-sec { font-size: 12px; font-weight: 600; color: var(--m-text-2); margin: 16px 0 8px; display: flex; align-items: center; gap: 6px; }
+    .mp-num { font-family: var(--font-mono); color: var(--m-primary); font-weight: 700; }
+
+    .m-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      height: 36px; padding: 0 13px; border-radius: var(--m-radius);
+      font-size: 13px; font-weight: 600; transition: all 0.14s; border: 1px solid transparent; user-select: none;
+    }
+    .m-btn:active:not(:disabled) { transform: scale(0.97); opacity: 0.88; }
+    .m-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .m-btn--primary { background: var(--m-primary); color: #fff; }
+    .m-btn--default { background: var(--m-bg-card); color: var(--m-text-1); border-color: var(--m-border-strong); }
+    .m-btn--danger { background: var(--m-danger); color: #fff; }
+    .m-btn--outline.m-btn--primary { background: transparent; color: var(--m-primary); border-color: var(--m-primary); }
+    .m-btn--outline.m-btn--default { background: transparent; color: var(--m-text-1); border-color: var(--m-border-strong); }
+    .m-btn--outline.m-btn--danger { background: transparent; color: var(--m-danger); border-color: var(--m-danger); }
+    .m-btn--text.m-btn--primary { background: transparent; color: var(--m-primary); }
+    .m-btn--text.m-btn--default { background: transparent; color: var(--m-text-1); }
+    .m-btn--text.m-btn--danger { background: transparent; color: var(--m-danger); }
+    .m-btn--sm { height: 29px; padding: 0 10px; font-size: 12px; }
+    .m-btn--lg { height: 42px; padding: 0 16px; font-size: 14.5px; }
+    .m-btn--round { border-radius: 999px; }
+    .m-btn--block { width: 100%; }
+
+    .m-cell-group { background: var(--m-bg-card); border-radius: var(--m-radius); border: 1px solid var(--m-border); overflow: hidden; }
+    .m-cell {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 13px; font-size: 13px; color: var(--m-text-1);
+      border-bottom: 1px solid var(--m-border); background: var(--m-bg-card); width: 100%; text-align: left;
+    }
+    .m-cell:last-child { border-bottom: none; }
+    .m-cell.clickable:active { background: var(--m-bg-subtle); }
+    .m-switch {
+      width: 44px; height: 24px; border-radius: 99px; background: var(--m-border-strong);
+      position: relative; transition: background 0.2s; flex-shrink: 0;
+    }
+    .m-switch.checked { background: var(--m-primary); }
+    .m-switch.disabled { opacity: 0.45; cursor: not-allowed; }
+    .m-switch-thumb {
+      width: 20px; height: 20px; border-radius: 50%; background: #fff;
+      position: absolute; top: 2px; left: 2px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .m-switch.checked .m-switch-thumb { transform: translateX(20px); }
+    .m-tag {
+      display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 6px;
+      font-size: 11.5px; font-weight: 600; background: rgba(var(--m-primary-rgb), 0.12); color: var(--m-primary);
+    }
+    .m-tag--solid { background: var(--m-primary); color: #fff; }
+    .m-tag--success { background: rgba(16, 185, 129, 0.14); color: #10b981; }
+    .m-tag--warning { background: rgba(245, 158, 11, 0.14); color: #f59e0b; }
+    .m-tag--danger { background: rgba(239, 68, 68, 0.14); color: #ef4444; }
+    .m-tag--round { border-radius: 99px; }
+
+    /* ==========================================================================
+       12. 弹窗（小程序码 Modal / ⌘K 搜索 / 小屏预览抽屉 / 全局 Toast）
+       ========================================================================== */
+    .modal-mask {
+      position: fixed; inset: 0; z-index: 300; display: none;
+      align-items: center; justify-content: center;
+      background: rgba(15, 23, 42, 0.48); backdrop-filter: blur(6px); padding: 20px;
+    }
+    .modal-mask.open { display: flex; animation: fadeIn 0.15s ease; }
+    .cmd-mask { align-items: flex-start; padding-top: 12vh; }
+    .cmd-box {
+      width: min(560px, 94vw); border-radius: 16px; overflow: hidden;
+      background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+    }
+    .cmd-input-row { display: flex; align-items: center; gap: 10px; padding: 13px 16px; border-bottom: 1px solid var(--border); }
+    .cmd-input { flex: 1; border: none; outline: none; background: transparent; color: var(--text); font-size: 14.5px; }
+    .cmd-results { max-height: 360px; overflow-y: auto; padding: 8px; }
+    .cmd-item {
+      width: 100%; text-align: left; padding: 9px 12px; border-radius: 9px;
+      display: flex; align-items: center; justify-content: space-between;
+      color: var(--text); font-size: 13.5px; transition: background 0.12s;
+    }
+    .cmd-item:hover, .cmd-item.selected { background: var(--primary-tint); color: var(--primary); }
+
+    .qr-card {
+      width: 280px; padding: 24px; border-radius: 18px; text-align: center;
+      background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+    }
+
+    .floating-preview-btn {
+      display: none; position: fixed; right: 20px; bottom: 24px; z-index: 120;
+      height: 44px; padding: 0 18px; border-radius: 99px;
+      background: var(--primary); color: #fff; font-size: 13.5px; font-weight: 600;
+      align-items: center; gap: 7px; box-shadow: 0 10px 28px rgba(37, 99, 235, 0.42);
+    }
+
+    .site-toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(16px);
+      padding: 9px 16px; border-radius: 99px; background: #0f172a; color: #fff;
+      font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg);
+      opacity: 0; pointer-events: none; transition: all 0.2s; z-index: 400;
+      display: flex; align-items: center; gap: 7px;
+    }
+    html[data-theme="dark"] .site-toast { background: #f8fafc; color: #0f172a; }
+    .site-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ==========================================================================
+       13. 响应式断点 (< 1180px 隐藏内联手机栏，改为右下角悬浮按钮唤起)
+       ========================================================================== */
+    @media (max-width: 1179px) {
+      .docs-layout { grid-template-columns: 230px minmax(0, 1fr); }
+      .phone-panel { display: none; }
+      .floating-preview-btn.in-comp { display: inline-flex; }
+      .phone-panel.modal-active {
+        display: flex; position: fixed; inset: 0; top: 0; height: 100vh; z-index: 250;
+        background: rgba(15, 23, 42, 0.62); backdrop-filter: blur(6px);
+        justify-content: center; border-left: none;
+      }
+    }
+    @media (max-width: 820px) {
+      .docs-layout, .hero-grid, .studio-layout, .guide-layout { grid-template-columns: 1fr; }
+      .comp-sidebar { position: static; height: auto; max-height: 240px; border-right: none; border-bottom: 1px solid var(--border); }
+      .comp-doc { padding: 24px 18px 80px; }
+      .bento-grid, .token-tier-grid { grid-template-columns: 1fr; }
+      .badge-domain, .search-trigger .placeholder-text { display: none; }
+      .search-trigger { flex: 0 0 auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       顶部导航栏 (无颜色点换肤器，仅保留文档阅读深浅色开关)
+       ======================================================================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="brand-btn" onclick="switchView('home')">
+        <span class="brand-logo" id="brand-svg"></span>
+        <span class="brand-name">maple-weapp</span>
+      </button>
+      <span class="badge-ver">v1.0.0</span>
+      <span class="badge-domain"><span class="dot"></span>ui.maplehush.cn</span>
+    </div>
+
+    <button class="search-trigger" onclick="openCmdModal()">
+      <span class="search-trigger-left">
+        <span data-icon="search"></span>
+        <span class="placeholder-text">搜索组件、Props、CSS 变量...</span>
+      </span>
+      <span class="kbd">⌘K</span>
+    </button>
+
+    <div class="topbar-right">
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-view="home" onclick="switchView('home')">首页</button>
+        <button class="nav-tab" data-view="guide" onclick="switchView('guide')">指南</button>
+        <button class="nav-tab" data-view="components" onclick="switchView('components')">组件</button>
+        <button class="nav-tab" data-view="studio" onclick="switchView('studio')">主题工坊</button>
+      </nav>
+      <span class="divider-v"></span>
+      <button class="icon-btn bordered" id="doc-theme-btn" onclick="toggleDocTheme()" title="切换文档深浅色"></button>
+      <button class="icon-btn" onclick="showSiteToast('GitHub：github.com/maplehush/maple-weapp')" title="GitHub" data-icon="github"></button>
+      <button class="icon-btn" onclick="showSiteToast('npm：npmjs.com/package/maple-weapp')" title="npm" data-icon="package"></button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       VIEW 1: 首页 (Hero + 项目 Logo + 6 宫格 Bento + Footer)
+       ======================================================================== -->
+  <section id="view-home" class="view-section active">
+    <div class="home-wrap">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-pill">
+            <span data-icon="sparkles"></span>
+            <span>v1.0.0 正式发布 · 56.2 KB · 纯原生零依赖</span>
+          </div>
+          <h1 class="hero-title">
+            轻量、现代、可深度定制的<br /><span class="accent">微信小程序组件库</span>
+          </h1>
+          <p class="hero-desc">
+            基于微信原生 <code>glass-easel</code> 与 <code>SuperComponent</code> 架构打造，内置 <strong>35</strong> 个发布级组件、三级 CSS Variables 主题体系与 Lucide 按需子集图标，零运行时依赖，开箱即用。
+          </p>
+          <div class="npm-bar">
+            <span class="prompt">$</span>
+            <span>npm install maple-weapp</span>
+            <button class="npm-copy-btn" onclick="copyText('npm install maple-weapp')">
+              <span data-icon="copy"></span><span>复制</span>
+            </button>
+          </div>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="switchView('guide');renderGuide('quickstart')">
+              <span>快速上手</span><span data-icon="arrow-right"></span>
+            </button>
+            <button class="btn-secondary" onclick="switchView('components')">
+              <span data-icon="layers"></span><span>浏览全部组件</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-logo-stage">
+          <div class="hero-logo-glow"></div>
+          <div class="hero-logo-ring r2"></div>
+          <div class="hero-logo-ring r1"></div>
+          <div class="hero-logo-card" aria-label="maple-weapp Logo">
+            <svg viewBox="0 0 160 160" width="136" height="136" fill="none">
+              <defs>
+                <linearGradient id="mapleGrad" x1="20" y1="16" x2="140" y2="144" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#2563EB"/>
+                  <stop offset="60%" stop-color="#3B82F6"/>
+                  <stop offset="100%" stop-color="#60A5FA"/>
+                </linearGradient>
+              </defs>
+              <path d="M80 14L96.5 52.5L135 45.5L108.5 78L130 116L91 103.5L80 144L69 103.5L30 116L51.5 78L25 45.5L63.5 52.5L80 14Z" fill="url(#mapleGrad)"/>
+              <path d="M80 42L87 72L112 68L93 87L103 108L80 98L57 108L67 87L48 68L73 72L80 42Z" fill="#FFFFFF" fill-opacity="0.24"/>
+            </svg>
+          </div>
+          <div class="hero-logo-caption">maple-weapp · v1.0.0</div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>为什么选择 maple-weapp?</h2>
+        <p>为真实生产级小程序打磨的工程化细节，拒绝臃肿与历史包袱</p>
+      </div>
+      <div class="bento-grid">
+        <div class="bento-card">
+          <div class="bento-icon" data-icon="zap"></div>
+          <h3>纯原生零依赖</h3>
+          <p>直接基于微信小程序原生 CustomComponent 与 <code>glass-easel</code> 构建，无第三方运行时依赖，整包 gzip 后仅 56.2 KB。</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon" data-icon="layers"></div>
+          <h3>35 个发布级组件</h3>
+          <p>覆盖导航、表单、数据展示、弹层反馈与隐私授权等全场景，内置 <code>&lt;root-portal&gt;</code> 穿透自定义 TabBar。</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon" data-icon="palette"></div>
+          <h3>三级 CSS Token 体系</h3>
+          <p>全局色阶 → 语义变量 → 组件级覆写，配合 <code>&lt;m-config-provider&gt;</code> 一键切换深浅色与多套品牌皮肤。</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon" data-icon="sparkles"></div>
+          <h3>Lucide 按需子集图标</h3>
+          <p>内置精选 Lucide 矢量图标子集（~8KB Base64），无需配置域名白名单，支持单色 SVG mask 变色与外部字体扩展。</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon" data-icon="sliders"></div>
+          <h3>受控 / 非受控双模式</h3>
+          <p>通过 <code>controlled.ts</code> Behavior 统一收口，所有交互型组件均同时支持 <code>value</code> 与 <code>default-value</code>。</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-icon" data-icon="code"></div>
+          <h3>TypeScript 严格类型</h3>
+          <p>全量源码严格 TS 编写，发包附带完整 <code>.d.ts</code> 声明与命令式 <code>Toast</code> / <code>Dialog</code> 自动定位页面栈。</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div>MIT Licensed · Copyright © 2026 <strong>maple-weapp</strong> · ui.maplehush.cn</div>
+      <div class="footer-links">
+        <button onclick="switchView('guide');renderGuide('quickstart')">快速上手</button>
+        <button onclick="switchView('components')">组件总览</button>
+        <button onclick="switchView('studio')">主题工坊</button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ========================================================================
+       VIEW 2: 指南 (Guide — 快速接入正式收口于此)
+       ======================================================================== -->
+  <section id="view-guide" class="view-section">
+    <div class="guide-layout">
+      <aside class="guide-sidebar">
+        <button class="guide-nav-item active" data-guide="quickstart" onclick="renderGuide('quickstart')"><span data-icon="rocket"></span><span>快速上手</span></button>
+        <button class="guide-nav-item" data-guide="theming" onclick="renderGuide('theming')"><span data-icon="palette"></span><span>主题定制</span></button>
+        <button class="guide-nav-item" data-guide="icons" onclick="renderGuide('icons')"><span data-icon="sparkles"></span><span>图标体系</span></button>
+        <button class="guide-nav-item" data-guide="changelog" onclick="renderGuide('changelog')"><span data-icon="history"></span><span>更新日志</span></button>
+      </aside>
+      <main class="guide-content" id="guide-content"></main>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       VIEW 3: 主题工坊 (Theme Studio — 介绍 <m-config-provider> 与 CSS 变量)
+       ======================================================================== -->
+  <section id="view-studio" class="view-section">
+    <div class="studio-layout">
+      <div class="studio-panel">
+        <h1 style="margin:0 0 6px;font-size:24px;font-weight:800;">主题工坊 Theme Studio</h1>
+        <p style="margin:0 0 22px;font-size:13.5px;color:var(--text-2);">可视化调试 <code>&lt;m-config-provider&gt;</code> 与三级 CSS 变量，实时生成可直接粘贴进小程序的配置代码。</p>
+
+        <div class="studio-group">
+          <div class="studio-label"><span>01. 品牌主色 (--m-primary-color)</span><code id="studio-hex-readout">#2563EB</code></div>
+          <div class="studio-swatches">
+            <button class="studio-swatch active" onclick="studioSetColor('#2563eb', this)"><span class="swatch-circle" style="background:#2563eb"></span>默认蓝</button>
+            <button class="studio-swatch" onclick="studioSetColor('#fa541c', this)"><span class="swatch-circle" style="background:#fa541c"></span>炽枫橙</button>
+            <button class="studio-swatch" onclick="studioSetColor('#10b981', this)"><span class="swatch-circle" style="background:#10b981"></span>森林绿</button>
+            <button class="studio-swatch" onclick="studioSetColor('#8b5cf6', this)"><span class="swatch-circle" style="background:#8b5cf6"></span>暗夜紫</button>
+            <label class="studio-swatch" style="cursor:pointer;">
+              <input type="color" id="studio-color-picker" value="#2563eb" oninput="studioSetColor(this.value)" style="width:18px;height:18px;border:none;padding:0;background:none;cursor:pointer;" />
+              <span>自定义色</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="studio-group">
+          <div class="studio-label"><span>02. 圆角预设 (--m-radius-md)</span><code id="studio-radius-readout">20rpx (10px)</code></div>
+          <div class="seg-btns">
+            <button class="seg-btn" onclick="studioSetRadius(6, this)">紧凑 12rpx</button>
+            <button class="seg-btn active" onclick="studioSetRadius(10, this)">默认 20rpx</button>
+            <button class="seg-btn" onclick="studioSetRadius(14, this)">圆润 28rpx</button>
+          </div>
+        </div>
+
+        <div class="studio-group">
+          <div class="studio-label"><span>03. 预览明暗模式</span></div>
+          <div class="seg-btns">
+            <button class="seg-btn active" id="studio-light-btn" onclick="studioSetMode('light')">浅色模式 Light</button>
+            <button class="seg-btn" id="studio-dark-btn" onclick="studioSetMode('dark')">深色模式 Dark</button>
+          </div>
+        </div>
+
+        <div class="studio-group" style="margin-bottom:0;">
+          <div class="studio-label"><span>生成的接入代码</span></div>
+          <div class="code-box">
+            <div class="code-box-head">
+              <div class="code-tabs">
+                <button class="code-tab-btn active" onclick="studioSwitchCodeTab('provider', this)">m-config-provider</button>
+                <button class="code-tab-btn" onclick="studioSwitchCodeTab('wxss', this)">app.wxss</button>
+              </div>
+              <button class="copy-code-btn" onclick="copyText(document.getElementById('studio-gen-code').textContent)">
+                <span data-icon="copy"></span><span>复制</span>
+              </button>
+            </div>
+            <pre id="studio-gen-code"></pre>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:center;">
+        <div class="phone-frame" style="height:620px;min-height:560px;">
+          <div class="phone-screen studio-preview-scope" id="studio-phone" data-studio-theme="light">
+            <div class="wx-statusbar"><span>9:41</span><div class="dynamic-island"></div><span>5G 100%</span></div>
+            <div class="wx-navbar">
+              <span data-icon="chevron-left"></span>
+              <span class="wx-nav-title">主题实时预览</span>
+              <div class="wx-capsule"><span>•••</span><span class="wx-capsule-div"></span><span>⊙</span></div>
+            </div>
+            <div class="phone-body" style="display:flex;flex-direction:column;gap:14px;">
+              <div style="display:flex;gap:8px;">
+                <button class="m-btn m-btn--primary" style="flex:1;" onclick="showSiteToast('主按钮已同步主题色')">主按钮</button>
+                <button class="m-btn m-btn--primary m-btn--outline" style="flex:1;">描边按钮</button>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="m-tag m-tag--solid">精选标签</span>
+                <span class="m-tag">轻量主题</span>
+                <span class="m-tag m-tag--round">圆角胶囊</span>
+              </div>
+              <div class="m-cell-group">
+                <div class="m-cell"><span>开启触感反馈</span><button class="m-switch checked" onclick="this.classList.toggle('checked')"><span class="m-switch-thumb"></span></button></div>
+                <div class="m-cell"><span>自动跟随系统深色</span><button class="m-switch" onclick="this.classList.toggle('checked')"><span class="m-switch-thumb"></span></button></div>
+              </div>
+              <div style="background:var(--m-bg-card);padding:13px;border-radius:var(--m-radius);border:1px solid var(--m-border);">
+                <div style="font-size:12.5px;font-weight:700;margin-bottom:8px;">进度条与圆角联动</div>
+                <div style="height:8px;border-radius:99px;background:var(--m-bg-subtle);overflow:hidden;">
+                  <div style="width:68%;height:100%;background:var(--m-primary);border-radius:99px;"></div>
+                </div>
+              </div>
+              <button class="m-btn m-btn--primary m-btn--block" onclick="showSiteToast('配置已就绪，点击左侧复制即可接入')">应用当前配置</button>
+            </div>
+            <div class="wx-home-bar"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       VIEW 4: 组件文档 (严丝合缝三栏 Grid：左目录 244px | 中正文 1fr | 右手机 416px)
+       ======================================================================== -->
+  <section id="view-components" class="view-section">
+    <div class="docs-layout">
+      <!-- 左栏：35 组件分类目录 -->
+      <aside class="comp-sidebar">
+        <div class="comp-filter-wrap">
+          <div class="comp-filter-box">
+            <span class="comp-filter-icon" data-icon="search"></span>
+            <input type="text" class="comp-filter-input" id="comp-filter-input" placeholder="筛选全部 35 个组件..." oninput="renderCompSidebar(this.value)" />
+          </div>
+        </div>
+        <div class="comp-nav-scroll" id="comp-nav-list"></div>
+      </aside>
+
+      <!-- 中栏：组件正文文档 -->
+      <main class="comp-doc" id="comp-doc-main"></main>
+
+      <!-- 右栏：吸顶微信模拟器（仅保留「重置演示」+「小程序码」，无任何主题切换条） -->
+      <aside class="phone-panel" id="phone-panel" onclick="if(event.target===this) closeMobilePhone()">
+        <div class="phone-utility-bar">
+          <button class="util-btn" onclick="resetCurrentDemo()"><span data-icon="rotate-ccw"></span><span>重置演示</span></button>
+          <button class="util-btn" onclick="openQrModal()"><span data-icon="qr-code"></span><span>小程序码</span></button>
+        </div>
+
+        <div class="phone-frame">
+          <div class="phone-screen" id="main-phone-screen">
+            <div class="wx-statusbar">
+              <span>9:41</span>
+              <div class="dynamic-island"></div>
+              <span>5G 100%</span>
+            </div>
+            <div class="wx-navbar">
+              <span data-icon="chevron-left" style="opacity:0.85;"></span>
+              <span class="wx-nav-title" id="phone-nav-title">Button 按钮</span>
+              <div class="wx-capsule"><span>•••</span><span class="wx-capsule-div"></span><span>⊙</span></div>
+            </div>
+            <div class="phone-body" id="phone-body"></div>
+            <div class="phone-toast-layer" id="phone-toast-layer"></div>
+            <div class="phone-overlay" id="phone-overlay"></div>
+            <div class="wx-home-bar"></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 小屏悬浮「预览效果」按钮 -->
+  <button class="floating-preview-btn" id="floating-preview-btn" onclick="openMobilePhone()">
+    <span data-icon="smartphone"></span><span>预览效果</span>
+  </button>
+
+  <!-- 小程序码弹窗 -->
+  <div class="modal-mask" id="qr-modal" onclick="if(event.target===this) closeQrModal()">
+    <div class="qr-card">
+      <div style="font-size:15px;font-weight:700;margin-bottom:6px;">微信扫码体验真机展台</div>
+      <div style="font-size:12px;color:var(--text-3);margin-bottom:14px;">maple-weapp 官方 Kitchen-Sink</div>
+      <svg viewBox="0 0 120 120" width="156" height="156" style="background:#fff;padding:10px;border-radius:14px;border:1px solid #e2e8f0;">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="#0f172a" stroke-width="4" stroke-dasharray="10 5 4 5"/>
+        <circle cx="60" cy="60" r="40" fill="none" stroke="#2563eb" stroke-width="5" stroke-dasharray="14 6 6 4"/>
+        <circle cx="60" cy="60" r="28" fill="none" stroke="#0f172a" stroke-width="4" stroke-dasharray="8 4"/>
+        <circle cx="60" cy="60" r="16" fill="#2563eb"/>
+        <path d="M60 50 L64 58 L70 56 L65 63 L67 69 L60 66 L53 69 L55 63 L50 56 L56 58 Z" fill="#fff"/>
+      </svg>
+      <div style="margin-top:14px;">
+        <button class="util-btn" onclick="closeQrModal()" style="margin:0 auto;">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⌘K 全局搜索弹窗 -->
+  <div class="modal-mask cmd-mask" id="cmd-modal" onclick="if(event.target===this) closeCmdModal()">
+    <div class="cmd-box">
+      <div class="cmd-input-row">
+        <span data-icon="search" style="color:var(--text-3);"></span>
+        <input type="text" class="cmd-input" id="cmd-input" placeholder="搜索 35 个组件、指南或主题工坊..." oninput="renderCmdResults(this.value)" />
+        <button class="kbd" onclick="closeCmdModal()">ESC</button>
+      </div>
+      <div class="cmd-results" id="cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- 全局轻提示 -->
+  <div class="site-toast" id="site-toast"></div>
+
+  <script>
+    /* ==========================================================================
+       1. 内联 Lucide SVG 图标集
+       ========================================================================== */
+    const ICONS = {
+      'search': '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+      'sun': '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+      'moon': '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+      'github': '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>',
+      'package': '<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+      'sparkles': '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.287 1.288L3 12l5.8 1.9a2 2 0 0 1 1.288 1.287L12 21l1.9-5.8a2 2 0 0 1 1.287-1.288L21 12l-5.8-1.9a2 2 0 0 1-1.288-1.287Z"/>',
+      'copy': '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+      'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+      'layers': '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+      'zap': '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+      'palette': '<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>',
+      'sliders': '<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>',
+      'code': '<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>',
+      'rocket': '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/>',
+      'history': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
+      'chevron-left': '<path d="m15 18-6-6 6-6"/>',
+      'chevron-right': '<path d="m9 18 6-6-6-6"/>',
+      'chevron-down': '<path d="m6 9 6 6 6-6"/>',
+      'rotate-ccw': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+      'qr-code': '<rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M16 12h1"/>',
+      'smartphone': '<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+      'check': '<polyline points="20 6 9 17 4 12"/>',
+      'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+      'bell': '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+      'user': '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+      'image': '<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
+      'loader': '<path d="M21 12a9 9 0 1 1-6.219-8.56"/>',
+      'plus': '<path d="M5 12h14"/><path d="M12 5v14"/>',
+      'minus': '<path d="M5 12h14"/>',
+      'eye': '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',
+      'shield': '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
+      'info': '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+      'alert': '<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>',
+      'check-circle': '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+      'arrow-up': '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
+      'grid': '<rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/>',
+      'briefcase': '<rect width="20" height="14" x="2" y="7" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>'
+    };
+
+    function svgIcon(name, size = 15, cls = '') {
+      return `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" class="${cls}" style="display:inline-block;vertical-align:middle;flex-shrink:0;">${ICONS[name] || ICONS.sparkles}</svg>`;
+    }
+
+    function hydrateStaticIcons() {
+      document.getElementById('brand-svg').innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2L14.8 8.2L21 7.2L16.5 12.2L19 18L13 15.8L12 22L11 15.8L5 18L7.5 12.2L3 7.2L9.2 8.2L12 2Z"/></svg>`;
+      document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = svgIcon(el.getAttribute('data-icon'), 15); });
+    }
+
+    /* ==========================================================================
+       2. 全局状态与工具
+       ========================================================================== */
+    const state = { view: 'home', docTheme: 'light', currentComp: 'button', cmdIdx: 0, cmdItems: [] };
+
+    function toggleDocTheme() {
+      state.docTheme = state.docTheme === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', state.docTheme);
+      document.getElementById('doc-theme-btn').innerHTML = svgIcon(state.docTheme === 'dark' ? 'sun' : 'moon', 16);
+    }
+
+    function switchView(view) {
+      state.view = view;
+      document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === `view-${view}`));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.view === view));
+      document.getElementById('floating-preview-btn').classList.toggle('in-comp', view === 'components');
+      closeMobilePhone();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    let siteToastTimer = null;
+    function showSiteToast(msg) {
+      const el = document.getElementById('site-toast');
+      el.innerHTML = `${svgIcon('check-circle', 15)}<span>${msg}</span>`;
+      el.classList.add('show');
+      clearTimeout(siteToastTimer);
+      siteToastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    function copyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showSiteToast('已复制到剪贴板'); }
+      catch { showSiteToast('复制失败，请手动选中复制'); }
+      document.body.removeChild(ta);
+    }
+
+    function openQrModal() { document.getElementById('qr-modal').classList.add('open'); }
+    function closeQrModal() { document.getElementById('qr-modal').classList.remove('open'); }
+    function openMobilePhone() { document.getElementById('phone-panel').classList.add('modal-active'); }
+    function closeMobilePhone() { document.getElementById('phone-panel').classList.remove('modal-active'); }
+
+    /* ==========================================================================
+       3. 手机模拟器内 Toast 与弹层（严格限定在 .phone-screen 内）
+       ========================================================================== */
+    let phoneToastTimer = null;
+    function phoneToast(title, type = 'info') {
+      const layer = document.getElementById('phone-toast-layer');
+      const iconMap = { success: 'check-circle', warning: 'alert', error: 'alert', loading: 'loader', info: 'info' };
+      const colorMap = { success: '#10b981', warning: '#f59e0b', error: '#ef4444', loading: '#2563eb', info: '#2563eb' };
+      layer.innerHTML = `<div class="phone-toast"><span style="color:${colorMap[type] || '#2563eb'}">${svgIcon(iconMap[type] || 'info', 15, type === 'loading' ? 'spin' : '')}</span><span>${title}</span></div>`;
+      clearTimeout(phoneToastTimer);
+      phoneToastTimer = setTimeout(() => { layer.innerHTML = ''; }, 2000);
+    }
+
+    function openPhoneOverlay(html, placement = 'bottom') {
+      const layer = document.getElementById('phone-overlay');
+      layer.innerHTML = `<div class="phone-backdrop" onclick="closePhoneOverlay()"></div><div class="phone-sheet ${placement}">${html}</div>`;
+      layer.classList.add('open');
+    }
+
+    function closePhoneOverlay() {
+      const layer = document.getElementById('phone-overlay');
+      layer.classList.remove('open');
+      layer.innerHTML = '';
+    }
+
+    /* ==========================================================================
+       4. 指南页内容（快速上手含 3 步快速接入）
+       ========================================================================== */
+    const QUICK_STEPS = [
+      { lang: 'bash', code: `# 1. 在小程序根目录安装 maple-weapp\nnpm install maple-weapp\n\n# 2. 打开微信开发者工具，点击顶部菜单：\n# 「工具」 -> 「构建 npm」` },
+      { lang: 'json / wxss', code: `/* app.wxss — 引入三级 CSS 变量底座 */\n@import './miniprogram_npm/maple-weapp/styles/tokens.wxss';\n\n// app.json 或页面 index.json — 按需注册组件\n{\n  "usingComponents": {\n    "m-button": "maple-weapp/button/index",\n    "m-toast": "maple-weapp/toast/index"\n  }\n}` },
+      { lang: 'wxml', code: `<m-config-provider theme="light">\n  <m-button theme="primary" shape="round" bind:click="onTap">\n    立即体验 maple-weapp\n  </m-button>\n  <m-toast id="m-toast" />\n</m-config-provider>` }
+    ];
+
+    function switchQuickStep(idx, btn) {
+      document.querySelectorAll('.step-tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('quick-step-lang').textContent = QUICK_STEPS[idx].lang;
+      document.getElementById('quick-step-code').textContent = QUICK_STEPS[idx].code;
+    }
+
+    const GUIDES = {
+      quickstart: `
+        <h1>快速上手 Quick Start</h1>
+        <p><code>maple-weapp</code> 是纯原生微信小程序 UI 组件库，无需引入 Vite、Webpack 或 Sass 编译插件，原生 JS/TS 小程序通过标准 npm 流程即可开箱即用。</p>
+        <div class="quick-steps">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <strong style="font-size:14.5px;">3 步快速接入</strong>
+            <div class="steps-tabs">
+              <button class="step-tab active" onclick="switchQuickStep(0, this)">1. 安装与构建</button>
+              <button class="step-tab" onclick="switchQuickStep(1, this)">2. 引入样式与组件</button>
+              <button class="step-tab" onclick="switchQuickStep(2, this)">3. 在页面中使用</button>
+            </div>
+          </div>
+          <div class="code-box" style="margin:0;">
+            <div class="code-box-head">
+              <span class="code-lang" id="quick-step-lang">bash</span>
+              <button class="copy-code-btn" onclick="copyText(document.getElementById('quick-step-code').textContent)">复制代码</button>
+            </div>
+            <pre id="quick-step-code"></pre>
+          </div>
+        </div>
+        <h2>常见问题 FAQ</h2>
+        <div class="callout-box">
+          <strong>提示：</strong>若项目配置了 <code>miniprogramRoot</code>，请在 <code>project.config.json</code> 中确认 <code>packNpmManually</code> 已正确指向 <code>miniprogram/miniprogram_npm</code>，并在 <code>app.json</code> 中开启 <code>"lazyCodeLoading": "requiredComponents"</code>。
+        </div>
+      `,
+      theming: `
+        <h1>主题定制 Theming</h1>
+        <p>采用三级 CSS Variables Token 体系，支持全局色阶覆写、明暗模式切换与局部组件精调。</p>
+        <div class="token-tier-grid">
+          <div class="token-tier-card"><div class="tier-tag">TIER 1 · 全局色阶</div><div style="font-size:13px;font-weight:600;">定义品牌主色与中性色</div><code class="tier-var">--m-primary-color</code></div>
+          <div class="token-tier-card"><div class="tier-tag">TIER 2 · 语义变量</div><div style="font-size:13px;font-weight:600;">自动适配 Light / Dark</div><code class="tier-var">--m-bg-container</code></div>
+          <div class="token-tier-card"><div class="tier-tag">TIER 3 · 组件覆写</div><div style="font-size:13px;font-weight:600;">精准微调单个组件</div><code class="tier-var">--m-button-radius</code></div>
+        </div>
+        <p>前往顶部 <a href="javascript:switchView('studio')" style="color:var(--primary);font-weight:600;">主题工坊 →</a> 可视化调试并一键导出配置代码。</p>
+      `,
+      icons: `
+        <h1>图标体系 Icons</h1>
+        <p><code>&lt;m-icon&gt;</code> 支持三轨渲染：内置精选 Lucide 子集 WOFF2 Base64（~8KB，免配置域名白名单）、本地/网络图片路径以及外部自定义 Iconfont 字体。</p>
+        <div class="code-box"><div class="code-box-head"><span class="code-lang">WXML</span><button class="copy-code-btn" onclick="copyText('<m-icon name=&quot;sparkles&quot; size=&quot;40rpx&quot; color=&quot;var(--m-primary-color)&quot; />')">复制</button></div><pre>&lt;m-icon name="sparkles" size="40rpx" color="var(--m-primary-color)" /&gt;\n&lt;m-icon name="loader-circle" spin="{{true}}" /&gt;\n&lt;m-icon prefix="my-icon" name="logo" size="44rpx" /&gt;</pre></div>
+        <p>在独立仓库中运行 <code>npm run build:icons</code> 即可按需增删 Lucide 图标子集并自动生成 TypeScript 联合类型。</p>
+      `,
+      changelog: `
+        <h1>更新日志 Changelog</h1>
+        <h2>v1.0.0 <span class="badge-ver">2026-12</span></h2>
+        <p>🎉 <strong>全新架构正式版发布</strong>：独立仓库、npm 正式包（56.2 KB）与官方文档站同步上线。</p>
+        <ul style="font-size:14px;color:var(--text-2);line-height:1.9;padding-left:20px;">
+          <li>全面升级 <code>SuperComponent</code> 基座与 <code>controlled.ts</code> 受控/非受控通用 Behavior。</li>
+          <li>内置 35 个发布级组件，全量覆盖基础、导航、表单、数据展示、反馈与状态占位。</li>
+          <li>完善三级 CSS Variables Token 体系，所有弹层基于 <code>&lt;root-portal&gt;</code> 穿透自定义 TabBar。</li>
+        </ul>
+      `
+    };
+
+    function renderGuide(key) {
+      document.querySelectorAll('.guide-nav-item').forEach(b => b.classList.toggle('active', b.dataset.guide === key));
+      document.getElementById('guide-content').innerHTML = GUIDES[key] || GUIDES.quickstart;
+      if (key === 'quickstart') switchQuickStep(0);
+    }
+
+    /* ==========================================================================
+       5. 主题工坊逻辑
+       ========================================================================== */
+    const studioState = { color: '#2563eb', radius: 10, mode: 'light', codeTab: 'provider' };
+
+    function hexToRgb(hex) {
+      const h = hex.replace('#', '');
+      const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16);
+      return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
+    }
+
+    function updateStudio() {
+      const phone = document.getElementById('studio-phone');
+      const rgb = hexToRgb(studioState.color);
+      phone.setAttribute('data-studio-theme', studioState.mode);
+      phone.style.setProperty('--m-primary', studioState.color);
+      phone.style.setProperty('--m-primary-rgb', rgb);
+      phone.style.setProperty('--m-radius', `${studioState.radius}px`);
+      document.getElementById('studio-hex-readout').textContent = studioState.color.toUpperCase();
+      document.getElementById('studio-radius-readout').textContent = `${studioState.radius * 2}rpx (${studioState.radius}px)`;
+      document.getElementById('studio-gen-code').textContent = studioState.codeTab === 'provider'
+        ? `<m-config-provider\n  theme="${studioState.mode}"\n  theme-vars="{{ {\n    '--m-primary-color': '${studioState.color}',\n    '--m-primary-rgb': '${rgb}',\n    '--m-radius-md': '${studioState.radius * 2}rpx'\n  } }}"\n>\n  <slot />\n</m-config-provider>`
+        : `/* app.wxss 全局覆写 */\npage {\n  --m-primary-color: ${studioState.color};\n  --m-primary-rgb: ${rgb};\n  --m-radius-md: ${studioState.radius * 2}rpx;\n}`;
+    }
+
+    function studioSetColor(hex, btn) {
+      studioState.color = hex;
+      document.getElementById('studio-color-picker').value = hex;
+      if (btn) { document.querySelectorAll('.studio-swatch').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+      updateStudio();
+    }
+    function studioSetRadius(px, btn) {
+      studioState.radius = px;
+      btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateStudio();
+    }
+    function studioSetMode(mode) {
+      studioState.mode = mode;
+      document.getElementById('studio-light-btn').classList.toggle('active', mode === 'light');
+      document.getElementById('studio-dark-btn').classList.toggle('active', mode === 'dark');
+      updateStudio();
+    }
+    function studioSwitchCodeTab(tab, btn) {
+      studioState.codeTab = tab;
+      btn.parentElement.querySelectorAll('.code-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      updateStudio();
+    }
+
+    /* ==========================================================================
+       6. 全量 35 个组件注册表（6 大分类）+ 实时 H5 交互演示
+       ========================================================================== */
+    const CATEGORIES = [
+      { key: 'basic', name: '基础组件' },
+      { key: 'nav', name: '导航组件' },
+      { key: 'form', name: '表单组件' },
+      { key: 'display', name: '数据展示' },
+      { key: 'feedback', name: '反馈组件' },
+      { key: 'status', name: '状态占位' }
+    ];
+
+    function comp(cfg) {
+      return {
+        props: cfg.props || [['custom-style', 'string', "''", '行内样式逃生舱'], ['m-class', 'string', "''", '根节点外部样式类']],
+        cssVars: cfg.cssVars || [['--m-primary-color', '#2563eb', '默认品牌主色'], ['--m-radius-md', '20rpx', '默认圆角']],
+        wxml: cfg.wxml || `<m-${cfg.id} />`,
+        ts: cfg.ts || `Page({\n  data: {},\n  onChange(e) { console.log(e.detail); }\n});`,
+        scss: cfg.scss || `.custom-${cfg.id} {\n  --m-primary-color: #2563eb;\n}`,
+        ...cfg
+      };
+    }
+
+    const COMPONENTS = [
+      // 一、基础组件 (5)
+      comp({
+        id: 'config-provider', cat: 'basic', en: 'ConfigProvider', zh: '全局配置',
+        desc: '向子树注入明暗模式与三级 CSS Variables，自动透传至 root-portal 弹层。',
+        wxml: `<m-config-provider theme="light" theme-vars="{{themeVars}}">\n  <m-button theme="primary">自适应主题按钮</m-button>\n</m-config-provider>`,
+        props: [['theme', "'light' | 'dark'", "'light'", '明暗主题模式'], ['theme-vars', 'Record<string, string>', '{}', '自定义 CSS 变量键值对']],
+        demo: (el) => {
+          let localDark = false;
+          const render = () => {
+            el.innerHTML = `
+              <div class="mp-sec"><span class="mp-num">01</span> 局部主题作用域演示</div>
+              <div style="padding:14px;border-radius:12px;background:${localDark?'#18181b':'#ffffff'};color:${localDark?'#f4f4f5':'#18181b'};border:1px solid var(--m-border);transition:all 0.2s;">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                  <span style="font-size:13px;font-weight:600;">局部深色容器</span>
+                  <button class="m-switch ${localDark?'checked':''}" id="cp-sw"><span class="m-switch-thumb"></span></button>
+                </div>
+                <button class="m-btn m-btn--primary m-btn--block m-btn--sm" onclick="phoneToast('作用域内主按钮')">作用域内按钮</button>
+              </div>`;
+            el.querySelector('#cp-sw').onclick = () => { localDark = !localDark; render(); };
+          };
+          render();
+        }
+      }),
+      comp({
+        id: 'button', cat: 'basic', en: 'Button', zh: '按钮',
+        desc: '正交设计的多主题、多变体按钮，内置节流、图标与加载态。',
+        wxml: `<m-button theme="primary">主按钮</m-button>\n<m-button theme="primary" variant="outline">描边</m-button>\n<m-button theme="primary" loading="{{loading}}">加载中</m-button>`,
+        props: [['theme', "'primary' | 'default' | 'danger'", "'default'", '按钮主题色'], ['variant', "'base' | 'outline' | 'text'", "'base'", '按钮变体形态'], ['size', "'small' | 'medium' | 'large'", "'medium'", '按钮尺寸'], ['shape', "'rectangle' | 'round'", "'rectangle'", '按钮形状'], ['loading', 'boolean', 'false', '加载状态'], ['disabled', 'boolean', 'false', '禁用状态']],
+        cssVars: [['--m-button-height', '76rpx', '默认按钮高度'], ['--m-button-radius', '20rpx', '按钮圆角'], ['--m-primary-color', '#2563eb', '主按钮背景色']],
+        demo: (el) => {
+          el.innerHTML = `
+            <div class="mp-sec"><span class="mp-num">01</span> 组件主题与变体</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+              <button class="m-btn m-btn--primary" onclick="phoneToast('点击主按钮')">主按钮</button>
+              <button class="m-btn m-btn--default" onclick="phoneToast('点击默认按钮')">默认</button>
+              <button class="m-btn m-btn--danger" onclick="phoneToast('点击危险按钮','error')">危险</button>
+              <button class="m-btn m-btn--primary m-btn--outline">描边</button>
+              <button class="m-btn m-btn--default m-btn--outline">描边</button>
+              <button class="m-btn m-btn--danger m-btn--outline">描边</button>
+              <button class="m-btn m-btn--primary m-btn--text">文字</button>
+              <button class="m-btn m-btn--default m-btn--text">文字</button>
+              <button class="m-btn m-btn--danger m-btn--text">文字</button>
+            </div>
+            <div class="mp-sec"><span class="mp-num">02</span> 尺寸与形状</div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+              <button class="m-btn m-btn--primary m-btn--sm m-btn--round" style="flex:1;">小号</button>
+              <button class="m-btn m-btn--primary m-btn--round" style="flex:1;">中号</button>
+              <button class="m-btn m-btn--primary m-btn--lg m-btn--round" style="flex:1;">大号</button>
+            </div>
+            <button class="m-btn m-btn--primary m-btn--round m-btn--block" onclick="phoneToast('带图标通栏胶囊')">${svgIcon('sparkles', 14)} 带图标通栏胶囊按钮</button>
+            <div class="mp-sec"><span class="mp-num">03</span> 禁用与加载态</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button class="m-btn m-btn--primary" disabled>禁用态</button>
+              <button class="m-btn m-btn--primary" id="btn-load-demo">点击体验加载</button>
+            </div>`;
+          el.querySelector('#btn-load-demo').onclick = function () {
+            if (this.disabled) return;
+            this.disabled = true; this.innerHTML = `${svgIcon('loader', 14, 'spin')} 加载中...`;
+            setTimeout(() => { this.disabled = false; this.innerHTML = '点击体验加载'; phoneToast('加载完成', 'success'); }, 1800);
+          };
+        }
+      }),
+      comp({
+        id: 'icon', cat: 'basic', en: 'Icon', zh: '图标',
+        desc: '内置精选 Lucide 子集矢量图标（~8KB Base64），支持搜索、变色与旋转。',
+        wxml: `<m-icon name="sparkles" size="40rpx" color="var(--m-primary-color)" />`,
+        props: [['name', 'MIconName', "''", '图标名称'], ['size', 'string', "'36rpx'", '图标尺寸'], ['color', 'string', "'inherit'", '图标颜色'], ['spin', 'boolean', 'false', '持续旋转']],
+        demo: (el) => {
+          const names = Object.keys(ICONS).slice(0, 20);
+          const draw = (q = '') => {
+            el.querySelector('#ic-grid').innerHTML = names.filter(n => n.includes(q.toLowerCase())).map(n => `
+              <button onclick="copyText('${n}');phoneToast('已复制：${n}','success')" style="display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border-radius:10px;background:var(--m-bg-card);border:1px solid var(--m-border);color:var(--m-text-1);">
+                ${svgIcon(n, 19)}<span style="font-size:10px;color:var(--m-text-2);max-width:100%;overflow:hidden;text-overflow:ellipsis;">${n}</span>
+              </button>`).join('');
+          };
+          el.innerHTML = `<input id="ic-q" placeholder="搜索图标名称（点击复制）..." style="width:100%;height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--m-border-strong);background:var(--m-bg-card);margin-bottom:10px;font-size:12px;" /><div id="ic-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;"></div>`;
+          el.querySelector('#ic-q').oninput = (e) => draw(e.target.value);
+          draw();
+        }
+      }),
+      comp({
+        id: 'divider', cat: 'basic', en: 'Divider', zh: '分割线',
+        desc: '0.5px 极细分割线，支持虚线与左/中/右文案对齐。',
+        wxml: `<m-divider content="居中文字" />\n<m-divider dashed content="虚线" align="left" />`,
+        demo: (el) => {
+          const row = (t, a = 'center', d = false) => `<div style="display:flex;align-items:center;gap:8px;margin:12px 0;font-size:12px;color:var(--m-text-2);"><span style="flex:${a==='left'?0.2:1};border-top:1px ${d?'dashed':'solid'} var(--m-border-strong);"></span>${t?`<span>${t}</span><span style="flex:${a==='right'?0.2:1};border-top:1px ${d?'dashed':'solid'} var(--m-border-strong);"></span>`:''}</div>`;
+          el.innerHTML = `<div class="mp-sec"><span class="mp-num">01</span> 实线与对齐</div>${row('')}${row('居中文案')}${row('左侧对齐','left')}${row('右侧对齐','right')}<div class="mp-sec"><span class="mp-num">02</span> 虚线</div>${row('虚线分割','center',true)}`;
+        }
+      }),
+      comp({
+        id: 'loading', cat: 'basic', en: 'Loading', zh: '加载',
+        desc: '轻量加载指示器，支持环形、点阵与流光风格。',
+        wxml: `<m-loading theme="circular" text="加载中..." />`,
+        demo: (el) => {
+          el.innerHTML = `
+            <div class="mp-sec"><span class="mp-num">01</span> 加载形态</div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
+              <div style="padding:16px 6px;background:var(--m-bg-card);border-radius:10px;border:1px solid var(--m-border);color:var(--m-primary);">${svgIcon('loader',22,'spin')}<div style="font-size:11px;color:var(--m-text-2);margin-top:6px;">Circular</div></div>
+              <div style="padding:16px 6px;background:var(--m-bg-card);border-radius:10px;border:1px solid var(--m-border);"><div style="width:22px;height:22px;margin:0 auto;border-radius:50%;border:2.5px solid var(--m-border-strong);border-top-color:var(--m-primary);" class="spin"></div><div style="font-size:11px;color:var(--m-text-2);margin-top:6px;">Ring</div></div>
+              <div style="padding:16px 6px;background:var(--m-bg-card);border-radius:10px;border:1px solid var(--m-border);"><div style="width:22px;height:22px;margin:0 auto;border-radius:50%;background:conic-gradient(transparent, var(--m-primary));-webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 3px), #000 0);" class="spin"></div><div style="font-size:11px;color:var(--m-text-2);margin-top:6px;">Aurora</div></div>
+            </div>`;
+        }
+      }),
+
+      // 二、导航组件 (5)
+      comp({
+        id: 'navbar', cat: 'nav', en: 'Navbar', zh: '导航栏',
+        desc: '自动计算状态栏与胶囊安全区，支持毛玻璃、纯色与沉浸透明变体。',
+        wxml: `<m-navbar title="枫叶收藏馆" left-arrow variant="glass" />`,
+        demo: (el) => {
+          el.innerHTML = `
+            <div class="mp-sec"><span class="mp-num">01</span> 居中标题 + 返回</div>
+            <div style="height:44px;padding:0 12px;border-radius:10px;background:var(--m-bg-card);border:1px solid var(--m-border);display:flex;align-items:center;justify-content:space-between;">
+              <button onclick="phoneToast('触发 bind:back')">${svgIcon('chevron-left',18)}</button><span style="font-size:14px;font-weight:700;">页面标题</span><span style="width:18px;"></span>
+            </div>
+            <div class="mp-sec"><span class="mp-num">02</span> 沉浸透明 (overlay)</div>
+            <div style="height:56px;padding:0 12px;border-radius:10px;background:linear-gradient(120deg,#1e3a8a,#2563eb);color:#fff;display:flex;align-items:center;justify-content:space-between;">
+              <span style="width:28px;height:28px;border-radius:50%;background:rgba(0,0,0,0.28);display:flex;align-items:center;justify-content:center;">${svgIcon('chevron-left',16)}</span>
+              <span style="font-size:13px;font-weight:600;">沉浸式大图预览</span><span style="width:28px;"></span>
+            </div>`;
+        }
+      }),
+      comp({
+        id: 'tabbar', cat: 'nav', en: 'Tabbar', zh: '标签栏',
+        desc: '底部悬浮标签栏，支持红点/数字徽标与受控切换。',
+        wxml: `<m-tabbar value="{{active}}" bind:change="onChange" />`,
+        demo: (el) => {
+          const tabs = [{id:'g',i:'grid',l:'画廊'},{id:'t',i:'briefcase',l:'百宝箱',b:'NEW'},{id:'k',i:'sparkles',l:'万花筒'},{id:'m',i:'user',l:'我的',b:'3'}];
+          let cur = 'g';
+          const render = () => {
+            el.innerHTML = `
+              <div class="mp-sec"><span class="mp-num">01</span> 点击切换底部标签</div>
+              <div style="padding:18px;border-radius:12px;background:var(--m-bg-card);border:1px solid var(--m-border);text-align:center;margin-bottom:14px;font-size:14px;font-weight:700;color:var(--m-primary);">当前选中：${tabs.find(x=>x.id===cur).l}</div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);padding:8px 4px;border-radius:16px;background:var(--m-bg-card);border:1px solid var(--m-border);">
+                ${tabs.map(t => `<button data-t="${t.id}" style="display:flex;flex-direction:column;align-items:center;gap:3px;position:relative;color:${cur===t.id?'var(--m-primary)':'var(--m-text-2)'};">${t.b?`<span style="position:absolute;top:-2px;right:12px;font-size:9px;padding:1px 4px;border-radius:99px;background:#ef4444;color:#fff;font-weight:700;">${t.b}</span>`:''}${svgIcon(t.i,18)}<span style="font-size:10.5px;font-weight:${cur===t.id?700:500};">${t.l}</span></button>`).join('')}
+              </div>`;
+            el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { cur = b.dataset.t; render(); });
+          };
+          render();
+        }
+      }),
+      comp({
+        id: 'tabs', cat: 'nav', en: 'Tabs', zh: '标签页',
+        desc: '支持胶囊与下划线风格，自动居中滚动定位。',
+        wxml: `<m-tabs options="{{tabs}}" value="{{active}}" />`,
+        demo: (el) => {
+          const arr = ['全部', '精选壁纸', '旅行足迹', '日常光影'];
+          let cur = 0;
+          const render = () => {
+            el.innerHTML = `
+              <div class="mp-sec"><span class="mp-num">01</span> 胶囊与下划线风格</div>
+              <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
+                ${arr.map((t,i)=>`<button data-i="${i}" style="padding:5px 12px;border-radius:99px;font-size:12px;font-weight:600;background:${cur===i?'var(--m-primary)':'var(--m-bg-card)'};color:${cur===i?'#fff':'var(--m-text-2)'};border:1px solid ${cur===i?'var(--m-primary)':'var(--m-border)'};">${t}</button>`).join('')}
+              </div>
+              <div style="display:flex;gap:16px;border-bottom:1px solid var(--m-border);margin-bottom:12px;">
+                ${arr.map((t,i)=>`<button data-i="${i}" style="padding:7px 2px;font-size:12.5px;font-weight:${cur===i?700:500};color:${cur===i?'var(--m-primary)':'var(--m-text-2)'};border-bottom:2px solid ${cur===i?'var(--m-primary)':'transparent'};">${t}</button>`).join('')}
+              </div>
+              <div style="padding:14px;border-radius:10px;background:var(--m-bg-card);border:1px solid var(--m-border);font-size:12.5px;color:var(--m-text-2);">当前面板：<strong style="color:var(--m-text-1);">${arr[cur]}</strong></div>`;
+            el.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { cur = +b.dataset.i; render(); });
+          };
+          render();
+        }
+      }),
+      comp({
+        id: 'segmented', cat: 'nav', en: 'Segmented', zh: '分段控制器',
+        desc: '纯 GPU 滑块动画分段切换组件。',
+        wxml: `<m-segmented options="{{options}}" value="{{val}}" />`,
+        demo: (el) => {
+          const opts = ['云端展示', '原生实验室', '全部作品'];
+          let cur = 0;
+          const render = () => {
+            el.innerHTML = `
+              <div class="mp-sec"><span class="mp-num">01</span> 丝滑滑块切换</div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);position:relative;padding:3px;border-radius:10px;background:var(--m-bg-subtle);border:1px solid var(--m-border);">
+                <div style="position:absolute;top:3px;bottom:3px;left:3px;width:calc(33.33% - 2px);border-radius:7px;background:var(--m-primary);transform:translateX(${cur*100}%);transition:transform 0.24s cubic-bezier(0.22,1,0.36,1);"></div>
+                ${opts.map((o,i)=>`<button data-i="${i}" style="position:relative;z-index:1;height:30px;font-size:12px;font-weight:600;color:${cur===i?'#fff':'var(--m-text-2)'};">${o}</button>`).join('')}
+              </div>`;
+            el.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { cur = +b.dataset.i; render(); });
+          };
+          render();
+        }
+      }),
+      comp({
+        id: 'back-top', cat: 'nav', en: 'BackTop', zh: '回到顶部',
+        desc: '长列表滚动超过阈值后自动浮现的回到顶部按钮。',
+        wxml: `<m-back-top scroll-top="{{scrollTop}}" />`,
+        demo: (el) => {
+          el.innerHTML = `
+            <div class="mp-sec"><span class="mp-num">01</span> 向下滚动列表体验浮现</div>
+            <div style="position:relative;height:310px;border-radius:12px;border:1px solid var(--m-border);overflow:hidden;background:var(--m-bg-card);">
+              <div id="bt-box" style="height:100%;overflow-y:auto;padding:10px;">
+                ${Array.from({length:16},(_,i)=>`<div style="padding:10px;margin-bottom:8px;border-radius:8px;background:var(--m-bg-subtle);font-size:12px;">列表内容项 #${i+1}</div>`).join('')}
+              </div>
+              <button id="bt-go" style="position:absolute;right:12px;bottom:12px;width:38px;height:38px;border-radius:50%;background:var(--m-primary);color:#fff;display:none;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(37,99,235,0.4);">${svgIcon('arrow-up',16)}</button>
+            </div>`;
+          const box = el.querySelector('#bt-box'), go = el.querySelector('#bt-go');
+          box.onscroll = () => { go.style.display = box.scrollTop > 100 ? 'flex' : 'none'; };
+          go.onclick = () => box.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }),
+
+      // 三、表单组件 (8)
+      comp({
+        id: 'switch', cat: 'form', en: 'Switch', zh: '开关',
+        desc: '用于在打开和关闭状态之间进行切换，支持禁用与加载态。',
+        wxml: `<m-switch value="{{checked}}" bind:change="onChange" />`,
+        demo: (el) => {
+          el.innerHTML = `
+            <div class="mp-sec"><span class="mp-num">01</span> 开关状态</div>
+            <div class="m-cell-group">
+              <div class="m-cell"><span>默认开启</span><button class="m-switch checked" onclick="this.classList.toggle('checked')"><span class="m-switch-thumb"></span></button></div>
+              <div class="m-cell"><span>默认关闭</span><button class="m-switch" onclick="this.classList.toggle('checked')"><span class="m-switch-thumb"></span></button></div>
+              <div class="m-cell"><span>禁用状态</span><button class="m-switch checked disabled"><span class="m-switch-thumb"></span></button></div>
+              <div class="m-cell"><span>加载中</span><button class="m-switch checked"><span class="m-switch-thumb" style="color:var(--m-primary);">${svgIcon('loader',11,'spin')}</span></button></div>
+            </div>`;
+        }
+      }),
+      comp({
+        id: 'input', cat: 'form', en: 'Input', zh: '输入框',
+        desc: '单行表单输入，支持清空按钮与密码明暗文切换。',
+        wxml: `<m-input label="昵称" placeholder="请输入" clearable />`,
+        demo: (el) => {
+          el.innerHTML = `
+            <div class="mp-sec"><span class="mp-num">01</span> 清空与密码切换</div>
+            <div class="m-cell-group">
+              <div class="m-cell"><span style="width:52px;font-weight:600;">昵称</span><input id="in-1" value="Maple" style="flex:1;border:none;outline:none;background:transparent;font-size:13px;" /><button onclick="document.getElementById('in-1').value=''" style="color:var(--m-text-3);">${svgIcon('x',14)}</button></div>
+              <div class="m-cell"><span style="width:52px;font-weight:600;">密码</span><input id="in-p" type="password" value="123456" style="flex:1;border:none;outline:none;background:transparent;font-size:13px;" /><button id="in-eye" style="color:var(--m-text-2);">${svgIcon('eye',15)}</button></div>
+            </div>`;
+          el.querySelector('#in-eye').onclick = () => { const p = el.querySelector('#in-p'); p.type = p.type === 'password' ? 'text' : 'password'; };
+        }
+      }),
+      comp({
+        id: 'textarea', cat: 'form', en: 'Textarea', zh: '多行输入',
+        desc: '支持字数实时统计的多行文本域。',
+        wxml: `<m-textarea maxlength="140" show-count />`,
+        demo: (el) => {
+          el.innerHTML = `
+            <div class="mp-sec"><span class="mp-num">01</span> 字数统计</div>
+            <div style="background:var(--m-bg-card);border:1px solid var(--m-border);border-radius:10px;padding:12px;">
+              <textarea id="ta-demo" maxlength="140" rows="4" style="width:100%;border:none;outline:none;resize:none;background:transparent;font-size:13px;">轻量、现代的微信小程序组件库。</textarea>
+              <div id="ta-c" style="text-align:right;font-size:11px;color:var(--m-text-3);">15 / 140</div>
+            </div>`;
+          el.querySelector('#ta-demo').oninput = (e) => { el.querySelector('#ta-c').textContent = `${e.target.value.length} / 140`; };
+        }
+      }),
+      comp({
+        id: 'search', cat: 'form', en: 'Search', zh: '搜索框',
+        desc: '胶囊搜索条，支持实时过滤与取消重置。',
+        wxml: `<m-search value="{{keyword}}" show-action />`,
+        demo: (el) => {
+          const data = ['京都秋日漫游', '霜降红枫 4K', '川西雪山行记', '极简桌面好物'];
+          const draw = (q = '') => { el.querySelector('#sr-l').innerHTML = data.filter(x => x.includes(q)).map(x => `<div class="m-cell" onclick="phoneToast('选中：${x}')">${x}</div>`).join('') || `<div style="padding:16px;text-align:center;font-size:12px;color:var(--m-text-3);">无匹配结果</div>`; };
+          el.innerHTML = `<div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;"><div style="flex:1;height:34px;padding:0 10px;border-radius:99px;background:var(--m-bg-card);border:1px solid var(--m-border);display:flex;align-items:center;gap:6px;">${svgIcon('search',14)}<input id="sr-i" placeholder="输入关键词..." style="flex:1;border:none;outline:none;background:transparent;font-size:12.5px;" /></div><button style="font-size:12px;color:var(--m-primary);font-weight:600;" onclick="document.getElementById('sr-i').value='';document.getElementById('sr-i').dispatchEvent(new Event('input'))">取消</button></div><div class="m-cell-group" id="sr-l"></div>`;
+          el.querySelector('#sr-i').oninput = (e) => draw(e.target.value);
+          draw();
+        }
+      }),
+      comp({
+        id: 'checkbox', cat: 'form', en: 'Checkbox', zh: '复选框',
+        desc: '多选框组，支持全选与受控数组值。',
+        wxml: `<m-checkbox-group value="{{selected}}" />`,
+        demo: (el) => {
+          const opts = ['纯原生零依赖', '三级 CSS Token', 'Lucide 子集图标'];
+          let s = new Set([0, 1]);
+          const render = () => {
+            el.innerHTML = `<div class="mp-sec"><span class="mp-num">01</span> 已选 ${s.size} 项</div><div class="m-cell-group">${opts.map((o,i)=>`<button class="m-cell clickable" data-c="${i}"><span>${o}</span><span style="width:19px;height:19px;border-radius:5px;display:flex;align-items:center;justify-content:center;background:${s.has(i)?'var(--m-primary)':'transparent'};border:1.5px solid ${s.has(i)?'var(--m-primary)':'var(--m-border-strong)'};color:#fff;">${s.has(i)?svgIcon('check',12):''}</span></button>`).join('')}</div>`;
+            el.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const i = +b.dataset.c; s.has(i) ? s.delete(i) : s.add(i); render(); });
+          };
+          render();
+        }
+      }),
+      comp({
+        id: 'radio', cat: 'form', en: 'Radio', zh: '单选框',
+        desc: '互斥单选列表。',
+        wxml: `<m-radio-group value="{{val}}" />`,
+        demo: (el) => {
+          const opts = ['跟随系统外观', '始终浅色模式', '始终深色模式'];
+          let cur = 0;
+          const render = () => {
+            el.innerHTML = `<div class="mp-sec"><span class="mp-num">01</span> 单选组</div><div class="m-cell-group">${opts.map((o,i)=>`<button class="m-cell clickable" data-r="${i}"><span>${o}</span><span style="width:19px;height:19px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1.5px solid ${cur===i?'var(--m-primary)':'var(--m-border-strong)'};">${cur===i?'<span style="width:9px;height:9px;border-radius:50%;background:var(--m-primary);"></span>':''}</span></button>`).join('')}</div>`;
+            el.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { cur = +b.dataset.r; render(); });
+          };
+          render();
+        }
+      }),
+      comp({
+        id: 'stepper', cat: 'form', en: 'Stepper', zh: '步进器',
+        desc: '加减微调数值，支持上下限约束。',
+        wxml: `<m-stepper value="{{count}}" min="1" max="10" />`,
+        demo: (el) => {
+          let v = 2;
+          const render = () => {
+            el.innerHTML = `<div class="mp-sec"><span class="mp-num">01</span> 范围 1 ~ 10</div><div class="m-cell-group"><div class="m-cell"><span>数量</span><div style="display:flex;align-items:center;gap:8px;"><button class="m-btn m-btn--default m-btn--sm" id="sm" ${v<=1?'disabled':''} style="width:28px;padding:0;">${svgIcon('minus',13)}</button><span style="min-width:22px;text-align:center;font-weight:700;font-family:var(--font-mono);">${v}</span><button class="m-btn m-btn--default m-btn--sm" id="sp" ${v>=10?'disabled':''} style="width:28px;padding:0;">${svgIcon('plus',13)}</button></div></div></div>`;
+            el.querySelector('#sm').onclick = () => { v--; render(); };
+            el.querySelector('#sp').onclick = () => { v++; render(); };
+          };
+          render();
+        }
+      }),
+      comp({
+        id: 'upload', cat: 'form', en: 'Upload', zh: '图片上传',
+        desc: '三列网格媒体上传，支持添加、预览与删除。',
+        wxml: `<m-upload files="{{files}}" max="6" />`,
+        demo: (el) => {
+          const bgs = ['linear-gradient(135deg,#2563eb,#06b6d4)', 'linear-gradient(135deg,#f97316,#ec4899)', 'linear-gradient(135deg,#10b981,#34d399)', 'linear-gradient(135deg,#8b5cf6,#6366f1)'];
+          let files = [bgs[0], bgs[1]];
+          const render = () => {
+            el.innerHTML = `<div class="mp-sec"><span class="mp-num">01</span> 图片上传 (${files.length}/6)</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">${files.map((bg,i)=>`<div data-pv="${i}" style="aspect-ratio:1;border-radius:10px;background:${bg};position:relative;cursor:pointer;"><button data-rm="${i}" style="position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:rgba(0,0,0,0.55);color:#fff;display:flex;align-items:center;justify-content:center;">${svgIcon('x',11)}</button></div>`).join('')}${files.length<6?`<button id="up-add" style="aspect-ratio:1;border-radius:10px;border:1.5px dashed var(--m-border-strong);background:var(--m-bg-card);color:var(--m-text-2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:11px;">${svgIcon('plus',20)}<span>添加</span></button>`:''}</div>`;
+            el.querySelectorAll('[data-rm]').forEach(b => b.onclick = (e) => { e.stopPropagation(); files.splice(+b.dataset.rm, 1); render(); });
+            el.querySelectorAll('[data-pv]').forEach(d => d.onclick = () => openPhoneOverlay(`<div style="height:220px;background:${files[+d.dataset.pv]};display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;">大图预览</div><button class="m-btn m-btn--default m-btn--block" style="border-radius:0;border:none;" onclick="closePhoneOverlay()">关闭预览</button>`, 'center'));
+            const add = el.querySelector('#up-add');
+            if (add) add.onclick = () => { files.push(bgs[files.length % bgs.length]); render(); phoneToast('已添加 1 张图片', 'success'); };
+          };
+          render();
+        }
+      }),
+
+      // 四、数据展示 (8)
+      comp({
+        id: 'cell', cat: 'display', en: 'Cell', zh: '单元格',
+        desc: '圆角分组列表项，支持图标、右侧文案与箭头。',
+        wxml: `<m-cell-group inset><m-cell title="版本" value="v1.0.0" arrow /></m-cell-group>`,
+        demo: (el) => {
+          el.innerHTML = `<div class="mp-sec"><span class="mp-num">01</span> 圆角分组</div><div class="m-cell-group"><button class="m-cell clickable" onclick="phoneToast('点击单元格')"><span>外观设置</span><span style="color:var(--m-text-2);font-size:12px;">默认蓝 ${svgIcon('chevron-right',14)}</span></button><div class="m-cell"><span>当前版本</span><span class="m-tag">v1.0.0</span></div></div>`;
+        }
+      }),
+      comp({
+        id: 'tag', cat: 'display', en: 'Tag', zh: '标签',
+        desc: '多语义状态标签，支持可关闭模式。',
+        wxml: `<m-tag theme="primary" closable>可关闭</m-tag>`,
+        demo: (el) => {
+          let tags = ['精选壁纸', '4K 原图', '极简美学'];
+          const render = () => {
+            el.innerHTML = `<div class="mp-sec"><span class="mp-num">01</span> 语义主题</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;"><span class="m-tag">主色</span><span class="m-tag m-tag--solid">实心</span><span class="m-tag m-tag--success">成功</span><span class="m-tag m-tag--warning">警示</span><span class="m-tag m-tag--danger">危险</span></div><div class="mp-sec"><span class="mp-num">02</span> 可关闭标签</div><div style="display:flex;flex-wrap:wrap;gap:6px;">${tags.map((t,i)=>`<span class="m-tag m-tag--round">${t} <button data-t="${i}" style="display:inline-flex;">${svgIcon('x',11)}</button></span>`).join('')}</div>`;
+            el.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { tags.splice(+b.dataset.t, 1); render(); });
+          };
+          render();
+        }
+      }),
+      comp({
+        id: 'badge', cat: 'display', en: 'Badge', zh: '徽标',
+        desc: '附着在图标右上角的红点或数字角标。',
+        wxml: `<m-badge count="{{9}}"><m-icon name="bell" /></m-badge>`,
+        demo: (el) => {
+          let n = 8;
+          const render = () => {
+            el.innerHTML = `<div style="display:flex;gap:20px;padding:16px;background:var(--m-bg-card);border-radius:10px;border:1px solid var(--m-border);margin-bottom:10px;"><div style="position:relative;width:38px;height:38px;border-radius:9px;background:var(--m-bg-subtle);display:flex;align-items:center;justify-content:center;">${svgIcon('bell',18)}<span style="position:absolute;top:-3px;right:-3px;width:9px;height:9px;border-radius:50%;background:#ef4444;"></span></div><div style="position:relative;width:38px;height:38px;border-radius:9px;background:var(--m-bg-subtle);display:flex;align-items:center;justify-content:center;">${svgIcon('user',18)}<span style="position:absolute;top:-6px;right:-8px;padding:1px 6px;border-radius:99px;background:#ef4444;color:#fff;font-size:10px;font-weight:700;">${n>99?'99+':n}</span></div></div><button class="m-btn m-btn--primary m-btn--sm" id="b-p">+1 计数</button>`;
+            el.querySelector('#b-p').onclick = () => { n++; render(); };
+          };
+          render();
+        }
+      }),
+      comp({
+        id: 'avatar', cat: 'display', en: 'Avatar', zh: '头像',
+        desc: '支持文字、图标与叠加头像组。',
+        wxml: `<m-avatar text="M" shape="circle" />`,
+        demo: (el) => {
+          el.innerHTML = `<div class="mp-sec"><span class="mp-num">01</span> 形态与叠加组</div><div style="display:flex;align-items:center;gap:12px;padding:14px;background:var(--m-bg-card);border-radius:10px;border:1px solid var(--m-border);"><span style="width:36px;height:36px;border-radius:50%;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">M</span><span style="width:36px;height:36px;border-radius:10px;background:#10b981;color:#fff;display:flex;align-items:center;justify-content:center;">${svgIcon('user',18)}</span></div>`;
+        }
+      }),
+      comp({
+        id: 'image', cat: 'display', en: 'Image', zh: '图片',
+        desc: '支持渐显与流光占位加载。',
+        wxml: `<m-image src="{{url}}" placeholder="mesh" radius="16rpx" />`,
+        demo: (el) => {
+          el.innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><div style="aspect-ratio:4/3;border-radius:10px;background:linear-gradient(135deg,#1e3a8a,#2563eb,#60a5fa);display:flex;align-items:center;justify-content:center;color:#fff;font-size:12px;font-weight:600;">4K 原图</div><div style="aspect-ratio:4/3;border-radius:10px;background:var(--m-bg-subtle);border:1px solid var(--m-border);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--m-text-3);font-size:11px;">${svgIcon('image',20)}<span>裂图兜底</span></div></div>`;
+        }
+      }),
+      comp({
+        id: 'swiper', cat: 'display', en: 'Swiper', zh: '轮播图',
+        desc: '支持 dots / dots-bar / fraction 三种指示器模式。',
+        wxml: `<m-swiper list="{{list}}" indicator-type="dots-bar" />`,
+        demo: (el) => {
+          const slides = [{t:'京都秋日红枫',bg:'linear-gradient(135deg,#ea580c,#be123c)'},{t:'川西雪山光影',bg:'linear-gradient(135deg,#1d4ed8,#0ea5e9)'},{t:'极简几何美学',bg:'linear-gradient(135deg,#312e81,#7c3aed)'}];
+          let idx = 0, mode = 'dots-bar';
+          const render = () => {
+            el.innerHTML = `<div style="height:148px;border-radius:12px;background:${slides[idx].bg};color:#fff;padding:14px;display:flex;flex-direction:column;justify-content:space-between;"><div style="display:flex;justify-content:flex-end;gap:6px;"><button id="sp-p" style="width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,0.3);color:#fff;">${svgIcon('chevron-left',14)}</button><button id="sp-n" style="width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,0.3);color:#fff;">${svgIcon('chevron-right',14)}</button></div><div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:15px;">${slides[idx].t}</strong>${mode==='fraction'?`<span style="font-size:11px;font-family:var(--font-mono);">${idx+1}/${slides.length}</span>`:`<div style="display:flex;gap:4px;">${slides.map((_,i)=>`<span style="height:5px;width:${i===idx?(mode==='dots-bar'?16:5):5}px;border-radius:99px;background:#fff;opacity:${i===idx?1:0.45};"></span>`).join('')}</div>`}</div></div><div style="display:flex;gap:6px;margin-top:10px;">${['dots-bar','dots','fraction'].map(m=>`<button data-m="${m}" class="m-btn m-btn--sm ${mode===m?'m-btn--primary':'m-btn--default'}" style="flex:1;">${m}</button>`).join('')}</div>`;
+            el.querySelector('#sp-p').onclick = () => { idx = (idx - 1 + slides.length) % slides.length; render(); };
+            el.querySelector('#sp-n').onclick = () => { idx = (idx + 1) % slides.length; render(); };
+            el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mode = b.dataset.m; render(); });
+          };
+          render();
+        }
+      }),
+      comp({
+        id: 'progress', cat: 'display', en: 'Progress', zh: '进度条',
+        desc: '线性与环形进度展示，平滑响应百分比变化。',
+        wxml: `<m-progress percentage="{{65}}" />`,
+        demo: (el) => {
+          let pct = 65;
+          const render = () => {
+            el.innerHTML = `<div style="padding:14px;background:var(--m-bg-card);border-radius:10px;border:1px solid var(--m-border);display:flex;align-items:center;gap:10px;margin-bottom:10px;"><div style="flex:1;height:8px;border-radius:99px;background:var(--m-bg-subtle);overflow:hidden;"><div style="width:${pct}%;height:100%;background:var(--m-primary);transition:width 0.2s;"></div></div><span style="font-size:12px;font-weight:700;font-family:var(--font-mono);">${pct}%</span></div><div style="display:flex;gap:8px;"><button class="m-btn m-btn--default m-btn--sm" style="flex:1;" id="pm">-10%</button><button class="m-btn m-btn--primary m-btn--sm" style="flex:1;" id="pp">+10%</button></div>`;
+            el.querySelector('#pm').onclick = () => { pct = Math.max(0, pct - 10); render(); };
+            el.querySelector('#pp').onclick = () => { pct = Math.min(100, pct + 10); render(); };
+          };
+          render();
+        }
+      }),
+      comp({
+        id: 'collapse', cat: 'display', en: 'Collapse', zh: '折叠面板',
+        desc: '手风琴互斥折叠面板。',
+        wxml: `<m-collapse value="{{active}}" accordion />`,
+        demo: (el) => {
+          const list = [{q:'为什么选择纯原生？',a:'零运行时负担，包体积仅 56.2 KB。'},{q:'支持 TypeScript 吗？',a:'全量源码 strict TS 编写，自带 .d.ts 声明。'}];
+          let open = 0;
+          const render = () => {
+            el.innerHTML = `<div class="m-cell-group">${list.map((x,i)=>`<div style="border-bottom:1px solid var(--m-border);"><button class="m-cell clickable" data-q="${i}"><span style="font-weight:600;">${x.q}</span><span>${svgIcon('chevron-down',14)}</span></button>${open===i?`<div style="padding:0 13px 12px;font-size:12px;color:var(--m-text-2);">${x.a}</div>`:''}</div>`).join('')}</div>`;
+            el.querySelectorAll('[data-q]').forEach(b => b.onclick = () => { const i = +b.dataset.q; open = open === i ? -1 : i; render(); });
+          };
+          render();
+        }
+      }),
+
+      // 五、反馈组件 (6)
+      comp({
+        id: 'toast', cat: 'feedback', en: 'Toast', zh: '轻提示',
+        desc: '顶部毛玻璃悬浮胶囊提示，支持命令式调用。',
+        wxml: `<m-toast id="m-toast" />`,
+        ts: `import { Toast } from 'maple-weapp';\nToast.success({ title: '保存成功' });`,
+        demo: (el) => {
+          el.innerHTML = `<div class="m-cell-group"><button class="m-cell clickable" onclick="phoneToast('操作成功','success')"><span>成功提示</span>${svgIcon('chevron-right',14)}</button><button class="m-cell clickable" onclick="phoneToast('网络连接异常','error')"><span>失败提示</span>${svgIcon('chevron-right',14)}</button><button class="m-cell clickable" onclick="phoneToast('正在同步数据...','loading')"><span>加载中提示</span>${svgIcon('chevron-right',14)}</button></div>`;
+        }
+      }),
+      comp({
+        id: 'popup', cat: 'feedback', en: 'Popup', zh: '弹出层',
+        desc: '基于 root-portal 的基础弹层容器，支持多方向弹出。',
+        wxml: `<m-popup visible="{{show}}" placement="bottom" />`,
+        demo: (el) => {
+          const open = (d, t) => openPhoneOverlay(`<div style="padding:${d==='center'?'18px':'4px 0'};"><div style="font-size:15px;font-weight:700;margin-bottom:6px;">${t}</div><div style="font-size:12.5px;color:var(--m-text-2);margin-bottom:14px;">弹层严格限定在手机屏幕视口内。</div><button class="m-btn m-btn--primary m-btn--block m-btn--sm" onclick="closePhoneOverlay()">关闭</button></div>`, d);
+          el.innerHTML = `<div class="m-cell-group"><button class="m-cell clickable" id="pb"><span>底部弹出 (bottom)</span>${svgIcon('chevron-right',14)}</button><button class="m-cell clickable" id="pc"><span>居中弹出 (center)</span>${svgIcon('chevron-right',14)}</button><button class="m-cell clickable" id="pt"><span>顶部弹出 (top)</span>${svgIcon('chevron-right',14)}</button></div>`;
+          el.querySelector('#pb').onclick = () => open('bottom', '底部抽屉弹层');
+          el.querySelector('#pc').onclick = () => open('center', '居中弹层');
+          el.querySelector('#pt').onclick = () => open('top', '顶部滑出弹层');
+        }
+      }),
+      comp({
+        id: 'page-sheet', cat: 'feedback', en: 'PageSheet', zh: '半屏页',
+        desc: 'iOS 风格大圆角近全屏模态抽屉。',
+        wxml: `<m-page-sheet visible="{{show}}" title="账号登录" />`,
+        demo: (el) => {
+          el.innerHTML = `<button class="m-btn m-btn--primary m-btn--block" id="ps-go">唤起 PageSheet 半屏页</button>`;
+          el.querySelector('#ps-go').onclick = () => openPhoneOverlay(`<div style="width:36px;height:4px;border-radius:99px;background:var(--m-border-strong);margin:0 auto 12px;"></div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><strong style="font-size:16px;">账号登录</strong><button onclick="closePhoneOverlay()">${svgIcon('x',16)}</button></div><input placeholder="输入邮箱地址" style="height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--m-border-strong);margin-bottom:12px;font-size:13px;" /><button class="m-btn m-btn--primary m-btn--block" onclick="closePhoneOverlay();phoneToast('登录成功','success')">立即登录</button>`, 'pagesheet');
+        }
+      }),
+      comp({
+        id: 'dialog', cat: 'feedback', en: 'Dialog', zh: '对话框',
+        desc: '极简 iOS 风格确认弹窗，支持命令式 Dialog.confirm()。',
+        wxml: `<m-dialog id="m-dialog" />`,
+        demo: (el) => {
+          const pop = (t, c, danger) => openPhoneOverlay(`<div style="padding:18px;text-align:center;"><div style="font-size:15px;font-weight:700;margin-bottom:6px;">${t}</div><div style="font-size:12.5px;color:var(--m-text-2);">${c}</div></div><div style="display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--m-border);"><button onclick="closePhoneOverlay()" style="height:42px;font-size:13.5px;color:var(--m-text-2);border-right:1px solid var(--m-border);">取消</button><button onclick="closePhoneOverlay();phoneToast('已确认','success')" style="height:42px;font-size:13.5px;font-weight:700;color:${danger?'#ef4444':'var(--m-primary)'};">${danger?'删除':'确认'}</button></div>`, 'center');
+          el.innerHTML = `<div class="m-cell-group"><button class="m-cell clickable" id="d1"><span>标准确认框</span>${svgIcon('chevron-right',14)}</button><button class="m-cell clickable" id="d2"><span>危险警示框</span>${svgIcon('chevron-right',14)}</button></div>`;
+          el.querySelector('#d1').onclick = () => pop('确认操作', '是否将当前配置同步至云端？', false);
+          el.querySelector('#d2').onclick = () => pop('清空记录', '清空后将无法找回，确认继续？', true);
+        }
+      }),
+      comp({
+        id: 'action-sheet', cat: 'feedback', en: 'ActionSheet', zh: '动作面板',
+        desc: '底部快捷操作菜单。',
+        wxml: `<m-action-sheet visible="{{show}}" actions="{{actions}}" />`,
+        demo: (el) => {
+          el.innerHTML = `<button class="m-btn m-btn--primary m-btn--block" id="as-go">唤起 ActionSheet</button>`;
+          el.querySelector('#as-go').onclick = () => openPhoneOverlay(`<button class="m-cell clickable" style="justify-content:center;" onclick="closePhoneOverlay();phoneToast('已保存原图','success')">保存高清原图</button><button class="m-cell clickable" style="justify-content:center;color:#ef4444;font-weight:600;" onclick="closePhoneOverlay();phoneToast('已删除','error')">删除记录</button><button class="m-cell clickable" style="justify-content:center;font-weight:600;border-top:6px solid var(--m-bg-page);" onclick="closePhoneOverlay()">取消</button>`, 'bottom');
+        }
+      }),
+      comp({
+        id: 'privacy-popup', cat: 'feedback', en: 'PrivacyPopup', zh: '隐私弹窗',
+        desc: '合规的微信小程序隐私保护指引弹窗。',
+        wxml: `<m-privacy-popup visible="{{show}}" />`,
+        demo: (el) => {
+          el.innerHTML = `<button class="m-btn m-btn--primary m-btn--block" id="pp-go">模拟触发隐私授权</button>`;
+          el.querySelector('#pp-go').onclick = () => openPhoneOverlay(`<div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;color:var(--m-primary);">${svgIcon('shield',18)}<strong style="color:var(--m-text-1);font-size:15px;">隐私保护指引</strong></div><div style="font-size:12.5px;color:var(--m-text-2);line-height:1.6;margin-bottom:16px;">使用保存图片至相册前，请阅读《小程序隐私保护指引》。</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button class="m-btn m-btn--default" onclick="closePhoneOverlay();phoneToast('已拒绝','warning')">暂不同意</button><button class="m-btn m-btn--primary" onclick="closePhoneOverlay();phoneToast('已同意指引','success')">同意并继续</button></div>`, 'bottom');
+        }
+      }),
+
+      // 六、状态占位 (3)
+      comp({
+        id: 'skeleton', cat: 'status', en: 'Skeleton', zh: '骨架屏',
+        desc: '流光扫光占位骨架，平滑过渡至真实内容。',
+        wxml: `<m-skeleton loading="{{loading}}" row="3" />`,
+        demo: (el) => {
+          let loading = true;
+          const render = () => {
+            el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><span style="font-size:12.5px;font-weight:600;">显示骨架屏</span><button class="m-switch ${loading?'checked':''}" id="sk-s"><span class="m-switch-thumb"></span></button></div><div style="padding:14px;background:var(--m-bg-card);border-radius:10px;border:1px solid var(--m-border);">${loading?`<div class="skeleton-bar" style="height:14px;width:55%;margin-bottom:8px;"></div><div class="skeleton-bar" style="height:12px;width:100%;margin-bottom:6px;"></div><div class="skeleton-bar" style="height:12px;width:75%;"></div>`:`<div style="font-size:14px;font-weight:700;margin-bottom:4px;">maple-weapp v1.0.0</div><div style="font-size:12.5px;color:var(--m-text-2);">内容已加载完成。</div>`}</div>`;
+            el.querySelector('#sk-s').onclick = () => { loading = !loading; render(); };
+          };
+          render();
+        }
+      }),
+      comp({
+        id: 'empty', cat: 'status', en: 'Empty', zh: '空状态',
+        desc: '空数据与网络异常占位。',
+        wxml: `<m-empty description="暂无记录" action-text="重试" />`,
+        demo: (el) => {
+          let err = false;
+          const render = () => {
+            el.innerHTML = `<div style="display:flex;gap:6px;margin-bottom:12px;"><button id="em-0" class="m-btn m-btn--sm ${!err?'m-btn--primary':'m-btn--default'}" style="flex:1;">空数据</button><button id="em-1" class="m-btn m-btn--sm ${err?'m-btn--primary':'m-btn--default'}" style="flex:1;">网络异常</button></div><div style="padding:30px 14px;text-align:center;background:var(--m-bg-card);border-radius:12px;border:1px dashed var(--m-border-strong);"><div style="color:var(--m-primary);margin-bottom:8px;">${svgIcon(err?'alert':'sparkles',24)}</div><div style="font-size:13px;font-weight:600;margin-bottom:10px;">${err?'网络开小差了':'暂无馆藏记录'}</div><button class="m-btn m-btn--primary m-btn--sm m-btn--round" onclick="phoneToast('已触发重试')">${err?'重新加载':'去逛逛'}</button></div>`;
+            el.querySelector('#em-0').onclick = () => { err = false; render(); };
+            el.querySelector('#em-1').onclick = () => { err = true; render(); };
+          };
+          render();
+        }
+      }),
+      comp({
+        id: 'load-more', cat: 'status', en: 'LoadMore', zh: '加载更多',
+        desc: '列表底部分页状态指示器。',
+        wxml: `<m-load-more status="{{status}}" />`,
+        demo: (el) => {
+          let st = 'more';
+          const render = () => {
+            el.innerHTML = `<div style="padding:18px;background:var(--m-bg-card);border-radius:10px;border:1px solid var(--m-border);text-align:center;font-size:12.5px;color:var(--m-text-2);">${st==='loading'?`${svgIcon('loader',14,'spin')} 正在加载更多...`:st==='more'?`<button class="m-btn m-btn--default m-btn--sm m-btn--round" id="lm-go">点击加载下一页</button>`:'— 已展示全部内容 —'}</div>`;
+            const b = el.querySelector('#lm-go');
+            if (b) b.onclick = () => { st = 'loading'; render(); setTimeout(() => { st = 'no-more'; render(); }, 900); };
+          };
+          render();
+        }
+      })
+    ];
+
+    /* ==========================================================================
+       7. 组件目录、正文文档与手机演示渲染
+       ========================================================================== */
+    function renderCompSidebar(filter = '') {
+      const q = filter.trim().toLowerCase();
+      let html = '';
+      CATEGORIES.forEach(cat => {
+        const list = COMPONENTS.filter(c => c.cat === cat.key && (!q || c.en.toLowerCase().includes(q) || c.zh.includes(q) || c.id.includes(q)));
+        if (!list.length) return;
+        html += `<div class="comp-cat-title"><span>${cat.name}</span><span>${list.length}</span></div>`;
+        list.forEach(c => {
+          html += `<button class="comp-nav-btn ${c.id === state.currentComp ? 'active' : ''}" onclick="selectComponent('${c.id}')"><span><span class="en">${c.en}</span> <span class="zh">${c.zh}</span></span></button>`;
+        });
+      });
+      document.getElementById('comp-nav-list').innerHTML = html || `<div style="padding:20px;text-align:center;font-size:12.5px;color:var(--text-3);">未找到匹配组件</div>`;
+    }
+
+    function selectComponent(id) {
+      const c = COMPONENTS.find(x => x.id === id) || COMPONENTS[0];
+      state.currentComp = c.id;
+      renderCompSidebar(document.getElementById('comp-filter-input').value);
+      renderCompDoc(c);
+      renderPhoneDemo(c);
+    }
+
+    function renderCompDoc(c) {
+      const catName = CATEGORIES.find(x => x.key === c.cat)?.name || '';
+      const jsonCode = `{\n  "usingComponents": {\n    "m-${c.id}": "maple-weapp/${c.id}/index"\n  }\n}`;
+      document.getElementById('comp-doc-main').innerHTML = `
+        <div class="comp-header">
+          <div class="comp-title-row">
+            <h1 class="comp-title">${c.en} ${c.zh}</h1>
+            <span class="comp-tag-pill">&lt;m-${c.id}&gt;</span>
+            <span class="comp-cat-pill">${catName}</span>
+          </div>
+          <p class="comp-summary">${c.desc}</p>
+          <div class="comp-anchors">
+            <a class="anchor-chip" href="#sec-import">引入方式</a>
+            <a class="anchor-chip" href="#sec-code">代码演示</a>
+            <a class="anchor-chip" href="#sec-props">Props 属性</a>
+            <a class="anchor-chip" href="#sec-vars">CSS 变量</a>
+          </div>
+        </div>
+        <div class="doc-tip">${svgIcon('smartphone', 15)}<span>右侧微信模拟器支持实时点击交互，覆盖组件各类常用状态。</span></div>
+        <h2 class="doc-h2" id="sec-import">引入方式</h2>
+        <div class="code-box"><div class="code-box-head"><span class="code-lang">index.json</span><button class="copy-code-btn" onclick="copyText(this.closest('.code-box').querySelector('pre').textContent)">${svgIcon('copy',13)}<span>复制</span></button></div><pre>${jsonCode}</pre></div>
+        <h2 class="doc-h2" id="sec-code">代码演示</h2>
+        <div class="code-box"><div class="code-box-head"><div class="code-tabs"><button class="code-tab-btn active" onclick="switchCodeTab('wxml',this)">WXML</button><button class="code-tab-btn" onclick="switchCodeTab('ts',this)">TS</button><button class="code-tab-btn" onclick="switchCodeTab('scss',this)">SCSS</button></div><button class="copy-code-btn" onclick="copyText(document.getElementById('comp-code-pre').textContent)">${svgIcon('copy',13)}<span>复制</span></button></div><pre id="comp-code-pre"></pre></div>
+        <h2 class="doc-h2" id="sec-props">Props 属性</h2>
+        <div class="api-table-wrap"><table class="api-table"><thead><tr><th>属性名</th><th>类型</th><th>默认值</th><th>说明</th></tr></thead><tbody>${c.props.map(p=>`<tr><td class="prop-name">${p[0]}</td><td class="prop-type">${p[1]}</td><td class="prop-def">${p[2]}</td><td>${p[3]}</td></tr>`).join('')}</tbody></table></div>
+        <h2 class="doc-h2" id="sec-vars">CSS Variables 主题变量</h2>
+        <div class="api-table-wrap"><table class="api-table"><thead><tr><th>变量名</th><th>默认值</th><th>说明</th></tr></thead><tbody>${c.cssVars.map(v=>`<tr><td class="prop-name">${v[0]}</td><td class="prop-def">${v[1].startsWith('#')?`<span class="color-chip" style="background:${v[1]}"></span>`:''}${v[1]}</td><td>${v[2]}</td></tr>`).join('')}</tbody></table></div>
+      `;
+      document.getElementById('comp-code-pre').textContent = c.wxml;
+    }
+
+    function switchCodeTab(tab, btn) {
+      const c = COMPONENTS.find(x => x.id === state.currentComp);
+      if (!c) return;
+      btn.parentElement.querySelectorAll('.code-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('comp-code-pre').textContent = c[tab];
+    }
+
+    function renderPhoneDemo(c) {
+      closePhoneOverlay();
+      document.getElementById('phone-nav-title').textContent = `${c.en} ${c.zh}`;
+      const body = document.getElementById('phone-body');
+      body.scrollTop = 0;
+      body.innerHTML = `<div class="mp-head"><div class="mp-head-row"><h2 class="mp-h1">${c.en} ${c.zh}</h2><span class="mp-tag">m-${c.id}</span></div><p class="mp-sub">${c.desc}</p></div><div id="mp-mount"></div>`;
+      c.demo(body.querySelector('#mp-mount'));
+    }
+
+    function resetCurrentDemo() {
+      const c = COMPONENTS.find(x => x.id === state.currentComp);
+      if (c) { renderPhoneDemo(c); phoneToast('已重置当前演示'); }
+    }
+
+    /* ==========================================================================
+       8. ⌘K 全局搜索（支持键盘上下选择与回车跳转）
+       ========================================================================== */
+    const SEARCH_POOL = [
+      ...COMPONENTS.map(c => ({ title: `${c.en} ${c.zh}`, sub: `<m-${c.id}>`, tag: '组件', run: () => { switchView('components'); selectComponent(c.id); } })),
+      { title: '快速上手 Quick Start', sub: '3 步快速接入与构建 npm', tag: '指南', run: () => { switchView('guide'); renderGuide('quickstart'); } },
+      { title: '主题定制 Theming', sub: '三级 CSS Token 体系', tag: '指南', run: () => { switchView('guide'); renderGuide('theming'); } },
+      { title: '图标体系 Icons', sub: 'Lucide 子集与三轨渲染', tag: '指南', run: () => { switchView('guide'); renderGuide('icons'); } },
+      { title: '更新日志 Changelog', sub: 'v1.0.0 正式版发布说明', tag: '指南', run: () => { switchView('guide'); renderGuide('changelog'); } },
+      { title: '主题工坊 Theme Studio', sub: '可视化调试 m-config-provider', tag: '工坊', run: () => switchView('studio') }
+    ];
+
+    function openCmdModal() {
+      document.getElementById('cmd-modal').classList.add('open');
+      const inp = document.getElementById('cmd-input');
+      inp.value = ''; renderCmdResults('');
+      setTimeout(() => inp.focus(), 40);
+    }
+    function closeCmdModal() { document.getElementById('cmd-modal').classList.remove('open'); }
+
+    function renderCmdResults(q) {
+      const kw = q.trim().toLowerCase();
+      state.cmdItems = SEARCH_POOL.filter(x => !kw || x.title.toLowerCase().includes(kw) || x.sub.toLowerCase().includes(kw)).slice(0, 12);
+      state.cmdIdx = 0;
+      paintCmdList();
+    }
+
+    function paintCmdList() {
+      document.getElementById('cmd-results').innerHTML = state.cmdItems.map((x, i) => `
+        <button class="cmd-item ${i === state.cmdIdx ? 'selected' : ''}" onclick="execCmd(${i})">
+          <span><strong>${x.title}</strong> <span style="font-family:var(--font-mono);font-size:11.5px;opacity:0.65;margin-left:6px;">${x.sub}</span></span>
+          <span style="font-size:11.5px;opacity:0.6;">${x.tag} →</span>
+        </button>`).join('') || `<div style="padding:22px;text-align:center;font-size:13px;color:var(--text-3);">未找到匹配结果</div>`;
+    }
+
+    function execCmd(i) {
+      const item = state.cmdItems[i];
+      if (!item) return;
+      closeCmdModal();
+      item.run();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmdModal(); return; }
+      const open = document.getElementById('cmd-modal').classList.contains('open');
+      if (e.key === 'Escape') { closeCmdModal(); closeQrModal(); closeMobilePhone(); return; }
+      if (!open || !state.cmdItems.length) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); state.cmdIdx = (state.cmdIdx + 1) % state.cmdItems.length; paintCmdList(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); state.cmdIdx = (state.cmdIdx - 1 + state.cmdItems.length) % state.cmdItems.length; paintCmdList(); }
+      else if (e.key === 'Enter') { e.preventDefault(); execCmd(state.cmdIdx); }
+    });
+
+    /* ==========================================================================
+       9. 初始化
+       ========================================================================== */
+    window.onload = function () {
+      hydrateStaticIcons();
+      document.getElementById('doc-theme-btn').innerHTML = svgIcon('moon', 16);
+      renderGuide('quickstart');
+      updateStudio();
+      renderCompSidebar('');
+      selectComponent('button');
+    };
+  </script>
+</body>
+</html>
