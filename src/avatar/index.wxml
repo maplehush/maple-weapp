@@ -1,5 +1,5 @@
 <view
-  class="m-avatar m-avatar--{{shape}} m-class"
+  class="m-avatar m-avatar--{{shape}} {{stacked ? 'm-avatar--stacked' : ''}} m-class"
   style="width: {{computedSize}}; height: {{computedSize}}; {{customStyle}}"
   bindtap="onTap"
 >
@@ -9,6 +9,6 @@
     wx:else
     name="{{icon}}"
     size="{{computedIconSize}}"
-    color="var(--m-avatar-color, var(--m-primary-color, #2563eb))"
+    color="var(--m-avatar-color, var(--m-text-secondary))"
   />
 </view>

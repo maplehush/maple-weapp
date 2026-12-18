@@ -1,6 +1,9 @@
 import { SuperComponent } from '../common/super-component';
 import { getNavMetrics } from '../common/utils/system';
-import { getPortalTheme, subscribePortalTheme } from '../common/utils/theme-context';
+import {
+  getPortalTheme,
+  subscribePortalTheme,
+} from '../common/utils/theme-context';
 import type { MToastOptions, MToastTheme } from './toast';
 
 const ICON_MAP: Record<MToastTheme, string> = {
@@ -36,6 +39,7 @@ SuperComponent<
     _generation: number;
   }
 >({
+  externalClasses: ['m-class-content', 'm-class-icon'],
   properties: { zIndex: { type: Number, value: 1200 } },
   data: {
     visible: false,
@@ -60,7 +64,10 @@ SuperComponent<
         portalVarsStyle: snap.varsStyle,
       });
       this._unsubTheme = subscribePortalTheme((next) => {
-        this.setData({ portalTheme: next.theme, portalVarsStyle: next.varsStyle });
+        this.setData({
+          portalTheme: next.theme,
+          portalVarsStyle: next.varsStyle,
+        });
       });
     },
     detached() {
@@ -97,9 +104,14 @@ SuperComponent<
         },
         () => {
           wx.nextTick(() => {
-            if (!this._detached && generation === this._generation && this.data.visible) this.setData({ active: true });
+            if (
+              !this._detached &&
+              generation === this._generation &&
+              this.data.visible
+            )
+              this.setData({ active: true });
           });
-        }
+        },
       );
 
       if (duration > 0) {

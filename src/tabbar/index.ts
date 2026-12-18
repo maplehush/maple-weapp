@@ -1,5 +1,5 @@
-import { controlledBehavior } from '../common/behaviors/controlled';
-import { SuperComponent } from '../common/super-component';
+import { controlledBehavior } from "../common/behaviors/controlled";
+import { SuperComponent } from "../common/super-component";
 
 interface TabbarChild {
   data: { value: string };
@@ -7,11 +7,12 @@ interface TabbarChild {
 }
 
 SuperComponent({
+  externalClasses: ['m-class-active'],
   behaviors: [controlledBehavior],
 
   relations: {
-    '../tabbar-item/index': {
-      type: 'descendant',
+    "../tabbar-item/index": {
+      type: "descendant",
       linked() {
         this.syncChildren();
       },
@@ -28,7 +29,7 @@ SuperComponent({
     },
     defaultValue: {
       type: String,
-      value: '',
+      value: "",
     },
     fixed: {
       type: Boolean,
@@ -56,10 +57,11 @@ SuperComponent({
 
   methods: {
     syncChildren() {
-      const children = (this.getRelationNodes('../tabbar-item/index') || []) as unknown as TabbarChild[];
+      const children = (this.getRelationNodes("../tabbar-item/index") ||
+        []) as unknown as TabbarChild[];
       const activeVal = this.data._innerValue;
       children.forEach((child) => {
-        if (typeof child.setActive === 'function') {
+        if (typeof child.setActive === "function") {
           child.setActive(child.data.value === activeVal);
         }
       });

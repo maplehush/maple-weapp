@@ -1,167 +1,200 @@
 .m-button {
+  --btn-color: var(--m-text-primary);
+  --btn-bg: var(--m-bg-container);
+  --btn-border: var(--m-border-level-2-color);
+  --btn-shadow: var(--m-shadow-btn-default);
+
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10rpx;
-  box-sizing: border-box;
-  min-width: 0;
-  max-width: 100%;
-
-  // 对齐微信 style: v2 的原生按钮选择器优先级。
-  &.m-button {
-    width: auto;
-    margin: 0;
-  }
-
-  padding: 0 var(--m-button-padding-x, 32rpx);
   height: var(--m-button-height, 80rpx);
-  line-height: 1;
-  font-size: var(--m-button-font-size, var(--m-font-size-base, 28rpx));
+  padding: 0 var(--m-button-padding-x, 32rpx);
+  margin: 0;
+  border-radius: var(--m-button-radius, 18rpx);
+  font-size: var(--m-button-font-size, 28rpx);
   font-weight: 600;
-  border-radius: var(--m-button-radius, var(--m-radius-default, 18rpx));
-  border: 2rpx solid transparent;
-  background-color: transparent;
+  line-height: 1;
+  color: var(--btn-color);
+  background-color: var(--btn-bg);
+  border: 2rpx solid var(--btn-border);
+  box-shadow: var(--btn-shadow);
+  box-sizing: border-box;
   transition:
-    opacity 0.16s ease,
-    transform 0.16s ease,
+    transform 0.14s ease,
+    opacity 0.14s ease,
     background-color 0.16s ease;
 
   &::after {
-    border: none;
+    display: none;
   }
 
   &--hover {
-    opacity: 0.82;
-    transform: scale(0.985);
+    transform: scale(0.975);
+    opacity: 0.88;
   }
 
-  /* 尺寸 */
   &--small {
-    --m-button-height: 64rpx;
-    --m-button-padding-x: 24rpx;
-    --m-button-font-size: var(--m-font-size-s, 24rpx);
+    height: var(--m-button-height, 62rpx);
+    padding: 0 var(--m-button-padding-x, 22rpx);
+    font-size: var(--m-button-font-size, 24rpx);
+    border-radius: var(--m-button-radius, 14rpx);
   }
 
   &--large {
-    --m-button-height: 92rpx;
-    --m-button-padding-x: 40rpx;
-    --m-button-font-size: var(--m-font-size-m, 32rpx);
+    height: var(--m-button-height, 92rpx);
+    padding: 0 var(--m-button-padding-x, 40rpx);
+    font-size: var(--m-button-font-size, 30rpx);
+    border-radius: var(--m-button-radius, 22rpx);
   }
 
-  /* 形状 */
   &--round {
-    border-radius: var(--m-radius-round, 999rpx);
+    border-radius: 999rpx;
   }
 
-  &.m-button--circle {
-    width: var(--m-button-height, 80rpx);
-    padding: 0;
-    border-radius: 50%;
-  }
-
-  &.m-button--block {
+  &--block {
     display: flex;
     width: 100%;
   }
 
-  /* 主题 × 变体：base（填充） */
-  &--default.m-button--base {
-    color: var(--m-button-default-color, var(--m-text-color-primary, #18181b));
-    background-color: var(--m-button-default-bg, var(--m-bg-color-container, #fff));
-    border-color: var(--m-button-default-border, var(--m-border-level-2-color, rgb(24 24 27 / 14%)));
+  /* 语义色变量注入 */
+  &--primary {
+    --c-main: var(--m-primary-color);
+    --c-light: var(--m-primary-color-light);
+    --c-border: var(--m-primary-color-border);
+    --c-shadow: var(--m-shadow-btn-primary);
   }
 
-  &--primary.m-button--base {
-    color: var(--m-button-primary-color, var(--m-text-color-anti, #fff));
-    background-color: var(--m-button-primary-bg, var(--m-primary-color, #2563eb));
-    border-color: var(--m-button-primary-bg, var(--m-primary-color, #2563eb));
+  &--danger {
+    --c-main: var(--m-danger-color);
+    --c-light: var(--m-danger-bg);
+    --c-border: var(--m-danger-border);
+    --c-shadow: 0 4rpx 0 rgb(255 59 48 / 14%);
   }
 
-  &--danger.m-button--base {
-    color: var(--m-button-danger-color, var(--m-text-color-anti, #fff));
-    background-color: var(--m-button-danger-bg, var(--m-error-color, #ef4444));
-    border-color: var(--m-button-danger-bg, var(--m-error-color, #ef4444));
+  &--success {
+    --c-main: var(--m-success-color);
+    --c-light: var(--m-success-bg);
+    --c-border: var(--m-success-border);
+    --c-shadow: 0 4rpx 0 rgb(0 181 120 / 14%);
   }
 
-  /* 主题 × 变体：outline（描边） */
-  &--outline {
-    background-color: transparent;
+  &--warning {
+    --c-main: var(--m-warning-color);
+    --c-light: var(--m-warning-bg);
+    --c-border: var(--m-warning-border);
+    --c-shadow: 0 4rpx 0 rgb(255 143 31 / 14%);
   }
 
-  &--default.m-button--outline {
-    color: var(--m-text-color-primary, #18181b);
-    border-color: var(--m-border-level-2-color, rgb(24 24 27 / 14%));
+  /* 5 种正交变体 */
+  &--solid:not(&--default) {
+    --btn-color: #ffffff;
+    --btn-bg: var(--c-main);
+    --btn-border: var(--c-main);
+    --btn-shadow: var(--c-shadow);
   }
 
-  &--primary.m-button--outline {
-    color: var(--m-primary-color, #2563eb);
-    border-color: var(--m-primary-color, #2563eb);
+  &--outlined:not(&--default) {
+    --btn-color: var(--c-main);
+    --btn-bg: var(--m-bg-container);
+    --btn-border: var(--c-main);
+    --btn-shadow: none;
   }
 
-  &--danger.m-button--outline {
-    color: var(--m-error-color, #ef4444);
-    border-color: var(--m-error-color, #ef4444);
+  &--dashed {
+    border-style: dashed;
+    --btn-shadow: none;
+
+    &:not(.m-button--default) {
+      --btn-color: var(--c-main);
+      --btn-bg: var(--m-bg-container);
+      --btn-border: var(--c-main);
+    }
   }
 
-  /* 主题 × 变体：text（纯文字） */
+  &--filled {
+    --btn-bg: var(--m-fill-color-2);
+    --btn-border: transparent;
+    --btn-shadow: none;
+
+    &:not(.m-button--default) {
+      --btn-color: var(--c-main);
+      --btn-bg: var(--c-light);
+    }
+  }
+
   &--text {
-    background-color: transparent;
-    border-color: transparent;
-    padding-left: 16rpx;
-    padding-right: 16rpx;
+    --btn-bg: transparent;
+    --btn-border: transparent;
+    --btn-shadow: none;
+
+    &:not(.m-button--default) {
+      --btn-color: var(--c-main);
+    }
   }
 
-  &--default.m-button--text {
-    color: var(--m-text-color-primary, #18181b);
-  }
-
-  &--primary.m-button--text {
-    color: var(--m-primary-color, #2563eb);
-  }
-
-  &--danger.m-button--text {
-    color: var(--m-error-color, #ef4444);
-  }
-
-  /* 禁用态（消费独立色阶，不靠整体 opacity 发糊） */
   &--disabled {
-    cursor: not-allowed;
-
-    &.m-button--primary.m-button--base {
-      background-color: var(--m-primary-color-disabled, #93c5fd);
-      border-color: var(--m-primary-color-disabled, #93c5fd);
-    }
-
-    &.m-button--danger.m-button--base {
-      background-color: var(--m-error-color-disabled, #fca5a5);
-      border-color: var(--m-error-color-disabled, #fca5a5);
-    }
-
-    &.m-button--default.m-button--base {
-      color: var(--m-text-color-disabled, #c4c4cc);
-      background-color: var(--m-bg-color-component-disabled, #e4e4e7);
-      border-color: transparent;
-    }
-
-    &.m-button--outline,
-    &.m-button--text {
-      color: var(--m-text-color-disabled, #c4c4cc);
-      border-color: var(--m-bg-color-component-disabled, #e4e4e7);
-    }
-
-    &.m-button--text {
-      border-color: transparent;
-    }
+    opacity: 0.45;
+    box-shadow: none;
   }
+}
+/* Preserve native style:v2 width priority and existing component tokens. */
+.m-button.m-button {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+.m-button.m-button--block {
+  width: 100%;
+}
+.m-button.m-button--circle {
+  width: var(--m-button-height, 80rpx);
+  padding: 0;
+  border-radius: 50%;
+}
+.m-button__content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.m-button--loading {
+  opacity: 0.78;
+}
+.m-button--default.m-button--solid {
+  color: var(--m-button-default-color, var(--btn-color));
+  background-color: var(--m-button-default-bg, var(--btn-bg));
+  border-color: var(--m-button-default-border, var(--btn-border));
+}
+.m-button--primary.m-button--solid {
+  color: var(--m-button-primary-color, var(--btn-color));
+  background-color: var(--m-button-primary-bg, var(--btn-bg));
+  border-color: var(--m-button-primary-bg, var(--btn-border));
+}
+.m-button--danger.m-button--solid {
+  color: var(--m-button-danger-color, var(--btn-color));
+  background-color: var(--m-button-danger-bg, var(--btn-bg));
+  border-color: var(--m-button-danger-bg, var(--btn-border));
+}
 
-  &--loading {
-    opacity: 0.78;
-  }
+/* 彻底压制微信基础库原生 button[disabled] 白灰样式 */
+button.m-button[disabled],
+button.m-button.m-button--disabled {
+  color: var(--m-text-disabled) !important;
+  background-color: var(--m-fill-color-2) !important;
+  border-color: var(--m-border-color) !important;
+  box-shadow: none !important;
+  opacity: 1;
+}
 
-  &__content {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
+button.m-button.m-button--text[disabled],
+button.m-button.m-button--text.m-button--disabled {
+  background-color: transparent !important;
+  border-color: transparent !important;
+}
+
+/* 加载态：保留原主色与变体，仅适度降透明度提示进行中 */
+button.m-button.m-button--loading {
+  opacity: 0.68;
+  pointer-events: none;
 }

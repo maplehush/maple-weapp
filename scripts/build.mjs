@@ -16,7 +16,7 @@ const watch = args.includes('--watch');
 const require = createRequire(import.meta.url);
 const tsc = require.resolve('typescript/bin/tsc');
 
-const sassOnly = new Set(['icon/font.scss', 'styles/mixins.scss', 'styles/theme-vars.scss']);
+const sassOnly = new Set(['icon/font.scss', 'styles/mixins.scss', 'styles/theme-vars.scss', 'styles/motion.scss']);
 const runtimeAssets = new Set(['.json', '.wxml', '.wxs', '.wxss', '.sjs', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.gif', '.woff', '.woff2', '.ttf']);
 
 function* filesUnder(dir) {

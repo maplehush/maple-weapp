@@ -1,5 +1,9 @@
 # Empty 空状态
 
+## 阶段 C 升级
+
+图标区使用一级透明填充圆形托底，主次文案消费全局语义文字变量。新增 m-class-icon / m-class-content。保留 compact、操作按钮和插槽。
+
 暂无数据或网络异常时的通用空态占位视图，支持操作按钮及默认插槽。
 
 ## 引入
@@ -38,7 +42,16 @@
 ## 插槽与外部样式类
 
 - 插槽：`默认插槽`
-- 外部样式类：`m-class`
+
+外部样式类见 External Classes 表。
+
+## External Classes
+
+| 类名 | 说明 |
+| :--- | :--- |
+| `m-class` | 根节点 |
+| `m-class-icon` | 图标区域 |
+| `m-class-content` | 主体内容 |
 
 ## CSS Variables
 

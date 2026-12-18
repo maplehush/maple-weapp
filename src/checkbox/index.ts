@@ -1,16 +1,20 @@
-import { controlledBehavior } from '../common/behaviors/controlled';
-import { SuperComponent } from '../common/super-component';
+import { controlledBehavior } from "../common/behaviors/controlled";
+import { SuperComponent } from "../common/super-component";
 
-export type CheckboxShape = 'square' | 'round';
+export type CheckboxShape = "square" | "round";
 
 SuperComponent({
+  externalClasses: ['m-class-icon', 'm-class-content'],
   behaviors: [controlledBehavior],
 
   relations: {
-    '../checkbox-group/index': {
-      type: 'ancestor',
+    "../checkbox-group/index": {
+      type: "ancestor",
       unlinked() {
-        this.setData({ groupDisabled: false, _innerValue: this.data.value ?? this.data.defaultValue });
+        this.setData({
+          groupDisabled: false,
+          _innerValue: this.data.value ?? this.data.defaultValue,
+        });
       },
     },
   },
@@ -28,15 +32,15 @@ SuperComponent({
     /** 在 checkbox-group 中使用时的唯一标识 */
     name: {
       type: String,
-      value: '',
+      value: "",
     },
     label: {
       type: String,
-      value: '',
+      value: "",
     },
     shape: {
       type: String,
-      value: 'square' as CheckboxShape,
+      value: "square" as CheckboxShape,
     },
     disabled: {
       type: Boolean,
@@ -49,9 +53,10 @@ SuperComponent({
   },
 
   observers: {
-    'name, value'() {
-      const group = this.getRelationNodes('../checkbox-group/index')?.[0];
-      if (group && typeof group.syncChildren === 'function') group.syncChildren();
+    "name, value"() {
+      const group = this.getRelationNodes("../checkbox-group/index")?.[0];
+      if (group && typeof group.syncChildren === "function")
+        group.syncChildren();
     },
   },
 
@@ -65,9 +70,9 @@ SuperComponent({
 
     onTap() {
       if (this.data.disabled || this.data.groupDisabled) return;
-      const parents = this.getRelationNodes('../checkbox-group/index');
+      const parents = this.getRelationNodes("../checkbox-group/index");
       const group = parents?.[0];
-      if (group && typeof group.toggleItem === 'function') {
+      if (group && typeof group.toggleItem === "function") {
         group.toggleItem(this.data.name);
         return;
       }

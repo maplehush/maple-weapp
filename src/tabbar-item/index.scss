@@ -6,12 +6,13 @@
   justify-content: center;
   gap: 6rpx;
   height: var(--m-tabbar-height, 104rpx);
-  color: var(--m-tabbar-color, var(--m-text-color-placeholder, #a1a1aa));
+  color: var(--m-tabbar-color, var(--m-text-placeholder, #a1a1aa));
+  transition: color 0.2s ease;
   font-size: 20rpx;
   font-weight: 600;
 
   &--active {
-    color: var(--m-tabbar-active-color, var(--m-primary-color, #2563eb));
+    color: var(--m-tabbar-active-color, var(--m-primary-color, #1677ff));
   }
 }
 

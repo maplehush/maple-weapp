@@ -1,5 +1,9 @@
 # Tabbar 底部导航栏
 
+## 阶段 B · 统一毛玻璃与选中态
+
+底栏使用全局毛玻璃和边框变量。新增 `m-class-active`，用于已有选中值时的底栏容器。由于 TabbarItem 为独立 isolated 组件，单项选中样式请将 `m-class-active` 传给 `<m-tabbar-item>`；该类仅在选中项上生效，不修改隔离模式。图标和文字颜色平滑过渡。
+
 配合 `<m-tabbar-item>` 使用的毛玻璃底部标签栏，自动适配 iPhone 底部安全区。
 
 ## 引入
@@ -43,7 +47,15 @@
 ## 插槽与外部样式类
 
 - 插槽：`默认插槽`
-- 外部样式类：`m-class`
+
+外部样式类见 External Classes 表。
+
+## External Classes
+
+| 类名 | 说明 |
+| :--- | :--- |
+| `m-class` | 根节点 |
+| `m-class-active` | 激活项 / 可操作节点 |
 
 ## CSS Variables
 

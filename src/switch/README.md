@@ -1,5 +1,9 @@
 # Switch 开关
 
+## 阶段 B · 透明轨道与按压反馈
+
+关闭态使用 `--m-fill-color-4`，滑块使用微阴影与按压拉伸，选中时按压保持右侧对齐。disabled 和 loading 时不拉伸。新增 `m-class-active` 作用于已选中开关根节点。
+
 用于二元状态切换，接入 controlledBehavior 支持受控与非受控双模式、三档尺寸与加载态。
 
 ## 引入
@@ -38,7 +42,15 @@
 ## 插槽与外部样式类
 
 - 无插槽。
-- 外部样式类：`m-class`、`m-class-dot`
+
+外部样式类见 External Classes 表。
+
+## External Classes
+
+| 类名 | 说明 |
+| :--- | :--- |
+| `m-class` | 根节点 |
+| `m-class-active` | 选中开关根节点 |
 
 ## CSS Variables
 

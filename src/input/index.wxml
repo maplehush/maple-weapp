@@ -1,16 +1,16 @@
 <view
-  class="m-input {{bordered ? 'm-input--bordered' : ''}} {{status === 'error' ? 'm-input--error' : ''}} {{disabled ? 'm-input--disabled' : ''}} m-class"
+  class="m-input m-input--{{bordered ? variant : 'borderless'}} m-input--{{status}} {{focused ? 'm-input--focused' : ''}} {{disabled ? 'm-input--disabled' : ''}} m-class"
   style="{{customStyle}}"
 >
-  <view class="m-input__main">
+  <view class="m-input__main m-class-content">
     <view wx:if="{{prefixIcon}}" class="m-input__prefix">
-      <m-icon name="{{prefixIcon}}" size="34rpx" color="var(--m-text-color-secondary, #52525b)" />
+      <m-icon m-class="m-class-icon" name="{{prefixIcon}}" size="34rpx" color="var(--m-text-secondary, #52525b)" />
     </view>
 
-    <view wx:if="{{label}}" class="m-input__label m-class-label">{{label}}</view>
+    <view wx:if="{{label}}" class="m-input__label m-class-header">{{label}}</view>
 
     <input
-      class="m-input__control m-input__control--{{align}} m-class-input"
+      class="m-input__control m-input__control--{{align}}"
       value="{{_innerValue}}"
       type="{{type}}"
       password="{{password && !showPassword}}"
@@ -25,11 +25,11 @@
     />
 
     <view wx:if="{{clearable && !disabled && _innerValue}}" class="m-input__action" catchtap="onClear">
-      <m-icon name="circle-x" size="32rpx" color="var(--m-text-color-placeholder, #a1a1aa)" />
+      <m-icon m-class="m-class-icon" name="circle-x" size="32rpx" color="var(--m-text-placeholder, #a1a1aa)" />
     </view>
 
     <view wx:if="{{password && !disabled}}" class="m-input__action" catchtap="onTogglePassword">
-      <m-icon name="{{showPassword ? 'eye' : 'eye-off'}}" size="34rpx" color="var(--m-text-color-secondary, #52525b)" />
+      <m-icon m-class="m-class-icon" name="{{showPassword ? 'eye' : 'eye-off'}}" size="34rpx" color="var(--m-text-secondary, #52525b)" />
     </view>
 
     <view class="m-input__suffix">

@@ -1,4 +1,5 @@
 import type { Component } from 'vue';
+import PopupDemo from './feedback/PopupDemo.vue';
 import ButtonDemo from './basic/ButtonDemo.vue';
 import ConfigProviderDemo from './basic/ConfigProviderDemo.vue';
 import DividerDemo from './basic/DividerDemo.vue';
@@ -29,6 +30,7 @@ import CollapseDemo from './display/CollapseDemo.vue';
 export const DEMO_MAP: Partial<Record<string, Component>> = {
   'config-provider': ConfigProviderDemo,
   button: ButtonDemo,
+  popup: PopupDemo,
   icon: IconDemo,
   divider: DividerDemo,
   loading: LoadingDemo,

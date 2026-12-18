@@ -1,11 +1,11 @@
 <view class="m-empty {{compact ? 'm-empty--compact' : ''}} m-class" style="{{customStyle}}">
-  <view class="m-empty__icon-wrap">
-    <m-icon name="{{icon}}" size="{{compact ? '48rpx' : '64rpx'}}" color="var(--m-primary-color)" />
+  <view class="m-empty__icon-wrap m-class-icon">
+    <m-icon name="{{icon}}" size="{{compact ? '48rpx' : '64rpx'}}" color="var(--m-text-placeholder)" />
   </view>
-  <text class="m-empty__title">{{title}}</text>
-  <text wx:if="{{description}}" class="m-empty__desc">{{description}}</text>
+  <text class="m-empty__title m-class-content">{{title}}</text>
+  <text wx:if="{{description}}" class="m-empty__desc m-class-content">{{description}}</text>
   <view wx:if="{{actionText}}" class="m-empty__action">
-    <m-button theme="primary" size="small" bind:click="onAction">{{actionText}}</m-button>
+    <m-button color="primary" size="small" bind:click="onAction">{{actionText}}</m-button>
   </view>
   <slot />
 </view>

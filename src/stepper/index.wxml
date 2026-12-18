@@ -1,5 +1,5 @@
-<view class="m-stepper m-stepper--{{size}} {{disabled ? 'm-stepper--disabled' : ''}} m-class" style="{{customStyle}}">
-  <view class="m-stepper__btn {{disabled || displayValue <= min ? 'm-stepper__btn--disabled' : ''}}" bindtap="onMinus">
+<view class="m-stepper m-stepper--{{size}} m-stepper--{{variant}} {{disabled ? 'm-stepper--disabled' : ''}} m-class" style="{{customStyle}}">
+  <view class="m-stepper__btn {{disabled || displayValue <= min ? 'm-stepper__btn--disabled' : 'm-class-active'}}" bindtap="onMinus">
     −
   </view>
   <input
@@ -9,7 +9,7 @@
     disabled="{{disabled || disableInput}}"
     bindblur="onBlur"
   />
-  <view class="m-stepper__btn {{disabled || displayValue >= max ? 'm-stepper__btn--disabled' : ''}}" bindtap="onPlus">
+  <view class="m-stepper__btn {{disabled || displayValue >= max ? 'm-stepper__btn--disabled' : 'm-class-active'}}" bindtap="onPlus">
     +
   </view>
 </view>

@@ -1,8 +1,9 @@
-import { SuperComponent } from '../common/super-component';
+import { SuperComponent } from "../common/super-component";
 
-export type BackTopTheme = 'round' | 'half-round';
+export type BackTopTheme = "round" | "half-round" | "primary";
 
 SuperComponent({
+  externalClasses: ['m-class-icon'],
   properties: {
     visible: {
       type: Boolean,
@@ -10,15 +11,15 @@ SuperComponent({
     },
     theme: {
       type: String,
-      value: 'round' as BackTopTheme,
+      value: "round" as BackTopTheme,
     },
     text: {
       type: String,
-      value: '',
+      value: "",
     },
     icon: {
       type: String,
-      value: 'chevron-up',
+      value: "chevron-up",
     },
     fixed: {
       type: Boolean,
@@ -26,11 +27,11 @@ SuperComponent({
     },
     bottom: {
       type: String,
-      value: '140rpx',
+      value: "140rpx",
     },
     right: {
       type: String,
-      value: '32rpx',
+      value: "32rpx",
     },
     duration: {
       type: Number,
@@ -49,7 +50,7 @@ SuperComponent({
         duration: this.data.duration,
         fail: () => {},
       });
-      this.triggerEvent('to-top');
+      this.triggerEvent("to-top");
     },
   },
 });

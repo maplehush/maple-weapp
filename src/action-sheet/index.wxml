@@ -1,4 +1,6 @@
 <m-popup
+  overlay-blur="{{overlayBlur}}"
+  m-class-overlay="m-class-overlay"
   visible="{{visible}}"
   placement="bottom"
   safe-area-inset-bottom="{{false}}"
@@ -8,9 +10,9 @@
   bind:close="onClose"
 >
   <view class="m-action-sheet m-theme-{{theme}} m-class" style="{{varsStyle}} {{customStyle}}">
-    <view wx:if="{{description}}" class="m-action-sheet__desc">{{description}}</view>
+    <view wx:if="{{description}}" class="m-action-sheet__desc m-class-header">{{description}}</view>
 
-    <view class="m-action-sheet__list">
+    <view class="m-action-sheet__list m-class-body">
       <view
         wx:for="{{items}}"
         wx:key="label"
@@ -28,7 +30,7 @@
 
     <block wx:if="{{showCancel}}">
       <view class="m-action-sheet__gap" />
-      <view class="m-action-sheet__cancel" hover-class="m-action-sheet__item--hover" bindtap="onCancel">
+      <view class="m-action-sheet__cancel m-class-footer" hover-class="m-action-sheet__item--hover" bindtap="onCancel">
         {{cancelText}}
       </view>
     </block>

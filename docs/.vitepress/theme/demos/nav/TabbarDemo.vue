@@ -28,7 +28,7 @@ const active = ref('gallery');
       type="button"
       style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer"
       :style="{
-        color: active === t.id ? 'var(--m-primary-color)' : 'var(--m-text-color-secondary)',
+        color: active === t.id ? 'var(--m-primary-color)' : 'var(--m-text-secondary)',
       }"
       :aria-pressed="active === t.id"
       @click="active = t.id"

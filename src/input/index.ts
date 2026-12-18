@@ -2,14 +2,16 @@ import { controlledBehavior } from '../common/behaviors/controlled';
 import { SuperComponent } from '../common/super-component';
 
 export type InputAlign = 'left' | 'right';
-export type InputStatus = 'default' | 'error';
+export type InputStatus = '' | 'default' | 'error' | 'warning';
+export type InputVariant = 'outlined' | 'filled' | 'borderless' | 'underlined';
 
 SuperComponent({
   behaviors: [controlledBehavior],
 
-  externalClasses: ['m-class-input', 'm-class-label'],
+  externalClasses: ['m-class-content', 'm-class-header', 'm-class-icon'],
 
   properties: {
+    variant: { type: String, value: 'outlined' as InputVariant },
     value: {
       type: null,
       value: null,

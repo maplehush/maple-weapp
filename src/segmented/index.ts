@@ -1,7 +1,7 @@
-import { controlledBehavior } from '../common/behaviors/controlled';
-import { SuperComponent } from '../common/super-component';
+import { controlledBehavior } from "../common/behaviors/controlled";
+import { SuperComponent } from "../common/super-component";
 
-export type SegmentedSize = 'sm' | 'md' | 'lg';
+export type SegmentedSize = "sm" | "md" | "lg";
 
 export interface SegmentedOption {
   value: string;
@@ -9,9 +9,11 @@ export interface SegmentedOption {
 }
 
 SuperComponent({
+  externalClasses: ['m-class-active'],
   behaviors: [controlledBehavior],
 
   properties: {
+    theme: { type: String, value: "default" },
     options: {
       type: Array,
       value: [] as SegmentedOption[],
@@ -22,11 +24,11 @@ SuperComponent({
     },
     defaultValue: {
       type: String,
-      value: '',
+      value: "",
     },
     size: {
       type: String,
-      value: 'md' as SegmentedSize,
+      value: "md" as SegmentedSize,
     },
     inline: { type: Boolean, value: false },
   },
@@ -36,8 +38,10 @@ SuperComponent({
   },
 
   observers: {
-    '_innerValue, options'(val: string, options: SegmentedOption[]) {
-      const idx = Array.isArray(options) ? options.findIndex((o) => o.value === val) : -1;
+    "_innerValue, options"(val: string, options: SegmentedOption[]) {
+      const idx = Array.isArray(options)
+        ? options.findIndex((o) => o.value === val)
+        : -1;
       const nextIdx = idx >= 0 ? idx : 0;
       if (nextIdx !== this.data.activeIndex) {
         this.setData({ activeIndex: nextIdx });
@@ -47,7 +51,10 @@ SuperComponent({
 
   methods: {
     onSelect(e: WechatMiniprogram.BaseEvent) {
-      const { value, index } = e.currentTarget.dataset as { value: string; index: number };
+      const { value, index } = e.currentTarget.dataset as {
+        value: string;
+        index: number;
+      };
       if (value === this.data._innerValue) return;
       this._triggerChange(value, { index });
     },

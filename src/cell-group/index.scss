@@ -1,6 +1,17 @@
 .m-cell-group {
   overflow: hidden;
   border-radius: var(--m-cell-group-radius, var(--m-radius-large, 24rpx));
-  background-color: var(--m-cell-group-bg, var(--m-bg-color-container, #fff));
-  border: 2rpx solid var(--m-cell-group-border, var(--m-border-level-1-color, rgb(24 24 27 / 8%)));
+  background-color: var(--m-cell-group-bg, var(--m-bg-container));
+  border: 2rpx solid var(--m-cell-group-border, var(--m-border-color));
+}
+
+.m-cell-group--inset {
+  margin: var(--m-cell-group-inset-margin, 0);
+  border-radius: var(
+    --m-cell-group-radius,
+    var(--m-radius-lg, var(--m-radius-large, 24rpx))
+  );
+  border: 1px solid var(--m-cell-group-border, var(--m-border-color));
+  box-shadow: var(--m-shadow-card);
+  overflow: hidden;
 }

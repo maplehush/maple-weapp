@@ -1,5 +1,5 @@
 <view
-  class="m-tabbar {{fixed ? 'm-tabbar--fixed' : ''}} {{glass ? 'm-tabbar--glass' : ''}} {{bordered ? 'm-tabbar--bordered' : ''}} {{safeAreaInsetBottom ? 'm-tabbar--safe' : ''}} m-class"
+  class="m-tabbar {{_innerValue ? 'm-class-active' : ''}} {{fixed ? 'm-tabbar--fixed' : ''}} {{glass ? 'm-tabbar--glass' : ''}} {{bordered ? 'm-tabbar--bordered' : ''}} {{safeAreaInsetBottom ? 'm-tabbar--safe' : ''}} m-class"
   style="{{customStyle}}"
   aria-role="tablist"
 >

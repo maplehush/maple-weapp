@@ -56,7 +56,8 @@
     "m-empty": "maple-weapp/empty/index",
     "m-loading": "maple-weapp/loading/index",
     "m-load-more": "maple-weapp/load-more/index",
-    "m-pull-refresh": "maple-weapp/pull-refresh/index"
+    "m-pull-refresh": "maple-weapp/pull-refresh/index",
+    "m-transition": "maple-weapp/transition/index"
   },
   "darkmode": true,
   "themeLocation": "theme.json",

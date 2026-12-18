@@ -22,6 +22,7 @@ export const COMPONENT_GROUPS: ComponentGroup[] = [
     desc: '按钮、图标、标签与渐进式图片',
     icon: 'layout-grid',
     items: [
+      { id: 'transition', name: 'Transition 过渡动画', tag: 'm-transition', desc: '双帧挂载、九种标准过渡与退出卸载' },
       { id: 'button', name: 'Button 按钮', tag: 'm-button', desc: '多种类型、主题、尺寸与状态交互' },
       { id: 'icon', name: 'Icon 图标', tag: 'm-icon', desc: 'Lucide 按需裁剪字体图标引擎' },
       { id: 'tag', name: 'Tag 标签', tag: 'm-tag', desc: '多主题、浅底/实心/描边与可关闭标签' },

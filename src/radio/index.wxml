@@ -7,10 +7,10 @@
   aria-disabled="{{disabled || groupDisabled}}"
   bindtap="onTap"
 >
-  <view class="m-radio__dot {{checked ? 'm-radio__dot--checked' : ''}}">
+  <view class="m-radio__dot m-class-icon {{checked ? 'm-radio__dot--checked' : ''}}">
     <view wx:if="{{checked}}" class="m-radio__inner" />
   </view>
-  <view class="m-radio__label">
+  <view class="m-radio__label m-class-content">
     <block wx:if="{{label}}">{{label}}</block>
     <block wx:else><slot /></block>
   </view>

@@ -8,9 +8,9 @@
       bindtap="hide"
     >
       <view class="m-toast__badge m-toast__badge--{{theme}}">
-        <m-icon name="{{iconName}}" size="24rpx" spin="{{theme === 'loading'}}" />
+        <m-icon m-class="m-class-icon" name="{{iconName}}" size="24rpx" spin="{{theme === 'loading'}}" />
       </view>
-      <view class="m-toast__body">
+      <view class="m-toast__body m-class-content">
         <text class="m-toast__title">{{title}}</text>
         <text wx:if="{{description}}" class="m-toast__desc">{{description}}</text>
       </view>

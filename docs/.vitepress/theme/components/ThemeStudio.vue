@@ -2,13 +2,14 @@
 import { computed, ref, watch } from 'vue';
 
 const presets = [
-  { name: '默认蓝', hex: '#2563eb' },
+  { name: '默认蓝', hex: '#1677ff' },
   { name: '炽枫橙', hex: '#fa541c' },
-  { name: '森林绿', hex: '#10b981' },
-  { name: '暗夜紫', hex: '#8b5cf6' },
+  { name: '绯樱红', hex: '#e11d48' },
+  { name: '翡翠绿', hex: '#00a870' },
+  { name: '星云紫', hex: '#722ed1' },
 ];
 
-const color = ref('#2563eb');
+const color = ref('#1677ff');
 const radius = ref(10);
 const mode = ref<'light' | 'dark'>('light');
 const codeTab = ref<'provider' | 'wxss'>('provider');
@@ -34,6 +35,9 @@ const generatedCode = computed(() => {
   theme-vars="{{ {
     '--m-primary-color': '${color.value}',
     '--m-primary-rgb': '${rgb.value}',
+    '--m-primary-color-light': 'rgb(${rgb.value} / ${mode.value === 'dark' ? '18%' : '10%'})',
+    '--m-primary-color-border': 'rgb(${rgb.value} / ${mode.value === 'dark' ? '42%' : '32%'})',
+    '--m-primary-focus-ring': 'rgb(${rgb.value} / ${mode.value === 'dark' ? '24%' : '16%'})',
     '--m-radius-default': '${radius.value * 2}rpx'
   } }}"
 >
@@ -44,6 +48,9 @@ const generatedCode = computed(() => {
 page {
   --m-primary-color: ${color.value};
   --m-primary-rgb: ${rgb.value};
+  --m-primary-color-light: rgb(${rgb.value} / ${mode.value === 'dark' ? '18%' : '10%'});
+  --m-primary-color-border: rgb(${rgb.value} / ${mode.value === 'dark' ? '42%' : '32%'});
+  --m-primary-focus-ring: rgb(${rgb.value} / ${mode.value === 'dark' ? '24%' : '16%'});
   --m-radius-default: ${radius.value * 2}rpx;
 }`;
 });
@@ -67,7 +74,8 @@ async function copyCode() {
     <div class="studio-panel">
       <h1>主题工坊 Theme Studio</h1>
       <p class="studio-desc">
-        可视化调试 <code>&lt;m-config-provider&gt;</code> 与三级 CSS 变量，一键生成小程序接入代码。
+        可视化调试 <code>&lt;m-config-provider&gt;</code> 与三级 CSS
+        变量，一键生成小程序接入代码。
       </p>
 
       <div class="studio-block">
@@ -106,7 +114,9 @@ async function copyCode() {
             :aria-pressed="radius === r"
             @click="radius = r"
           >
-            {{ r === 6 ? '紧凑 12rpx' : r === 10 ? '默认 20rpx' : '圆润 28rpx' }}
+            {{
+              r === 6 ? '紧凑 12rpx' : r === 10 ? '默认 20rpx' : '圆润 28rpx'
+            }}
           </button>
         </div>
       </div>
@@ -155,16 +165,49 @@ async function copyCode() {
         </div>
         <pre><code>{{ generatedCode }}</code></pre>
       </div>
-      <p v-if="copyStatus" class="copy-status" role="status">{{ copyStatus }}</p>
+      <p v-if="copyStatus" class="copy-status" role="status">
+        {{ copyStatus }}
+      </p>
     </div>
 
     <div class="studio-preview-col">
-      <div class="mini-phone" :data-mode="mode" :style="{ '--p-color': color, '--p-radius': `${radius}px` }">
+      <div
+        class="mini-phone mp-screen"
+        :class="`m-theme-${mode}`"
+        :data-mode="mode"
+        :style="{
+          '--p-color': color,
+          '--p-radius': `${radius}px`,
+          '--m-primary-color': color,
+          '--m-primary-rgb': rgb,
+          '--m-primary-color-light': `rgb(${rgb} / ${mode === 'dark' ? '18%' : '10%'})`,
+          '--m-primary-focus-ring': `rgb(${rgb} / ${mode === 'dark' ? '24%' : '16%'})`,
+        }"
+      >
         <div class="mini-nav">主题实时预览</div>
         <div class="mini-body">
           <div class="btn-row">
             <span class="demo-btn primary">主按钮</span>
-            <span class="demo-btn outline">描边按钮</span>
+            <span class="demo-btn outlined">描边按钮</span>
+          </div>
+          <div class="demo-card">
+            <div class="card-title">三层表面 Page → Container → Elevated</div>
+            <div class="surface-samples">
+              <span style="background: var(--m-bg-page)">Page</span
+              ><span style="background: var(--m-bg-container)">Container</span
+              ><span style="background: var(--m-bg-elevated)">Elevated</span>
+            </div>
+          </div>
+          <div class="demo-card">
+            <div class="card-title">4 级透明填充</div>
+            <div class="fill-samples">
+              <span
+                v-for="level in 4"
+                :key="level"
+                :style="{ background: `var(--m-fill-color-${level})` }"
+                >Fill {{ level }}</span
+              >
+            </div>
           </div>
           <div class="demo-card">
             <div class="card-title">进度条与圆角联动</div>
@@ -300,12 +343,12 @@ async function copyCode() {
   border-radius: 36px;
   border: 9px solid #18181b;
   overflow: hidden;
-  background: #f7f7f8;
-  color: #18181b;
+  background: var(--m-bg-page);
+  color: var(--m-text-primary);
 }
 .mini-phone[data-mode='dark'] {
-  background: #111114;
-  color: #f4f4f5;
+  background: var(--m-bg-page);
+  color: var(--m-text-primary);
 }
 .mini-nav {
   height: 48px;
@@ -340,7 +383,7 @@ async function copyCode() {
   color: #fff;
   border: none;
 }
-.demo-btn.outline {
+.demo-btn.outlined {
   background: transparent;
   color: var(--p-color);
   border: 1px solid var(--p-color);
@@ -353,7 +396,9 @@ async function copyCode() {
 .demo-card {
   padding: 14px;
   border-radius: var(--p-radius);
-  background: rgba(128, 128, 128, 0.08);
+  background: var(--m-bg-container);
+  border: 1px solid var(--m-border-color);
+  box-shadow: var(--m-shadow-card);
 }
 .card-title {
   font-size: 12.5px;
@@ -363,7 +408,7 @@ async function copyCode() {
 .bar-track {
   height: 8px;
   border-radius: 99px;
-  background: rgba(128, 128, 128, 0.18);
+  background: var(--m-fill-color-2);
   overflow: hidden;
 }
 .bar-fill {
@@ -382,5 +427,19 @@ async function copyCode() {
   .studio-panel {
     padding-inline: 14px;
   }
+}
+.surface-samples,
+.fill-samples {
+  display: flex;
+  gap: 6px;
+}
+.surface-samples span,
+.fill-samples span {
+  flex: 1;
+  padding: 14px 2px;
+  text-align: center;
+  border: 1px solid var(--m-border-color);
+  border-radius: 6px;
+  font-size: 10px;
 }
 </style>

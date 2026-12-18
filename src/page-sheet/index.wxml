@@ -3,6 +3,7 @@
   position="bottom"
   round="{{round}}"
   overlay="{{overlay}}"
+  overlay-style="--m-bg-overlay: {{theme === 'dark' ? 'rgb(0 0 0 / 60%)' : 'rgb(15 23 42 / 42%)'}}; --m-overlay-blur: {{theme === 'dark' ? '12rpx' : '10rpx'}}; {{varsStyle}} background-color: var(--m-bg-overlay); backdrop-filter: {{overlayBlur ? 'blur(var(--m-overlay-blur))' : 'none'}}; {{overlayStyle}}"
   close-on-slide-down="{{closeOnSlideDown}}"
   z-index="{{zIndex}}"
   custom-style="height: {{height}}; background: transparent; overflow: hidden;"
@@ -14,7 +15,7 @@
       <view class="m-page-sheet__handle" />
     </view>
 
-    <view wx:if="{{title || subtitle || showClose}}" class="m-page-sheet__header">
+    <view wx:if="{{title || subtitle || showClose}}" class="m-page-sheet__header m-class-header">
       <view class="m-page-sheet__titles">
         <view wx:if="{{title}}" class="m-page-sheet__title">{{title}}</view>
         <view wx:if="{{subtitle}}" class="m-page-sheet__subtitle">{{subtitle}}</view>
@@ -25,12 +26,13 @@
         hover-class="m-page-sheet__close--hover"
         bindtap="onClose"
       >
-        <m-icon name="x" size="32rpx" color="var(--m-text-color-secondary, #52525b)" />
+        <m-icon name="x" size="32rpx" color="var(--m-text-secondary, #52525b)" />
       </view>
     </view>
 
-    <scroll-view class="m-page-sheet__body" scroll-y="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+    <scroll-view class="m-page-sheet__body m-class-body" scroll-y="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
       <slot />
     </scroll-view>
+    <view class="m-page-sheet__footer m-class-footer"><slot name="footer" /></view>
   </view>
 </page-container>

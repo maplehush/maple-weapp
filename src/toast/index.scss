@@ -27,16 +27,16 @@
   max-width: 640rpx;
   padding: 18rpx 28rpx;
   box-sizing: border-box;
-  border: 2rpx solid var(--m-toast-border-color, var(--m-border-level-1-color, rgb(24 24 27 / 8%)));
-  color: var(--m-toast-color, var(--m-text-color-primary, #18181b));
-  box-shadow: var(--m-shadow-md, 0 16rpx 40rpx rgb(0 0 0 / 12%));
+  border: 1px solid var(--m-toast-border-color, var(--m-border-color));
+  color: var(--m-toast-color, var(--m-text-primary, #18181b));
+  box-shadow: var(--m-shadow-popup);
   opacity: 0;
   transform: translateY(-48rpx) scale(0.94);
   transition:
     transform 0.28s cubic-bezier(0.22, 1.24, 0.36, 1),
     opacity 0.2s ease;
 
-  @include m-glass-surface(var(--m-toast-bg, var(--m-bg-color-glass, rgb(250 249 247 / 82%))));
+  @include m-glass-surface(var(--m-toast-bg, var(--m-bg-glass)));
 
   &--pill {
     border-radius: var(--m-radius-round);
@@ -63,23 +63,23 @@
 
     &--info,
     &--loading {
-      background-color: rgb(var(--m-primary-rgb, 37 99 235) / 14%);
+      background-color: var(--m-primary-color-light);
       color: var(--m-primary-color);
     }
 
     &--success {
-      background-color: rgb(var(--m-success-rgb) / 16%);
+      background-color: var(--m-success-bg);
       color: var(--m-success-color);
     }
 
     &--warning {
-      background-color: rgb(var(--m-warning-rgb) / 18%);
+      background-color: var(--m-warning-bg);
       color: var(--m-warning-color);
     }
 
     &--error {
-      background-color: rgb(var(--m-error-rgb) / 16%);
-      color: var(--m-error-color);
+      background-color: var(--m-danger-bg);
+      color: var(--m-danger-color);
     }
   }
 
@@ -99,7 +99,7 @@
 
   &__desc {
     font-size: 22rpx;
-    color: var(--m-text-color-secondary, #52525b);
+    color: var(--m-text-secondary, #52525b);
     margin-top: 4rpx;
     line-height: 1.35;
 

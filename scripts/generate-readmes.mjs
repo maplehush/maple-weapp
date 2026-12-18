@@ -26,18 +26,18 @@ const COMPONENTS = [
     ],
     events: [],
     cssVars: [
-      ['--m-bg-color-page', '#f7f7f8', '页面默认底色'],
-      ['--m-text-color-primary', '#18181b', '默认主文字色'],
+      ['--m-bg-page', '#f7f7f8', '页面默认底色'],
+      ['--m-text-primary', '#18181b', '默认主文字色'],
     ],
   },
   {
     dir: 'button',
     title: 'Button 按钮',
-    desc: '正交四维设计（theme / variant / size / shape）的通用按钮，兼容微信原生 open-type 能力。',
-    usage: `<m-button theme="primary" shape="round" block="{{true}}" bind:click="onTap">主按钮</m-button>\n<m-button theme="danger" variant="outline" loading="{{loading}}">删除</m-button>`,
+    desc: '正交四维设计（color / variant / size / shape）的通用按钮，兼容微信原生 open-type 能力。',
+    usage: `<m-button color="primary" shape="round" block="{{true}}" bind:click="onTap">主按钮</m-button>\n<m-button color="danger" variant="outlined" loading="{{loading}}">删除</m-button>`,
     props: [
-      ['theme', '`String`', '主题：`default` / `primary` / `danger`'],
-      ['variant', '`String`', '变体：`base` / `outline` / `text`'],
+      ['color', '`String`', '语义色：`default` / `primary` / `danger` / `success` / `warning`'],
+      ['variant', '`String`', '变体：`solid` / `outlined` / `dashed` / `filled` / `text`'],
       ['size', '`String`', '尺寸：`small` / `medium` / `large`'],
       ['shape', '`String`', '形状：`rectangle` / `round` / `circle`'],
       ['block', '`Boolean`', '是否为块级通栏按钮'],
@@ -76,10 +76,10 @@ const COMPONENTS = [
     dir: 'tag',
     title: 'Tag 标签',
     desc: '用于展示分类、状态、属性等轻量标记信息，支持浅底、实心、描边与可关闭。',
-    usage: `<m-tag theme="primary">主题</m-tag>\n<m-tag theme="success" variant="dark" shape="round">实心</m-tag>\n<m-tag theme="danger" variant="outline" closable="{{true}}" bind:close="onClose">可关闭</m-tag>`,
+    usage: `<m-tag color="primary">主题</m-tag>\n<m-tag color="success" variant="solid" shape="round">实心</m-tag>\n<m-tag color="danger" variant="outlined" closable="{{true}}" bind:close="onClose">可关闭</m-tag>`,
     props: [
-      ['theme', '`String`', '主题：`default` / `primary` / `success` / `warning` / `danger`'],
-      ['variant', '`String`', '变体：`light` / `dark` / `outline`'],
+      ['color', '`String`', '语义色及预设色：`default` / `primary` / `success` / `warning` / `danger` / `blue` / `cyan` / `green` / `orange` / `red` / `purple` / `magenta`'],
+      ['variant', '`String`', '变体：`outlined` / `filled` / `solid`'],
       ['size', '`String`', '尺寸：`small` / `medium` / `large`'],
       ['shape', '`String`', '形状：`square` / `round`'],
       ['closable', '`Boolean`', '是否可关闭'],
@@ -110,7 +110,7 @@ const COMPONENTS = [
       ['bind:load', '`detail`', '图片加载完成时触发'],
       ['bind:error', '`detail`', '图片加载失败时触发'],
     ],
-    cssVars: [['--m-image-bg', 'var(--m-bg-color-secondarycontainer)', '底色']],
+    cssVars: [['--m-image-bg', 'var(--m-bg-subtle)', '底色']],
   },
   {
     dir: 'input',
@@ -136,7 +136,7 @@ const COMPONENTS = [
       ['bind:focus / blur / confirm', '`detail`', '聚焦 / 失焦 / 点击键盘完成时触发'],
     ],
     cssVars: [
-      ['--m-input-bg', 'var(--m-bg-color-container)', '背景色'],
+      ['--m-input-bg', 'var(--m-bg-container)', '背景色'],
       ['--m-input-label-width', '148rpx', '左侧标签宽度'],
     ],
   },
@@ -183,7 +183,7 @@ const COMPONENTS = [
     ],
     cssVars: [
       ['--m-search-height', '72rpx', '搜索框高度'],
-      ['--m-search-bg', 'var(--m-bg-color-secondarycontainer)', '搜索框底色'],
+      ['--m-search-bg', 'var(--m-bg-subtle)', '搜索框底色'],
     ],
   },
   {
@@ -257,7 +257,7 @@ const COMPONENTS = [
       ['is-link', '`Boolean`', '是否展示右侧跳转箭头'],
     ],
     events: [['bind:click', '`-`', '点击单元格时触发']],
-    cssVars: [['--m-cell-bg', 'var(--m-bg-color-container)', '单元格背景色']],
+    cssVars: [['--m-cell-bg', 'var(--m-bg-container)', '单元格背景色']],
   },
   {
     dir: 'badge',
@@ -273,7 +273,7 @@ const COMPONENTS = [
       ['offset', '`Number[]`', '位置偏移 `[x, y]`（单位 rpx）'],
     ],
     events: [],
-    cssVars: [['--m-badge-bg', 'var(--m-error-color)', '徽标背景色']],
+    cssVars: [['--m-badge-bg', 'var(--m-danger-color)', '徽标背景色']],
   },
   {
     dir: 'avatar',
@@ -335,7 +335,7 @@ const COMPONENTS = [
       ['accordion', '`Boolean`', '是否开启手风琴模式'],
     ],
     events: [['bind:change', '`{ value }`', '展开项变化时触发']],
-    cssVars: [['--m-collapse-bg', 'var(--m-bg-color-container)', '面板背景色']],
+    cssVars: [['--m-collapse-bg', 'var(--m-bg-container)', '面板背景色']],
   },
   {
     dir: 'navbar',
@@ -358,8 +358,8 @@ const COMPONENTS = [
       ['bind:height-change', '`{ height: number }`', '测量完成返回顶栏总高度（px）'],
     ],
     cssVars: [
-      ['--m-navbar-bg', 'var(--m-bg-color-container)', '背景色'],
-      ['--m-navbar-glass-bg', 'var(--m-bg-color-glass)', '毛玻璃背景色'],
+      ['--m-navbar-bg', 'var(--m-bg-container)', '背景色'],
+      ['--m-navbar-glass-bg', 'var(--m-bg-glass)', '毛玻璃背景色'],
     ],
   },
   {
@@ -423,7 +423,7 @@ const COMPONENTS = [
       ['bottom / right', '`String`', '定位偏移'],
     ],
     events: [['bind:to-top', '`-`', '点击回到顶部后触发']],
-    cssVars: [['--m-back-top-bg', 'var(--m-bg-color-container)', '按钮背景色']],
+    cssVars: [['--m-back-top-bg', 'var(--m-bg-container)', '按钮背景色']],
   },
   {
     dir: 'popup',
@@ -438,7 +438,7 @@ const COMPONENTS = [
       ['theme / theme-vars', '`String`', '透传主题模式与变量串'],
     ],
     events: [['bind:close', '`-`', '点击遮罩请求关闭时触发']],
-    cssVars: [['--m-popup-bg', 'var(--m-bg-color-container)', '弹层面板背景色']],
+    cssVars: [['--m-popup-bg', 'var(--m-bg-container)', '弹层面板背景色']],
   },
   {
     dir: 'dialog',
@@ -455,7 +455,7 @@ const COMPONENTS = [
     ],
     cssVars: [
       ['--m-dialog-confirm-color', 'var(--m-primary-color)', '主确认按钮色'],
-      ['--m-dialog-danger-color', 'var(--m-error-color)', '危险确认按钮色'],
+      ['--m-dialog-danger-color', 'var(--m-danger-color)', '危险确认按钮色'],
     ],
   },
   {
@@ -484,7 +484,7 @@ const COMPONENTS = [
       ['bind:select', '`{ item, index, value }`', '选中某项时触发'],
       ['bind:cancel / close', '`-`', '取消或关闭时触发'],
     ],
-    cssVars: [['--m-action-sheet-bg', 'var(--m-bg-color-container)', '面板背景色']],
+    cssVars: [['--m-action-sheet-bg', 'var(--m-bg-container)', '面板背景色']],
   },
   {
     dir: 'notice-bar',
@@ -530,7 +530,7 @@ const COMPONENTS = [
     usage: `<m-skeleton rows="{{3}}" />`,
     props: [['rows', '`Number`', '占位行数']],
     events: [],
-    cssVars: [['--m-skeleton-bg', 'var(--m-bg-color-secondarycontainer)', '骨架条底色']],
+    cssVars: [['--m-skeleton-bg', 'var(--m-bg-subtle)', '骨架条底色']],
   },
   {
     dir: 'empty',
@@ -575,6 +575,7 @@ const COMPONENTS = [
 ];
 
 const additionalDocs = [
+  { dir: 'transition', title: 'Transition 过渡动画', desc: '双帧挂载、进退场与超时兜底的原生动画组件。', usage: '<m-transition visible="{{visible}}" name="fade-up"><view>内容</view></m-transition>', events: [['bind:after-enter', '—', '入场结束'], ['bind:after-leave', '—', '退场结束']] },
   {
     dir: 'cell-group',
     title: 'CellGroup 单元格组',
@@ -641,7 +642,7 @@ const additionalDocs = [
       ['bind:close', '—', '点击关闭或遮罩、原生手势或返回键关闭时触发'],
       ['bind:after-leave', '—', '离场动画结束时触发'],
     ],
-    cssVars: [['--m-page-sheet-bg', 'var(--m-bg-color-container)', '面板背景色']],
+    cssVars: [['--m-page-sheet-bg', 'var(--m-bg-container)', '面板背景色']],
   },
   {
     dir: 'upload',
@@ -661,7 +662,7 @@ const additionalDocs = [
     cssVars: [
       ['--m-upload-gap', '16rpx', '网格间距'],
       ['--m-upload-radius', 'var(--m-radius-default)', '图片圆角'],
-      ['--m-upload-bg', 'var(--m-bg-color-secondarycontainer)', '图片底色'],
+      ['--m-upload-bg', 'var(--m-bg-subtle)', '图片底色'],
     ],
   },
   {
@@ -684,7 +685,7 @@ COMPONENTS.push(...additionalDocs);
 
 const groups = [
   ['全局基座', 'config-provider'],
-  ['基础组件', 'button icon tag image'],
+  ['基础组件', 'button icon tag image transition'],
   ['表单组件', 'input textarea search switch checkbox checkbox-group radio radio-group stepper upload'],
   ['数据展示', 'cell cell-group badge avatar divider progress collapse collapse-item swiper'],
   ['导航组件', 'navbar tabs segmented tabbar tabbar-item back-top'],
@@ -868,6 +869,10 @@ async function buildComponent(meta) {
     '',
     slotText,
     `- 外部样式类：${['m-class', ...classes].map(code).join('、')}`,
+    '',
+    '## External Classes',
+    '',
+    table(['类名', '说明'], [...new Set(['m-class', ...classes])].map((name) => [code(name), name === 'm-class' ? '根节点' : '语义区域，参见组件结构'])),
     '',
     '## CSS Variables',
     '',

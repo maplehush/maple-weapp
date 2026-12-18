@@ -4,8 +4,8 @@
   justify-content: center;
   overflow: hidden;
   flex-shrink: 0;
-  background-color: var(--m-avatar-bg, var(--m-primary-color-light, rgb(37 99 235 / 12%)));
-  color: var(--m-avatar-color, var(--m-primary-color, #2563eb));
+  background-color: var(--m-avatar-bg, var(--m-fill-color-2));
+  color: var(--m-avatar-color, var(--m-text-secondary));
 
   &--circle {
     border-radius: 50%;
@@ -26,4 +26,9 @@
     font-weight: 700;
     line-height: 1;
   }
+}
+
+.m-avatar--stacked {
+  box-sizing: border-box;
+  border: 3rpx solid var(--m-bg-container);
 }

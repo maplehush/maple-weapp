@@ -9,7 +9,7 @@
     padding: var(--m-tabs-padding-y, 8rpx) 0;
 
     &::after {
-      content: '';
+      content: "";
       flex: 0 0 var(--m-tabs-padding-x, 28rpx);
     }
   }
@@ -30,9 +30,13 @@
     height: var(--m-tabs-item-height, 60rpx);
     padding: 0 var(--m-tabs-item-padding-x, 28rpx);
     border-radius: var(--m-tabs-item-radius, var(--m-radius-round, 999rpx));
-    background-color: var(--m-tabs-item-bg, var(--m-bg-color-container, #fff));
-    border: 2rpx solid var(--m-tabs-item-border, var(--m-border-level-1-color, rgb(24 24 27 / 8%)));
-    color: var(--m-tabs-item-color, var(--m-text-color-secondary, #52525b));
+    background-color: var(--m-tabs-item-bg, var(--m-fill-color-1));
+    border: 2rpx solid
+      var(
+        --m-tabs-item-border,
+        var(--m-border-color, rgb(24 24 27 / 8%))
+      );
+    color: var(--m-tabs-item-color, var(--m-text-secondary, #52525b));
     font-size: var(--m-tabs-font-size, var(--m-font-size-s, 24rpx));
     font-weight: 600;
     transition:
@@ -41,13 +45,42 @@
       border-color 0.2s ease;
 
     &--active {
-      background-color: var(--m-tabs-active-bg, var(--m-primary-color, #2563eb));
-      border-color: var(--m-tabs-active-bg, var(--m-primary-color, #2563eb));
-      color: var(--m-tabs-active-color, var(--m-text-color-anti, #fff));
+      background-color: var(
+        --m-tabs-active-bg,
+        var(--m-primary-color, #1677ff)
+      );
+      border-color: var(--m-tabs-active-bg, var(--m-primary-color, #1677ff));
+      color: var(--m-tabs-active-color, var(--m-text-inverse, #fff));
     }
 
     &--disabled {
       opacity: 0.45;
     }
   }
+}
+
+.m-tabs--soft .m-tabs__item--active {
+  background-color: var(--m-tabs-active-bg, var(--m-primary-color-light));
+  border-color: transparent;
+  color: var(--m-tabs-active-color, var(--m-primary-color));
+}
+.m-tabs--line .m-tabs__item {
+  position: relative;
+  border-color: transparent;
+  background-color: transparent;
+  border-radius: 0;
+}
+.m-tabs--line .m-tabs__item--active {
+  color: var(--m-tabs-active-color, var(--m-primary-color));
+}
+.m-tabs--line .m-tabs__item--active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 25%;
+  width: 50%;
+  height: 6rpx;
+  border-radius: 999rpx;
+  background-color: var(--m-primary-color);
+  box-shadow: 0 2rpx 8rpx rgb(var(--m-primary-rgb) / 30%);
 }

@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
   <defs>
     <linearGradient id="mapleGrad" x1="20" y1="16" x2="140" y2="144" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#2563EB"/>
-      <stop offset="60%" stop-color="#3B82F6"/>
-      <stop offset="100%" stop-color="#60A5FA"/>
+      <stop offset="0%" stop-color="#1677FF"/>
+      <stop offset="100%" stop-color="#4096FF"/>
     </linearGradient>
   </defs>
   <rect width="160" height="160" rx="38" fill="url(#mapleGrad)"/>

@@ -1,10 +1,13 @@
-import { type ComponentLookupOptions, getComponentInstance } from '../common/utils/context';
-import type { MThemeMode } from '../common/utils/theme-context';
+import {
+  type ComponentLookupOptions,
+  getComponentInstance,
+} from "../common/utils/context";
+import type { MThemeMode } from "../common/utils/theme-context";
 
-export type DialogConfirmTheme = 'primary' | 'danger';
+export type DialogConfirmTheme = "primary" | "danger";
 export type MDialogConfirmTheme = DialogConfirmTheme;
 export type MDialogThemeVars = string | Record<string, string | number>;
-export type MDialogButtonLayout = 'horizontal' | 'vertical';
+export type MDialogButtonLayout = "horizontal" | "vertical";
 
 export interface DialogOptions extends ComponentLookupOptions {
   theme?: MThemeMode;
@@ -17,6 +20,7 @@ export interface DialogOptions extends ComponentLookupOptions {
   confirmTheme?: DialogConfirmTheme;
   buttonLayout?: MDialogButtonLayout;
   closeOnOverlayClick?: boolean;
+  overlayBlur?: boolean;
 }
 export type MDialogOptions = DialogOptions;
 
@@ -25,7 +29,7 @@ interface DialogInstance {
   close: (result?: boolean) => void;
 }
 function open(options: DialogOptions, showCancel: boolean): Promise<boolean> {
-  const inst = getComponentInstance<DialogInstance>('#m-dialog', options);
+  const inst = getComponentInstance<DialogInstance>("#m-dialog", options);
   if (!inst) {
     console.warn('[maple-weapp] 未找到 <m-dialog id="m-dialog" /> 节点');
     return Promise.resolve(false);
@@ -36,6 +40,6 @@ export const Dialog = {
   confirm: (options: DialogOptions) => open(options, true),
   alert: (options: DialogOptions) => open(options, false),
   close(options: ComponentLookupOptions = {}): void {
-    getComponentInstance<DialogInstance>('#m-dialog', options)?.close(false);
+    getComponentInstance<DialogInstance>("#m-dialog", options)?.close(false);
   },
 };

@@ -1,0 +1,110 @@
+.m-tr {
+  transition-property: opacity, transform;
+  transition-duration: var(
+    --m-tr-duration,
+    var(--m-motion-duration-mid, 240ms)
+  );
+  transition-timing-function: var(
+    --m-motion-ease-out,
+    cubic-bezier(0.22, 1, 0.36, 1)
+  );
+  will-change: opacity, transform;
+
+  /* 1. fade */
+  &--fade-enter,
+  &--fade-leave-active {
+    opacity: 0;
+  }
+
+  &--fade-enter-active {
+    opacity: 1;
+  }
+
+  /* 2. fade-up */
+  &--fade-up-enter,
+  &--fade-up-leave-active {
+    opacity: 0;
+    transform: translate3d(0, 24rpx, 0);
+  }
+
+  &--fade-up-enter-active {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* 3. fade-down */
+  &--fade-down-enter,
+  &--fade-down-leave-active {
+    opacity: 0;
+    transform: translate3d(0, -24rpx, 0);
+  }
+
+  &--fade-down-enter-active {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  /* 4. zoom */
+  &--zoom-enter,
+  &--zoom-leave-active {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  &--zoom-enter-active {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* 5. dialog-bounce（居中弹窗微弹性入场） */
+  &--dialog-bounce-enter {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+
+  &--dialog-bounce-enter-active {
+    opacity: 1;
+    transform: scale(1);
+    transition-timing-function: var(
+      --m-motion-ease-spring,
+      cubic-bezier(0.34, 1.56, 0.64, 1)
+    );
+  }
+
+  &--dialog-bounce-leave-active {
+    opacity: 0;
+    transform: scale(0.94);
+    transition-timing-function: var(
+      --m-motion-ease-in,
+      cubic-bezier(0.4, 0, 1, 1)
+    );
+  }
+
+  /* 6. slide-up / down / left / right */
+  &--slide-up-enter,
+  &--slide-up-leave-active {
+    transform: translate3d(0, 100%, 0);
+  }
+
+  &--slide-down-enter,
+  &--slide-down-leave-active {
+    transform: translate3d(0, -100%, 0);
+  }
+
+  &--slide-left-enter,
+  &--slide-left-leave-active {
+    transform: translate3d(-100%, 0, 0);
+  }
+
+  &--slide-right-enter,
+  &--slide-right-leave-active {
+    transform: translate3d(100%, 0, 0);
+  }
+
+  &--slide-up-enter-active,
+  &--slide-down-enter-active,
+  &--slide-left-enter-active,
+  &--slide-right-enter-active {
+    transform: translate3d(0, 0, 0);
+  }
+}

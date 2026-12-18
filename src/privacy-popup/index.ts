@@ -1,7 +1,13 @@
 import { SuperComponent } from '../common/super-component';
-import { getPortalTheme, subscribePortalTheme } from '../common/utils/theme-context';
+import {
+  getPortalTheme,
+  subscribePortalTheme,
+} from '../common/utils/theme-context';
 
-type PrivacyResolveFn = (params: { buttonId?: string; event: 'agree' | 'disagree' }) => void;
+type PrivacyResolveFn = (params: {
+  buttonId?: string;
+  event: 'agree' | 'disagree';
+}) => void;
 
 const active = new WeakSet<object>();
 const subscriptions = new WeakMap<object, () => void>();
@@ -9,13 +15,19 @@ const pending = new WeakMap<object, PrivacyResolveFn>();
 const listeners = new WeakMap<object, (resolve: PrivacyResolveFn) => void>();
 
 interface WxPrivacyApi {
-  offNeedPrivacyAuthorization?: (cb: (resolve: PrivacyResolveFn) => void) => void;
-  onNeedPrivacyAuthorization?: (cb: (resolve: PrivacyResolveFn) => void) => void;
+  offNeedPrivacyAuthorization?: (
+    cb: (resolve: PrivacyResolveFn) => void,
+  ) => void;
+  onNeedPrivacyAuthorization?: (
+    cb: (resolve: PrivacyResolveFn) => void,
+  ) => void;
   openPrivacyContract?: (opts?: { fail?: () => void }) => void;
 }
 
 SuperComponent({
+  externalClasses: ['m-class-overlay', 'm-class-header', 'm-class-body', 'm-class-footer'],
   properties: {
+    overlayBlur: { type: Boolean, value: true },
     /** 支持外部受控展示（如展台演示） */
     visible: {
       type: Boolean,
@@ -73,7 +85,10 @@ SuperComponent({
       active.add(this);
       const sync = () => {
         const snap = getPortalTheme();
-        this.setData({ portalTheme: snap.theme, portalVarsStyle: snap.varsStyle });
+        this.setData({
+          portalTheme: snap.theme,
+          portalVarsStyle: snap.varsStyle,
+        });
       };
       sync();
       subscriptions.set(this, subscribePortalTheme(sync));
@@ -98,7 +113,8 @@ SuperComponent({
       subscriptions.get(this)?.();
       subscriptions.delete(this);
       const listener = listeners.get(this);
-      if (listener) (wx as unknown as WxPrivacyApi).offNeedPrivacyAuthorization?.(listener);
+      if (listener)
+        (wx as unknown as WxPrivacyApi).offNeedPrivacyAuthorization?.(listener);
       listeners.delete(this);
       pending.get(this)?.({ event: 'disagree' });
       pending.delete(this);

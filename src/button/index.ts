@@ -1,7 +1,8 @@
 import { SuperComponent } from '../common/super-component';
 
-export type ButtonTheme = 'default' | 'primary' | 'danger';
-export type ButtonVariant = 'base' | 'outline' | 'text';
+export type ButtonColor =
+  'default' | 'primary' | 'danger' | 'success' | 'warning';
+export type ButtonVariant = 'solid' | 'outlined' | 'dashed' | 'filled' | 'text';
 export type ButtonSize = 'small' | 'medium' | 'large';
 export type ButtonShape = 'rectangle' | 'round' | 'circle';
 
@@ -9,13 +10,10 @@ SuperComponent({
   externalClasses: ['m-class-icon', 'm-class-content'],
 
   properties: {
-    theme: {
-      type: String,
-      value: 'default' as ButtonTheme,
-    },
+    color: { type: String, value: 'default' as ButtonColor },
     variant: {
       type: String,
-      value: 'base' as ButtonVariant,
+      value: 'solid' as ButtonVariant,
     },
     size: {
       type: String,

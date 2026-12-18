@@ -1,5 +1,5 @@
 <scroll-view
-  class="m-tabs m-class"
+  class="m-tabs m-tabs--{{variant}} m-tabs--{{pillStyle}} m-class"
   style="{{customStyle}}"
   scroll-x="{{true}}"
   scroll-with-animation="{{true}}"
@@ -13,7 +13,7 @@
       wx:for="{{options}}"
       wx:key="value"
       id="m-tab-{{index}}"
-      class="m-tabs__item {{_innerValue === item.value ? 'm-tabs__item--active' : ''}} {{item.disabled ? 'm-tabs__item--disabled' : ''}}"
+      class="m-tabs__item {{_innerValue === item.value ? 'm-tabs__item--active m-class-active' : ''}} {{item.disabled ? 'm-tabs__item--disabled' : ''}}"
       data-value="{{item.value}}"
       data-disabled="{{item.disabled}}"
       data-index="{{index}}"

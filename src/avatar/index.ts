@@ -12,6 +12,7 @@ const SIZE_MAP: Record<AvatarSize, string> = {
 
 SuperComponent({
   properties: {
+    stacked: { type: Boolean, value: false },
     src: {
       type: String,
       value: '',
@@ -50,13 +51,22 @@ SuperComponent({
       }
     },
     size(val: string | number) {
-      if (typeof val === 'string' && Object.prototype.hasOwnProperty.call(SIZE_MAP, val)) {
+      if (
+        typeof val === 'string' &&
+        Object.prototype.hasOwnProperty.call(SIZE_MAP, val)
+      ) {
         const size = SIZE_MAP[val as AvatarSize];
-        this.setData({ computedSize: size, computedIconSize: `calc(${size} * 0.44)` });
+        this.setData({
+          computedSize: size,
+          computedIconSize: `calc(${size} * 0.44)`,
+        });
         return;
       }
       const size = addUnit(val) || '88rpx';
-      this.setData({ computedSize: size, computedIconSize: `calc(${size} * 0.44)` });
+      this.setData({
+        computedSize: size,
+        computedIconSize: `calc(${size} * 0.44)`,
+      });
     },
   },
 

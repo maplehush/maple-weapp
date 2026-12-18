@@ -1,5 +1,16 @@
 # Input 输入框
 
+## 阶段 A 新能力
+
+新增 `variant="outlined | filled | borderless | underlined"`，默认 `outlined`；`bordered="{{false}}"` 兼容映射为无边框。`status` 支持 `'' / default / error / warning`。聚焦自动显示光晕，下划线和无边框形态不显示外光晕。受控值、清空、密码、前缀、后缀和提示继续可用。
+
+```xml
+<m-input variant="filled" status="warning" tips="请核对输入" />
+```
+
+
+外部样式类见 External Classes 表。
+
 单行表单输入框，支持受控/非受控、前缀图标、一键清除、密码显隐切换与错误提示。
 
 ## 引入
@@ -23,6 +34,8 @@
 
 | 属性          | 类型             | 默认值      | 说明                                                          |
 | ------------- | ---------------- | ----------- | ------------------------------------------------------------- |
+| variant | `String` | `'outlined'` | outlined / filled / borderless / underlined |
+| status | `String` | `'default'` | 空字符串 / error / warning；兼容 default |
 | value         | `String \| null` | `null`      | 受控值 / 非受控默认值                                         |
 | default-value | `String`         | `''`        | 受控值 / 非受控默认值                                         |
 | label         | `String`         | `''`        | 左侧标题                                                      |
@@ -34,9 +47,8 @@
 | maxlength     | `Number`         | `140`       | —                                                             |
 | prefix-icon   | `String`         | `''`        | 前置图标名                                                    |
 | align         | `String`         | `'left'`    | —                                                             |
-| status        | `String`         | `'default'` | 状态：`default` / `error`                                     |
 | tips          | `String`         | `''`        | 底部辅助或错误提示文案                                        |
-| bordered      | `Boolean`        | `true`      | 是否显示底部分割线                                            |
+| bordered      | `Boolean`        | `true`      | 设为 false 使用无边框形态                                            |
 | custom-style  | `String`         | `''`        | 根节点内联样式                                                |
 
 ## 事件（Events）
@@ -50,11 +62,21 @@
 ## 插槽与外部样式类
 
 - 插槽：`suffix`
-- 外部样式类：`m-class`、`m-class-input`、`m-class-label`
+
+外部样式类见 External Classes 表。
+
+## External Classes
+
+| 类名 | 说明 |
+| :--- | :--- |
+| `m-class` | 根节点 |
+| `m-class-content` | 主体内容 |
+| `m-class-header` | 头部 / 标签 / 标题区域 |
+| `m-class-icon` | 图标区域 |
 
 ## CSS Variables
 
 | 变量名                  | 默认值                        | 说明         |
 | ----------------------- | ----------------------------- | ------------ |
-| `--m-input-bg`          | `var(--m-bg-color-container)` | 背景色       |
+| `--m-input-bg`          | `var(--m-bg-container)` | 背景色       |
 | `--m-input-label-width` | `148rpx`                      | 左侧标签宽度 |

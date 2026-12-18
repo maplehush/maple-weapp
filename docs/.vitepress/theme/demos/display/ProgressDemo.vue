@@ -14,7 +14,7 @@ const pct = ref(65);
         flex: 1;
         height: 8px;
         border-radius: 99px;
-        background: var(--m-bg-color-secondarycontainer);
+        background: var(--m-bg-subtle);
         overflow: hidden;
       "
     >

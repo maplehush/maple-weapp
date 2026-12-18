@@ -1,8 +1,10 @@
 import { SuperComponent } from '../common/super-component';
 
-export type NoticeBarTheme = 'primary' | 'warning' | 'error' | 'default';
+export type NoticeBarTheme =
+  'info' | 'warning' | 'danger' | 'success' | 'primary' | 'error' | 'default';
 
 SuperComponent({
+  externalClasses: ['m-class-content', 'm-class-icon'],
   properties: {
     content: {
       type: String,
@@ -10,7 +12,7 @@ SuperComponent({
     },
     theme: {
       type: String,
-      value: 'primary' as NoticeBarTheme,
+      value: 'info' as NoticeBarTheme,
     },
     prefixIcon: {
       type: String,

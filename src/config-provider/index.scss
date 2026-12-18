@@ -4,8 +4,8 @@
   display: block;
   min-height: 100vh;
   width: 100%;
-  background-color: var(--m-bg-color-page, #f7f7f8);
-  color: var(--m-text-color-primary, #18181b);
+  background-color: var(--m-bg-page, #f7f7f8);
+  color: var(--m-text-primary, #18181b);
   transition:
     background-color 0.2s ease,
     color 0.2s ease;

@@ -1,0 +1,9 @@
+<view
+  id="m-tr-root"
+  wx:if="{{inited}}"
+  class="m-tr {{phaseClass}} m-class"
+  style="{{display ? '' : 'display:none;'}} --m-tr-duration: {{duration}}ms; {{customStyle}}"
+  catch:transitionend="onTransitionEnd"
+>
+  <slot />
+</view>

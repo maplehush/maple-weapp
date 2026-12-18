@@ -23,9 +23,9 @@ const scrollToTop = () => {
       position: relative;
       height: 320px;
       border-radius: 12px;
-      border: 1px solid var(--m-border-level-1-color);
+      border: 1px solid var(--m-border-color);
       overflow: hidden;
-      background: var(--m-bg-color-container);
+      background: var(--m-bg-container);
     "
   >
     <div
@@ -43,7 +43,7 @@ const scrollToTop = () => {
           padding: 10px;
           margin-bottom: 8px;
           border-radius: 8px;
-          background: var(--m-bg-color-secondarycontainer);
+          background: var(--m-bg-subtle);
           font-size: 12px;
         "
       >

@@ -15,7 +15,7 @@
   &__title {
     font-size: 42rpx;
     font-weight: 800;
-    color: var(--m-text-color-primary);
+    color: var(--m-text-primary);
   }
 
   &__tag {
@@ -32,7 +32,7 @@
     margin-top: 10rpx;
     font-size: 24rpx;
     line-height: 1.5;
-    color: var(--m-text-color-secondary);
+    color: var(--m-text-secondary);
   }
 }
 
@@ -41,7 +41,7 @@
   padding: 0 32rpx;
   font-size: 24rpx;
   font-weight: 700;
-  color: var(--m-text-color-secondary);
+  color: var(--m-text-secondary);
 }
 
 .ud-pad {
@@ -79,9 +79,9 @@
 
 /* 通栏纯白底条（Switch / 触发列表 / 导航条） */
 .ud-strip {
-  background-color: var(--m-bg-color-container);
-  border-top: 1rpx solid var(--m-border-level-1-color);
-  border-bottom: 1rpx solid var(--m-border-level-1-color);
+  background-color: var(--m-bg-container);
+  border-top: 1rpx solid var(--m-border-color);
+  border-bottom: 1rpx solid var(--m-border-color);
 
   &--pad {
     padding: 16rpx 0;
@@ -94,7 +94,7 @@
   justify-content: space-between;
   gap: 20rpx;
   padding: 26rpx 32rpx;
-  border-bottom: 1rpx solid var(--m-border-level-1-color);
+  border-bottom: 1rpx solid var(--m-border-color);
 
   &:last-child {
     border-bottom: none;
@@ -104,7 +104,7 @@
 .ud-label {
   font-size: 27rpx;
   line-height: 1.45;
-  color: var(--m-text-color-primary);
+  color: var(--m-text-primary);
 }
 
 .ud-icon-grid {
@@ -121,12 +121,12 @@
   gap: 12rpx;
   padding: 22rpx 8rpx;
   border-radius: 18rpx;
-  background-color: var(--m-bg-color-container);
+  background-color: var(--m-bg-container);
 }
 
 .ud-icon-name {
   font-size: 18rpx;
-  color: var(--m-text-color-secondary);
+  color: var(--m-text-secondary);
   text-align: center;
   word-break: break-all;
 }
@@ -145,14 +145,14 @@
 .ud-popup-title {
   font-size: 32rpx;
   font-weight: 700;
-  color: var(--m-text-color-primary);
+  color: var(--m-text-primary);
 }
 
 .ud-popup-desc {
   margin: 12rpx 0 28rpx;
   font-size: 25rpx;
   line-height: 1.5;
-  color: var(--m-text-color-secondary);
+  color: var(--m-text-secondary);
 }
 
 .ud-hover {

@@ -1,5 +1,8 @@
-import { controlledBehavior } from '../common/behaviors/controlled';
-import { SuperComponent } from '../common/super-component';
+import { controlledBehavior } from "../common/behaviors/controlled";
+import { SuperComponent } from "../common/super-component";
+
+export type TabsVariant = "line" | "pill";
+export type TabsPillStyle = "solid" | "soft";
 
 export interface TabOption {
   value: string;
@@ -8,14 +11,17 @@ export interface TabOption {
 }
 
 function getScrollTarget(index: number): string {
-  if (index < 0) return '';
-  return index === 0 ? 'm-tabs-start' : `m-tab-${index}`;
+  if (index < 0) return "";
+  return index === 0 ? "m-tabs-start" : `m-tab-${index}`;
 }
 
 SuperComponent({
+  externalClasses: ['m-class-active'],
   behaviors: [controlledBehavior],
 
   properties: {
+    variant: { type: String, value: "pill" as TabsVariant },
+    pillStyle: { type: String, value: "solid" as TabsPillStyle },
     options: {
       type: Array,
       value: [] as TabOption[],
@@ -26,17 +32,19 @@ SuperComponent({
     },
     defaultValue: {
       type: String,
-      value: '',
+      value: "",
     },
   },
 
   data: {
-    scrollIntoView: '',
+    scrollIntoView: "",
   },
 
   observers: {
-    '_innerValue, options'(value: unknown, options: TabOption[]) {
-      const index = Array.isArray(options) ? options.findIndex((item) => item.value === value) : -1;
+    "_innerValue, options"(value: unknown, options: TabOption[]) {
+      const index = Array.isArray(options)
+        ? options.findIndex((item) => item.value === value)
+        : -1;
       this.setData({ scrollIntoView: getScrollTarget(index) });
     },
   },

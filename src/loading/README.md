@@ -36,7 +36,14 @@
 ## 插槽与外部样式类
 
 - 无插槽。
-- 外部样式类：`m-class`
+
+外部样式类见 External Classes 表。
+
+## External Classes
+
+| 类名 | 说明 |
+| :--- | :--- |
+| `m-class` | 根节点 |
 
 ## CSS Variables
 

@@ -12,6 +12,8 @@ npm run build
 微信开发者工具打开仓库根目录即可预览。构建会把 `dist/` 同步到 `example/miniprogram_npm/maple-weapp/`，展台直接使用这份产物。
 
 - `npm run dev` 监听源码并重新构建。
+- `npm run check` 运行类型检查及动效状态机回归测试。
+- `npm run test:motion` 单独运行动效状态机与原生动画工具测试。
 - `npm run typecheck` 检查组件源码和展台的 TypeScript。
 - `npm run build:icons` 按白名单重新生成 Lucide 子集。
 - `npm run docs:readme` 补齐组件文档，默认保留已有文件。

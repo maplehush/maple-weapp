@@ -23,15 +23,15 @@
   &__overlay {
     position: absolute;
     inset: 0;
-    background-color: var(--m-popup-overlay-bg, rgb(0 0 0 / 50%));
+    background-color: var(--m-popup-overlay-bg, var(--m-bg-overlay));
   }
 
-  &__panel {
+  &__content {
     position: relative;
     z-index: 1;
     box-sizing: border-box;
-    background-color: var(--m-popup-bg, var(--m-bg-color-container, #fff));
-    color: var(--m-text-color-primary, #18181b);
+    background-color: var(--m-popup-bg, var(--m-bg-elevated));
+    color: var(--m-text-primary, #18181b);
 
     &--bottom {
       width: 100%;
@@ -67,15 +67,15 @@
     box-sizing: border-box;
   }
 
-  &__panel--center {
+  &__content--center {
     max-width: 100%;
   }
 
-  &__panel--square {
+  &__content--square {
     border-radius: 0;
   }
 
-  &__panel--safe {
+  &__content--safe-bottom {
     padding-bottom: env(safe-area-inset-bottom);
   }
 
@@ -86,4 +86,56 @@
     border-radius: 999rpx;
     background-color: var(--m-border-level-2-color, rgb(24 24 27 / 14%));
   }
+}
+
+.m-popup__overlay--blur {
+  backdrop-filter: blur(var(--m-overlay-blur));
+}
+.m-popup__content {
+  border: 1px solid var(--m-border-color);
+  box-shadow: var(--m-shadow-popup);
+}
+
+.m-popup__overlay-wrap {
+  position: absolute;
+  inset: 0;
+}
+.m-popup__overlay {
+  width: 100%;
+  height: 100%;
+}
+.m-popup__content-wrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 100%;
+}
+.m-popup--left {
+  align-items: stretch;
+  justify-content: flex-start;
+}
+.m-popup--right {
+  align-items: stretch;
+  justify-content: flex-end;
+}
+.m-popup--left .m-popup__content-wrap,
+.m-popup--right .m-popup__content-wrap {
+  width: 80%;
+  height: 100%;
+}
+.m-popup__content--left,
+.m-popup__content--right {
+  height: 100%;
+}
+.m-popup__content--left {
+  border-radius: 0 var(--m-popup-radius, 28rpx) var(--m-popup-radius, 28rpx) 0;
+}
+.m-popup__content--right {
+  border-radius: var(--m-popup-radius, 28rpx) 0 0 var(--m-popup-radius, 28rpx);
+}
+.m-popup--center .m-popup__content-wrap {
+  width: 620rpx;
+}
+.m-popup__content--square {
+  border-radius: 0;
 }

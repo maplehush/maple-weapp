@@ -1,6 +1,6 @@
 .m-progress {
-  --m-progress-color: var(--m-primary-color, #2563eb);
-  --m-progress-track-color: var(--m-bg-color-component, #dcdce0);
+  --m-progress-color: var(--m-primary-color, #1677ff);
+  --m-progress-track-color: var(--m-fill-color-2);
 
   &--success {
     --m-progress-color: var(--m-success-color, #10b981);
@@ -11,7 +11,7 @@
   }
 
   &--error {
-    --m-progress-color: var(--m-error-color, #ef4444);
+    --m-progress-color: var(--m-danger-color);
   }
 
   &--line {
@@ -40,7 +40,7 @@
     min-width: 68rpx;
     font-size: var(--m-font-size-s, 24rpx);
     font-weight: 600;
-    color: var(--m-text-color-secondary, #52525b);
+    color: var(--m-text-secondary, #52525b);
     text-align: right;
   }
 
@@ -79,6 +79,11 @@
     z-index: 1;
     font-size: var(--m-font-size-base, 28rpx);
     font-weight: 700;
-    color: var(--m-text-color-primary, #18181b);
+    color: var(--m-text-primary, #18181b);
   }
+}
+
+.m-progress__text,
+.m-progress__circle-text {
+  font-variant-numeric: tabular-nums;
 }

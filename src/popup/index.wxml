@@ -1,16 +1,38 @@
-<root-portal wx:if="{{visible}}" enable="{{true}}">
+<root-portal wx:if="{{realVisible}}" enable="{{true}}">
   <view
     class="m-popup m-popup--{{placement}} m-theme-{{theme}} m-class"
     style="z-index: {{zIndex}}; {{varsStyle}} {{customStyle}}"
     catchtouchmove="noop"
   >
-    <view wx:if="{{overlay}}" class="m-popup__overlay" bindtap="onOverlayTap" />
-    <view
-      class="m-popup__panel m-popup__panel--{{placement}} {{round ? 'm-popup__panel--round' : 'm-popup__panel--square'}} {{safeAreaInsetBottom && placement === 'bottom' ? 'm-popup__panel--safe' : ''}} m-class-content"
-      catchtap="noop"
+    <!-- 独立遮罩层动画 -->
+    <m-transition
+      wx:if="{{overlay}}"
+      visible="{{visible}}"
+      name="fade"
+      duration="{{240}}"
+      m-class="m-popup__overlay-wrap"
     >
-      <view wx:if="{{showHandle && placement === 'bottom'}}" class="m-popup__handle" />
-      <slot />
-    </view>
+      <view
+        class="m-popup__overlay {{overlayBlur ? 'm-popup__overlay--blur' : ''}} m-class-overlay"
+        bindtap="onOverlayTap"
+      />
+    </m-transition>
+
+    <!-- 独立内容面板动画 -->
+    <m-transition
+      visible="{{visible}}"
+      name="{{transitionName}}"
+      duration="{{300}}"
+      m-class="m-popup__content-wrap"
+      bind:after-leave="onAfterLeave"
+    >
+      <view
+        class="m-popup__content m-popup__content--{{placement}} {{round ? 'm-popup__content--round' : 'm-popup__content--square'}} {{safeAreaInsetBottom && placement === 'bottom' ? 'm-popup__content--safe-bottom' : ''}} m-class-content"
+        catchtap="noop"
+      >
+        <view wx:if="{{showHandle && placement === 'bottom'}}" class="m-popup__handle" />
+        <slot />
+      </view>
+    </m-transition>
   </view>
 </root-portal>

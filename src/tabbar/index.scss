@@ -4,7 +4,7 @@
   align-items: center;
   width: 100%;
   box-sizing: border-box;
-  background-color: var(--m-tabbar-bg, var(--m-bg-color-container, #fff));
+  background-color: var(--m-tabbar-bg, var(--m-bg-container, #fff));
 
   &--fixed {
     position: fixed;
@@ -15,12 +15,12 @@
   }
 
   &--glass {
-    background-color: var(--m-tabbar-glass-bg, var(--m-bg-color-glass, rgb(250 249 247 / 82%)));
-    backdrop-filter: blur(24px) saturate(180%);
+    background-color: var(--m-tabbar-glass-bg, var(--m-bg-glass));
+    backdrop-filter: blur(24rpx) saturate(160%);
   }
 
   &--bordered {
-    border-top: 1rpx solid var(--m-tabbar-border-color, var(--m-border-level-1-color, rgb(24 24 27 / 8%)));
+    border-top: 1rpx solid var(--m-tabbar-border-color, var(--m-border-color));
   }
 
   &--safe {

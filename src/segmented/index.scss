@@ -5,18 +5,24 @@
   box-sizing: border-box;
   width: 100%;
   padding: 6rpx;
-  border-radius: var(--m-segmented-radius, var(--m-radius-round, 999rpx));
-  background-color: var(--m-segmented-bg, var(--m-bg-color-secondarycontainer, #f3f3f4));
-  border: 2rpx solid var(--m-border-level-1-color, rgb(24 24 27 / 8%));
+  border-radius: var(--m-segmented-radius, 20rpx);
+  background-color: var(--m-segmented-bg, var(--m-fill-color-2));
+  border: 0;
 
   &__slider {
     position: absolute;
     top: 6rpx;
     bottom: 6rpx;
     left: 6rpx;
-    border-radius: var(--m-segmented-radius, var(--m-radius-round, 999rpx));
-    background-color: var(--m-segmented-active-bg, var(--m-primary-color, #2563eb));
-    transition: transform 0.26s cubic-bezier(0.34, 1.36, 0.64, 1);
+    border-radius: var(--m-segmented-radius, 20rpx);
+    background-color: var(
+      --m-segmented-thumb-bg,
+      var(--m-segmented-active-bg, var(--m-bg-elevated))
+    );
+    box-sizing: border-box;
+    border: 1px solid var(--m-border-color);
+    box-shadow: 0 4rpx 12rpx rgb(15 23 42 / 8%);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     z-index: 1;
   }
 
@@ -30,11 +36,11 @@
     height: var(--m-segmented-height, 60rpx);
     font-size: var(--m-segmented-font-size, var(--m-font-size-s, 24rpx));
     font-weight: 600;
-    color: var(--m-segmented-color, var(--m-text-color-secondary, #52525b));
+    color: var(--m-segmented-color, var(--m-text-secondary, #52525b));
     transition: color 0.2s ease;
 
     &--active {
-      color: var(--m-segmented-active-color, var(--m-text-color-anti, #fff));
+      color: var(--m-segmented-active-color, var(--m-text-primary));
     }
   }
 
@@ -59,4 +65,15 @@
     --m-segmented-height: 52rpx;
     --m-segmented-font-size: 24rpx;
   }
+}
+
+.m-segmented--primary .m-segmented__slider {
+  background-color: var(
+    --m-segmented-thumb-bg,
+    var(--m-segmented-active-bg, var(--m-primary-color))
+  );
+  border-color: transparent;
+}
+.m-segmented--primary .m-segmented__item--active {
+  color: var(--m-segmented-active-color, var(--m-text-inverse));
 }

@@ -5,6 +5,6 @@
   hover-class="m-back-top--hover"
   bindtap="onTap"
 >
-  <m-icon name="{{icon}}" size="34rpx" color="var(--m-back-top-color, var(--m-text-color-primary, #18181b))" />
+  <m-icon m-class="m-class-icon" name="{{icon}}" size="34rpx" />
   <view wx:if="{{text}}" class="m-back-top__text">{{text}}</view>
 </view>

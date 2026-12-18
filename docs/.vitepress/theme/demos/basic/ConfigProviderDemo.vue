@@ -36,6 +36,6 @@ const localDark = ref(false);
   gap: 8px;
   margin-bottom: 12px;
   font-size: 13px;
-  color: var(--m-text-color-primary);
+  color: var(--m-text-primary);
 }
 </style>

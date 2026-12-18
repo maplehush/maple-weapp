@@ -1,6 +1,12 @@
 .m-collapse {
   width: 100%;
-  background-color: var(--m-collapse-bg, var(--m-bg-color-container, #fff));
-  border-top: 1rpx solid var(--m-border-level-1-color, rgb(24 24 27 / 8%));
-  border-bottom: 1rpx solid var(--m-border-level-1-color, rgb(24 24 27 / 8%));
+  background-color: var(--m-collapse-bg, var(--m-bg-container, #fff));
+  border-top: 1rpx solid var(--m-border-color);
+  border-bottom: 1rpx solid var(--m-border-color);
+}
+
+.m-collapse {
+  border: 1px solid var(--m-border-color);
+  border-radius: var(--m-collapse-radius, var(--m-radius-large, 24rpx));
+  overflow: hidden;
 }

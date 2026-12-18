@@ -3,7 +3,7 @@
   align-items: center;
   width: 100%;
   margin: var(--m-divider-margin, 24rpx 0);
-  color: var(--m-divider-color, var(--m-text-color-placeholder, #a1a1aa));
+  color: var(--m-divider-color, var(--m-text-placeholder, #a1a1aa));
   font-size: var(--m-font-size-s, 24rpx);
 
   &__line {

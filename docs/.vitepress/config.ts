@@ -21,7 +21,7 @@ export default defineConfig({
 
   head: [
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
-    ['meta', { name: 'theme-color', content: '#2563EB' }],
+    ['meta', { name: 'theme-color', content: '#1677FF' }],
   ],
 
   themeConfig: {
@@ -42,6 +42,8 @@ export default defineConfig({
           items: [
             { text: '快速上手', link: '/guide/quickstart' },
             { text: '主题定制', link: '/guide/theming' },
+            { text: '语义样式类', link: '/guide/semantic-classes' },
+            { text: '动效系统', link: '/guide/motion' },
             { text: '图标体系', link: '/guide/icons' },
             { text: '更新日志', link: '/guide/changelog' },
           ],

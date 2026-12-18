@@ -5,14 +5,16 @@ import { demoToastKey } from '../context';
 
 const toast = inject(demoToastKey);
 const loading = ref(false);
-const themes = [
+const colors = [
   { id: 'primary', label: '主按钮' },
   { id: 'default', label: '默认' },
   { id: 'danger', label: '危险' },
 ];
 const variants = [
-  { id: 'base', label: '' },
-  { id: 'outline', label: '描边' },
+  { id: 'solid', label: '' },
+  { id: 'outlined', label: '描边' },
+  { id: 'dashed', label: '虚线' },
+  { id: 'filled', label: '浅底' },
   { id: 'text', label: '文字' },
 ];
 const sizes = [
@@ -34,19 +36,21 @@ onUnmounted(() => clearTimeout(timer));
 </script>
 
 <template>
-  <h3 class="mp-sec">主题与变体</h3>
+  <h3 class="mp-sec">
+    5 种正交变体（solid / outlined / dashed / filled / text）
+  </h3>
   <div class="demo-grid">
     <template v-for="variant in variants" :key="variant.id">
       <button
-        v-for="theme in themes"
-        :key="theme.id"
+        v-for="color in colors"
+        :key="color.id"
         type="button"
         class="mp-btn"
-        :class="[`mp-btn--${theme.id}`, `mp-btn--${variant.id}`]"
-        :aria-label="[theme.label, variant.label].filter(Boolean).join(' ')"
-        @click="toast?.(`点击${theme.label}${variant.label}`)"
+        :class="[`mp-btn--${color.id}`, `mp-btn--${variant.id}`]"
+        :aria-label="[color.label, variant.label].filter(Boolean).join(' ')"
+        @click="toast?.(`点击${color.label}${variant.label}`)"
       >
-        {{ variant.label || theme.label }}
+        {{ variant.label || color.label }}
       </button>
     </template>
   </div>
@@ -64,15 +68,31 @@ onUnmounted(() => clearTimeout(timer));
       {{ size.label }}
     </button>
   </div>
-  <button type="button" class="mp-btn mp-btn--primary mp-btn--round mp-btn--block" @click="toast?.('通栏胶囊按钮')">
-    <span class="m-icon-glyph m-icon-sparkles" aria-hidden="true" /> 通栏胶囊按钮
+  <button
+    type="button"
+    class="mp-btn mp-btn--primary mp-btn--round mp-btn--block"
+    @click="toast?.('通栏胶囊按钮')"
+  >
+    <span class="m-icon-glyph m-icon-sparkles" aria-hidden="true" />
+    通栏胶囊按钮
   </button>
 
   <h3 class="mp-sec">禁用与加载态</h3>
   <div class="demo-grid state-grid">
-    <button type="button" class="mp-btn mp-btn--primary" disabled>禁用态</button>
-    <button type="button" class="mp-btn mp-btn--primary" :disabled="loading" @click="triggerLoading">
-      <span v-if="loading" class="m-icon-glyph m-icon-loader-circle mp-spin" aria-hidden="true" />
+    <button type="button" class="mp-btn mp-btn--primary" disabled>
+      禁用态
+    </button>
+    <button
+      type="button"
+      class="mp-btn mp-btn--primary"
+      :disabled="loading"
+      @click="triggerLoading"
+    >
+      <span
+        v-if="loading"
+        class="m-icon-glyph m-icon-loader-circle mp-spin"
+        aria-hidden="true"
+      />
       {{ loading ? '加载中…' : '点击体验加载' }}
     </button>
   </div>

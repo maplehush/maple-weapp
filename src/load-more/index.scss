@@ -5,7 +5,7 @@
   justify-content: center;
   gap: 12rpx;
   font-size: var(--m-font-size-s, 24rpx);
-  color: var(--m-text-color-placeholder, #a1a1aa);
+  color: var(--m-text-placeholder);
 
   &__row {
     display: inline-flex;
@@ -22,15 +22,15 @@
   &__line {
     width: 48rpx;
     height: 1rpx;
-    background-color: var(--m-border-level-1-color, rgb(24 24 27 / 8%));
+    background-color: var(--m-border-color);
   }
 
   &__text {
     font-size: 22rpx;
-    color: var(--m-text-color-placeholder, #a1a1aa);
+    color: var(--m-text-placeholder);
 
     &--link {
-      color: var(--m-primary-color, #2563eb);
+      color: var(--m-primary-color, #1677ff);
       font-weight: 600;
     }
   }

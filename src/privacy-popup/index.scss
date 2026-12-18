@@ -1,7 +1,7 @@
 .m-privacy {
   padding: 40rpx 36rpx 32rpx;
-  background-color: var(--m-bg-color-container, #fff);
-  color: var(--m-text-color-primary, #18181b);
+  background-color: var(--m-bg-elevated);
+  color: var(--m-text-primary, #18181b);
 
   &__title {
     font-size: var(--m-font-size-m, 32rpx);
@@ -13,11 +13,11 @@
     margin-top: 22rpx;
     font-size: var(--m-font-size-s, 24rpx);
     line-height: 1.65;
-    color: var(--m-text-color-secondary, #52525b);
+    color: var(--m-text-secondary, #52525b);
   }
 
   &__link {
-    color: var(--m-primary-color, #2563eb);
+    color: var(--m-primary-color, #1677ff);
     font-weight: 600;
   }
 
@@ -54,13 +54,17 @@
     }
 
     &--cancel {
-      background-color: var(--m-bg-color-secondarycontainer, #f3f3f4);
-      color: var(--m-text-color-secondary, #52525b);
+      background-color: var(--m-bg-subtle, #f3f3f4);
+      color: var(--m-text-secondary, #52525b);
     }
 
     &--confirm {
-      background-color: var(--m-primary-color, #2563eb);
-      color: var(--m-text-color-anti, #fff);
+      background-color: var(--m-primary-color, #1677ff);
+      color: var(--m-text-inverse, #fff);
     }
   }
+}
+
+.m-privacy {
+  box-shadow: var(--m-shadow-popup);
 }

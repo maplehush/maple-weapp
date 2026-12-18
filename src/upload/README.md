@@ -1,5 +1,9 @@
 # Upload 上传
 
+## 阶段 B · 虚线添加槽与模糊遮罩
+
+添加槽使用一级透明填充，按压时切换主题浅底与主色边框；进度遮罩使用半透明背景和 4rpx 模糊。新增 `m-class-content` 作用于文件项及添加槽。预览、删除、选择文件事件保持兼容。
+
 用于图片选择、预览、删除与上传状态展示，封装微信原生 `wx.chooseMedia`，不绑定任何后端接口。
 
 ## 引入
@@ -47,10 +51,17 @@
 | bind:error    | `{ errMsg: string }`          | 选图失败（主动取消除外）   |
 | bind:oversize | `{ files: UploadFileItem[] }` | 文件超出 `max-size` 时触发 |
 
+## External Classes
+
+| 类名 | 说明 |
+| :--- | :--- |
+| `m-class` | 根节点 |
+| `m-class-content` | 主体内容 |
+
 ## CSS Variables
 
 | 变量名              | 默认值                                 | 说明         |
 | ------------------- | -------------------------------------- | ------------ |
 | `--m-upload-gap`    | `16rpx`                                | 网格间距     |
 | `--m-upload-radius` | `var(--m-radius-default, 18rpx)`       | 卡片圆角     |
-| `--m-upload-bg`     | `var(--m-bg-color-secondarycontainer)` | 上传格背景色 |
+| `--m-upload-bg`     | `var(--m-bg-subtle)` | 上传格背景色 |

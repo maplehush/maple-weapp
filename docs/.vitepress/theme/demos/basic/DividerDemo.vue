@@ -27,7 +27,7 @@ const dashed = ref(false);
   gap: 8px;
   margin: 12px 0;
   font-size: 12px;
-  color: var(--m-text-color-secondary);
+  color: var(--m-text-secondary);
 }
 .dv-row i {
   flex: 1;

@@ -1,5 +1,9 @@
 # TabbarItem 底栏项
 
+## 阶段 B · 选中项语义类
+
+新增 `m-class-active`，仅作用于选中项根节点。保持父子联动与禁用行为，文字和图标颜色平滑过渡。
+
 配合 Tabbar 使用，父组件以 value 区分各个选项并派发 change。
 
 ## 引入
@@ -38,7 +42,15 @@
 ## 插槽与外部样式类
 
 - 插槽：`默认插槽`
-- 外部样式类：`m-class`
+
+外部样式类见 External Classes 表。
+
+## External Classes
+
+| 类名 | 说明 |
+| :--- | :--- |
+| `m-class` | 根节点 |
+| `m-class-active` | 激活项 / 可操作节点 |
 
 ## CSS Variables
 

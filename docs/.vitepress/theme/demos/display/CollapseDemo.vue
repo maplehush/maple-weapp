@@ -31,7 +31,7 @@ const id = useId();
       <div
         v-show="active === i"
         :id="`${id}-${i}`"
-        style="padding: 0 13px 12px; font-size: 12px; color: var(--m-text-color-secondary); line-height: 1.6"
+        style="padding: 0 13px 12px; font-size: 12px; color: var(--m-text-secondary); line-height: 1.6"
       >
         {{ item.a }}
       </div>
@@ -41,6 +41,6 @@ const id = useId();
 
 <style scoped>
 .collapse-item + .collapse-item {
-  border-top: 1px solid var(--m-border-level-1-color);
+  border-top: 1px solid var(--m-border-color);
 }
 </style>

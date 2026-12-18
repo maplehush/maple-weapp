@@ -1,19 +1,21 @@
 .m-cell {
+  color: var(--m-text-primary);
+  transition: background-color 0.14s ease;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20rpx;
   padding: var(--m-cell-padding-y, 28rpx) var(--m-cell-padding-x, 30rpx);
-  background-color: var(--m-cell-bg, var(--m-bg-color-container, #fff));
-  border-bottom: 1rpx solid var(--m-cell-border-color, var(--m-border-level-1-color, rgb(24 24 27 / 8%)));
+  background-color: var(--m-cell-bg, var(--m-bg-container));
+  border-bottom: 1rpx solid var(--m-cell-border-color, var(--m-border-color));
 
   &:last-child {
     border-bottom: none;
   }
 
   &--hover {
-    background-color: var(--m-bg-color-secondarycontainer, #f3f3f4);
+    background-color: var(--m-fill-color-1);
   }
 
   &__left {
@@ -26,13 +28,13 @@
   &__title {
     font-size: var(--m-cell-title-size, var(--m-font-size-base, 28rpx));
     font-weight: 600;
-    color: var(--m-cell-title-color, var(--m-text-color-primary, #18181b));
+    color: var(--m-cell-title-color, var(--m-text-primary, #18181b));
   }
 
   &__desc {
     margin-top: 6rpx;
     font-size: var(--m-cell-desc-size, var(--m-font-size-s, 24rpx));
-    color: var(--m-cell-desc-color, var(--m-text-color-secondary, #52525b));
+    color: var(--m-cell-desc-color, var(--m-text-secondary, #52525b));
   }
 
   &__right {
@@ -44,7 +46,7 @@
 
   &__value {
     font-size: var(--m-cell-value-size, var(--m-font-size-s, 24rpx));
-    color: var(--m-cell-value-color, var(--m-text-color-secondary, #52525b));
+    color: var(--m-cell-value-color, var(--m-text-secondary, #52525b));
   }
 }
 

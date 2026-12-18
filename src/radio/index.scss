@@ -12,13 +12,16 @@
     width: var(--m-radio-size, 40rpx);
     height: var(--m-radio-size, 40rpx);
     border-radius: 50%;
-    border: 3rpx solid var(--m-border-level-2-color, rgb(24 24 27 / 22%));
-    background-color: var(--m-bg-color-container, #fff);
+    border: 2rpx solid var(--m-border-level-2-color, rgb(24 24 27 / 22%));
+    background-color: var(--m-bg-container);
     flex-shrink: 0;
     transition: border-color 0.18s ease;
 
     &--checked {
-      border-color: var(--m-radio-checked-color, var(--m-primary-color, #2563eb));
+      border-color: var(
+        --m-radio-checked-color,
+        var(--m-primary-color, #1677ff)
+      );
     }
   }
 
@@ -26,16 +29,42 @@
     width: 20rpx;
     height: 20rpx;
     border-radius: 50%;
-    background-color: var(--m-radio-checked-color, var(--m-primary-color, #2563eb));
+    background-color: var(
+      --m-radio-checked-color,
+      var(--m-primary-color, #1677ff)
+    );
   }
 
   &__label {
     font-size: var(--m-font-size-base, 28rpx);
-    color: var(--m-text-color-primary, #18181b);
+    color: var(--m-text-primary, #18181b);
     line-height: 1.4;
   }
 
   &--disabled {
     opacity: 0.48;
   }
+}
+
+.m-radio__dot--checked {
+  box-shadow: 0 2rpx 6rpx rgb(var(--m-primary-rgb) / 28%);
+  animation: m-radio-check-in 0.22s ease;
+}
+@keyframes m-radio-check-in {
+  0% {
+    transform: scale(0.88);
+  }
+  70% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.m-radio__dot--checked {
+  background-color: var(--m-radio-checked-color, var(--m-primary-color));
+}
+.m-radio__dot--checked .m-radio__inner {
+  background-color: var(--m-text-inverse);
 }

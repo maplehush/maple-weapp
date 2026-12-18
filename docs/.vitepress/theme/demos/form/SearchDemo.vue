@@ -18,8 +18,8 @@ const list = computed(() => pool.filter((item) => item.toLowerCase().includes(ke
         height: 34px;
         padding: 0 10px;
         border-radius: 99px;
-        background: var(--m-bg-color-container);
-        border: 1px solid var(--m-border-level-1-color);
+        background: var(--m-bg-container);
+        border: 1px solid var(--m-border-color);
         display: flex;
         align-items: center;
         gap: 6px;
@@ -28,7 +28,7 @@ const list = computed(() => pool.filter((item) => item.toLowerCase().includes(ke
       <span
         class="m-icon-glyph m-icon-search"
         aria-hidden="true"
-        style="font-size: 14px; color: var(--m-text-color-placeholder)"
+        style="font-size: 14px; color: var(--m-text-placeholder)"
       />
       <input v-model="keyword" class="mp-field" type="search" aria-label="搜索馆藏" placeholder="搜索馆藏关键词…" />
     </div>
@@ -52,12 +52,12 @@ const list = computed(() => pool.filter((item) => item.toLowerCase().includes(ke
       <span
         class="m-icon-glyph m-icon-chevron-right"
         aria-hidden="true"
-        style="color: var(--m-text-color-placeholder)"
+        style="color: var(--m-text-placeholder)"
       />
     </button>
     <div
       v-if="!list.length"
-      style="padding: 18px; text-align: center; font-size: 12px; color: var(--m-text-color-placeholder)"
+      style="padding: 18px; text-align: center; font-size: 12px; color: var(--m-text-placeholder)"
     >
       未找到匹配项
     </div>

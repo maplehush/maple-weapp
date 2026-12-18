@@ -1,4 +1,6 @@
 <m-popup
+  overlay-blur="{{overlayBlur}}"
+  m-class-overlay="m-class-overlay"
   visible="{{innerVisible}}"
   placement="center"
   close-on-overlay-click="{{false}}"
@@ -6,13 +8,13 @@
   theme-vars="{{theme ? themeVars : portalVarsStyle}}"
 >
   <view class="m-privacy m-class" style="{{customStyle}}">
-    <view class="m-privacy__title">{{title}}</view>
-    <view class="m-privacy__body">
+    <view class="m-privacy__title m-class-header">{{title}}</view>
+    <view class="m-privacy__body m-class-body">
       {{desc}}
       <text class="m-privacy__link" bindtap="onOpenContract">{{protocolName}}</text>
       。{{subDesc}}
     </view>
-    <view class="m-privacy__actions">
+    <view class="m-privacy__actions m-class-footer">
       <button class="m-privacy__btn m-privacy__btn--cancel" bindtap="onDisagree">{{cancelText}}</button>
       <button
         id="m-privacy-agree-btn"

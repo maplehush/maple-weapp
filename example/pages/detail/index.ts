@@ -1,6 +1,16 @@
-import { Dialog, type SwiperItem, Toast, type UploadFileItem } from 'maple-weapp';
+import {
+  type MTransitionName,
+  Dialog,
+  type SwiperItem,
+  Toast,
+  type UploadFileItem,
+} from 'maple-weapp';
 import { findComponentById } from '../shared/registry';
-import { getPreviewTheme, getThemeVars, syncNativeChrome } from '../../utils/theme';
+import {
+  getPreviewTheme,
+  getThemeVars,
+  syncNativeChrome,
+} from '../../utils/theme';
 
 const ICON_DEMO_LIST = [
   'chevron-left',
@@ -25,11 +35,33 @@ Page({
   _loadingTimer: null as ReturnType<typeof setTimeout> | null,
 
   data: {
+    transitionVisible: true,
+    transitionName: 'fade-up' as MTransitionName,
+    transitionNames: [
+      'fade',
+      'fade-up',
+      'fade-down',
+      'zoom',
+      'dialog-bounce',
+      'slide-up',
+      'slide-down',
+      'slide-left',
+      'slide-right',
+    ],
+    overlayBlur: true,
     pageSheetVisible: false,
     uploadFiles: [] as UploadFileItem[],
     uploadStatusFiles: [
-      { url: '/assets/images/share-cover.png', status: 'uploading', message: '上传中' },
-      { url: '/assets/images/stroll-fab.png', status: 'failed', message: '上传失败' },
+      {
+        url: '/assets/images/share-cover.png',
+        status: 'uploading',
+        message: '上传中',
+      },
+      {
+        url: '/assets/images/stroll-fab.png',
+        status: 'failed',
+        message: '上传失败',
+      },
     ] as UploadFileItem[],
     swiperList: [
       {
@@ -61,7 +93,7 @@ Page({
     inputVal: '',
     searchVal: '',
     agreeChecked: true,
-    checkboxGroupVal: ['maple', 'ocean'],
+    checkboxGroupVal: ['maple', 'sakura'],
     radioVal: 'light',
     tagVisible: true,
     imageError: false,
@@ -69,7 +101,7 @@ Page({
     demoIconSvg:
       'data:image/svg+xml,' +
       encodeURIComponent(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#000" d="m12 2 3 6 7 1-5 5 1 8-6-4-6 4 1-8-5-5 7-1z"/></svg>'
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#000" d="m12 2 3 6 7 1-5 5 1 8-6-4-6 4 1-8-5-5 7-1z"/></svg>',
       ),
     comp: 'button',
     title: '组件预览',
@@ -97,7 +129,8 @@ Page({
     popupVisible: false,
     popupPlacement: 'bottom' as 'bottom' | 'center',
     loadMoreStatus: 'loading' as 'idle' | 'loading' | 'nomore' | 'error',
-    demoImageUrl: 'https://images.unsplash.com/photo-1507371341162-763b5e419408?auto=format&fit=crop&w=800&q=80',
+    demoImageUrl:
+      'https://images.unsplash.com/photo-1507371341162-763b5e419408?auto=format&fit=crop&w=800&q=80',
   },
 
   onPageSheetOpen() {
@@ -107,10 +140,16 @@ Page({
     this.setData({ pageSheetVisible: false });
   },
   onUploadAdd(e: WechatMiniprogram.CustomEvent<{ files: UploadFileItem[] }>) {
-    this.setData({ uploadFiles: [...this.data.uploadFiles, ...e.detail.files] });
+    this.setData({
+      uploadFiles: [...this.data.uploadFiles, ...e.detail.files],
+    });
   },
   onUploadRemove(e: WechatMiniprogram.CustomEvent<{ index: number }>) {
-    this.setData({ uploadFiles: this.data.uploadFiles.filter((_, index) => index !== e.detail.index) });
+    this.setData({
+      uploadFiles: this.data.uploadFiles.filter(
+        (_, index) => index !== e.detail.index,
+      ),
+    });
   },
   onUploadOversize() {
     Toast.warning({ context: this, message: '单张图片不能超过 5 MB' });
@@ -144,6 +183,20 @@ Page({
     });
   },
 
+  onOverlayBlurChange(e: WechatMiniprogram.CustomEvent<{ value: boolean }>) {
+    this.setData({ overlayBlur: e.detail.value });
+  },
+
+  onTransitionVisibleChange(
+    e: WechatMiniprogram.CustomEvent<{ value: boolean }>,
+  ) {
+    this.setData({ transitionVisible: e.detail.value });
+  },
+  onTransitionNameChange(e: WechatMiniprogram.BaseEvent) {
+    this.setData({
+      transitionName: e.currentTarget.dataset.name as MTransitionName,
+    });
+  },
   onShow() {
     const { mode, primaryKey } = getPreviewTheme();
     syncNativeChrome(mode);
@@ -185,7 +238,9 @@ Page({
   onCloseActionSheet() {
     this.setData({ actionSheetVisible: false });
   },
-  onSelectActionSheet(e: WechatMiniprogram.CustomEvent<{ item: { label: string } }>) {
+  onSelectActionSheet(
+    e: WechatMiniprogram.CustomEvent<{ item: { label: string } }>,
+  ) {
     Toast.info(`选择了：${e.detail.item.label}`);
   },
 
@@ -252,7 +307,9 @@ Page({
     void Dialog.confirm({
       context: this,
       title: danger ? '清空浏览足迹' : '确认切换主题',
-      content: danger ? '此弹窗仅演示危险确认交互，不会清空任何浏览记录。' : '此弹窗仅演示确认交互，不会修改业务主题。',
+      content: danger
+        ? '此弹窗仅演示危险确认交互，不会清空任何浏览记录。'
+        : '此弹窗仅演示确认交互，不会修改业务主题。',
       confirmText: danger ? '确认清空' : '立即切换',
       confirmTheme: danger ? 'danger' : 'primary',
     }).then((ok) => {
@@ -268,7 +325,8 @@ Page({
   },
 
   onOpenPopup(e: WechatMiniprogram.BaseEvent) {
-    const placement = (e.currentTarget.dataset.placement as 'bottom' | 'center') || 'bottom';
+    const placement =
+      (e.currentTarget.dataset.placement as 'bottom' | 'center') || 'bottom';
     this.setData({ popupPlacement: placement, popupVisible: true });
   },
 
@@ -277,7 +335,8 @@ Page({
   },
 
   onChangeLoadMore(e: WechatMiniprogram.BaseEvent) {
-    const status = e.currentTarget.dataset.status as 'idle' | 'loading' | 'nomore' | 'error';
+    const status = e.currentTarget.dataset.status as
+      'idle' | 'loading' | 'nomore' | 'error';
     this.setData({ loadMoreStatus: status });
   },
 

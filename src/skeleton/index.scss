@@ -17,17 +17,37 @@
     gap: 20rpx;
 
     &--animated {
-      animation: m-skeleton-pulse 1.2s ease-in-out infinite alternate;
+      .m-skeleton__row {
+        animation: m-skeleton-shimmer 1.6s ease-in-out infinite;
+      }
     }
   }
 
   &__row {
     height: var(--m-skeleton-row-height, 28rpx);
     border-radius: var(--m-skeleton-radius, 10rpx);
-    background-color: var(--m-skeleton-bg, var(--m-bg-color-secondarycontainer, #f3f3f4));
+    background: var(
+      --m-skeleton-bg,
+      linear-gradient(
+        90deg,
+        var(--m-fill-color-1) 25%,
+        var(--m-fill-color-3) 50%,
+        var(--m-fill-color-1) 75%
+      )
+    );
+    background-size: 200% 100%;
 
     &:last-child {
       width: 65%;
     }
+  }
+}
+
+@keyframes m-skeleton-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
   }
 }

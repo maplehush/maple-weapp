@@ -1,5 +1,5 @@
 <view
-  class="m-switch m-switch--{{size}} {{_innerValue ? 'm-switch--checked' : ''}} {{disabled ? 'm-switch--disabled' : ''}} {{loading ? 'm-switch--loading' : ''}} m-class"
+  class="m-switch m-switch--{{size}} {{_innerValue ? 'm-switch--checked m-class-active' : ''}} {{disabled ? 'm-switch--disabled' : ''}} {{loading ? 'm-switch--loading' : ''}} m-class"
   style="{{customStyle}}"
   aria-role="switch"
   aria-label="开关"
@@ -7,13 +7,13 @@
   aria-disabled="{{disabled || loading}}"
   bindtap="onTap"
 >
-  <view class="m-switch__dot m-class-dot">
+  <view class="m-switch__dot">
     <m-icon
       wx:if="{{loading}}"
       name="loader-circle"
       size="24rpx"
       spin="{{true}}"
-      color="{{_innerValue ? 'var(--m-switch-checked-color, var(--m-primary-color, #2563eb))' : 'var(--m-text-color-placeholder, #a1a1aa)'}}"
+      color="{{_innerValue ? 'var(--m-switch-checked-color, var(--m-primary-color, #1677ff))' : 'var(--m-text-placeholder, #a1a1aa)'}}"
     />
   </view>
 </view>

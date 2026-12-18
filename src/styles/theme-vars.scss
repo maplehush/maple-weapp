@@ -1,34 +1,8 @@
+@use './motion' as *;
+
 @mixin m-theme-light-vars {
-  /* 色阶基于继承的品牌色，明暗容器不会覆盖宿主品牌。 */
-  --m-primary-color-active: rgb(var(--m-primary-rgb, 37 99 235) / 88%);
-  --m-primary-color-disabled: rgb(var(--m-primary-rgb, 37 99 235) / 45%);
-  --m-primary-color-light: rgb(var(--m-primary-rgb, 37 99 235) / 12%);
-  --m-primary-color-hover: var(--m-primary-color-active);
-
-  /* 2. 功能色阶 */
-  --m-error-color: #ef4444;
-  --m-error-color-disabled: #fca5a5;
-  --m-success-color: #10b981;
-  --m-warning-color: #f59e0b;
-
-  /* 3. 中性背景阶（明确区分页面底、卡片底、次级底、控件灰底、控件禁用底） */
-  --m-bg-color-page: #f7f7f8;
-  --m-bg-color-container: #fff;
-  --m-bg-color-secondarycontainer: #f3f3f4;
-  --m-bg-color-component: #dcdce0;
-  --m-bg-color-component-disabled: #e4e4e7;
-  --m-bg-color-glass: rgb(250 249 247 / 82%);
-
-  /* 4. 文字与边框阶 */
-  --m-text-color-primary: #18181b;
-  --m-text-color-secondary: #52525b;
-  --m-text-color-placeholder: #a1a1aa;
-  --m-text-color-disabled: #c4c4cc;
-  --m-text-color-anti: #fff;
-  --m-border-level-1-color: rgb(24 24 27 / 8%);
-  --m-border-level-2-color: rgb(24 24 27 / 14%);
-
-  /* 5. 圆角与字号阶梯 */
+  @include m-motion-vars;
+  --m-danger-color-disabled: #fca5a5;
   --m-radius-small: 12rpx;
   --m-radius-default: 18rpx;
   --m-radius-large: 24rpx;
@@ -39,46 +13,189 @@
   --m-font-size-base: 28rpx;
   --m-font-size-m: 32rpx;
   --m-font-size-l: 36rpx;
-  --m-bg-color-mask: rgb(0 0 0 / 50%);
-  --m-error-rgb: 239 68 68;
-  --m-success-rgb: 16 185 129;
-  --m-warning-rgb: 245 158 11;
   --m-shadow-sm: 0 4rpx 16rpx rgb(0 0 0 / 6%);
   --m-shadow-md: 0 16rpx 40rpx rgb(0 0 0 / 12%);
   --m-z-navbar: 100;
   --m-z-tabbar: 120;
   --m-z-popup: 1000;
   --m-z-toast: 2000;
+  /* 1. 品牌主色 (#1677FF) */
+  --m-primary-color: #1677ff;
+  --m-primary-rgb: 22 119 255;
+  --m-primary-color-active: #0958d9;
+  --m-primary-color-disabled: #91caff;
+  --m-primary-color-light: rgb(22 119 255 / 10%);
+  --m-primary-color-border: rgb(22 119 255 / 32%);
+  --m-primary-focus-ring: rgb(22 119 255 / 16%);
+
+  /* 2. 功能语义色 */
+  --m-success-color: #00b578;
+  --m-success-rgb: 0 181 120;
+  --m-success-bg: rgb(0 181 120 / 10%);
+  --m-success-border: rgb(0 181 120 / 30%);
+
+  --m-warning-color: #ff8f1f;
+  --m-warning-rgb: 255 143 31;
+  --m-warning-bg: rgb(255 143 31 / 11%);
+  --m-warning-border: rgb(255 143 31 / 32%);
+
+  --m-danger-color: #ff3b30;
+  --m-danger-rgb: 255 59 48;
+  --m-danger-bg: rgb(255 59 48 / 10%);
+  --m-danger-border: rgb(255 59 48 / 30%);
+
+  /* 3. 三层表面阶梯 (Page -> Container -> Elevated) */
+  --m-bg-page: #f5f6f8;
+  --m-bg-container: #ffffff;
+  --m-bg-elevated: #ffffff;
+  --m-bg-subtle: #eff1f5;
+  --m-bg-color-component: #dfe2e8;
+  --m-bg-color-component-disabled: #eceef2;
+  --m-bg-glass: rgb(255 255 255 / 86%);
+  --m-bg-overlay: rgb(15 23 42 / 42%);
+  --m-overlay-blur: 10rpx;
+
+  /* 4. 4 级透明中性填充 (Antdv Next 标志性层次) */
+  --m-fill-color-1: rgb(29 33 41 / 4%);
+  --m-fill-color-2: rgb(29 33 41 / 7%);
+  --m-fill-color-3: rgb(29 33 41 / 12%);
+  --m-fill-color-4: rgb(29 33 41 / 18%);
+
+  /* 5. 文字与边框 */
+  --m-text-primary: #1d2129;
+  --m-text-secondary: #646a73;
+  --m-text-placeholder: #9ca3af;
+  --m-text-disabled: #c0c4cc;
+  --m-text-inverse: #ffffff;
+
+  --m-border-color: #e5e6eb;
+  --m-border-level-2-color: #cfd3dc;
+
+  /* 6. 微立体投影 */
+  --m-shadow-btn-primary: 0 4rpx 0 rgb(22 119 255 / 14%);
+  --m-shadow-btn-default: 0 2rpx 0 rgb(29 33 41 / 4%);
+  --m-shadow-card: 0 4rpx 16rpx rgb(15 23 42 / 5%);
+  --m-shadow-popup: 0 24rpx 64rpx -12rpx rgb(15 23 42 / 18%);
+
+  /* 7. 7 组精选预设色 (blue / cyan / green / orange / red / purple / magenta) */
+  --m-preset-blue: #1677ff;
+  --m-preset-blue-bg: #e6f4ff;
+  --m-preset-blue-border: #91caff;
+
+  --m-preset-cyan: #0891b2;
+  --m-preset-cyan-bg: #ecfeff;
+  --m-preset-cyan-border: #67e8f9;
+
+  --m-preset-green: #00a870;
+  --m-preset-green-bg: #e8fbf3;
+  --m-preset-green-border: #7ce6be;
+
+  --m-preset-orange: #fa541c;
+  --m-preset-orange-bg: #fff2e8;
+  --m-preset-orange-border: #ffbb96;
+
+  --m-preset-red: #e11d48;
+  --m-preset-red-bg: #fff1f2;
+  --m-preset-red-border: #fda4af;
+
+  --m-preset-purple: #722ed1;
+  --m-preset-purple-bg: #f9f0ff;
+  --m-preset-purple-border: #d3adf7;
+
+  --m-preset-magenta: #eb2f96;
+  --m-preset-magenta-bg: #fff0f6;
+  --m-preset-magenta-border: #ffadd2;
 }
 
 @mixin m-theme-dark-vars {
   @include m-theme-light-vars;
-
-  /* 1. 主题色阶 */
-  --m-primary-color-disabled: rgb(var(--m-primary-rgb, 37 99 235) / 40%);
-  --m-primary-color-light: rgb(var(--m-primary-rgb, 37 99 235) / 16%);
-
-  /* 2. 功能色阶 */
-  --m-error-color: #f87171;
-  --m-error-color-disabled: #7f1d1d;
-
-  /* 3. 中性背景阶 */
-  --m-bg-color-page: #111114;
-  --m-bg-color-container: #1a1a20;
-  --m-bg-color-secondarycontainer: #24242c;
-  --m-bg-color-component: #4b4b52;
-  --m-bg-color-component-disabled: #2e2e35;
-  --m-bg-color-glass: rgb(17 17 20 / 82%);
-
-  /* 4. 文字与边框阶 */
-  --m-text-color-primary: #f4f4f5;
-  --m-text-color-secondary: #a1a1aa;
-  --m-text-color-placeholder: #71717a;
-  --m-text-color-disabled: #52525b;
-  --m-border-level-1-color: rgb(255 255 255 / 8%);
-  --m-border-level-2-color: rgb(255 255 255 / 14%);
-  --m-bg-color-mask: rgb(0 0 0 / 68%);
-  --m-error-rgb: 248 113 113;
+  --m-danger-color-disabled: #7f1d1d;
   --m-shadow-sm: 0 4rpx 16rpx rgb(0 0 0 / 32%);
   --m-shadow-md: 0 20rpx 48rpx rgb(0 0 0 / 54%);
+  /* 1. 品牌主色 (OLED 防眩光降饱和) */
+  --m-primary-color: #3c89e8;
+  --m-primary-rgb: 60 137 232;
+  --m-primary-color-active: #2b6fd6;
+  --m-primary-color-disabled: #1e4273;
+  --m-primary-color-light: rgb(60 137 232 / 18%);
+  --m-primary-color-border: rgb(60 137 232 / 42%);
+  --m-primary-focus-ring: rgb(60 137 232 / 24%);
+
+  /* 2. 功能语义色 */
+  --m-success-color: #23c38b;
+  --m-success-rgb: 35 195 139;
+  --m-success-bg: rgb(35 195 139 / 16%);
+  --m-success-border: rgb(35 195 139 / 38%);
+
+  --m-warning-color: #ffa940;
+  --m-warning-rgb: 255 169 64;
+  --m-warning-bg: rgb(255 169 64 / 16%);
+  --m-warning-border: rgb(255 169 64 / 38%);
+
+  --m-danger-color: #ff5c5c;
+  --m-danger-rgb: 255 92 92;
+  --m-danger-bg: rgb(255 92 92 / 16%);
+  --m-danger-border: rgb(255 92 92 / 38%);
+
+  /* 3. 三层表面阶梯 (暗夜浮层提亮一级，避免黑成一片) */
+  --m-bg-page: #111214;
+  --m-bg-container: #1b1c1f;
+  --m-bg-elevated: #24262b;
+  --m-bg-subtle: #25272d;
+  --m-bg-color-component: #32353d;
+  --m-bg-color-component-disabled: #26282e;
+  --m-bg-glass: rgb(27 28 31 / 86%);
+  --m-bg-overlay: rgb(0 0 0 / 60%);
+  --m-overlay-blur: 12rpx;
+
+  /* 4. 4 级透明中性填充 */
+  --m-fill-color-1: rgb(255 255 255 / 5%);
+  --m-fill-color-2: rgb(255 255 255 / 9%);
+  --m-fill-color-3: rgb(255 255 255 / 14%);
+  --m-fill-color-4: rgb(255 255 255 / 20%);
+
+  /* 5. 文字与边框 */
+  --m-text-primary: #f2f3f5;
+  --m-text-secondary: #9ca3af;
+  --m-text-placeholder: #6b7280;
+  --m-text-disabled: #4b5563;
+  --m-text-inverse: #ffffff;
+
+  --m-border-color: #2c2e33;
+  --m-border-level-2-color: #3d4048;
+
+  /* 6. 微立体投影 */
+  --m-shadow-btn-primary: 0 4rpx 12rpx rgb(0 0 0 / 35%);
+  --m-shadow-btn-default: 0 2rpx 0 rgb(0 0 0 / 28%);
+  --m-shadow-card: 0 8rpx 24rpx rgb(0 0 0 / 32%);
+  --m-shadow-popup: 0 28rpx 72rpx -12rpx rgb(0 0 0 / 65%);
+
+  /* 7. 7 组精选预设色 (暗夜低眩光适配) */
+  --m-preset-blue: #69b1ff;
+  --m-preset-blue-bg: rgb(22 119 255 / 18%);
+  --m-preset-blue-border: rgb(105 177 255 / 38%);
+
+  --m-preset-cyan: #22d3ee;
+  --m-preset-cyan-bg: rgb(8 145 178 / 20%);
+  --m-preset-cyan-border: rgb(34 211 238 / 38%);
+
+  --m-preset-green: #23c38b;
+  --m-preset-green-bg: rgb(0 168 112 / 18%);
+  --m-preset-green-border: rgb(35 195 139 / 38%);
+
+  --m-preset-orange: #ff7a45;
+  --m-preset-orange-bg: rgb(250 84 28 / 18%);
+  --m-preset-orange-border: rgb(255 122 69 / 38%);
+
+  --m-preset-red: #fb7185;
+  --m-preset-red-bg: rgb(225 29 72 / 18%);
+  --m-preset-red-border: rgb(251 113 133 / 38%);
+
+  --m-preset-purple: #b37feb;
+  --m-preset-purple-bg: rgb(114 46 209 / 20%);
+  --m-preset-purple-border: rgb(179 127 235 / 38%);
+
+  --m-preset-magenta: #f759ab;
+  --m-preset-magenta-bg: rgb(235 47 150 / 18%);
+  --m-preset-magenta-border: rgb(247 89 171 / 38%);
 }

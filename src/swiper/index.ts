@@ -9,10 +9,13 @@ export interface SwiperItem {
 }
 
 function clampIndex(value: number, length: number): number {
-  return Number.isFinite(value) ? Math.max(0, Math.min(Math.trunc(value), length - 1)) : 0;
+  return Number.isFinite(value)
+    ? Math.max(0, Math.min(Math.trunc(value), length - 1))
+    : 0;
 }
 
 SuperComponent({
+  externalClasses: ['m-class-active'],
   properties: {
     list: {
       type: Array,
@@ -68,17 +71,25 @@ SuperComponent({
   observers: {
     current(val: number) {
       const innerCurrent = clampIndex(val, this.data.normalizedList.length);
-      if (innerCurrent !== this.data.innerCurrent) this.setData({ innerCurrent });
+      if (innerCurrent !== this.data.innerCurrent)
+        this.setData({ innerCurrent });
     },
     list(val: Array<string | SwiperItem>) {
       const normalizedList = (Array.isArray(val) ? val : [])
         .map((item) => (typeof item === 'string' ? { url: item } : item))
         .filter((item) => typeof item?.url === 'string' && item.url.length > 0);
-      const index = this.data.normalizedList.length ? this.data.innerCurrent : this.data.current;
-      this.setData({ normalizedList, innerCurrent: clampIndex(index, normalizedList.length) });
+      const index = this.data.normalizedList.length
+        ? this.data.innerCurrent
+        : this.data.current;
+      this.setData({
+        normalizedList,
+        innerCurrent: clampIndex(index, normalizedList.length),
+      });
     },
     'previousMargin, nextMargin'(previous: string, next: string) {
-      this.setData({ peek: [previous, next].some((margin) => parseFloat(margin) > 0) });
+      this.setData({
+        peek: [previous, next].some((margin) => parseFloat(margin) > 0),
+      });
     },
     height(val: string | number) {
       this.setData({ computedHeight: addUnit(val) || '340rpx' });

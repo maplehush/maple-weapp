@@ -1,6 +1,6 @@
 <view wx:if="{{status !== 'idle'}}" class="m-load-more m-class" style="{{customStyle}}" bindtap="onRetry">
   <view wx:if="{{status === 'loading'}}" class="m-load-more__row">
-    <m-icon name="loader-circle" size="28rpx" spin="{{true}}" color="var(--m-primary-color)" />
+    <m-icon name="loader-circle" size="28rpx" spin="{{true}}" color="var(--m-text-placeholder)" />
     <text class="m-load-more__text">{{loadingText}}</text>
   </view>
 

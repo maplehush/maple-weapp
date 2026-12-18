@@ -1,39 +1,48 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-const tags = ref(['精选壁纸', '4K 原图', '极简美学', '自然光影']);
-const remove = (t: string) => {
-  tags.value = tags.value.filter((x) => x !== t);
-};
+
+const variant = ref<'outlined' | 'filled' | 'solid'>('outlined');
+const presets = [
+  { name: 'blue', c: '#1677ff', bg: '#e6f4ff', bd: '#91caff' },
+  { name: 'cyan', c: '#0891b2', bg: '#ecfeff', bd: '#67e8f9' },
+  { name: 'green', c: '#00a870', bg: '#e8fbf3', bd: '#7ce6be' },
+  { name: 'orange', c: '#fa541c', bg: '#fff2e8', bd: '#ffbb96' },
+  { name: 'red', c: '#e11d48', bg: '#fff1f2', bd: '#fda4af' },
+  { name: 'purple', c: '#722ed1', bg: '#f9f0ff', bd: '#d3adf7' },
+  { name: 'magenta', c: '#eb2f96', bg: '#fff0f6', bd: '#ffadd2' },
+];
 </script>
 
 <template>
-  <h3 class="mp-sec">语义主题</h3>
-  <div class="mp-wrap-row">
-    <span class="mp-tag">主色</span>
-    <span class="mp-tag mp-tag--solid">实心</span>
-    <span class="mp-tag mp-tag--success">成功</span>
-    <span class="mp-tag mp-tag--warning">警示</span>
-    <span class="mp-tag mp-tag--danger">危险</span>
+  <div class="mp-sec"><span class="num">01</span> 切换形态 (variant)</div>
+  <div style="display: flex; gap: 6px; margin-bottom: 12px">
+    <button
+      v-for="v in ['outlined', 'filled', 'solid'] as const"
+      :key="v"
+      type="button"
+      class="mp-btn mp-btn--sm"
+      :class="variant === v ? 'mp-btn--primary' : 'mp-btn--default'"
+      :aria-pressed="variant === v"
+      style="flex: 1"
+      @click="variant = v"
+    >
+      {{ v }}
+    </button>
   </div>
 
-  <h3 class="mp-sec">可关闭标签</h3>
-  <div v-if="tags.length" class="mp-wrap-row">
-    <span v-for="t in tags" :key="t" class="mp-tag mp-tag--round">
-      <span>{{ t }}</span>
-      <button type="button" class="tag-close" :aria-label="`关闭${t}`" @click="remove(t)">
-        <span class="m-icon-glyph m-icon-x" aria-hidden="true" style="font-size: 11px" />
-      </button>
+  <div class="mp-sec"><span class="num">02</span> 7 组精选预设色</div>
+  <div style="display: flex; flex-wrap: wrap; gap: 8px">
+    <span
+      v-for="p in presets"
+      :key="p.name"
+      class="mp-tag"
+      :style="{
+        color: variant === 'solid' ? '#fff' : `var(--m-preset-${p.name})`,
+        background: `var(--m-preset-${p.name}${variant === 'solid' ? '' : '-bg'})`,
+        border: `1px solid ${variant === 'filled' ? 'transparent' : `var(--m-preset-${p.name}${variant === 'solid' ? '' : '-border'})`}`,
+      }"
+    >
+      {{ p.name }}
     </span>
   </div>
-  <p v-else class="mp-cell-meta">标签已全部关闭。</p>
 </template>
-
-<style scoped>
-.tag-close {
-  display: inline-grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-}
-</style>

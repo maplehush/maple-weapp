@@ -14,7 +14,7 @@
   height: var(--m-switch-height);
   padding: 4rpx;
   border-radius: var(--m-switch-radius, var(--m-radius-round, 999rpx));
-  background-color: var(--m-switch-unchecked-color, var(--m-bg-color-component, #dcdce0));
+  background-color: var(--m-switch-unchecked-color, var(--m-fill-color-4));
   transition: background-color 0.22s ease;
 
   &--small {
@@ -38,21 +38,31 @@
     height: var(--m-switch-dot-size);
     border-radius: 50%;
     background-color: var(--m-switch-dot-color, #fff);
-    box-shadow: 0 4rpx 10rpx rgb(0 0 0 / 16%);
+    box-shadow: 0 4rpx 10rpx rgb(15 23 42 / 18%);
     transform: translateX(0);
-    transition: transform 0.24s cubic-bezier(0.34, 1.36, 0.64, 1);
+    transition:
+      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      width 0.16s ease;
   }
 
   &--checked {
-    background-color: var(--m-switch-checked-color, var(--m-primary-color, #2563eb));
+    background-color: var(
+      --m-switch-checked-color,
+      var(--m-primary-color, #1677ff)
+    );
 
     .m-switch__dot {
-      transform: translateX(calc(var(--m-switch-width) - var(--m-switch-dot-size) - 8rpx));
+      transform: translateX(
+        calc(var(--m-switch-width) - var(--m-switch-dot-size) - 8rpx)
+      );
     }
   }
 
   &--disabled {
-    background-color: var(--m-switch-unchecked-disabled-color, var(--m-bg-color-component-disabled, #e4e4e7));
+    background-color: var(
+      --m-switch-unchecked-disabled-color,
+      var(--m-bg-color-component-disabled, #e4e4e7)
+    );
 
     .m-switch__dot {
       box-shadow: 0 2rpx 6rpx rgb(0 0 0 / 10%);
@@ -61,6 +71,20 @@
   }
 
   &--checked.m-switch--disabled {
-    background-color: var(--m-switch-checked-disabled-color, var(--m-primary-color-disabled, #93c5fd));
+    background-color: var(
+      --m-switch-checked-disabled-color,
+      var(--m-primary-color-disabled, #93c5fd)
+    );
   }
+}
+
+.m-switch:active:not(.m-switch--disabled):not(.m-switch--loading)
+  .m-switch__dot {
+  width: calc(var(--m-switch-dot-size) + 8rpx);
+}
+.m-switch--checked:active:not(.m-switch--disabled):not(.m-switch--loading)
+  .m-switch__dot {
+  transform: translateX(
+    calc(var(--m-switch-width) - var(--m-switch-dot-size) - 16rpx)
+  );
 }

@@ -2,7 +2,7 @@
   <view wx:if="{{!loaded && !failed && placeholder === 'mesh'}}" class="m-image__mesh" />
 
   <view wx:if="{{failed}}" class="m-image__error">
-    <m-icon name="image" size="44rpx" color="var(--m-text-color-placeholder, #a1a1aa)" />
+    <m-icon name="image" size="44rpx" color="var(--m-text-placeholder, #a1a1aa)" />
   </view>
 
   <image

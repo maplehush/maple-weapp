@@ -1,5 +1,5 @@
 <view
-  class="m-tabbar-item {{active ? 'm-tabbar-item--active' : ''}} {{disabled ? 'm-tabbar-item--disabled' : ''}} m-class"
+  class="m-tabbar-item {{active ? 'm-tabbar-item--active m-class-active' : ''}} {{disabled ? 'm-tabbar-item--disabled' : ''}} m-class"
   style="{{customStyle}}"
   aria-role="tab"
   aria-selected="{{active}}"

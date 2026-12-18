@@ -1,5 +1,9 @@
 # Radio 单选框
 
+## 阶段 B · 选中回弹与语义类
+
+未选中态采用容器底色与 2rpx 描边；选中态采用主色圆框、反白内点、主色微投影与回弹。新增 `m-class-icon` 作用于圆框、`m-class-content` 作用于标签；分组及禁用逻辑保持兼容。
+
 配合 `<m-radio-group>` 使用的互斥单选控件，支持受控/非受控与禁用态。
 
 ## 引入
@@ -40,7 +44,16 @@
 ## 插槽与外部样式类
 
 - 插槽：`默认插槽`
-- 外部样式类：`m-class`
+
+外部样式类见 External Classes 表。
+
+## External Classes
+
+| 类名 | 说明 |
+| :--- | :--- |
+| `m-class` | 根节点 |
+| `m-class-icon` | 图标区域 |
+| `m-class-content` | 主体内容 |
 
 ## CSS Variables
 

@@ -13,6 +13,7 @@ SuperComponent<
     onAction: () => void;
   }
 >({
+  externalClasses: ['m-class-icon', 'm-class-content'],
   properties: {
     icon: {
       type: String,

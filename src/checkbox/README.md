@@ -1,5 +1,9 @@
 # Checkbox 复选框
 
+## 阶段 B · 选中回弹与语义类
+
+未选中态采用容器底色与 2rpx 描边；选中态增加主色微投影与回弹。默认 10rpx 圆角，保留 shape="round"。新增 `m-class-icon` 作用于选框、`m-class-content` 作用于标签；分组及禁用逻辑保持兼容。
+
 支持独立勾选（协议确认场景）或配合 `<m-checkbox-group>` 进行多选。
 
 ## 引入
@@ -44,7 +48,16 @@
 ## 插槽与外部样式类
 
 - 插槽：`默认插槽`
-- 外部样式类：`m-class`
+
+外部样式类见 External Classes 表。
+
+## External Classes
+
+| 类名 | 说明 |
+| :--- | :--- |
+| `m-class` | 根节点 |
+| `m-class-icon` | 图标区域 |
+| `m-class-content` | 主体内容 |
 
 ## CSS Variables
 

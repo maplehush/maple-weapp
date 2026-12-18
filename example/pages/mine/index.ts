@@ -23,7 +23,7 @@ Page({
   onToggleDark(e: WechatMiniprogram.CustomEvent<{ value: boolean }>) {
     const nextMode = e.detail.value ? 'dark' : 'light';
     const next = setPreviewTheme({ mode: nextMode });
-    this.setData({ theme: next.mode });
+    this.setData({ theme: next.mode, themeVars: getThemeVars(next.primaryKey, next.mode) });
   },
 
   onSelectPrimary(e: WechatMiniprogram.BaseEvent) {

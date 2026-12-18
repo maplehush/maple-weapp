@@ -1,11 +1,11 @@
 <view
-  class="m-textarea {{bordered ? 'm-textarea--bordered' : ''}} {{disabled ? 'm-textarea--disabled' : ''}} m-class"
+  class="m-textarea m-textarea--{{bordered === false ? 'borderless' : variant}} m-textarea--{{status}} {{focused ? 'm-textarea--focused' : ''}} {{disabled ? 'm-textarea--disabled' : ''}} m-class"
   style="{{customStyle}}"
 >
   <view wx:if="{{label}}" class="m-textarea__label">{{label}}</view>
 
   <textarea
-    class="m-textarea__control"
+    class="m-textarea__control m-class-content"
     value="{{_innerValue}}"
     placeholder="{{placeholder}}"
     placeholder-class="m-textarea__placeholder"

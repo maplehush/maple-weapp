@@ -1,9 +1,10 @@
-import { SuperComponent } from '../common/super-component';
+import { SuperComponent } from "../common/super-component";
 
 SuperComponent({
+  externalClasses: ['m-class-icon', 'm-class-content'],
   relations: {
-    '../radio-group/index': {
-      type: 'ancestor',
+    "../radio-group/index": {
+      type: "ancestor",
       unlinked() {
         this.setData({ checked: false, groupDisabled: false });
       },
@@ -13,11 +14,11 @@ SuperComponent({
   properties: {
     name: {
       type: String,
-      value: '',
+      value: "",
     },
     label: {
       type: String,
-      value: '',
+      value: "",
     },
     disabled: {
       type: Boolean,
@@ -32,8 +33,9 @@ SuperComponent({
 
   observers: {
     name() {
-      const group = this.getRelationNodes('../radio-group/index')?.[0];
-      if (group && typeof group.syncChildren === 'function') group.syncChildren();
+      const group = this.getRelationNodes("../radio-group/index")?.[0];
+      if (group && typeof group.syncChildren === "function")
+        group.syncChildren();
     },
   },
 
@@ -44,9 +46,9 @@ SuperComponent({
 
     onTap() {
       if (this.data.disabled || this.data.groupDisabled) return;
-      const parents = this.getRelationNodes('../radio-group/index');
+      const parents = this.getRelationNodes("../radio-group/index");
       const group = parents?.[0];
-      if (group && typeof group.selectItem === 'function') {
+      if (group && typeof group.selectItem === "function") {
         group.selectItem(this.data.name);
       }
     },

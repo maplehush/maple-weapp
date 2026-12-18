@@ -1,5 +1,9 @@
 # Swiper 轮播图
 
+## 阶段 C 升级
+
+fraction 分页使用半透明毛玻璃与等宽数字；dots-bar 激活条平滑展开至 28rpx。新增 `m-class-active`，作用于激活指示点。保留轮播列表、分页类型、自动播放和点击事件。
+
 用于首页 Banner、图集卡片等横向轮播展示，内置 3 套现代指示器与露边缩放模式。
 
 ## 引入
@@ -40,6 +44,13 @@
 | ----------- | ------------------------------------- | ---------------------- |
 | bind:change | `{ current: number, source: string }` | 滑块切换时触发         |
 | bind:click  | `{ index: number, item: SwiperItem }` | 点击某张轮播卡片时触发 |
+
+## External Classes
+
+| 类名 | 说明 |
+| :--- | :--- |
+| `m-class` | 根节点 |
+| `m-class-active` | 激活项 / 可操作节点 |
 
 ## CSS Variables
 

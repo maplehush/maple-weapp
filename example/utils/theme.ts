@@ -1,18 +1,55 @@
 export type PreviewThemeMode = 'light' | 'dark';
 
 export interface PrimaryPreset {
-  key: string;
+  key: 'default' | 'maple' | 'sakura' | 'emerald' | 'nebula';
   label: string;
-  color: string;
-  rgb: string;
+  light: string;
+  lightRgb: string;
+  dark: string;
+  darkRgb: string;
 }
 
 export const PRIMARY_PRESETS: PrimaryPreset[] = [
-  { key: 'default', label: '中性默认', color: '#2563EB', rgb: '37 99 235' },
-  { key: 'maple', label: '炽枫橙', color: '#FA541C', rgb: '250 84 28' },
-  { key: 'ocean', label: '海洋蓝', color: '#0284C7', rgb: '2 132 199' },
-  { key: 'forest', label: '森林绿', color: '#059669', rgb: '5 150 105' },
-  { key: 'purple', label: '暗夜紫', color: '#7C3AED', rgb: '124 58 237' },
+  {
+    key: 'default',
+    label: '默认蓝',
+    light: '#1677FF',
+    lightRgb: '22 119 255',
+    dark: '#3C89E8',
+    darkRgb: '60 137 232',
+  },
+  {
+    key: 'maple',
+    label: '炽枫橙',
+    light: '#FA541C',
+    lightRgb: '250 84 28',
+    dark: '#FF6B35',
+    darkRgb: '255 107 53',
+  },
+  {
+    key: 'sakura',
+    label: '绯樱红',
+    light: '#E11D48',
+    lightRgb: '225 29 72',
+    dark: '#FB7185',
+    darkRgb: '251 113 133',
+  },
+  {
+    key: 'emerald',
+    label: '翡翠绿',
+    light: '#00A870',
+    lightRgb: '0 168 112',
+    dark: '#23C38B',
+    darkRgb: '35 195 139',
+  },
+  {
+    key: 'nebula',
+    label: '星云紫',
+    light: '#722ED1',
+    lightRgb: '114 46 209',
+    dark: '#9254DE',
+    darkRgb: '146 84 222',
+  },
 ];
 
 const STORAGE_KEY = 'maple_ui_preview_theme';
@@ -27,10 +64,13 @@ let cachedState: PreviewThemeState | null = null;
 export function getPreviewTheme(): PreviewThemeState {
   if (cachedState) return cachedState;
   try {
-    const raw = wx.getStorageSync(STORAGE_KEY) as Partial<PreviewThemeState> | undefined;
+    const raw = wx.getStorageSync(STORAGE_KEY) as
+      Partial<PreviewThemeState> | undefined;
     cachedState = {
       mode: raw?.mode === 'dark' ? 'dark' : 'light',
-      primaryKey: PRIMARY_PRESETS.some((p) => p.key === raw?.primaryKey) ? raw!.primaryKey! : 'default',
+      primaryKey: PRIMARY_PRESETS.some((p) => p.key === raw?.primaryKey)
+        ? raw!.primaryKey!
+        : 'default',
     };
   } catch {
     cachedState = { mode: 'light', primaryKey: 'default' };
@@ -38,11 +78,18 @@ export function getPreviewTheme(): PreviewThemeState {
   return cachedState;
 }
 
-export function setPreviewTheme(patch: Partial<PreviewThemeState>): PreviewThemeState {
+export function setPreviewTheme(
+  patch: Partial<PreviewThemeState>,
+): PreviewThemeState {
   const current = getPreviewTheme();
   const next: PreviewThemeState = {
-    mode: patch.mode === 'dark' || patch.mode === 'light' ? patch.mode : current.mode,
-    primaryKey: PRIMARY_PRESETS.some((p) => p.key === patch.primaryKey) ? patch.primaryKey! : current.primaryKey,
+    mode:
+      patch.mode === 'dark' || patch.mode === 'light'
+        ? patch.mode
+        : current.mode,
+    primaryKey: PRIMARY_PRESETS.some((p) => p.key === patch.primaryKey)
+      ? patch.primaryKey!
+      : current.primaryKey,
   };
   cachedState = next;
   try {
@@ -54,14 +101,36 @@ export function setPreviewTheme(patch: Partial<PreviewThemeState>): PreviewTheme
   return next;
 }
 
-export function getThemeVars(primaryKey: string): Record<string, string> {
-  const target = PRIMARY_PRESETS.find((p) => p.key === primaryKey) || PRIMARY_PRESETS[0];
-  // 主推 --m-primary-color，同时为尚未重构的旧组件保留 --m-brand-color 过渡
+export function getThemeVars(
+  primaryKey: string,
+  mode: PreviewThemeMode = getPreviewTheme().mode,
+): Record<string, string> {
+  const target =
+    PRIMARY_PRESETS.find((p) => p.key === primaryKey) || PRIMARY_PRESETS[0];
+  const color = mode === 'dark' ? target.dark : target.light;
+  const rgb = mode === 'dark' ? target.darkRgb : target.lightRgb;
   return {
-    '--m-primary-color': target.color,
-    '--m-primary-rgb': target.rgb,
-    '--m-brand-color': target.color,
-    '--m-brand-rgb': target.rgb,
+    '--m-primary-color': color,
+    '--m-primary-rgb': rgb,
+    '--m-primary-color-active':
+      primaryKey === 'default'
+        ? mode === 'dark'
+          ? '#2b6fd6'
+          : '#0958d9'
+        : `rgb(${rgb} / 88%)`,
+    '--m-primary-color-disabled':
+      target.key === 'default'
+        ? mode === 'dark'
+          ? '#1e4273'
+          : '#91caff'
+        : `rgb(${rgb} / 45%)`,
+    '--m-primary-color-light': `rgb(${rgb} / ${mode === 'dark' ? '16%' : '10%'})`,
+    '--m-primary-color-border': `rgb(${rgb} / ${mode === 'dark' ? '42%' : '32%'})`,
+    '--m-primary-focus-ring': `rgb(${rgb} / ${mode === 'dark' ? '24%' : '16%'})`,
+    '--m-shadow-btn-primary':
+      mode === 'dark'
+        ? '0 4rpx 12rpx rgb(0 0 0 / 35%)'
+        : `0 4rpx 0 rgb(${rgb} / 14%)`,
   };
 }
 
@@ -69,13 +138,13 @@ export function syncNativeChrome(mode: PreviewThemeMode) {
   const isDark = mode === 'dark';
   wx.setNavigationBarColor({
     frontColor: isDark ? '#ffffff' : '#000000',
-    backgroundColor: isDark ? '#111114' : '#f7f7f8',
+    backgroundColor: isDark ? '#111214' : '#f5f6f8',
     fail: () => {},
   });
   wx.setBackgroundColor({
-    backgroundColor: isDark ? '#111114' : '#f7f7f8',
-    backgroundColorTop: isDark ? '#111114' : '#f7f7f8',
-    backgroundColorBottom: isDark ? '#111114' : '#f7f7f8',
+    backgroundColor: isDark ? '#111214' : '#f5f6f8',
+    backgroundColorTop: isDark ? '#111214' : '#f5f6f8',
+    backgroundColorBottom: isDark ? '#111214' : '#f5f6f8',
     fail: () => {},
   });
 }

@@ -14,7 +14,7 @@ const content = ref('轻量、现代、可深度定制的微信小程序组件�
       placeholder="请输入内容..."
       style="width: 100%; border: none; resize: none; background: transparent; font-size: 13px; line-height: 1.6"
     />
-    <div style="text-align: right; font-size: 11px; color: var(--m-text-color-secondary)">
+    <div style="text-align: right; font-size: 11px; color: var(--m-text-secondary)">
       {{ content.length }} / 140
     </div>
   </div>

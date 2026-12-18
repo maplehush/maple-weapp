@@ -29,9 +29,9 @@ const active = ref(0);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   padding: 3px;
-  border: 1px solid var(--m-border-level-1-color);
+  border: 1px solid var(--m-border-color);
   border-radius: 99px;
-  background: var(--m-bg-color-secondarycontainer);
+  background: var(--m-bg-subtle);
 }
 .segment-track {
   position: absolute;
@@ -49,11 +49,11 @@ const active = ref(0);
   position: relative;
   min-height: 30px;
   padding-inline: 2px;
-  color: var(--m-text-color-secondary);
+  color: var(--m-text-secondary);
   font-size: 12px;
   font-weight: 600;
 }
 .segment button[aria-pressed='true'] {
-  color: var(--m-text-color-anti);
+  color: var(--m-text-inverse);
 }
 </style>

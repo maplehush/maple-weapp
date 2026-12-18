@@ -34,7 +34,7 @@ npm install maple-weapp
 
 ```html
 <m-config-provider theme="light">
-  <m-button theme="primary" shape="round" bind:click="onTap">立即体验 maple-weapp</m-button>
+  <m-button color="primary" shape="round" bind:click="onTap">立即体验 maple-weapp</m-button>
   <m-toast id="m-toast" />
 </m-config-provider>
 ```

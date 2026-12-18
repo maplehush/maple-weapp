@@ -1,19 +1,29 @@
 import { SuperComponent } from '../common/super-component';
 
-export type TagTheme = 'default' | 'primary' | 'success' | 'warning' | 'danger';
-export type TagVariant = 'light' | 'dark' | 'outline';
+export type TagColor =
+  | 'default'
+  | 'primary'
+  | 'success'
+  | 'warning'
+  | 'danger'
+  | 'blue'
+  | 'cyan'
+  | 'green'
+  | 'orange'
+  | 'red'
+  | 'purple'
+  | 'magenta';
+export type TagVariant = 'outlined' | 'filled' | 'solid';
 export type TagSize = 'small' | 'medium' | 'large';
 export type TagShape = 'square' | 'round';
 
 SuperComponent({
+  externalClasses: ['m-class-content', 'm-class-icon'],
   properties: {
-    theme: {
-      type: String,
-      value: 'default' as TagTheme,
-    },
+    color: { type: String, value: 'default' as TagColor },
     variant: {
       type: String,
-      value: 'light' as TagVariant,
+      value: 'outlined' as TagVariant,
     },
     size: {
       type: String,

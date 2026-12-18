@@ -1,118 +1,95 @@
 .m-tag {
+  --tag-color: var(--m-text-secondary);
+  --tag-bg: var(--m-fill-color-1);
+  --tag-border: var(--m-border-color);
+
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 6rpx;
-  box-sizing: border-box;
-  height: var(--m-tag-height, 44rpx);
-  padding: 0 var(--m-tag-padding-x, 16rpx);
-  border-radius: var(--m-tag-radius, 10rpx);
-  border: 2rpx solid transparent;
-  font-size: var(--m-tag-font-size, var(--m-font-size-s, 24rpx));
+  gap: 8rpx;
+  padding: 6rpx 16rpx;
+  border-radius: var(--m-tag-radius, 12rpx);
+  font-size: 22rpx;
   font-weight: 500;
-  line-height: 1;
-
-  &--small {
-    --m-tag-height: 36rpx;
-    --m-tag-padding-x: 12rpx;
-    --m-tag-font-size: var(--m-font-size-xs, 20rpx);
-  }
-
-  &--large {
-    --m-tag-height: 52rpx;
-    --m-tag-padding-x: 20rpx;
-    --m-tag-font-size: var(--m-font-size-base, 28rpx);
-  }
+  line-height: 1.3;
+  color: var(--tag-color);
+  background-color: var(--tag-bg);
+  border: 1px solid var(--tag-border);
 
   &--round {
-    border-radius: var(--m-radius-round, 999rpx);
+    border-radius: 999rpx;
   }
 
-  /* light（浅底） */
-  &--default.m-tag--light {
-    color: var(--m-text-color-secondary, #52525b);
-    background-color: var(--m-bg-color-secondarycontainer, #f3f3f4);
+  /* 语义色与 7 组预设色 */
+  &--primary,
+  &--blue {
+    --tag-color: var(--m-preset-blue);
+    --tag-bg: var(--m-preset-blue-bg);
+    --tag-border: var(--m-preset-blue-border);
+  }
+  &--cyan {
+    --tag-color: var(--m-preset-cyan);
+    --tag-bg: var(--m-preset-cyan-bg);
+    --tag-border: var(--m-preset-cyan-border);
+  }
+  &--success,
+  &--green {
+    --tag-color: var(--m-preset-green);
+    --tag-bg: var(--m-preset-green-bg);
+    --tag-border: var(--m-preset-green-border);
+  }
+  &--warning,
+  &--orange {
+    --tag-color: var(--m-preset-orange);
+    --tag-bg: var(--m-preset-orange-bg);
+    --tag-border: var(--m-preset-orange-border);
+  }
+  &--danger,
+  &--red {
+    --tag-color: var(--m-preset-red);
+    --tag-bg: var(--m-preset-red-bg);
+    --tag-border: var(--m-preset-red-border);
+  }
+  &--purple {
+    --tag-color: var(--m-preset-purple);
+    --tag-bg: var(--m-preset-purple-bg);
+    --tag-border: var(--m-preset-purple-border);
+  }
+  &--magenta {
+    --tag-color: var(--m-preset-magenta);
+    --tag-bg: var(--m-preset-magenta-bg);
+    --tag-border: var(--m-preset-magenta-border);
   }
 
-  &--primary.m-tag--light {
-    color: var(--m-primary-color, #2563eb);
-    background-color: var(--m-primary-color-light, rgb(37 99 235 / 12%));
+  /* 变体：filled 无描边 / solid 实心 */
+  &--filled {
+    border-color: transparent;
   }
 
-  &--success.m-tag--light {
-    color: var(--m-success-color, #10b981);
-    background-color: rgb(16 185 129 / 12%);
+  &--solid {
+    color: #ffffff;
+    background-color: var(--tag-color);
+    border-color: var(--tag-color);
   }
-
-  &--warning.m-tag--light {
-    color: var(--m-warning-color, #f59e0b);
-    background-color: rgb(245 158 11 / 12%);
-  }
-
-  &--danger.m-tag--light {
-    color: var(--m-error-color, #ef4444);
-    background-color: rgb(239 68 68 / 12%);
-  }
-
-  /* dark（深底实心） */
-  &--default.m-tag--dark {
-    color: var(--m-text-color-anti, #fff);
-    background-color: var(--m-text-color-secondary, #52525b);
-  }
-
-  &--primary.m-tag--dark {
-    color: var(--m-text-color-anti, #fff);
-    background-color: var(--m-primary-color, #2563eb);
-  }
-
-  &--success.m-tag--dark {
-    color: var(--m-text-color-anti, #fff);
-    background-color: var(--m-success-color, #10b981);
-  }
-
-  &--warning.m-tag--dark {
-    color: var(--m-text-color-anti, #fff);
-    background-color: var(--m-warning-color, #f59e0b);
-  }
-
-  &--danger.m-tag--dark {
-    color: var(--m-text-color-anti, #fff);
-    background-color: var(--m-error-color, #ef4444);
-  }
-
-  /* outline（描边） */
-  &--outline {
-    background-color: transparent;
-  }
-
-  &--default.m-tag--outline {
-    color: var(--m-text-color-secondary, #52525b);
-    border-color: var(--m-border-level-2-color, rgb(24 24 27 / 14%));
-  }
-
-  &--primary.m-tag--outline {
-    color: var(--m-primary-color, #2563eb);
-    border-color: var(--m-primary-color, #2563eb);
-  }
-
-  &--success.m-tag--outline {
-    color: var(--m-success-color, #10b981);
-    border-color: var(--m-success-color, #10b981);
-  }
-
-  &--warning.m-tag--outline {
-    color: var(--m-warning-color, #f59e0b);
-    border-color: var(--m-warning-color, #f59e0b);
-  }
-
-  &--danger.m-tag--outline {
-    color: var(--m-error-color, #ef4444);
-    border-color: var(--m-error-color, #ef4444);
-  }
-
-  &__close {
-    display: inline-flex;
-    align-items: center;
-    opacity: 0.75;
-  }
+}
+.m-tag {
+  box-sizing: border-box;
+  min-height: var(--m-tag-height, 44rpx);
+  padding-left: var(--m-tag-padding-x, 16rpx);
+  padding-right: var(--m-tag-padding-x, 16rpx);
+  font-size: var(--m-tag-font-size, 22rpx);
+}
+.m-tag--small {
+  --m-tag-height: 36rpx;
+  --m-tag-padding-x: 12rpx;
+  --m-tag-font-size: 20rpx;
+}
+.m-tag--large {
+  --m-tag-height: 52rpx;
+  --m-tag-padding-x: 20rpx;
+  --m-tag-font-size: 28rpx;
+}
+.m-tag__close {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.75;
 }

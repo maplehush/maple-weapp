@@ -48,7 +48,7 @@ async function copyIcon(name: string) {
   margin-bottom: 10px;
   border: 1px solid var(--m-border-level-2-color);
   border-radius: 8px;
-  background: var(--m-bg-color-container);
+  background: var(--m-bg-container);
   font-size: 13px;
 }
 .icon-grid {
@@ -72,7 +72,7 @@ async function copyIcon(name: string) {
 .icon-name {
   max-width: 100%;
   overflow: hidden;
-  color: var(--m-text-color-secondary);
+  color: var(--m-text-secondary);
   font-size: 10px;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -80,7 +80,7 @@ async function copyIcon(name: string) {
 .icon-empty {
   padding: 20px 0;
   text-align: center;
-  color: var(--m-text-color-secondary);
+  color: var(--m-text-secondary);
   font-size: 13px;
 }
 </style>

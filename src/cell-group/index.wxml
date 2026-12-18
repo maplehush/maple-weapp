@@ -1,1 +1,1 @@
-<view class="m-cell-group m-class" style="{{customStyle}}"><slot /></view>
+<view class="m-cell-group {{inset ? 'm-cell-group--inset' : ''}} m-class" style="{{customStyle}}"><slot /></view>

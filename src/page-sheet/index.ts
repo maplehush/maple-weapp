@@ -4,7 +4,10 @@ import { buildThemeVarsStyle } from '../common/utils/validator';
 const closeRequested = new WeakSet<object>();
 
 SuperComponent({
+  externalClasses: ['m-class-overlay', 'm-class-header', 'm-class-body', 'm-class-footer'],
   properties: {
+    overlayStyle: { type: String, value: '' },
+    overlayBlur: { type: Boolean, value: true },
     visible: {
       type: Boolean,
       value: false,
@@ -61,7 +64,9 @@ SuperComponent({
 
   observers: {
     themeVars(vars: string | Record<string, string | number>) {
-      this.setData({ varsStyle: typeof vars === 'string' ? vars : buildThemeVarsStyle(vars) });
+      this.setData({
+        varsStyle: typeof vars === 'string' ? vars : buildThemeVarsStyle(vars),
+      });
     },
     visible(visible: boolean) {
       if (visible) closeRequested.delete(this);

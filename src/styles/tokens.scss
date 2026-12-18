@@ -1,8 +1,10 @@
 @use './theme-vars' as *;
+@use './motion' as *;
 
 page {
-  --m-primary-color: #2563eb;
-  --m-primary-rgb: 37 99 235;
+  @include m-motion-vars;
+  --m-primary-color: #1677ff;
+  --m-primary-rgb: 22 119 255;
 }
 
 page,

@@ -1,5 +1,9 @@
 # Progress 进度条
 
+## 阶段 C 升级
+
+直线和环形进度使用二级透明填充轨道，状态色消费全局成功、警告、危险变量，百分比使用等宽数字。保留 error 状态名称、自定义 color / track-color、尺寸和进度裁剪逻辑。
+
 展示任务完成进度，支持线形和纯 CSS 环形。
 
 ## 引入
@@ -38,7 +42,13 @@
 
 无。
 
-### CSS Variables
+## External Classes
+
+| 类名 | 说明 |
+| :--- | :--- |
+| `m-class` | 根节点 |
+
+## CSS Variables
 
 - `--m-progress-color`：见 index.scss 中的语义 token 回退值。
 - `--m-progress-percent`：见 index.scss 中的语义 token 回退值。

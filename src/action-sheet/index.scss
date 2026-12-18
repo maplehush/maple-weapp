@@ -5,16 +5,16 @@
   overflow-y: auto;
   border-radius: 36rpx 36rpx 0 0;
   padding-bottom: env(safe-area-inset-bottom);
-  background-color: var(--m-action-sheet-bg, var(--m-bg-color-container, #fff));
-  color: var(--m-text-color-primary, #18181b);
+  background-color: var(--m-action-sheet-bg, var(--m-bg-elevated));
+  color: var(--m-text-primary, #18181b);
 
   &__desc {
     padding: 28rpx 32rpx;
     font-size: var(--m-font-size-s, 24rpx);
     line-height: 1.5;
-    color: var(--m-text-color-secondary, #52525b);
+    color: var(--m-text-secondary, #52525b);
     text-align: center;
-    border-bottom: 1rpx solid var(--m-border-level-1-color, rgb(24 24 27 / 8%));
+    border-bottom: 1rpx solid var(--m-border-color, rgb(24 24 27 / 8%));
   }
 
   &__item {
@@ -25,22 +25,22 @@
     min-height: 104rpx;
     padding: 20rpx 32rpx;
     box-sizing: border-box;
-    border-bottom: 1rpx solid var(--m-border-level-1-color, rgb(24 24 27 / 8%));
+    border-bottom: 1rpx solid var(--m-border-color, rgb(24 24 27 / 8%));
 
     &:last-child {
       border-bottom: none;
     }
 
     &--hover {
-      background-color: var(--m-bg-color-secondarycontainer, #f3f3f4);
+      background-color: var(--m-fill-color-1);
     }
 
     &--danger {
-      color: var(--m-error-color, #ef4444);
+      color: var(--m-danger-color, #ef4444);
     }
 
     &--disabled {
-      color: var(--m-text-color-disabled, #c4c4cc);
+      color: var(--m-text-disabled, #c4c4cc);
 
       .m-action-sheet__subname {
         color: inherit;
@@ -57,12 +57,12 @@
   &__subname {
     margin-top: 6rpx;
     font-size: var(--m-font-size-xs, 20rpx);
-    color: var(--m-text-color-secondary, #52525b);
+    color: var(--m-text-secondary, #52525b);
   }
 
   &__gap {
     height: 16rpx;
-    background-color: var(--m-bg-color-page, #f7f7f8);
+    background-color: var(--m-bg-page);
   }
 
   &__cancel {
@@ -72,7 +72,7 @@
     height: 104rpx;
     font-size: var(--m-font-size-m, 32rpx);
     font-weight: 600;
-    color: var(--m-text-color-secondary, #52525b);
+    color: var(--m-text-secondary, #52525b);
   }
 }
 
@@ -82,4 +82,8 @@
 
 .m-theme-dark {
   @include m-theme-dark-vars;
+}
+
+.m-action-sheet {
+  box-shadow: var(--m-shadow-popup);
 }

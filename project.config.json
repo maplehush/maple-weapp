@@ -26,6 +26,10 @@
       "ignore": [],
       "disablePlugins": [],
       "outputPath": ""
+    },
+    "sassSetting": {
+      "sassCommonUseFilePath": "global.sass",
+      "scssCommonUseFilePath": "global.scss"
     }
   },
   "appid": "wx5e950715f90c0af5",
@@ -33,7 +37,12 @@
   "libVersion": "2.32.3",
   "simulatorPluginLibVersion": {},
   "packOptions": {
-    "ignore": [{ "value": "docs", "type": "folder" }],
+    "ignore": [
+      {
+        "value": "docs",
+        "type": "folder"
+      }
+    ],
     "include": []
   },
   "editorSetting": {}

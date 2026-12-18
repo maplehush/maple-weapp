@@ -35,7 +35,7 @@
     <view
       wx:for="{{normalizedList}}"
       wx:key="url"
-      class="m-swiper__dot {{indicator === 'dots-bar' && innerCurrent === index ? 'm-swiper__dot--bar' : ''}} {{innerCurrent === index ? 'm-swiper__dot--active' : ''}}"
+      class="m-swiper__dot {{indicator === 'dots-bar' && innerCurrent === index ? 'm-swiper__dot--bar' : ''}} {{innerCurrent === index ? 'm-swiper__dot--active m-class-active' : ''}}"
     />
   </view>
 

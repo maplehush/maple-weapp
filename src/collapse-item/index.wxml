@@ -1,19 +1,28 @@
 <view class="m-collapse-item {{disabled ? 'm-collapse-item--disabled' : ''}} m-class" style="{{customStyle}}">
   <view
-    class="m-collapse-item__header"
+    class="m-collapse-item__header m-class-header"
     hover-class="{{disabled ? '' : 'm-collapse-item__header--hover'}}"
+    hover-stay-time="70"
     bindtap="onToggle"
   >
     <view class="m-collapse-item__title">{{title}}</view>
     <view class="m-collapse-item__right">
       <view wx:if="{{value}}" class="m-collapse-item__value">{{value}}</view>
-      <view class="m-collapse-item__arrow {{expanded ? 'm-collapse-item__arrow--open' : ''}}">
-        <m-icon name="chevron-down" size="30rpx" color="var(--m-text-color-placeholder, #a1a1aa)" />
-      </view>
+      <m-icon
+        name="chevron-down"
+        size="34rpx"
+        m-class="m-collapse-item__arrow {{expanded ? 'm-collapse-item__arrow--expanded' : ''}}"
+      />
     </view>
   </view>
 
-  <view wx:if="{{expanded}}" class="m-collapse-item__body">
-    <slot />
+  <view
+    id="m-collapse-wrapper" class="m-collapse-item__wrapper {{animating ? 'm-collapse-item__wrapper--animating' : ''}}"
+    style="height: {{wrapperHeight}};"
+    catch:transitionend="onBodyTransitionEnd"
+  >
+    <view class="m-collapse-item__inner {{expanded ? 'm-collapse-item__inner--expanded' : ''}} m-class-body">
+      <slot />
+    </view>
   </view>
 </view>

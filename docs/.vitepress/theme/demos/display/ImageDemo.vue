@@ -50,9 +50,9 @@ function switchSource() {
   height: 136px;
   margin-bottom: 10px;
   overflow: hidden;
-  border: 1px solid var(--m-border-level-1-color);
+  border: 1px solid var(--m-border-color);
   border-radius: 10px;
-  background: var(--m-bg-color-secondarycontainer);
+  background: var(--m-bg-subtle);
 }
 .image-preview img {
   width: 84px;
@@ -72,7 +72,7 @@ function switchSource() {
   place-content: center;
   align-items: center;
   gap: 5px;
-  color: var(--m-text-color-secondary);
+  color: var(--m-text-secondary);
   font-size: 12px;
 }
 .image-status .m-icon-glyph {

@@ -6,7 +6,7 @@ export type SwitchSize = 'small' | 'medium' | 'large';
 SuperComponent({
   behaviors: [controlledBehavior],
 
-  externalClasses: ['m-class-dot'],
+  externalClasses: ['m-class-active'],
 
   properties: {
     value: {

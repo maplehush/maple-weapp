@@ -23,7 +23,9 @@
     "docs:sync": "npm --prefix docs run sync",
     "docs:dev": "npm --prefix docs run dev",
     "docs:build": "npm --prefix docs run build",
-    "docs:preview": "npm --prefix docs run preview"
+    "docs:preview": "npm --prefix docs run preview",
+    "test:motion": "node --test scripts/tests/motion.test.mjs",
+    "check": "npm run typecheck && npm run test:motion"
   },
   "keywords": [
     "wechat",

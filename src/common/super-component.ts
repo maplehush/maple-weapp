@@ -4,7 +4,7 @@ export interface SuperComponentHelpers {
   $emit: <T = Record<string, unknown>>(
     name: string,
     detail?: T,
-    options?: WechatMiniprogram.Component.TriggerEventOption
+    options?: WechatMiniprogram.Component.TriggerEventOption,
   ) => void;
   $nextTick: () => Promise<void>;
   $rect: (selector: string) => Promise<RectResult | null>;
@@ -22,7 +22,7 @@ const baseBehavior = Behavior({
     $emit<T = Record<string, unknown>>(
       name: string,
       detail?: T,
-      options?: WechatMiniprogram.Component.TriggerEventOption
+      options?: WechatMiniprogram.Component.TriggerEventOption,
     ) {
       this.triggerEvent(name, detail ?? {}, options);
     },
@@ -42,12 +42,24 @@ const baseBehavior = Behavior({
 
 export function SuperComponent<
   TData extends WechatMiniprogram.Component.DataOption = Record<never, never>,
-  TProperty extends WechatMiniprogram.Component.PropertyOption = Record<never, never>,
-  TMethod extends WechatMiniprogram.Component.MethodOption = Record<never, never>,
+  TProperty extends WechatMiniprogram.Component.PropertyOption = Record<
+    never,
+    never
+  >,
+  TMethod extends WechatMiniprogram.Component.MethodOption = Record<
+    never,
+    never
+  >,
   TCustom extends WechatMiniprogram.IAnyObject = Record<never, never>,
   TBehavior extends WechatMiniprogram.Component.BehaviorOption = [],
 >(
-  spec: WechatMiniprogram.Component.Options<TData, TProperty, TMethod, TBehavior, TCustom & SuperComponentHelpers>
+  spec: WechatMiniprogram.Component.Options<
+    TData,
+    TProperty,
+    TMethod,
+    TBehavior,
+    TCustom & SuperComponentHelpers
+  >,
 ): string {
   const componentOptions = {
     ...spec,
@@ -68,6 +80,6 @@ export function SuperComponent<
       TMethod,
       WechatMiniprogram.Component.BehaviorOption,
       TCustom & SuperComponentHelpers
-    >
+    >,
   );
 }

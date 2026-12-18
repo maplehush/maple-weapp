@@ -8,20 +8,20 @@
   &__title {
     font-size: 42rpx;
     font-weight: 800;
-    color: var(--m-text-color-primary);
+    color: var(--m-text-primary);
   }
 
   &__desc {
     margin-top: 8rpx;
     font-size: 24rpx;
-    color: var(--m-text-color-secondary);
+    color: var(--m-text-secondary);
   }
 }
 
 .uc-list {
-  background-color: var(--m-bg-color-container);
-  border-top: 1rpx solid var(--m-border-level-1-color);
-  border-bottom: 1rpx solid var(--m-border-level-1-color);
+  background-color: var(--m-bg-container);
+  border-top: 1rpx solid var(--m-border-color);
+  border-bottom: 1rpx solid var(--m-border-color);
 }
 
 .uc-row {
@@ -30,14 +30,14 @@
   justify-content: space-between;
   gap: 20rpx;
   padding: 28rpx 32rpx;
-  border-bottom: 1rpx solid var(--m-border-level-1-color);
+  border-bottom: 1rpx solid var(--m-border-color);
 
   &:last-child {
     border-bottom: none;
   }
 
   &--hover {
-    background-color: var(--m-bg-color-secondarycontainer);
+    background-color: var(--m-bg-subtle);
   }
 
   &__body {
@@ -54,7 +54,7 @@
   &__name {
     font-size: 29rpx;
     font-weight: 600;
-    color: var(--m-text-color-primary);
+    color: var(--m-text-primary);
   }
 
   &__tag {
@@ -69,6 +69,6 @@
   &__desc {
     margin-top: 6rpx;
     font-size: 23rpx;
-    color: var(--m-text-color-secondary);
+    color: var(--m-text-secondary);
   }
 }

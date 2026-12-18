@@ -4,19 +4,19 @@
     style="padding-top: {{statusBarHeight}}px; z-index: {{zIndex}}; --m-navbar-safe-side: {{capsuleRightPadding}}px;"
   >
     <view class="m-navbar__inner" style="height: {{navBarHeight}}px; padding-right: {{capsuleRightPadding}}px;">
-      <view class="m-navbar__left m-class-left">
+      <view class="m-navbar__left">
         <view
           wx:if="{{showBack}}"
           class="m-navbar__back {{variant === 'overlay' ? 'm-navbar__back--overlay' : ''}}"
           hover-class="m-navbar__back--hover"
           bindtap="onBack"
         >
-          <m-icon name="chevron-left" size="46rpx" color="var(--m-navbar-color, currentColor)" />
+          <m-icon m-class="m-class-icon" name="chevron-left" size="46rpx" color="var(--m-navbar-color, currentColor)" />
         </view>
         <slot name="left" />
       </view>
 
-      <view class="m-navbar__title m-navbar__title--{{titleAlign === 'left' ? 'left' : 'center'}} m-class-title">
+      <view class="m-navbar__title m-navbar__title--{{titleAlign === 'left' ? 'left' : 'center'}} m-class-header">
         <block wx:if="{{title}}">
           <view class="m-navbar__title-text">{{title}}</view>
           <view wx:if="{{subtitle}}" class="m-navbar__subtitle">{{subtitle}}</view>

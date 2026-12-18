@@ -9,15 +9,15 @@
   &--compact {
     padding: 56rpx 32rpx;
     border-radius: var(--m-radius-large, 24rpx);
-    border: 2rpx dashed var(--m-border-level-1-color, rgb(24 24 27 / 8%));
-    background-color: var(--m-bg-color-container, #fff);
+    border: 2rpx dashed var(--m-border-color, rgb(24 24 27 / 8%));
+    background-color: var(--m-bg-container, #fff);
   }
 
   &__icon-wrap {
     width: 112rpx;
     height: 112rpx;
     border-radius: 50%;
-    background-color: rgb(var(--m-primary-rgb, 37 99 235) / 10%);
+    background-color: var(--m-fill-color-1);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -27,14 +27,14 @@
     margin-top: 24rpx;
     font-size: var(--m-font-size-base, 28rpx);
     font-weight: 700;
-    color: var(--m-text-color-primary, #18181b);
+    color: var(--m-text-primary);
   }
 
   &__desc {
     margin-top: 10rpx;
     font-size: var(--m-font-size-s, 24rpx);
     line-height: 1.5;
-    color: var(--m-text-color-secondary, #52525b);
+    color: var(--m-text-secondary);
   }
 
   &__action {

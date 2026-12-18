@@ -10,7 +10,7 @@ const toast = inject(demoToastKey);
   <div class="mp-cell-group">
     <button type="button" class="mp-cell is-clickable" @click="toast?.('进入外观设置')">
       <span>外观与主题</span>
-      <span style="font-size: 12px; color: var(--m-text-color-secondary)">默认蓝 ›</span>
+      <span style="font-size: 12px; color: var(--m-text-secondary)">默认蓝 ›</span>
     </button>
     <div class="mp-cell">
       <span>当前版本</span>

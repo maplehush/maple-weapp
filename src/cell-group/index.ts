@@ -1,3 +1,5 @@
 import { SuperComponent } from '../common/super-component';
 
-SuperComponent({});
+SuperComponent({
+  properties: { inset: { type: Boolean, value: false } },
+});

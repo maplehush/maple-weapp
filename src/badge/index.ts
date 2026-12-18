@@ -1,6 +1,7 @@
 import { SuperComponent } from '../common/super-component';
 
 SuperComponent({
+  externalClasses: ['m-class-content'],
   properties: {
     standalone: { type: Boolean, value: false },
     /** 展示的数字或文案 */
@@ -42,7 +43,12 @@ SuperComponent({
   },
 
   observers: {
-    'count, dot, maxCount, showZero'(count: string | number | null, dot: boolean, maxCount: number, showZero: boolean) {
+    'count, dot, maxCount, showZero'(
+      count: string | number | null,
+      dot: boolean,
+      maxCount: number,
+      showZero: boolean,
+    ) {
       if (dot) {
         this.setData({ visible: true, displayCount: '' });
         return;
@@ -68,7 +74,12 @@ SuperComponent({
     },
 
     offset(val: number[]) {
-      if (!Array.isArray(val) || val.length < 2 || !Number.isFinite(val[0]) || !Number.isFinite(val[1])) {
+      if (
+        !Array.isArray(val) ||
+        val.length < 2 ||
+        !Number.isFinite(val[0]) ||
+        !Number.isFinite(val[1])
+      ) {
         this.setData({ offsetStyle: '' });
         return;
       }

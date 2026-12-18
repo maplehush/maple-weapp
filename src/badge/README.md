@@ -1,5 +1,9 @@
 # Badge 徽标
 
+## 阶段 C 升级
+
+角标增加容器色抗干扰环，数字启用 tabular-nums。`color` 继续支持任意 CSS 色值，包括 `var(--m-danger-color)`、`var(--m-primary-color)`、`var(--m-success-color)`。新增 `m-class-content` 作用于角标。计数封顶、零值和偏移行为保持兼容。
+
 挂载在图标、头像或按钮右上角的小红点或数字角标，支持 99+ 封顶与偏移量微调。
 
 ## 引入
@@ -41,10 +45,18 @@
 ## 插槽与外部样式类
 
 - 插槽：`默认插槽`
-- 外部样式类：`m-class`
+
+外部样式类见 External Classes 表。
+
+## External Classes
+
+| 类名 | 说明 |
+| :--- | :--- |
+| `m-class` | 根节点 |
+| `m-class-content` | 主体内容 |
 
 ## CSS Variables
 
 | 变量名         | 默认值                 | 说明       |
 | -------------- | ---------------------- | ---------- |
-| `--m-badge-bg` | `var(--m-error-color)` | 徽标背景色 |
+| `--m-badge-bg` | `var(--m-danger-color)` | 徽标背景色 |

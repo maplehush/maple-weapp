@@ -117,8 +117,8 @@ onUnmounted(() => timers.forEach((timer) => clearInterval(timer)));
   justify-items: center;
   gap: 3px;
   border: 1px dashed var(--m-border-level-2-color);
-  background: var(--m-bg-color-container);
-  color: var(--m-text-color-secondary);
+  background: var(--m-bg-container);
+  color: var(--m-text-secondary);
   font-size: 12px;
 }
 .add-tile span {

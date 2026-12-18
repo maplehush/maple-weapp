@@ -1,0 +1,13 @@
+/* maple-weapp 统一动效设计语言（对标 Ant Design v6 / iOS 物理动效） */
+@mixin m-motion-vars {
+  /* 时长阶梯 */
+  --m-motion-duration-fast: 150ms;
+  --m-motion-duration-mid: 240ms;
+  --m-motion-duration-slow: 320ms;
+
+  /* 缓动曲线 */
+  --m-motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --m-motion-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --m-motion-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --m-motion-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}

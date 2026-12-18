@@ -35,11 +35,18 @@
 ## 插槽与外部样式类
 
 - 插槽：`默认插槽`
-- 外部样式类：`m-class`
+
+外部样式类见 External Classes 表。
+
+## External Classes
+
+| 类名 | 说明 |
+| :--- | :--- |
+| `m-class` | 根节点 |
 
 ## CSS Variables
 
 | 变量名                   | 默认值    | 说明         |
 | ------------------------ | --------- | ------------ |
-| `--m-bg-color-page`      | `#f7f7f8` | 页面默认底色 |
-| `--m-text-color-primary` | `#18181b` | 默认主文字色 |
+| `--m-bg-page`      | `#f7f7f8` | 页面默认底色 |
+| `--m-text-primary` | `#18181b` | 默认主文字色 |

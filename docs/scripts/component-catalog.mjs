@@ -6,6 +6,7 @@ export const componentCatalog = [
       { id: 'icon', en: 'Icon', zh: '图标' },
       { id: 'divider', en: 'Divider', zh: '分割线' },
       { id: 'loading', en: 'Loading', zh: '加载' },
+      { id: 'transition', en: 'Transition', zh: '过渡动画' },
     ],
   },
   {

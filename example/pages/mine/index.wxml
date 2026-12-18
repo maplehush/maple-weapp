@@ -3,20 +3,20 @@
 
   <view class="us-page">
     <!-- 组件库名片与统计 -->
-    <view class="us-card">
+    <view class="us-card mine-hero">
       <view class="us-card__title">maple-weapp</view>
       <view class="us-card__sub">零业务耦合 · 纯原生 TS + Sass 微信小程序 UI 库</view>
       <view class="us-stats">
         <view class="us-stat">
-          <view class="us-stat__num">{{stats.groupCount}}</view>
+          <view class="us-stat__num mine-hero__metric-value">{{stats.groupCount}}</view>
           <view class="us-stat__label">一级分类</view>
         </view>
         <view class="us-stat">
-          <view class="us-stat__num">{{stats.componentCount}}</view>
+          <view class="us-stat__num mine-hero__metric-value">{{stats.componentCount}}</view>
           <view class="us-stat__label">已收录组件</view>
         </view>
         <view class="us-stat">
-          <view class="us-stat__num">v1.0.0</view>
+          <view class="us-stat__num mine-hero__metric-value">v1.0.0</view>
           <view class="us-stat__label">发包基线</view>
         </view>
       </view>
@@ -34,19 +34,33 @@
       </view>
 
       <view class="us-colors">
-        <view class="us-row__title">主题色（--m-primary-color）</view>
-        <view class="us-color-grid">
-          <view
-            wx:for="{{presets}}"
-            wx:key="key"
-            class="us-color-pill {{primaryKey === item.key ? 'us-color-pill--active' : ''}}"
-            data-key="{{item.key}}"
-            bindtap="onSelectPrimary"
-          >
-            <view class="us-color-dot" style="background-color: {{item.color}};" />
-            <view>{{item.label}}</view>
+        <view class="theme-section">
+          <view class="theme-section__head">
+            <text class="theme-section__title">主题色</text>
+            <text class="theme-section__token">--m-primary-color</text>
           </view>
-        </view>
+
+          <view class="theme-grid">
+            <view
+              wx:for="{{presets}}"
+              wx:key="key"
+              class="theme-item {{primaryKey === item.key ? 'theme-item--active' : ''}}"
+              data-key="{{item.key}}"
+              bindtap="onSelectPrimary"
+            >
+              <view
+                class="theme-item__dot-ring"
+                style="{{primaryKey === item.key ? 'border-color:' + (theme === 'dark' ? item.dark : item.light) + ';' : ''}}"
+              >
+                <view
+                  class="theme-item__dot"
+                  style="background-color: {{theme === 'dark' ? item.dark : item.light}};"
+                />
+      </view>
+      <text class="theme-item__label">{{item.label}}</text>
+    </view>
+  </view>
+</view>
       </view>
     </view>
   </view>

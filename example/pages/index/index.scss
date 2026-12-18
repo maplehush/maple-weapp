@@ -9,13 +9,13 @@
   &__title {
     font-size: 46rpx;
     font-weight: 800;
-    color: var(--m-text-color-primary);
+    color: var(--m-text-primary);
   }
 
   &__sub {
     margin-top: 10rpx;
     font-size: 25rpx;
-    color: var(--m-text-color-secondary);
+    color: var(--m-text-secondary);
   }
 }
 
@@ -31,8 +31,8 @@
   gap: 24rpx;
   padding: 28rpx 26rpx;
   border-radius: var(--m-radius-large, 24rpx);
-  background-color: var(--m-bg-color-container);
-  border: 2rpx solid var(--m-border-level-1-color);
+  background-color: var(--m-bg-container);
+  border: 2rpx solid var(--m-border-color);
 
   &--hover {
     opacity: 0.72;
@@ -63,14 +63,14 @@
   &__title {
     font-size: 30rpx;
     font-weight: 700;
-    color: var(--m-text-color-primary);
+    color: var(--m-text-primary);
   }
 
   &__count {
     padding: 2rpx 12rpx;
     border-radius: 999rpx;
-    background-color: var(--m-bg-color-secondarycontainer);
-    color: var(--m-text-color-secondary);
+    background-color: var(--m-bg-subtle);
+    color: var(--m-text-secondary);
     font-size: 20rpx;
     font-weight: 600;
   }
@@ -78,6 +78,6 @@
   &__desc {
     margin-top: 6rpx;
     font-size: 23rpx;
-    color: var(--m-text-color-secondary);
+    color: var(--m-text-secondary);
   }
 }

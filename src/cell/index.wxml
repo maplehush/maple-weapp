@@ -6,26 +6,26 @@
 >
   <view class="m-cell__left">
     <slot name="icon" />
-    <m-icon wx:if="{{icon}}" name="{{icon}}" size="32rpx" color="var(--m-primary-color, #2563eb)" />
-    <view class="m-cell__content">
-      <view class="m-cell__title m-class-title">
+    <m-icon m-class="m-class-icon" wx:if="{{icon}}" name="{{icon}}" size="32rpx" color="var(--m-primary-color, #1677ff)" />
+    <view class="m-cell__content m-class-content">
+      <view class="m-cell__title m-class-header">
         <block wx:if="{{title}}">{{title}}</block>
         <slot name="title" />
       </view>
-      <view class="m-cell__desc m-class-desc">
+      <view class="m-cell__desc">
         <block wx:if="{{description}}">{{description}}</block>
         <slot name="description" />
       </view>
     </view>
   </view>
   <view class="m-cell__right">
-    <view class="m-cell__value m-class-value">
+    <view class="m-cell__value">
       <block wx:if="{{value}}">{{value}}</block>
       <slot name="value" />
       <slot />
     </view>
     <slot name="right" />
-    <m-icon wx:if="{{isLink}}" name="chevron-right" size="28rpx" color="var(--m-text-color-placeholder, #a1a1aa)" />
+    <m-icon m-class="m-class-icon" wx:if="{{isLink}}" name="chevron-right" size="34rpx" color="var(--m-text-placeholder, #a1a1aa)" />
     <slot name="arrow" />
   </view>
 </view>

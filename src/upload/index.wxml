@@ -2,7 +2,7 @@
   class="m-upload {{disabled ? 'm-upload--disabled' : ''}} m-class"
   style="--m-upload-cols: {{gridColumns}}; {{customStyle}}"
 >
-  <view wx:for="{{files}}" wx:key="url" class="m-upload__item" data-index="{{index}}" bindtap="onPreview">
+  <view wx:for="{{files}}" wx:key="url" class="m-upload__item m-class-content" data-index="{{index}}" bindtap="onPreview">
     <image class="m-upload__img" src="{{item.url}}" mode="aspectFill" />
 
     <view wx:if="{{item.status === 'uploading' || item.status === 'failed'}}" class="m-upload__mask">
@@ -24,11 +24,11 @@
 
   <view
     wx:if="{{files.length < maxCount}}"
-    class="m-upload__add"
+    class="m-upload__add m-class-content"
     hover-class="{{disabled ? '' : 'm-upload__add--hover'}}"
     bindtap="onChoose"
   >
-    <m-icon name="image" size="42rpx" color="var(--m-text-color-placeholder, #a1a1aa)" />
+    <m-icon name="image" size="42rpx" color="var(--m-text-placeholder, #a1a1aa)" />
     <view wx:if="{{addText}}" class="m-upload__add-text">{{addText}}</view>
   </view>
 </view>

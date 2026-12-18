@@ -13,8 +13,10 @@ function measureNavMetrics(): NavMetrics {
 
   try {
     const win = wx.getWindowInfo();
-    if (Number.isFinite(win?.statusBarHeight) && win.statusBarHeight >= 0) statusBarHeight = win.statusBarHeight;
-    if (Number.isFinite(win?.windowWidth) && win.windowWidth > 0) windowWidth = win.windowWidth;
+    if (Number.isFinite(win?.statusBarHeight) && win.statusBarHeight >= 0)
+      statusBarHeight = win.statusBarHeight;
+    if (Number.isFinite(win?.windowWidth) && win.windowWidth > 0)
+      windowWidth = win.windowWidth;
   } catch {
     // 兜底默认值
   }
@@ -51,7 +53,7 @@ function measureNavMetrics(): NavMetrics {
 }
 
 SuperComponent({
-  externalClasses: ['m-class-title', 'm-class-left'],
+  externalClasses: ['m-class-header', 'm-class-icon'],
 
   properties: {
     subtitle: { type: String, value: '' },

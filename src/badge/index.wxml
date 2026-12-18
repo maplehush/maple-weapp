@@ -2,7 +2,7 @@
   <slot />
   <view
     wx:if="{{visible}}"
-    class="m-badge__content {{dot ? 'm-badge__content--dot' : ''}}"
+    class="m-badge__content m-class-content {{dot ? 'm-badge__content--dot' : ''}}"
     style="{{color ? 'background-color:' + color + ';' : ''}} {{offsetStyle}}"
   >
     {{dot ? '' : displayCount}}

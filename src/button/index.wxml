@@ -1,9 +1,9 @@
 <button
-  class="m-button m-button--{{theme}} m-button--{{variant}} m-button--{{size}} m-button--{{shape}} {{block ? 'm-button--block' : ''}} {{disabled ? 'm-button--disabled' : ''}} {{loading ? 'm-button--loading' : ''}} m-class"
+  class="m-button m-button--{{color}} m-button--{{variant}} m-button--{{size}} m-button--{{shape}} {{block ? 'm-button--block' : ''}} {{disabled ? 'm-button--disabled' : ''}} {{loading ? 'm-button--loading' : ''}} m-class"
   style="{{customStyle}}"
   hover-class="{{disabled || loading ? '' : 'm-button--hover'}}"
   hover-stay-time="70"
-  disabled="{{disabled || loading}}"
+  disabled="{{disabled}}"
   open-type="{{disabled || loading ? '' : openType}}"
   bindtap="onTap"
   bindchooseavatar="onChooseAvatar"

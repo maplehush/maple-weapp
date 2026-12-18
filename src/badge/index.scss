@@ -6,6 +6,8 @@
   vertical-align: middle;
 
   &__content {
+    box-shadow: 0 0 0 3rpx var(--m-bg-container);
+    font-variant-numeric: tabular-nums;
     position: absolute;
     top: 0;
     right: 0;
@@ -15,8 +17,8 @@
     height: var(--m-badge-height, 32rpx);
     padding: 0 10rpx;
     border-radius: var(--m-radius-round, 999rpx);
-    background-color: var(--m-badge-bg, var(--m-error-color, #ef4444));
-    color: var(--m-badge-color, var(--m-text-color-anti, #fff));
+    background-color: var(--m-badge-bg, var(--m-danger-color));
+    color: var(--m-badge-color, var(--m-text-inverse, #fff));
     font-size: var(--m-badge-font-size, 20rpx);
     font-weight: 700;
     line-height: var(--m-badge-height, 32rpx);

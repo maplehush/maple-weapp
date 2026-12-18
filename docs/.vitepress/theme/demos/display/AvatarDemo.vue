@@ -60,7 +60,7 @@ const group = [
 .stacked {
   width: 32px;
   height: 32px;
-  border: 2px solid var(--m-bg-color-container);
+  border: 2px solid var(--m-bg-container);
   font-size: 12px;
   font-weight: 700;
 }

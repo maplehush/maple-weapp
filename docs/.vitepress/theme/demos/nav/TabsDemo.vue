@@ -27,7 +27,7 @@ const active = ref(0);
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
-      border-bottom: 1px solid var(--m-border-level-1-color);
+      border-bottom: 1px solid var(--m-border-color);
       margin-bottom: 12px;
     "
   >
@@ -37,7 +37,7 @@ const active = ref(0);
       type="button"
       style="padding: 7px 2px; font-size: 12.5px; cursor: pointer"
       :style="{
-        color: active === i ? 'var(--m-primary-color)' : 'var(--m-text-color-secondary)',
+        color: active === i ? 'var(--m-primary-color)' : 'var(--m-text-secondary)',
         borderBottom: active === i ? '2px solid var(--m-primary-color)' : '2px solid transparent',
         fontWeight: active === i ? 700 : 500,
       }"
@@ -47,7 +47,7 @@ const active = ref(0);
       {{ t }}
     </button>
   </div>
-  <div class="mp-card" role="status" style="font-size: 12.5px; color: var(--m-text-color-secondary)">
-    当前面板：<strong style="color: var(--m-text-color-primary)">{{ items[active] }}</strong>
+  <div class="mp-card" role="status" style="font-size: 12.5px; color: var(--m-text-secondary)">
+    当前面板：<strong style="color: var(--m-text-primary)">{{ items[active] }}</strong>
   </div>
 </template>

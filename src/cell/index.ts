@@ -1,7 +1,7 @@
 import { SuperComponent } from '../common/super-component';
 
 SuperComponent({
-  externalClasses: ['m-class-title', 'm-class-value', 'm-class-desc'],
+  externalClasses: ['m-class-header', 'm-class-content', 'm-class-icon'],
   properties: {
     title: { type: String, value: '' },
     description: { type: String, value: '' },

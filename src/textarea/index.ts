@@ -1,25 +1,32 @@
-import { controlledBehavior } from '../common/behaviors/controlled';
-import { SuperComponent } from '../common/super-component';
+import { controlledBehavior } from "../common/behaviors/controlled";
+import { SuperComponent } from "../common/super-component";
+
+export type TextareaVariant =
+  "outlined" | "filled" | "borderless" | "underlined";
+export type TextareaStatus = "" | "error" | "warning";
 
 SuperComponent({
+  externalClasses: ['m-class-content', 'm-class-icon'],
   behaviors: [controlledBehavior],
 
   properties: {
+    variant: { type: String, value: "outlined" as TextareaVariant },
+    status: { type: String, value: "" as TextareaStatus },
     value: {
       type: null,
       value: null,
     },
     defaultValue: {
       type: String,
-      value: '',
+      value: "",
     },
     label: {
       type: String,
-      value: '',
+      value: "",
     },
     placeholder: {
       type: String,
-      value: '请输入内容',
+      value: "请输入内容",
     },
     maxlength: {
       type: Number,
@@ -37,19 +44,17 @@ SuperComponent({
       type: Boolean,
       value: false,
     },
-    bordered: {
-      type: Boolean,
-      value: false,
-    },
+    bordered: { type: null, value: null },
   },
 
   data: {
     count: 0,
+    focused: false,
   },
 
   observers: {
     _innerValue(val: string) {
-      const len = typeof val === 'string' ? val.length : 0;
+      const len = typeof val === "string" ? val.length : 0;
       if (len !== this.data.count) {
         this.setData({ count: len });
       }
@@ -63,10 +68,12 @@ SuperComponent({
     },
     onFocus(e: WechatMiniprogram.TextareaFocus) {
       if (this.data.disabled) return;
-      this.triggerEvent('focus', e.detail);
+      this.setData({ focused: true });
+      this.triggerEvent("focus", e.detail);
     },
     onBlur(e: WechatMiniprogram.TextareaBlur) {
-      this.triggerEvent('blur', e.detail);
+      this.setData({ focused: false });
+      this.triggerEvent("blur", e.detail);
     },
   },
 });

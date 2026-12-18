@@ -15,15 +15,15 @@
     justify-content: center;
     width: var(--m-stepper-size);
     height: var(--m-stepper-size);
-    border-radius: 12rpx;
-    background-color: var(--m-stepper-btn-bg, var(--m-bg-color-secondarycontainer, #f3f3f4));
-    color: var(--m-text-color-primary, #18181b);
+    border-radius: 14rpx;
+    background-color: var(--m-stepper-btn-bg, var(--m-fill-color-2));
+    color: var(--m-text-primary, #18181b);
     font-size: 32rpx;
     font-weight: 600;
     line-height: 1;
 
     &--disabled {
-      color: var(--m-text-color-disabled, #c4c4cc);
+      color: var(--m-text-disabled, #c4c4cc);
       opacity: 0.55;
     }
   }
@@ -31,15 +31,62 @@
   &__input {
     width: 72rpx;
     height: var(--m-stepper-size);
-    border-radius: 12rpx;
-    background-color: var(--m-stepper-input-bg, var(--m-bg-color-secondarycontainer, #f3f3f4));
+    border-radius: 14rpx;
+    background-color: var(--m-stepper-input-bg, var(--m-fill-color-2));
     font-size: var(--m-font-size-base, 28rpx);
     font-weight: 600;
-    color: var(--m-text-color-primary, #18181b);
+    color: var(--m-text-primary, #18181b);
     text-align: center;
   }
 
   &--disabled {
     opacity: 0.55;
   }
+}
+
+.m-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+
+  &__btn {
+    width: var(--m-stepper-size);
+    height: var(--m-stepper-size);
+    border-radius: 14rpx;
+    background-color: var(--m-stepper-btn-bg, var(--m-fill-color-2));
+    color: var(--m-text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      transform 0.12s ease,
+      background-color 0.15s ease;
+
+    &:active:not(&--disabled) {
+      transform: scale(0.94);
+      background-color: var(--m-fill-color-3);
+    }
+
+    &--disabled {
+      opacity: 0.4;
+    }
+  }
+
+  &--outlined &__btn {
+    background-color: var(--m-bg-container);
+    border: 2rpx solid var(--m-border-level-2-color);
+    box-shadow: var(--m-shadow-btn-default);
+  }
+
+  &__input {
+    min-width: 64rpx;
+    text-align: center;
+    font-size: 28rpx;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--m-text-primary);
+  }
+}
+.m-stepper__btn {
+  box-sizing: border-box;
 }
