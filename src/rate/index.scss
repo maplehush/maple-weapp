@@ -1,0 +1,43 @@
+.m-rate {
+  display: inline-flex;
+  align-items: center;
+  gap: 16rpx;
+
+  &__list {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  &__item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__active {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+
+    &--half {
+      width: 50%;
+    }
+  }
+
+  &__text {
+    font-size: 26rpx;
+    font-weight: 500;
+    color: var(--m-text-secondary);
+  }
+
+  &--disabled {
+    opacity: 0.72;
+  }
+}

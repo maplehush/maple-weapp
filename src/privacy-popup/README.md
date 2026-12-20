@@ -2,7 +2,7 @@
 
 ## 阶段 C 升级
 
-新增 `overlay-blur`（Boolean，默认 true），向内部 Popup 透传；主体使用提亮浮层与微投影。新增 m-class-overlay / m-class-header / m-class-body / m-class-footer，分别用于遮罩、标题、正文、按钮区。保留微信原生隐私授权、协议打开与回调清理逻辑。
+新增 `overlay-blur`（Boolean，默认 false），向内部 Popup 透传；主体使用提亮浮层与微投影。新增 m-class-overlay / m-class-header / m-class-body / m-class-footer，分别用于遮罩、标题、正文、按钮区。保留微信原生隐私授权、协议打开与回调清理逻辑。
 
 基于 Popup 的原生隐私授权弹窗，文案通过属性传入；同意由原生授权回调确认。
 
@@ -24,7 +24,7 @@
 
 | 属性          | 类型            | 默认值                                           | 说明                                                |
 | ------------- | --------------- | ------------------------------------------------ | --------------------------------------------------- |
-| overlay-blur | `Boolean` | `true` | 是否开启毛玻璃背景模糊遮罩 |
+| overlay-blur | `Boolean` | `false` | 是否开启毛玻璃背景模糊遮罩 |
 | visible       | Boolean         | `false`                                          | 外部控制显示；隐私授权请求也会打开                  |
 | title         | String          | `'用户隐私保护提示'`                             | 标题                                                |
 | desc          | String          | `'在你使用当前功能前，请仔细阅读并同意'`         | 协议名前文案                                        |

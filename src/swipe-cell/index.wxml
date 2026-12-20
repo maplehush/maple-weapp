@@ -1,0 +1,35 @@
+<wxs src="./swipe.wxs" module="swipeWxs" />
+
+<view
+  class="m-swipe-cell m-class"
+  style="{{customStyle}}"
+  change:config="{{swipeWxs.onConfig}}"
+  config="{{wxsConfig}}"
+>
+  <view
+    class="m-swipe-cell__wrapper"
+    data-disabled="{{disabled}}"
+    data-left-width="{{leftWidth}}"
+    data-right-width="{{rightWidth}}"
+    bindtouchstart="{{swipeWxs.onTouchStart}}"
+    bindtouchmove="{{swipeWxs.onTouchMove}}"
+    bindtouchend="{{swipeWxs.onTouchEnd}}"
+    bindtouchcancel="{{swipeWxs.onTouchCancel}}"
+  >
+    <view class="m-swipe-cell__left" data-position="left" bindtap="onActionTap">
+      <slot name="left" />
+    </view>
+
+    <view class="m-swipe-cell__body" bindtap="onCellTap">
+      <slot />
+    </view>
+
+    <view
+      class="m-swipe-cell__right"
+      data-position="right"
+      bindtap="onActionTap"
+    >
+      <slot name="right" />
+    </view>
+  </view>
+</view>

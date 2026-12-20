@@ -1,0 +1,121 @@
+.m-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: var(--m-text-font-size, 28rpx);
+  line-height: var(--m-text-line-height, 1.5);
+  color: var(--m-text-color, var(--m-text-primary, #1f1f1f));
+  max-width: 100%;
+  box-sizing: border-box;
+
+  &--primary {
+    color: var(--m-primary-color, #2563eb);
+  }
+
+  &--secondary {
+    color: var(--m-text-secondary, #6b7280);
+  }
+
+  &--muted {
+    color: var(--m-text-placeholder, #9ca3af);
+  }
+
+  &--success {
+    color: var(--m-success-color, #10b981);
+  }
+
+  &--warning {
+    color: var(--m-warning-color, #f59e0b);
+  }
+
+  &--danger {
+    color: var(--m-danger-color, #ef4444);
+  }
+
+  &--bold {
+    font-weight: 600;
+  }
+
+  &--tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  &--underline {
+    text-decoration: underline;
+  }
+
+  &--line-through {
+    text-decoration: line-through;
+  }
+
+  &--align-left {
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  &--align-center {
+    justify-content: center;
+    text-align: center;
+  }
+
+  &--align-right {
+    justify-content: flex-end;
+    text-align: right;
+  }
+
+  &--clamp {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__body {
+    word-break: break-word;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+  }
+
+  /* 金额大小字精排 */
+  &__currency {
+    font-size: 0.72em;
+    font-weight: 600;
+    align-self: baseline;
+    margin-right: 2rpx;
+  }
+
+  &__price-int {
+    font-size: 1.15em;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  &__price-dec {
+    font-size: 0.76em;
+    font-weight: 600;
+    align-self: baseline;
+  }
+}
+
+.m-text__content {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+.m-text__content--clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+}
+.m-text__price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+  white-space: nowrap;
+}
+.m-text__body {
+  white-space: pre-wrap;
+}

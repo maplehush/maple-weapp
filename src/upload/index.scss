@@ -11,10 +11,7 @@
     aspect-ratio: 1 / 1;
     border-radius: var(--m-upload-radius, var(--m-radius-default, 18rpx));
     overflow: hidden;
-    background-color: var(
-      --m-upload-bg,
-      var(--m-bg-subtle, #f3f3f4)
-    );
+    background-color: var(--m-upload-bg, var(--m-bg-subtle, #f3f3f4));
   }
 
   &__img {
@@ -24,6 +21,7 @@
   }
 
   &__mask {
+    z-index: 2;
     position: absolute;
     inset: 0;
     display: flex;
@@ -41,6 +39,7 @@
   }
 
   &__del {
+    z-index: 5;
     position: absolute;
     top: 8rpx;
     right: 8rpx;

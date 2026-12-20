@@ -1,15 +1,16 @@
 import { controlledBehavior } from "../common/behaviors/controlled";
 import { SuperComponent } from "../common/super-component";
 
-export type StepperVariant = "outlined" | "filled";
+export type StepperVariant = "outlined" | "filled" | "joined";
 
 export type StepperSize = "small" | "medium";
 
 SuperComponent({
-  externalClasses: ['m-class-active'],
+  externalClasses: ["m-class-active", "m-class-content"],
   behaviors: [controlledBehavior],
 
   properties: {
+    shape: { type: String, value: "square" },
     variant: { type: String, value: "filled" as StepperVariant },
     value: {
       type: null,

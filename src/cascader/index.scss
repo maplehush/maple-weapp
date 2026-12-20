@@ -1,0 +1,222 @@
+.m-cascader {
+  border-radius: inherit;
+  overflow: hidden;
+  height: 70vh;
+  min-height: 760rpx;
+  max-height: 1120rpx;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--m-bg-container, #ffffff);
+  color: var(--m-text-primary, #18181b);
+
+  &__header {
+    position: relative;
+    height: 100rpx;
+    padding: 0 32rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  &__title {
+    font-size: 32rpx;
+    font-weight: 700;
+    color: var(--m-text-primary, #18181b);
+  }
+
+  &__close {
+    position: absolute;
+    right: 24rpx;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 64rpx;
+    height: 64rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--m-text-secondary, #71717a);
+  }
+
+  /* Tab 模式 */
+  &__tabs {
+    display: flex;
+    align-items: center;
+    gap: 36rpx;
+    padding: 0 32rpx;
+    border-bottom: 1rpx solid var(--m-border-color, #ebeef5);
+    flex-shrink: 0;
+    overflow-x: auto;
+  }
+
+  &__tab {
+    position: relative;
+    height: 84rpx;
+    display: inline-flex;
+    align-items: center;
+    font-size: 28rpx;
+    font-weight: 500;
+    color: var(--m-text-secondary, #71717a);
+    white-space: nowrap;
+    transition: color 0.2s ease;
+
+    &--active {
+      color: var(--m-primary-color, #2563eb);
+      font-weight: 600;
+
+      .m-cascader__tab-line {
+        transform: scaleX(1);
+        opacity: 1;
+      }
+    }
+  }
+
+  &__tab-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 6rpx;
+    border-radius: 999rpx;
+    background-color: var(--m-primary-color, #2563eb);
+    transform: scaleX(0);
+    opacity: 0;
+    transition:
+      transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.2s ease;
+  }
+
+  /* TDesign 风格 Step 垂直步骤条 */
+  &__steps {
+    padding: 8rpx 32rpx 16rpx;
+    border-bottom: 1rpx solid var(--m-border-color, #ebeef5);
+    flex-shrink: 0;
+  }
+
+  &__step {
+    display: flex;
+    align-items: center;
+    height: 76rpx;
+    gap: 20rpx;
+
+    &-rail {
+      position: relative;
+      width: 24rpx;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    &-dot {
+      position: relative;
+      z-index: 1;
+      width: 16rpx;
+      height: 16rpx;
+      border-radius: 50%;
+      border: 4rpx solid var(--m-primary-color, #2563eb);
+      background-color: var(--m-bg-container, #ffffff);
+      box-sizing: border-box;
+      transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+    }
+
+    &--done &-dot {
+      background-color: var(--m-primary-color, #2563eb);
+    }
+
+    &--active &-dot {
+      transform: scale(1.15);
+    }
+
+    &-line {
+      position: absolute;
+      top: 50%;
+      bottom: -50%;
+      width: 3rpx;
+      background-color: var(--m-primary-color, #2563eb);
+      opacity: 0.35;
+    }
+
+    &-label {
+      flex: 1;
+      font-size: 28rpx;
+      color: var(--m-text-primary, #18181b);
+      font-weight: 500;
+    }
+
+    &--active &-label {
+      color: var(--m-primary-color, #2563eb);
+      font-weight: 600;
+    }
+  }
+
+  /* Swiper 列表区 */
+  &__swiper {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+  }
+
+  &__list {
+    width: 100%;
+    height: 100%;
+    padding: 12rpx 0 32rpx;
+    box-sizing: border-box;
+  }
+
+  &__option {
+    height: 96rpx;
+    padding: 0 36rpx;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 28rpx;
+    color: var(--m-text-primary, #18181b);
+
+    &--hover {
+      background-color: var(--m-fill-color-1, #f5f7fa);
+    }
+
+    &--selected {
+      color: var(--m-primary-color, #2563eb);
+      font-weight: 600;
+    }
+
+    &--disabled {
+      opacity: 0.38;
+    }
+  }
+
+  /* 加粗锐利对勾 */
+  &__check {
+    width: 24rpx;
+    height: 14rpx;
+    border-left: 5rpx solid var(--m-primary-color, #2563eb);
+    border-bottom: 5rpx solid var(--m-primary-color, #2563eb);
+    transform: rotate(-45deg) translateY(-4rpx);
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+}
+
+.m-cascader__tabs {
+  padding: 0;
+}
+.m-cascader__tabs-inner {
+  display: inline-flex;
+  gap: 36rpx;
+  padding: 0 32rpx;
+}
+.m-cascader__steps {
+  max-height: 28vh;
+  overflow-y: auto;
+}
+@media (max-height: 500px) {
+  .m-cascader {
+    min-height: 0;
+    max-height: 85vh;
+  }
+}

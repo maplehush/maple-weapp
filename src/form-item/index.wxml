@@ -1,0 +1,26 @@
+<view
+  class="m-form-item m-form-item--{{formLayout}} {{border ? 'm-form-item--bordered' : ''}} {{disabled ? 'm-form-item--disabled' : ''}} {{readonly ? 'm-form-item--readonly' : ''}} m-form-item--{{validateStatus || innerStatus}} m-class"
+  style="{{customStyle}}"
+>
+  <view
+    wx:if="{{label}}"
+    class="m-form-item__label m-form-item__label--{{formLabelAlign}} m-class-header"
+    style="{{formLayout === 'horizontal' ? 'width:' + formLabelWidth + ';' : ''}}"
+  >
+    <text wx:if="{{requiredMark && (required || autoRequired)}}" class="m-form-item__asterisk"
+      >*</text
+    >
+    <text>{{label}}{{formColon ? '：' : ''}}</text>
+  </view>
+
+  <view class="m-form-item__content m-class-body">
+    <view class="m-form-item__control">
+      <slot />
+    </view>
+    <view wx:if="{{extra}}" class="m-form-item__help">{{extra}}</view>
+    <view wx:if="{{errorMessage}}" class="m-form-item__error">
+      {{errorMessage}}
+    </view>
+    <view wx:elif="{{help}}" class="m-form-item__help"> {{help}} </view>
+  </view>
+</view>

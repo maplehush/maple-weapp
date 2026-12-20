@@ -1,15 +1,26 @@
-<view class="m-stepper m-stepper--{{size}} m-stepper--{{variant}} {{disabled ? 'm-stepper--disabled' : ''}} m-class" style="{{customStyle}}">
-  <view class="m-stepper__btn {{disabled || displayValue <= min ? 'm-stepper__btn--disabled' : 'm-class-active'}}" bindtap="onMinus">
-    −
+<view
+  class="m-stepper m-stepper--{{size}} m-stepper--{{variant}} m-stepper--{{shape}} {{disabled ? 'm-stepper--disabled' : ''}} m-class"
+  style="{{customStyle}}"
+>
+  <view
+    class="m-stepper__btn m-stepper__btn--minus {{disabled || displayValue <= min ? 'm-stepper__btn--disabled' : 'm-class-active'}}"
+    hover-class="{{disabled || displayValue <= min ? '' : 'm-stepper__btn--hover'}}"
+    hover-stay-time="70"
+    bindtap="onMinus"
+  >
   </view>
   <input
-    class="m-stepper__input"
+    class="m-stepper__input m-class-content"
     type="digit"
     value="{{displayValue}}"
     disabled="{{disabled || disableInput}}"
     bindblur="onBlur"
   />
-  <view class="m-stepper__btn {{disabled || displayValue >= max ? 'm-stepper__btn--disabled' : 'm-class-active'}}" bindtap="onPlus">
-    +
+  <view
+    class="m-stepper__btn m-stepper__btn--plus {{disabled || displayValue >= max ? 'm-stepper__btn--disabled' : 'm-class-active'}}"
+    hover-class="{{disabled || displayValue >= max ? '' : 'm-stepper__btn--hover'}}"
+    hover-stay-time="70"
+    bindtap="onPlus"
+  >
   </view>
 </view>

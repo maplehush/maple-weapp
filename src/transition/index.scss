@@ -11,58 +11,58 @@
   will-change: opacity, transform;
 
   /* 1. fade */
-  &--fade-enter,
-  &--fade-leave-active {
+  &.m-tr--fade-enter,
+  &.m-tr--fade-leave-active {
     opacity: 0;
   }
 
-  &--fade-enter-active {
+  &.m-tr--fade-enter-active {
     opacity: 1;
   }
 
   /* 2. fade-up */
-  &--fade-up-enter,
-  &--fade-up-leave-active {
+  &.m-tr--fade-up-enter,
+  &.m-tr--fade-up-leave-active {
     opacity: 0;
-    transform: translate3d(0, 24rpx, 0);
+    transform: translate3d(0, 32rpx, 0);
   }
 
-  &--fade-up-enter-active {
+  &.m-tr--fade-up-enter-active {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
 
   /* 3. fade-down */
-  &--fade-down-enter,
-  &--fade-down-leave-active {
+  &.m-tr--fade-down-enter,
+  &.m-tr--fade-down-leave-active {
     opacity: 0;
-    transform: translate3d(0, -24rpx, 0);
+    transform: translate3d(0, -32rpx, 0);
   }
 
-  &--fade-down-enter-active {
+  &.m-tr--fade-down-enter-active {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
 
   /* 4. zoom */
-  &--zoom-enter,
-  &--zoom-leave-active {
+  &.m-tr--zoom-enter,
+  &.m-tr--zoom-leave-active {
     opacity: 0;
-    transform: scale(0.9);
+    transform: scale(0.86);
   }
 
-  &--zoom-enter-active {
+  &.m-tr--zoom-enter-active {
     opacity: 1;
     transform: scale(1);
   }
 
-  /* 5. dialog-bounce（居中弹窗微弹性入场） */
-  &--dialog-bounce-enter {
+  /* 5. dialog-bounce */
+  &.m-tr--dialog-bounce-enter {
     opacity: 0;
-    transform: scale(0.88);
+    transform: scale(0.84);
   }
 
-  &--dialog-bounce-enter-active {
+  &.m-tr--dialog-bounce-enter-active {
     opacity: 1;
     transform: scale(1);
     transition-timing-function: var(
@@ -71,9 +71,9 @@
     );
   }
 
-  &--dialog-bounce-leave-active {
+  &.m-tr--dialog-bounce-leave-active {
     opacity: 0;
-    transform: scale(0.94);
+    transform: scale(0.92);
     transition-timing-function: var(
       --m-motion-ease-in,
       cubic-bezier(0.4, 0, 1, 1)
@@ -81,30 +81,40 @@
   }
 
   /* 6. slide-up / down / left / right */
-  &--slide-up-enter,
-  &--slide-up-leave-active {
+  &.m-tr--slide-up-enter,
+  &.m-tr--slide-up-leave-active {
+    opacity: 0;
     transform: translate3d(0, 100%, 0);
   }
 
-  &--slide-down-enter,
-  &--slide-down-leave-active {
+  &.m-tr--slide-down-enter,
+  &.m-tr--slide-down-leave-active {
+    opacity: 0;
     transform: translate3d(0, -100%, 0);
   }
 
-  &--slide-left-enter,
-  &--slide-left-leave-active {
+  &.m-tr--slide-left-enter,
+  &.m-tr--slide-left-leave-active {
+    opacity: 0;
     transform: translate3d(-100%, 0, 0);
   }
 
-  &--slide-right-enter,
-  &--slide-right-leave-active {
+  &.m-tr--slide-right-enter,
+  &.m-tr--slide-right-leave-active {
+    opacity: 0;
     transform: translate3d(100%, 0, 0);
   }
 
-  &--slide-up-enter-active,
-  &--slide-down-enter-active,
-  &--slide-left-enter-active,
-  &--slide-right-enter-active {
+  &.m-tr--slide-up-enter-active,
+  &.m-tr--slide-down-enter-active,
+  &.m-tr--slide-left-enter-active,
+  &.m-tr--slide-right-enter-active {
+    opacity: 1;
     transform: translate3d(0, 0, 0);
   }
+}
+
+.m-tr--leaving {
+  pointer-events: none;
+  transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
 }

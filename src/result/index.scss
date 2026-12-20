@@ -1,0 +1,100 @@
+.m-result {
+  width: 100%;
+  padding: 64rpx 48rpx 48rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  box-sizing: border-box;
+
+  &__visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__image {
+    width: 168rpx;
+    height: 168rpx;
+    display: block;
+  }
+
+  /* maple-weapp 标志性柔光圆角方徽标 */
+  &__badge {
+    width: 128rpx;
+    height: 128rpx;
+    border-radius: 36rpx;
+    border: 2rpx solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  &--default &__badge,
+  &--waiting &__badge {
+    background-color: rgb(var(--m-primary-rgb, 37 99 235) / 10%);
+    border-color: rgb(var(--m-primary-rgb, 37 99 235) / 18%);
+    color: var(--m-primary-color, #2563eb);
+  }
+
+  &--success &__badge {
+    background-color: rgb(var(--m-success-rgb, 16 185 129) / 10%);
+    border-color: rgb(var(--m-success-rgb, 16 185 129) / 18%);
+    color: var(--m-success-color, #10b981);
+  }
+
+  &--warning &__badge {
+    background-color: rgb(var(--m-warning-rgb, 245 158 11) / 12%);
+    border-color: rgb(var(--m-warning-rgb, 245 158 11) / 22%);
+    color: var(--m-warning-color, #f59e0b);
+  }
+
+  &--error &__badge {
+    background-color: rgb(var(--m-danger-rgb, 239 68 68) / 10%);
+    border-color: rgb(var(--m-danger-rgb, 239 68 68) / 18%);
+    color: var(--m-danger-color, #ef4444);
+  }
+
+  &__title {
+    margin-top: 32rpx;
+    font-size: 38rpx;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--m-text-primary, #18181b);
+  }
+
+  &__desc {
+    margin-top: 14rpx;
+    max-width: 560rpx;
+    font-size: 26rpx;
+    line-height: 1.6;
+    color: var(--m-text-secondary, #71717a);
+  }
+
+  &__extra {
+    width: 100%;
+    margin-top: 28rpx;
+
+    &:empty {
+      display: none;
+    }
+  }
+
+  &__actions {
+    width: 100%;
+    margin-top: 44rpx;
+    display: flex;
+    flex-direction: column;
+    gap: 20rpx;
+  }
+
+  &__actions-slot {
+    width: 100%;
+    margin-top: 44rpx;
+
+    &:empty {
+      display: none;
+    }
+  }
+}

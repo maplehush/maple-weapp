@@ -1,0 +1,505 @@
+/* PhoneSimulator */
+.m-sim-shell {
+  height: 100%;
+  padding: 14px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.m-sim-toolbar {
+  width: 326px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--m-doc-bg);
+  border: 1px solid var(--m-doc-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 0 11px;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.m-sim-route {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 11.5px;
+  color: var(--m-doc-text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.m-sim-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.m-sim-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.m-sim-tool-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--m-doc-text-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.m-sim-tool-btn:hover,
+.m-sim-tool-btn.active {
+  color: var(--m-doc-primary);
+  background: rgba(var(--m-doc-primary-rgb), 0.1);
+}
+
+.m-sim-qr-pop {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  width: 192px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--m-doc-bg);
+  border: 1px solid var(--m-doc-border);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
+  text-align: center;
+  z-index: 60;
+}
+.m-sim-qr-box {
+  width: 136px;
+  height: 136px;
+  margin: 0 auto 8px;
+  border-radius: 10px;
+  background: var(--m-doc-bg-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--m-doc-text-3);
+}
+.m-sim-qr-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--m-doc-text-1);
+}
+.m-sim-qr-sub {
+  font-size: 11px;
+  color: var(--m-doc-text-3);
+  margin-top: 2px;
+}
+
+.m-iphone-frame {
+  width: 326px;
+  height: 656px;
+  border-radius: 44px;
+  background: #141519;
+  padding: 9px;
+  border: 2px solid #2e3038;
+  box-shadow: 0 24px 60px -12px rgb(15 23 42 / 22%);
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.m-iphone-screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 36px;
+  background: var(--m-doc-bg-soft);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.m-ios-bar {
+  height: 40px;
+  padding: 0 20px;
+  background: var(--m-doc-bg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.m-dynamic-island {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+  width: 88px;
+  height: 22px;
+  border-radius: 999px;
+  background: #090a0c;
+}
+
+.m-wx-navbar {
+  height: 42px;
+  padding: 0 10px;
+  background: var(--m-doc-bg);
+  border-bottom: 1px solid var(--m-doc-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.m-wx-back {
+  font-size: 20px;
+  line-height: 1;
+  padding-left: 4px;
+  color: var(--m-doc-text-1);
+}
+.m-wx-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--m-doc-text-1);
+}
+
+.m-wx-capsule {
+  width: 76px;
+  height: 27px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 72%);
+  border: 1px solid rgb(0 0 0 / 12%);
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+}
+html.dark .m-wx-capsule {
+  background: rgb(255 255 255 / 8%);
+  border-color: rgb(255 255 255 / 16%);
+}
+.m-wx-dots {
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+}
+.m-wx-dot {
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: var(--m-doc-text-1);
+}
+.m-wx-dot.is-lg {
+  width: 5px;
+  height: 5px;
+}
+.m-wx-sep {
+  width: 1px;
+  height: 12px;
+  background: rgb(128 128 128 / 28%);
+}
+.m-wx-target {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid var(--m-doc-text-1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.m-wx-core {
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: var(--m-doc-text-1);
+}
+
+/* 严格隔离弹层视口 */
+.m-phone-viewport {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.m-phone-scroll {
+  flex: 1;
+  overflow-y: auto;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+.m-phone-scroll.is-reloading {
+  opacity: 0.35;
+  transform: scale(0.985);
+}
+
+.m-home-bar {
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.m-home-bar span {
+  width: 104px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--m-doc-text-1);
+  opacity: 0.25;
+}
+
+@keyframes m-sim-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(var(--m-doc-primary-rgb), 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(var(--m-doc-primary-rgb), 0.28);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(var(--m-doc-primary-rgb), 0);
+  }
+}
+.m-sim-locate-pulse {
+  border-radius: 12px;
+  animation: m-sim-pulse 1.2s ease-out;
+}
+
+/* DemoCard */
+.m-demo-card {
+  border: 1px solid var(--m-doc-border);
+  border-radius: 12px;
+  background: var(--m-doc-bg);
+  margin: 16px 0 20px;
+  overflow: hidden;
+}
+.m-demo-card-head {
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+.m-demo-card-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--m-doc-text-1);
+}
+.m-demo-card-desc {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--m-doc-text-2);
+}
+.m-demo-card-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.m-file-tabs {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 7px;
+  background: var(--m-doc-bg-soft);
+  border: 1px solid var(--m-doc-border);
+}
+.m-file-tab {
+  border: 0;
+  background: transparent;
+  font-family: var(--vp-font-family-mono);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 5px;
+  color: var(--m-doc-text-3);
+  cursor: pointer;
+}
+.m-file-tab.active {
+  background: var(--m-doc-bg);
+  color: var(--m-doc-primary);
+}
+
+.m-card-tool-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--m-doc-text-3);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.m-card-tool-btn:hover {
+  color: var(--m-doc-primary);
+  background: rgba(var(--m-doc-primary-rgb), 0.08);
+}
+.m-card-tool-btn.copied {
+  color: #10b981;
+}
+
+.m-demo-code-wrap {
+  position: relative;
+  border-top: 1px solid var(--m-doc-border);
+}
+.m-demo-code-inner div[class*="language-"] {
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+.m-demo-code-wrap.is-collapsed .m-demo-code-inner {
+  max-height: 210px;
+  overflow: hidden;
+}
+.m-demo-code-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 34px;
+  height: 44px;
+  background: linear-gradient(to bottom, transparent, var(--vp-code-block-bg));
+  pointer-events: none;
+}
+.m-demo-code-toggle {
+  width: 100%;
+  height: 34px;
+  border: 0;
+  border-top: 1px solid var(--m-doc-border);
+  background: var(--vp-code-block-bg);
+  color: var(--m-doc-text-3);
+  font-size: 12px;
+  cursor: pointer;
+}
+.m-demo-code-toggle:hover {
+  color: var(--m-doc-primary);
+}
+
+/* Keep both the desktop column and the mobile preview within their available width. */
+.m-sim-slot {
+  padding: 0;
+}
+.m-sim-shell {
+  min-width: 0;
+  width: 100%;
+}
+.m-sim-toolbar,
+.m-iphone-frame {
+  width: 100%;
+  max-width: 326px;
+}
+.m-sim-toolbar {
+  min-height: 34px;
+  flex-shrink: 0;
+  gap: 8px;
+}
+.m-sim-actions {
+  flex-shrink: 0;
+}
+.m-sim-route {
+  min-width: 0;
+}
+.m-sim-route-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.m-iphone-frame {
+  height: min(656px, max(430px, calc(100dvh - 142px)));
+}
+.m-wx-capsule {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+.m-wx-title {
+  max-width: calc(100% - 180px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.m-iphone-screen .m-phone-viewport {
+  isolation: isolate;
+}
+.m-phone-scroll {
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+.m-demo-overlay-open > .m-phone-viewport > .mp-body {
+  overflow: hidden;
+}
+.m-sim-toast {
+  inset: 12px 10px auto;
+  z-index: 90;
+}
+.m-phone-fallback {
+  padding: 24px 8px;
+  font-size: 13px;
+  color: var(--m-doc-text-2);
+}
+.m-demo-code-wrap.is-collapsed .m-demo-code-inner {
+  max-height: var(--m-demo-collapse-height, 216px);
+}
+.m-demo-code-inner div[class*="language-"] > button.copy,
+.m-demo-code-inner div[class*="language-"] > span.lang {
+  display: none;
+}
+.m-demo-code-inner pre {
+  margin: 0;
+}
+.m-demo-card-head {
+  flex-wrap: wrap;
+}
+.m-demo-card-info {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+.m-demo-card-tools {
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.m-demo-card button:focus-visible,
+.m-sim-toolbar button:focus-visible {
+  outline: 2px solid var(--m-doc-primary);
+  outline-offset: 2px;
+}
+.m-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 430px) {
+  .m-sim-shell {
+    padding: 10px 0;
+  }
+  .m-demo-card-head {
+    padding: 12px;
+    gap: 8px;
+  }
+  .m-file-tab {
+    padding: 3px 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-sim-locate-pulse {
+    animation: none;
+    outline: 2px solid var(--m-doc-primary);
+  }
+  .m-phone-scroll {
+    transition: none;
+  }
+}

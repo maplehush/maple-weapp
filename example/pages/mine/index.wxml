@@ -1,4 +1,4 @@
-<m-config-provider theme="{{theme}}" theme-vars="{{themeVars}}">
+<m-config-provider theme="{{theme}}" theme-vars="{{themeVars}}" custom-style="{{themeVarsStyle}}">
   <m-navbar title="我的" show-back="{{false}}" />
 
   <view class="us-page">
@@ -64,9 +64,4 @@
       </view>
     </view>
   </view>
-
-  <m-tabbar value="settings" fixed="{{true}}" bordered="{{true}}" bind:change="onTabChange">
-    <m-tabbar-item value="components" icon="layout-grid" label="组件" />
-    <m-tabbar-item value="settings" icon="sliders-horizontal" label="我的" />
-  </m-tabbar>
 </m-config-provider>

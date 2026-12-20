@@ -1,0 +1,13 @@
+.m-steps {
+  display: flex;
+  box-sizing: border-box;
+
+  &--horizontal {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  &--vertical {
+    flex-direction: column;
+  }
+}

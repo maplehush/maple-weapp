@@ -1,4 +1,4 @@
-@use '../styles/theme-vars' as *;
+@use "../styles/theme-vars" as *;
 
 .m-popup {
   position: fixed;
@@ -35,8 +35,11 @@
 
     &--bottom {
       width: 100%;
-      border-top-left-radius: var(--m-popup-radius, 36rpx);
-      border-top-right-radius: var(--m-popup-radius, 36rpx);
+      border-top-left-radius: var(--m-popup-radius, var(--m-radius-xl, 32rpx));
+      border-top-right-radius: var(--m-popup-radius, var(--m-radius-xl, 32rpx));
+      &.m-popup__content--round {
+        overflow: hidden;
+      }
     }
 
     &--center {
@@ -89,7 +92,9 @@
 }
 
 .m-popup__overlay--blur {
-  backdrop-filter: blur(var(--m-overlay-blur));
+  background-color: var(--m-bg-overlay-blur, rgb(0 0 0 / 36%));
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 .m-popup__content {
   border: 1px solid var(--m-border-color);
@@ -138,4 +143,176 @@
 }
 .m-popup__content--square {
   border-radius: 0;
+}
+
+.m-popup {
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 96rpx;
+    padding: 0 28rpx;
+    border-bottom: 1px solid var(--m-border-color);
+    box-sizing: border-box;
+  }
+
+  &__title {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    font-size: 30rpx;
+    font-weight: 600;
+    color: var(--m-text-primary);
+  }
+
+  &__action {
+    min-width: 88rpx;
+    font-size: 28rpx;
+    line-height: 1.2;
+  }
+
+  &__action-placeholder {
+    min-width: 88rpx;
+  }
+
+  &__cancel {
+    color: var(--m-text-secondary);
+    text-align: left;
+  }
+
+  &__confirm {
+    color: var(--m-primary-color);
+    font-weight: 600;
+    text-align: right;
+  }
+
+  &__close-inline {
+    min-width: 88rpx;
+    display: flex;
+    justify-content: flex-end;
+    color: var(--m-text-secondary);
+  }
+
+  &__close-top {
+    position: absolute;
+    top: 24rpx;
+    right: 24rpx;
+    z-index: 5;
+    width: 56rpx;
+    height: 56rpx;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--m-text-secondary);
+  }
+
+  &__close-bottom {
+    margin-top: 32rpx;
+    align-self: center;
+    transition:
+      opacity 140ms ease,
+      transform 140ms ease;
+
+    &--hover {
+      opacity: 0.78;
+      transform: scale(0.92);
+    }
+  }
+
+  &__close-circle {
+    width: 64rpx;
+    height: 64rpx;
+    border-radius: 50%;
+    border: 2rpx solid rgb(255 255 255 / 72%);
+    background-color: rgb(0 0 0 / 45%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+}
+
+.m-popup__container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+.m-popup--left .m-popup__container,
+.m-popup--right .m-popup__container {
+  height: 100%;
+}
+.m-popup__content--transparent {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+.m-popup__content--safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+.m-popup__title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.m-popup--passthrough {
+  pointer-events: none;
+}
+.m-popup--passthrough .m-popup__container {
+  pointer-events: auto;
+}
+
+// The portal stays mounted through the complete exit transition.
+.m-popup__overlay {
+  opacity: 0;
+  transition: opacity var(--m-popup-leave-duration, 220ms)
+    cubic-bezier(0.4, 0, 1, 1);
+}
+.m-popup__content-wrap {
+  will-change: transform, opacity;
+  transition:
+    transform var(--m-popup-leave-duration, 220ms) cubic-bezier(0.4, 0, 1, 1),
+    opacity var(--m-popup-leave-duration, 220ms) cubic-bezier(0.4, 0, 1, 1);
+}
+.m-popup--bottom .m-popup__content-wrap {
+  transform: translate3d(0, 100%, 0);
+}
+.m-popup--top .m-popup__content-wrap {
+  transform: translate3d(0, -100%, 0);
+}
+.m-popup--left .m-popup__content-wrap {
+  transform: translate3d(-100%, 0, 0);
+}
+.m-popup--right .m-popup__content-wrap {
+  transform: translate3d(100%, 0, 0);
+}
+.m-popup--center .m-popup__content-wrap {
+  opacity: 0;
+  transform: scale(0.92);
+}
+.m-popup--active {
+  .m-popup__overlay {
+    opacity: 1;
+    transition: opacity var(--m-popup-enter-duration, 280ms)
+      cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .m-popup__content-wrap {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    transition-duration: var(--m-popup-enter-duration, 280ms);
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+.m-popup--leaving,
+.m-popup--leaving .m-popup__container {
+  pointer-events: none;
+}
+.m-popup__content--round {
+  overflow: hidden;
+}
+
+.m-popup__content-wrap,
+.m-popup__container {
+  overflow: visible;
 }

@@ -3,6 +3,12 @@
   style="{{customStyle}}"
   bindtap="onTap"
 >
+  <m-icon
+    wx:if="{{icon}}"
+    name="{{icon}}"
+    size="24rpx"
+    m-class="m-tag__icon m-class-icon"
+  />
   <view class="m-tag__text m-class-content"><slot /></view>
   <view wx:if="{{closable}}" class="m-tag__close" catchtap="onClose">
     <m-icon m-class="m-class-icon" name="x" size="22rpx" />

@@ -1,0 +1,124 @@
+function clamp(val, min, max) {
+  return Math.max(min, Math.min(max, val));
+}
+function snapToStep(val, min, max, step) {
+  return clamp(
+    Math.round((Math.round((val - min) / step) * step + min) * 10000000000) /
+      10000000000,
+    min,
+    max
+  );
+}
+function getPercent(val, min, max) {
+  return max > min ? ((val - min) / (max - min)) * 100 : 0;
+}
+function applyVisual(owner, state) {
+  var bar = owner.selectComponent(".m-slider__bar");
+  var left = owner.selectComponent(".m-slider__thumb--left");
+  var right = owner.selectComponent(".m-slider__thumb--right");
+  var p1 = getPercent(state.v1, state.min, state.max),
+    p2 = getPercent(state.v2, state.min, state.max);
+  if (bar)
+    bar.setStyle({
+      left: (state.range ? Math.min(p1, p2) : 0) + "%",
+      width: (state.range ? Math.abs(p2 - p1) : p1) + "%"
+    });
+  if (left) left.setStyle({ left: p1 + "%" });
+  if (right && state.range) right.setStyle({ left: p2 + "%" });
+}
+function result(state) {
+  return {
+    value: state.range
+      ? [Math.min(state.v1, state.v2), Math.max(state.v1, state.v2)]
+      : state.v1,
+    v1: state.v1,
+    v2: state.v2
+  };
+}
+function onConfig(cfg, old, owner) {
+  var state = owner.getState();
+  var changed =
+    state.dragging &&
+    (cfg.disabled ||
+      state.min !== cfg.min ||
+      state.max !== cfg.max ||
+      state.step !== cfg.step ||
+      state.range !== cfg.range);
+  state.config = cfg;
+  state.trackLeft = cfg.trackLeft;
+  state.trackWidth = cfg.trackWidth;
+  if (changed) {
+    state.dragging = false;
+    owner.callMethod("onDragCancel", {});
+  }
+  if (!state.dragging) {
+    state.min = cfg.min;
+    state.max = cfg.max;
+    state.step = cfg.step;
+    state.range = cfg.range;
+    state.v1 = cfg.v1;
+    state.v2 = cfg.v2;
+    applyVisual(owner, state);
+  }
+}
+function onTouchStart(e, owner) {
+  var state = owner.getState(),
+    cfg = state.config;
+  if (!cfg || cfg.disabled || cfg.max <= cfg.min) return;
+  state.dragging = true;
+  state.activeThumb = e.currentTarget.dataset.thumb || "left";
+  state.min = cfg.min;
+  state.max = cfg.max;
+  state.step = cfg.step;
+  state.range = cfg.range;
+  state.v1 = cfg.v1;
+  state.v2 = cfg.v2;
+  state.trackLeft = cfg.trackLeft;
+  state.trackWidth = cfg.trackWidth;
+  owner.callMethod("onDragStart", { activeThumb: state.activeThumb });
+  return false;
+}
+function onTouchMove(e, owner) {
+  var state = owner.getState();
+  if (!state.dragging || !state.trackWidth) return;
+  var touch = e.touches[0];
+  if (!touch) return;
+  var ratio = clamp((touch.clientX - state.trackLeft) / state.trackWidth, 0, 1);
+  var next = snapToStep(
+    state.min + ratio * (state.max - state.min),
+    state.min,
+    state.max,
+    state.step
+  );
+  var old = state.activeThumb === "right" && state.range ? state.v2 : state.v1;
+  if (old === next) return false;
+  if (state.activeThumb === "right" && state.range) state.v2 = next;
+  else state.v1 = next;
+  applyVisual(owner, state);
+  owner.callMethod("onDragging", result(state));
+  return false;
+}
+function onTouchEnd(e, owner) {
+  var state = owner.getState();
+  if (!state.dragging) return;
+  if (e.changedTouches && e.changedTouches.length)
+    onTouchMove({ touches: e.changedTouches }, owner);
+  state.dragging = false;
+  owner.callMethod("onDragEnd", result(state));
+  return false;
+}
+function onTouchCancel(e, owner) {
+  var state = owner.getState();
+  if (!state.dragging) return;
+  state.dragging = false;
+  owner.callMethod("onDragCancel", {});
+  return false;
+}
+module.exports = {
+  onConfig: onConfig,
+  onTouchStart: onTouchStart,
+  onTouchMove: onTouchMove,
+  onTouchEnd: onTouchEnd,
+  onTouchCancel: onTouchCancel,
+  snapToStep: snapToStep
+};

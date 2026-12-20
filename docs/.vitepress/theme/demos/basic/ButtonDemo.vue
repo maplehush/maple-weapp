@@ -36,6 +36,7 @@ onUnmounted(() => clearTimeout(timer));
 </script>
 
 <template>
+  <section id="demo-variants" data-demo="variants">
   <h3 class="mp-sec">
     5 种正交变体（solid / outlined / dashed / filled / text）
   </h3>
@@ -55,6 +56,8 @@ onUnmounted(() => clearTimeout(timer));
     </template>
   </div>
 
+  </section>
+  <section id="demo-sizes" data-demo="sizes">
   <h3 class="mp-sec">尺寸与形状</h3>
   <div class="demo-grid size-grid">
     <button
@@ -77,6 +80,8 @@ onUnmounted(() => clearTimeout(timer));
     通栏胶囊按钮
   </button>
 
+  </section>
+  <section id="demo-loading" data-demo="loading">
   <h3 class="mp-sec">禁用与加载态</h3>
   <div class="demo-grid state-grid">
     <button type="button" class="mp-btn mp-btn--primary" disabled>
@@ -96,6 +101,7 @@ onUnmounted(() => clearTimeout(timer));
       {{ loading ? '加载中…' : '点击体验加载' }}
     </button>
   </div>
+  </section>
 </template>
 
 <style scoped>

@@ -1,0 +1,33 @@
+<view
+  wx:if="{{visible}}"
+  class="m-dropdown-item m-class {{active ? 'm-dropdown-item--active' : ''}}"
+  style="top: {{top}}px; z-index: {{zIndex}}; --m-dropdown-duration: {{duration}}ms; pointer-events: {{active ? 'auto' : 'none'}}; {{customStyle}}"
+  catchtouchmove="noop"
+>
+  <view class="m-dropdown-item__overlay" bindtap="onOverlayTap" />
+  <view
+    id="m-dropdown-panel"
+    bindtransitionend="onTransitionEnd"
+    class="m-dropdown-item__panel"
+    catchtap="noop"
+  >
+    <view wx:if="{{options.length > 0}}" class="m-dropdown-item__list">
+      <view
+        wx:for="{{options}}"
+        wx:key="value"
+        class="m-dropdown-item__option {{item.value === value ? 'm-dropdown-item__option--selected' : ''}} {{item.disabled ? 'm-dropdown-item__option--disabled' : ''}}"
+        data-index="{{index}}"
+        bindtap="onOptionTap"
+      >
+        <text>{{item.label}}</text>
+        <m-icon
+          wx:if="{{item.value === value}}"
+          name="check"
+          size="32rpx"
+          color="var(--m-primary-color)"
+        />
+      </view>
+    </view>
+    <slot />
+  </view>
+</view>

@@ -1,0 +1,6 @@
+<view
+  class="m-grid {{border && resolvedGutter === 0 ? 'm-grid--bordered' : ''}} m-class"
+  style="grid-template-columns: repeat({{resolvedColumn}}, minmax(0, 1fr)); gap: {{resolvedGutter}}rpx; {{customStyle}}"
+>
+  <slot />
+</view>

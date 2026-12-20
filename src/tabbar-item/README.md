@@ -55,3 +55,7 @@
 ## CSS Variables
 
 无单独列出的组件变量。
+
+## 标签项别名与徽标
+
+TabbarItem 新增 name（默认 null），非 null 时优先于原 value；旧 value 接口继续可用。dot 默认为 false，badge 默认为空字符串，可设数字或 99+ 等文案。禁用项不会触发切换。Tabbar 的 value / default-value 与 change 事件保持不变。独立展台包含基础、徽标、自定义主色及禁用四组嵌入式演示。

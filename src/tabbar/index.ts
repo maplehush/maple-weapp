@@ -2,12 +2,12 @@ import { controlledBehavior } from "../common/behaviors/controlled";
 import { SuperComponent } from "../common/super-component";
 
 interface TabbarChild {
-  data: { value: string };
+  data: { value: string; name?: string | null };
   setActive: (active: boolean) => void;
 }
 
 SuperComponent({
-  externalClasses: ['m-class-active'],
+  externalClasses: ["m-class-active"],
   behaviors: [controlledBehavior],
 
   relations: {
@@ -62,14 +62,24 @@ SuperComponent({
       const activeVal = this.data._innerValue;
       children.forEach((child) => {
         if (typeof child.setActive === "function") {
-          child.setActive(child.data.value === activeVal);
+          child.setActive((child.data.name ?? child.data.value) === activeVal);
         }
       });
     },
 
-    onChildTap(value: string) {
-      if (value === this.data._innerValue) return;
-      this._triggerChange(value);
+    onChildTap(value: string, index?: number) {
+      const children = (this.getRelationNodes("../tabbar-item/index") ||
+        []) as unknown as TabbarChild[];
+      const resolvedIndex =
+        index ??
+        children.findIndex(
+          (child) => (child.data.name ?? child.data.value) === value,
+        );
+      if (value === this.data._innerValue) {
+        this.$emit("reclick", { value, index: resolvedIndex });
+        return;
+      }
+      this._triggerChange(value, { index: resolvedIndex });
     },
   },
 });

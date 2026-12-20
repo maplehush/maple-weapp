@@ -1,11 +1,11 @@
-import { SuperComponent } from '../common/super-component';
-import type { MThemeMode } from '../common/utils/theme-context';
-import { buildThemeVarsStyle } from '../common/utils/validator';
+import { SuperComponent } from "../common/super-component";
+import type { MThemeMode } from "../common/utils/theme-context";
+import { buildThemeVarsStyle } from "../common/utils/validator";
 import type {
   MDialogButtonLayout,
   MDialogConfirmTheme,
   MDialogOptions,
-} from './dialog';
+} from "./dialog";
 
 SuperComponent<
   {
@@ -55,23 +55,23 @@ SuperComponent<
   },
   {
     _resolver: ((confirmed: boolean) => void) | null;
-    _themeOptions: Pick<MDialogOptions, 'theme' | 'themeVars'> | null;
+    _themeOptions: Pick<MDialogOptions, "theme" | "themeVars"> | null;
   }
 >({
   externalClasses: [
-    'm-class-header',
-    'm-class-content',
-    'm-class-footer',
-    'm-class-overlay',
-    'm-class-body',
+    "m-class-header",
+    "m-class-content",
+    "m-class-footer",
+    "m-class-overlay",
+    "m-class-body",
   ],
 
   properties: {
-    overlayBlur: { type: Boolean, value: true },
+    overlayBlur: { type: Boolean, value: false },
     zIndex: { type: Number, value: 1100 },
     theme: {
       type: String,
-      value: 'light',
+      value: "light",
     },
     themeVars: {
       type: Object,
@@ -84,19 +84,19 @@ SuperComponent<
     },
     title: {
       type: String,
-      value: '',
+      value: "",
     },
     content: {
       type: String,
-      value: '',
+      value: "",
     },
     confirmText: {
       type: String,
-      value: '确认',
+      value: "确认",
     },
     cancelText: {
       type: String,
-      value: '取消',
+      value: "取消",
     },
     showCancel: {
       type: Boolean,
@@ -104,11 +104,11 @@ SuperComponent<
     },
     confirmTheme: {
       type: String,
-      value: 'primary',
+      value: "primary",
     },
     buttonLayout: {
       type: String,
-      value: 'horizontal',
+      value: "horizontal",
     },
     closeOnOverlayClick: {
       type: Boolean,
@@ -117,18 +117,18 @@ SuperComponent<
   },
 
   data: {
-    innerOverlayBlur: true,
-    innerTheme: 'light',
-    innerThemeVars: '',
+    innerOverlayBlur: false,
+    innerTheme: "light",
+    innerThemeVars: "",
     innerVisible: false,
     realVisible: false,
-    innerTitle: '',
-    innerContent: '',
-    innerConfirmText: '确认',
-    innerCancelText: '取消',
+    innerTitle: "",
+    innerContent: "",
+    innerConfirmText: "确认",
+    innerCancelText: "取消",
     innerShowCancel: true,
-    innerConfirmTheme: 'primary',
-    innerButtonLayout: 'horizontal',
+    innerConfirmTheme: "primary",
+    innerButtonLayout: "horizontal",
     innerCloseOnOverlayClick: false,
   },
 
@@ -139,10 +139,10 @@ SuperComponent<
     overlayBlur(value: boolean) {
       if (!this._resolver) this.setData({ innerOverlayBlur: value });
     },
-    'theme, themeVars'() {
+    "theme, themeVars"() {
       this._syncTheme();
     },
-    'visible, title, content, confirmText, cancelText, showCancel, confirmTheme, buttonLayout, closeOnOverlayClick'(
+    "visible, title, content, confirmText, cancelText, showCancel, confirmTheme, buttonLayout, closeOnOverlayClick"(
       visible: boolean,
       title: string,
       content: string,
@@ -160,12 +160,12 @@ SuperComponent<
         innerOverlayBlur: this.data.overlayBlur,
         innerTitle: title,
         innerContent: content,
-        innerConfirmText: confirmText || '确认',
-        innerCancelText: cancelText || '取消',
+        innerConfirmText: confirmText || "确认",
+        innerCancelText: cancelText || "取消",
         innerShowCancel: showCancel,
-        innerConfirmTheme: confirmTheme === 'danger' ? 'danger' : 'primary',
+        innerConfirmTheme: confirmTheme === "danger" ? "danger" : "primary",
         innerButtonLayout:
-          buttonLayout === 'vertical' ? 'vertical' : 'horizontal',
+          buttonLayout === "vertical" ? "vertical" : "horizontal",
         innerCloseOnOverlayClick: closeOnOverlayClick,
       });
     },
@@ -185,16 +185,16 @@ SuperComponent<
     onAfterLeave() {
       if (!this.data.innerVisible && this.data.realVisible) {
         this.setData({ realVisible: false });
-        this.$emit('after-leave');
+        this.$emit("after-leave");
       }
     },
     _syncTheme() {
       const theme = this._themeOptions?.theme ?? this.data.theme;
       const vars = this._themeOptions?.themeVars ?? this.data.themeVars;
       this.setData({
-        innerTheme: theme === 'dark' ? 'dark' : 'light',
+        innerTheme: theme === "dark" ? "dark" : "light",
         innerThemeVars:
-          typeof vars === 'string' ? vars : buildThemeVarsStyle(vars),
+          typeof vars === "string" ? vars : buildThemeVarsStyle(vars),
       });
     },
 
@@ -214,15 +214,15 @@ SuperComponent<
         this.setData({
           innerVisible: true,
           innerOverlayBlur: options.overlayBlur ?? this.data.overlayBlur,
-          innerTitle: options.title ?? '',
-          innerContent: options.content ?? '',
-          innerConfirmText: options.confirmText || '确认',
-          innerCancelText: options.cancelText || '取消',
+          innerTitle: options.title ?? "",
+          innerContent: options.content ?? "",
+          innerConfirmText: options.confirmText || "确认",
+          innerCancelText: options.cancelText || "取消",
           innerShowCancel: options.showCancel ?? true,
           innerConfirmTheme:
-            options.confirmTheme === 'danger' ? 'danger' : 'primary',
+            options.confirmTheme === "danger" ? "danger" : "primary",
           innerButtonLayout:
-            options.buttonLayout === 'vertical' ? 'vertical' : 'horizontal',
+            options.buttonLayout === "vertical" ? "vertical" : "horizontal",
           innerCloseOnOverlayClick: options.closeOnOverlayClick ?? false,
         });
       });
@@ -239,11 +239,11 @@ SuperComponent<
     },
 
     onCancel() {
-      this._finish(false, 'cancel');
+      this._finish(false, "cancel");
     },
 
     onConfirm() {
-      this._finish(true, 'confirm');
+      this._finish(true, "confirm");
     },
 
     _finish(confirmed: boolean, trigger: string) {
@@ -253,12 +253,12 @@ SuperComponent<
       this.setData({ innerVisible: false });
       this._themeOptions = null;
       resolve?.(confirmed);
-      this.$emit(confirmed ? 'confirm' : 'cancel', { trigger });
-      this.$emit('visible-change', { visible: false, trigger });
+      this.$emit(confirmed ? "confirm" : "cancel", { trigger });
+      this.$emit("visible-change", { visible: false, trigger });
     },
 
     onOverlayTap() {
-      if (this.data.innerCloseOnOverlayClick) this._finish(false, 'overlay');
+      if (this.data.innerCloseOnOverlayClick) this._finish(false, "overlay");
     },
 
     noop() {

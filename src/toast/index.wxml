@@ -1,19 +1,45 @@
-<root-portal wx:if="{{visible}}" enable="{{true}}">
+<root-portal wx:if="{{realVisible}}" enable="{{true}}">
   <view
-    class="m-toast-host m-theme-{{portalTheme}} m-class"
-    style="top: {{topOffset}}px; z-index: {{zIndex}}; {{portalVarsStyle}}{{customStyle}}"
+    wx:if="{{forbidClick && visible}}"
+    class="m-toast-blocker"
+    style="z-index: {{zIndex}};"
+    catchtap="noop"
+    catchtouchmove="noop"
+  />
+  <view
+    class="m-toast-host {{!visible ? 'm-toast-host--leaving' : ''}} m-toast-host--{{position}} {{forbidClick ? 'm-toast-host--forbid' : ''}} m-theme-{{portalTheme}}"
+    style="z-index: {{zIndex}}; {{position === 'top' ? 'top: var(--m-toast-top, ' + topOffset + 'px);' : ''}} {{portalVarsStyle}}"
+    catchtouchmove="{{forbidClick ? 'noop' : ''}}"
   >
-    <view
-      class="m-toast {{description ? 'm-toast--multiline' : 'm-toast--pill'}} {{active ? 'm-toast--active' : ''}}"
-      bindtap="hide"
+    <m-transition
+      enter-duration="{{280}}"
+      leave-duration="{{220}}"
+      visible="{{visible}}"
+      name="{{transitionName}}"
+      duration="{{220}}"
+      bind:after-leave="onAfterLeave"
     >
-      <view class="m-toast__badge m-toast__badge--{{theme}}">
-        <m-icon m-class="m-class-icon" name="{{iconName}}" size="24rpx" spin="{{theme === 'loading'}}" />
+      <view
+        class="m-toast m-toast--{{position}} m-toast--{{resolvedSurface}} m-toast--{{resolvedDirection}} {{description ? 'm-toast--multiline' : ''}} m-class"
+        style="{{customStyle}};{{inlineStyle}}"
+      >
+        <view
+          wx:if="{{iconName}}"
+          class="m-toast__icon-wrap m-toast__icon-wrap--{{theme}} m-class-icon"
+        >
+          <m-icon
+            name="{{iconName}}"
+            size="{{resolvedDirection === 'column' ? '52rpx' : '30rpx'}}"
+            spin="{{theme === 'loading'}}"
+          />
+        </view>
+        <view class="m-toast__body m-class-content">
+          <view class="m-toast__title">{{title}}</view>
+          <view wx:if="{{description}}" class="m-toast__desc"
+            >{{description}}</view
+          >
+        </view>
       </view>
-      <view class="m-toast__body m-class-content">
-        <text class="m-toast__title">{{title}}</text>
-        <text wx:if="{{description}}" class="m-toast__desc">{{description}}</text>
-      </view>
-    </view>
+    </m-transition>
   </view>
 </root-portal>

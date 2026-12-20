@@ -1,38 +1,66 @@
 <root-portal wx:if="{{realVisible}}" enable="{{true}}">
   <view
-    class="m-popup m-popup--{{placement}} m-theme-{{theme}} m-class"
-    style="z-index: {{zIndex}}; {{varsStyle}} {{customStyle}}"
-    catchtouchmove="noop"
+    class="m-popup m-popup--{{transitionStatus}} {{transitionActive ? 'm-popup--active' : ''}} {{!overlay && !lockScroll ? 'm-popup--passthrough' : ''}} m-popup--{{placement}} m-theme-{{portalTheme}} m-class"
+    style="--m-popup-enter-duration: {{resolvedEnterDuration}}ms; --m-popup-leave-duration: {{resolvedLeaveDuration}}ms; z-index: {{zIndex}}; {{portalVars}} {{customStyle}}"
+    catchtouchmove="{{lockScroll ? 'noop' : ''}}"
   >
-    <!-- 独立遮罩层动画 -->
-    <m-transition
+    <view
       wx:if="{{overlay}}"
-      visible="{{visible}}"
-      name="fade"
-      duration="{{240}}"
-      m-class="m-popup__overlay-wrap"
+      class="m-popup__overlay {{overlayBlur ? 'm-popup__overlay--blur' : ''}} m-class-overlay"
+      bindtap="onOverlayTap"
+    />
+    <view
+      id="m-popup-motion"
+      class="m-popup__content-wrap"
+      bindtransitionend="onTransitionEnd"
     >
-      <view
-        class="m-popup__overlay {{overlayBlur ? 'm-popup__overlay--blur' : ''}} m-class-overlay"
-        bindtap="onOverlayTap"
-      />
-    </m-transition>
-
-    <!-- 独立内容面板动画 -->
-    <m-transition
-      visible="{{visible}}"
-      name="{{transitionName}}"
-      duration="{{300}}"
-      m-class="m-popup__content-wrap"
-      bind:after-leave="onAfterLeave"
-    >
-      <view
-        class="m-popup__content m-popup__content--{{placement}} {{round ? 'm-popup__content--round' : 'm-popup__content--square'}} {{safeAreaInsetBottom && placement === 'bottom' ? 'm-popup__content--safe-bottom' : ''}} m-class-content"
-        catchtap="noop"
-      >
-        <view wx:if="{{showHandle && placement === 'bottom'}}" class="m-popup__handle" />
-        <slot />
-      </view>
-    </m-transition>
+      <view class="m-popup__container" catchtap="noop" catchtouchmove="noop"
+        ><view
+          class="m-popup__content m-popup__content--{{placement}} {{round ? 'm-popup__content--round' : 'm-popup__content--square'}} {{transparent ? 'm-popup__content--transparent' : ''}} {{safeAreaInsetTop && (placement === 'top' || placement === 'left' || placement === 'right') ? 'm-popup__content--safe-top' : ''}} {{safeAreaInsetBottom && (placement === 'bottom' || placement === 'left' || placement === 'right') ? 'm-popup__content--safe-bottom' : ''}} m-class-content"
+          catchtap="noop"
+        >
+          <view
+            wx:if="{{showHandle && placement === 'bottom'}}"
+            class="m-popup__handle"
+          />
+          <view
+            wx:if="{{title || cancelText || confirmText}}"
+            class="m-popup__header"
+            ><view
+              wx:if="{{cancelText}}"
+              class="m-popup__action m-popup__cancel"
+              bindtap="onCancelTap"
+              >{{cancelText}}</view
+            ><view wx:else class="m-popup__action-placeholder" /><view
+              class="m-popup__title"
+              >{{title}}</view
+            ><view
+              wx:if="{{confirmText}}"
+              class="m-popup__action m-popup__confirm"
+              bindtap="onConfirmTap"
+              >{{confirmText}}</view
+            ><view
+              wx:elif="{{resolvedShowClose && resolvedClosePosition === 'top-right'}}"
+              class="m-popup__close-inline"
+              catchtap="onCloseTap"
+              ><m-icon name="x" size="36rpx" /></view
+            ><view wx:else class="m-popup__action-placeholder" /></view
+          ><slot wx:else name="header" /><view
+            wx:if="{{resolvedShowClose && resolvedClosePosition === 'top-right' && !(title || cancelText || confirmText)}}"
+            class="m-popup__close-top"
+            catchtap="onCloseTap"
+            ><m-icon name="x" size="36rpx" /></view
+          ><slot /> </view
+        ><view
+          wx:if="{{resolvedShowClose && resolvedClosePosition === 'bottom-center'}}"
+          class="m-popup__close-bottom"
+          hover-class="m-popup__close-bottom--hover"
+          catchtap="onCloseTap"
+          ><slot wx:if="{{useCloseSlot}}" name="close" /><view
+            wx:if="{{!useCloseSlot}}"
+            class="m-popup__close-circle"
+            ><m-icon name="x" size="34rpx" color="#fff" /></view></view
+      ></view>
+    </view>
   </view>
 </root-portal>

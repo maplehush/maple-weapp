@@ -1,4 +1,4 @@
-@use '../styles/theme-vars' as *;
+@use "../styles/theme-vars" as *;
 
 .m-page-sheet {
   display: flex;
@@ -19,6 +19,8 @@
   }
 
   &__handle-wrap {
+    width: 100%;
+    align-items: center;
     display: flex;
     justify-content: center;
     padding: 18rpx 0 8rpx;
@@ -29,7 +31,7 @@
     width: 72rpx;
     height: 8rpx;
     border-radius: 999rpx;
-    background-color: var(--m-fill-color-4);
+    background-color: var(--m-border-color, #d4d4d8);
   }
 
   &__header {

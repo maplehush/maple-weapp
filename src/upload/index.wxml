@@ -2,33 +2,61 @@
   class="m-upload {{disabled ? 'm-upload--disabled' : ''}} m-class"
   style="--m-upload-cols: {{gridColumns}}; {{customStyle}}"
 >
-  <view wx:for="{{files}}" wx:key="url" class="m-upload__item m-class-content" data-index="{{index}}" bindtap="onPreview">
+  <view
+    wx:for="{{resolvedFiles}}"
+    wx:key="url"
+    class="m-upload__item m-class-content"
+    data-index="{{index}}"
+    bindtap="onPreview"
+  >
     <image class="m-upload__img" src="{{item.url}}" mode="aspectFill" />
 
-    <view wx:if="{{item.status === 'uploading' || item.status === 'failed'}}" class="m-upload__mask">
+    <view
+      wx:if="{{item.status === 'uploading'}}"
+      class="m-upload__mask"
+      catchtap="onMaskTap"
+    >
       <m-icon
-        wx:if="{{item.status === 'uploading'}}"
         name="loader-circle"
         size="36rpx"
         color="#ffffff"
         spin="{{true}}"
       />
-      <m-icon wx:else name="circle-alert" size="36rpx" color="#ffffff" />
-      <view wx:if="{{item.message}}" class="m-upload__mask-text">{{item.message}}</view>
+      <view class="m-upload__mask-text">{{item.message || '上传中'}}</view>
+    </view>
+    <view
+      wx:elif="{{item.status === 'failed'}}"
+      class="m-upload__mask m-upload__mask--failed"
+      data-index="{{index}}"
+      catchtap="onRetry"
+    >
+      <m-icon name="circle-alert" size="38rpx" color="#ffffff" />
+      <view class="m-upload__mask-text"
+        >{{item.message || (retryable ? '点击重试' : '上传失败')}}</view
+      >
     </view>
 
-    <view wx:if="{{deletable && !disabled}}" class="m-upload__del" data-index="{{index}}" catchtap="onRemove">
+    <view
+      wx:if="{{deletable && !disabled && (item.status !== 'uploading' || deletableWhenUploading)}}"
+      class="m-upload__del"
+      data-index="{{index}}"
+      catchtap="onRemove"
+    >
       <m-icon name="x" size="22rpx" color="#ffffff" />
     </view>
   </view>
 
   <view
-    wx:if="{{files.length < maxCount}}"
+    wx:if="{{resolvedFiles.length < maxCount}}"
     class="m-upload__add m-class-content"
     hover-class="{{disabled ? '' : 'm-upload__add--hover'}}"
     bindtap="onChoose"
   >
-    <m-icon name="image" size="42rpx" color="var(--m-text-placeholder, #a1a1aa)" />
+    <m-icon
+      name="image"
+      size="42rpx"
+      color="var(--m-text-placeholder, #a1a1aa)"
+    />
     <view wx:if="{{addText}}" class="m-upload__add-text">{{addText}}</view>
   </view>
 </view>

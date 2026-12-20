@@ -1,0 +1,21 @@
+.m-watermark-wrap {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+
+  &--full {
+    position: static;
+  }
+}
+
+.m-watermark__layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: repeat;
+  background-position: 0 0;
+
+  &--full {
+    position: fixed;
+  }
+}

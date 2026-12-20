@@ -1,17 +1,41 @@
-<view wx:if="{{status !== 'idle'}}" class="m-load-more m-class" style="{{customStyle}}" bindtap="onRetry">
-  <view wx:if="{{status === 'loading'}}" class="m-load-more__row">
-    <m-icon name="loader-circle" size="28rpx" spin="{{true}}" color="var(--m-text-placeholder)" />
-    <text class="m-load-more__text">{{loadingText}}</text>
-  </view>
+<view
+  class="m-load-more m-load-more--{{status}} m-class"
+  style="{{customStyle}}"
+  hover-class="{{status === 'idle' || status === 'error' ? 'm-load-more--hover' : ''}}"
+  hover-stay-time="70"
+  bindtap="onTap"
+>
+  <!-- 加载中 -->
+  <block wx:if="{{status === 'loading'}}">
+    <m-loading size="32rpx" />
+    <text class="m-load-more__text">{{loadingText || '正在加载更多...'}}</text>
+  </block>
 
-  <view wx:elif="{{status === 'nomore'}}" class="m-load-more__nomore">
-    <view class="m-load-more__line" />
-    <text class="m-load-more__text">{{nomoreText}}</text>
-    <view class="m-load-more__line" />
-  </view>
+  <!-- 无更多（两侧 64rpx 渐隐细线） -->
+  <block wx:elif="{{status === 'no-more' || status === 'nomore'}}">
+    <view class="m-load-more__line m-load-more__line--left" />
+    <text class="m-load-more__text m-load-more__text--end"
+      >{{noMoreText !== null ? noMoreText : nomoreText}}</text
+    >
+    <view class="m-load-more__line m-load-more__line--right" />
+  </block>
 
-  <view wx:elif="{{status === 'error'}}" class="m-load-more__row m-load-more__row--error">
-    <m-icon name="refresh-cw" size="26rpx" color="var(--m-primary-color)" />
-    <text class="m-load-more__text m-load-more__text--link">{{errorText}}</text>
-  </view>
+  <!-- 加载失败（主色高亮可点重试） -->
+  <block wx:elif="{{status === 'error'}}">
+    <m-icon name="refresh-cw" size="28rpx" color="var(--m-primary-color)" />
+    <text wx:if="{{errorText !== null}}" class="m-load-more__text"
+      >{{errorText}}</text
+    >
+    <text wx:else class="m-load-more__text"
+      >{{errorPrefix || '加载失败，'}}</text
+    >
+    <text wx:if="{{errorText === null}}" class="m-load-more__retry"
+      >{{errorActionText || '点击重试'}}</text
+    >
+  </block>
+
+  <!-- 空闲态 -->
+  <block wx:else>
+    <text class="m-load-more__text">{{idleText || '上拉或点击加载更多'}}</text>
+  </block>
 </view>

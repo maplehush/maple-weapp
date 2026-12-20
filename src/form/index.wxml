@@ -1,0 +1,3 @@
+<view class="m-form m-form--{{layout}} m-class" style="{{customStyle}}">
+  <slot />
+</view>

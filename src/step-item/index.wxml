@@ -1,0 +1,38 @@
+<view
+  class="m-step m-step--{{layout}} m-step--{{theme}} m-step--{{computedStatus}} {{isLast ? 'm-step--last' : ''}} m-class"
+  style="{{customStyle}}"
+  bindtap="onTap"
+>
+  <!-- 指示器与连接线 -->
+  <view class="m-step__head">
+    <view class="m-step__indicator">
+      <block wx:if="{{theme === 'dot'}}">
+        <view class="m-step__dot" />
+      </block>
+      <block wx:else>
+        <m-icon wx:if="{{icon}}" name="{{icon}}" size="28rpx" />
+        <m-icon
+          wx:elif="{{computedStatus === 'finish'}}"
+          name="check"
+          size="26rpx"
+        />
+        <m-icon
+          wx:elif="{{computedStatus === 'error'}}"
+          name="x"
+          size="26rpx"
+        />
+        <text wx:else class="m-step__num">{{index + 1}}</text>
+      </block>
+    </view>
+    <view wx:if="{{!isLast}}" class="m-step__line" />
+  </view>
+
+  <!-- 标题与描述 -->
+  <view class="m-step__body">
+    <view wx:if="{{title}}" class="m-step__title m-class-title">{{title}}</view>
+    <view wx:if="{{content}}" class="m-step__desc m-class-content"
+      >{{content}}</view
+    >
+    <slot />
+  </view>
+</view>

@@ -1,0 +1,9 @@
+<view class="m-text m-text--{{type}} m-text--align-{{align}} {{bold ? 'm-text--bold' : ''}} {{tabularNums || mode === 'price' ? 'm-text--tabular' : ''}} {{decoration !== 'none' ? 'm-text--' + decoration : ''}} m-class" style="{{computedSize ? 'font-size:' + computedSize + ';' : ''}}{{color ? 'color:' + color + ';' : ''}}{{customStyle}}" bindtap="onTap">
+  <m-icon wx:if="{{prefixIcon}}" name="{{prefixIcon}}" size="{{computedIconSize}}" m-class="m-text__icon m-class-icon" />
+  <view class="m-text__content {{resolvedLines > 0 ? 'm-text__content--clamp' : ''}}" style="{{resolvedLines > 0 ? '-webkit-line-clamp:' + resolvedLines + ';' : ''}}">
+    <block wx:if="{{mode === 'price' && splitDecimal && priceValid}}"><view class="m-text__price"><text class="m-text__currency" user-select="{{selectable}}">{{currency}}</text><text class="m-text__price-int" user-select="{{selectable}}">{{priceInt}}</text><text wx:if="{{priceDec}}" class="m-text__price-dec" user-select="{{selectable}}">{{priceDec}}</text></view></block>
+    <text wx:elif="{{displayText}}" class="m-text__body" user-select="{{selectable}}">{{displayText}}</text>
+    <slot wx:else />
+  </view>
+  <m-icon wx:if="{{suffixIcon || copyable}}" name="{{suffixIcon || 'copy'}}" size="{{computedIconSize}}" m-class="m-text__icon m-class-icon" />
+</view>

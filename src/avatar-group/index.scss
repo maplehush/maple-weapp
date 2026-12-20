@@ -1,0 +1,31 @@
+.m-avatar-group {
+  display: inline-flex;
+  align-items: center;
+
+  &__more {
+    margin-left: var(--m-avatar-group-offset, -16rpx);
+    border-radius: var(--m-avatar-radius, 24%);
+    box-shadow: 0 0 0 4rpx var(--m-bg-container);
+  }
+
+  &__more-avatar {
+    --m-avatar-bg: var(--m-primary-color-light);
+    --m-avatar-color: var(--m-primary-color);
+  }
+}
+
+.m-avatar-group__more--circle {
+  border-radius: 50%;
+}
+
+.m-avatar-group__overflow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--m-primary-color-light);
+  color: var(--m-primary-color);
+  font-size: var(--m-font-size-base, 28rpx);
+  font-weight: 700;
+}

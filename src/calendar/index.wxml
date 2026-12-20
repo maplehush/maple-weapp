@@ -1,0 +1,89 @@
+<template name="calendar-body">
+  <view class="m-calendar m-class" style="{{customStyle}}">
+    <!-- 顶部标题栏（弹窗模式显示关闭按钮） -->
+    <view wx:if="{{usePopup}}" class="m-calendar__header">
+      <view class="m-calendar__title">{{title}}</view>
+      <view class="m-calendar__close" bindtap="onClose">
+        <m-icon name="x" size="36rpx" />
+      </view>
+    </view>
+
+    <!-- 月份切换条 -->
+    <view class="m-calendar__nav">
+      <view
+        class="m-calendar__nav-btn {{!canPrev ? 'm-calendar__nav-btn--disabled' : ''}}"
+        hover-class="m-calendar__nav-btn--hover"
+        bindtap="onPrevMonth"
+      >
+        <m-icon name="chevron-left" size="34rpx" />
+      </view>
+      <view class="m-calendar__month">{{monthTitle}}</view>
+      <view
+        class="m-calendar__nav-btn {{!canNext ? 'm-calendar__nav-btn--disabled' : ''}}"
+        hover-class="m-calendar__nav-btn--hover"
+        bindtap="onNextMonth"
+      >
+        <m-icon name="chevron-right" size="34rpx" />
+      </view>
+    </view>
+
+    <!-- 星期表头 -->
+    <view class="m-calendar__weekdays">
+      <view wx:for="{{weekdays}}" wx:key="*this" class="m-calendar__weekday"
+        >{{item}}</view
+      >
+    </view>
+
+    <!-- 日期 7 列网格 -->
+    <view class="m-calendar__grid">
+      <view
+        wx:for="{{days}}"
+        wx:key="key"
+        class="m-calendar__cell m-calendar__cell--{{item.state}} {{item.disabled ? 'm-calendar__cell--disabled' : ''}} {{item.isToday ? 'm-calendar__cell--today' : ''}}"
+        data-index="{{index}}"
+        bindtap="onDayTap"
+      >
+        <block wx:if="{{!item.empty}}">
+          <view class="m-calendar__day">{{item.day}}</view>
+          <view wx:if="{{item.bottomText}}" class="m-calendar__bottom"
+            >{{item.bottomText}}</view
+          >
+        </block>
+      </view>
+    </view>
+
+    <!-- 底部确认按钮（弹窗模式） -->
+    <view wx:if="{{usePopup}}" class="m-calendar__footer">
+      <m-button
+        block
+        color="primary"
+        shape="round"
+        disabled="{{!canConfirm}}"
+        bind:click="onConfirm"
+      >
+        {{confirmText}}
+      </m-button>
+    </view>
+  </view>
+</template>
+
+<m-popup
+  theme="{{portalTheme}}"
+  theme-vars="{{portalVars}}"
+  wx:if="{{usePopup}}"
+  visible="{{visible}}"
+  placement="bottom"
+  round
+  bind:visible-change="onPopupVisibleChange"
+>
+  <template
+    is="calendar-body"
+    data="{{usePopup, title, monthTitle, weekdays, days, canConfirm, confirmText, customStyle, canPrev, canNext}}"
+  />
+</m-popup>
+
+<template
+  wx:else
+  is="calendar-body"
+  data="{{usePopup, title, monthTitle, weekdays, days, canConfirm, confirmText, customStyle, canPrev, canNext}}"
+/>

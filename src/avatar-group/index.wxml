@@ -1,0 +1,16 @@
+<view class="m-avatar-group m-class" style="{{customStyle}}">
+  <slot />
+  <view
+    wx:if="{{overflowCount > 0}}"
+    class="m-avatar-group__more m-avatar-group__more--{{shape}}"
+    style="z-index: {{cascading === 'left-up' ? 0 : visibleCount + 2}};"
+    bindtap="onMoreTap"
+  >
+    <view
+      class="m-avatar-group__overflow"
+      style="width: {{overflowSize}}; height: {{overflowSize}};"
+    >
+      {{collapseAvatar || ('+' + overflowCount)}}
+    </view>
+  </view>
+</view>

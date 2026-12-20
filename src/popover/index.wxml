@@ -1,0 +1,36 @@
+<view class="m-popover m-class" style="{{customStyle}}">
+  <!-- 点击外部透明关闭层 -->
+  <view
+    wx:if="{{visible && closeOnOutside}}"
+    class="m-popover__backdrop"
+    catchtap="onOutsideTap"
+  />
+
+  <view class="m-popover__trigger" bindtap="onTriggerTap">
+    <slot />
+  </view>
+
+  <view
+    wx:if="{{visible}}"
+    class="m-popover__bubble m-popover__bubble--{{resolvedPlacement}} m-popover__bubble--{{theme}} m-class-content"
+    style="{{positionStyle}} visibility: {{positioned ? 'visible' : 'hidden'}};"
+    catchtap="noop"
+  >
+    <view wx:if="{{showArrow}}" class="m-popover__arrow" />
+
+    <view wx:if="{{actions.length > 0}}" class="m-popover__actions">
+      <view
+        wx:for="{{actions}}"
+        wx:key="index"
+        class="m-popover__action {{item.disabled ? 'm-popover__action--disabled' : ''}}"
+        data-index="{{index}}"
+        bindtap="onActionTap"
+      >
+        <m-icon wx:if="{{item.icon}}" name="{{item.icon}}" size="30rpx" />
+        <text>{{item.text}}</text>
+      </view>
+    </view>
+    <view wx:elif="{{content}}" class="m-popover__text">{{content}}</view>
+    <slot wx:else name="content" />
+  </view>
+</view>

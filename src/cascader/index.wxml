@@ -1,0 +1,22 @@
+<m-popup
+  theme="{{portalTheme}}"
+  theme-vars="{{portalVars}}"
+  visible="{{visible}}"
+  placement="bottom"
+  round
+  bind:visible-change="onPopupVisibleChange"
+>
+  <view class="m-cascader m-class" style="{{customStyle}}">
+    <!-- 顶部标题栏 -->
+    <view class="m-cascader__header">
+      <view class="m-cascader__title">{{title}}</view>
+      <view class="m-cascader__close" bindtap="onClose">
+        <m-icon name="x" size="36rpx" />
+      </view>
+    </view>
+
+    <scroll-view wx:if="{{theme !== 'step'}}" scroll-x class="m-cascader__tabs"><view class="m-cascader__tabs-inner"><view wx:for="{{tabs}}" wx:key="id" class="m-cascader__tab {{activeTab === index ? 'm-cascader__tab--active' : ''}}" data-index="{{index}}" bindtap="onTabTap"><text>{{item.label}}</text><view class="m-cascader__tab-line" /></view></view></scroll-view>
+    <scroll-view wx:else scroll-y class="m-cascader__steps"><view wx:for="{{tabs}}" wx:key="id" class="m-cascader__step {{activeTab === index ? 'm-cascader__step--active' : ''}} {{index < selectedPath.length ? 'm-cascader__step--done' : ''}}" data-index="{{index}}" bindtap="onTabTap"><view class="m-cascader__step-rail"><view class="m-cascader__step-dot" /><view wx:if="{{index < tabs.length - 1}}" class="m-cascader__step-line" /></view><text class="m-cascader__step-label">{{item.label}}</text><m-icon name="chevron-right" size="28rpx" /></view></scroll-view>
+    <swiper class="m-cascader__swiper" current="{{activeTab}}" duration="240" bindchange="onSwiperChange"><swiper-item wx:for="{{levels}}" wx:for-item="level" wx:key="id"><scroll-view class="m-cascader__list" scroll-y enhanced show-scrollbar="{{false}}"><view wx:for="{{level.options}}" wx:key="id" class="m-cascader__option {{item.selected ? 'm-cascader__option--selected' : ''}} {{item.disabled ? 'm-cascader__option--disabled' : ''}}" hover-class="{{item.disabled ? 'none' : 'm-cascader__option--hover'}}" data-tab="{{level.id}}" data-index="{{index}}" bindtap="onOptionTap"><text class="m-cascader__option-label">{{item.label}}</text><view wx:if="{{item.selected}}" class="m-cascader__check" /></view></scroll-view></swiper-item></swiper>
+  </view>
+</m-popup>

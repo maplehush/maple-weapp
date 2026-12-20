@@ -20,8 +20,15 @@ function remainingSlots(maxCount: number, fileCount: number): number {
 }
 
 SuperComponent({
-  externalClasses: ['m-class-content'],
+  externalClasses: ["m-class-content"],
   properties: {
+    fileList: { type: Array, optionalTypes: [null], value: null },
+    maxSelectCount: { type: Number, value: 0 },
+    multiple: { type: Boolean, value: true },
+    sizeType: { type: Array, value: ["original", "compressed"] },
+    sourceType: { type: Array, value: ["album", "camera"] },
+    deletableWhenUploading: { type: Boolean, value: false },
+    retryable: { type: Boolean, value: true },
     files: {
       type: Array,
       value: [] as UploadFileItem[],
@@ -57,9 +64,12 @@ SuperComponent({
     },
   },
 
-  data: { gridColumns: 4 },
+  data: { gridColumns: 4, resolvedFiles: [] as UploadFileItem[] },
 
   observers: {
+    "files, fileList"() {
+      this.setData({ resolvedFiles: this._files() });
+    },
     columns(columns: number) {
       this.setData({
         gridColumns: Number.isFinite(columns)
@@ -76,6 +86,21 @@ SuperComponent({
   },
 
   methods: {
+    onMaskTap() {},
+    _files(): UploadFileItem[] {
+      return (this.data.fileList ?? this.data.files) as UploadFileItem[];
+    },
+    _selectionCount(): number {
+      const remain = remainingSlots(this.data.maxCount, this._files().length);
+      const limit = this.data.maxSelectCount;
+      return Math.min(
+        remain,
+        this.data.multiple ? MAX_PICK_COUNT : 1,
+        Number.isFinite(limit) && limit > 0
+          ? Math.floor(limit)
+          : MAX_PICK_COUNT,
+      );
+    },
     onChoose() {
       if (
         this.data.disabled ||
@@ -83,10 +108,7 @@ SuperComponent({
         typeof wx.chooseMedia !== "function"
       )
         return;
-      const count = Math.min(
-        remainingSlots(this.data.maxCount, this.data.files.length),
-        MAX_PICK_COUNT,
-      );
+      const count = this._selectionCount();
       if (count === 0) return;
 
       const request = {};
@@ -94,12 +116,14 @@ SuperComponent({
       wx.chooseMedia({
         count,
         mediaType: ["image"],
-        sourceType: ["album", "camera"],
+        sourceType: this.data.sourceType as Array<"album" | "camera">,
+        sizeType: this.data.sizeType as Array<"original" | "compressed">,
         success: ({ tempFiles }) => {
           if (activePickers.get(this) !== request || this.data.disabled) return;
 
-          const { files, maxCount, maxSize } = this.data;
-          const remain = remainingSlots(maxCount, files.length);
+          const files = this._files();
+          const { maxSize } = this.data;
+          const remain = Math.min(count, this._selectionCount());
           const selectedUrls = new Set(
             files.map((file: UploadFileItem) => file.url),
           );
@@ -118,7 +142,8 @@ SuperComponent({
             else if (valid.length < remain) valid.push(item);
           }
 
-          if (oversized.length) this.$emit("oversize", { files: oversized });
+          if (oversized.length)
+            this.$emit("oversize", { files: oversized, maxSize });
           if (valid.length) this.$emit("add", { files: valid });
         },
         fail: ({ errMsg }) => {
@@ -136,7 +161,8 @@ SuperComponent({
     },
 
     onPreview(e: WechatMiniprogram.BaseEvent) {
-      const { preview, files } = this.data;
+      const { preview } = this.data;
+      const files = this._files();
       const current = files[Number(e.currentTarget.dataset.index)]?.url;
       if (!preview || !current) return;
       wx.previewImage({
@@ -146,11 +172,23 @@ SuperComponent({
       });
     },
 
+    onRetry(e: WechatMiniprogram.BaseEvent) {
+      if (this.data.disabled || !this.data.retryable) return;
+      const index = Number(e.currentTarget.dataset.index);
+      const file = Number.isInteger(index) ? this._files()[index] : undefined;
+      if (file?.status === "failed") this.$emit("retry", { file, index });
+    },
     onRemove(e: WechatMiniprogram.BaseEvent) {
       if (this.data.disabled || !this.data.deletable) return;
       const index = Number(e.currentTarget.dataset.index);
-      const file = this.data.files[index];
-      if (file) this.$emit("remove", { index, file });
+      const file = Number.isInteger(index) ? this._files()[index] : undefined;
+      if (
+        !file ||
+        (file.status === "uploading" && !this.data.deletableWhenUploading)
+      )
+        return;
+      this.$emit("remove", { index, file });
+      this.$emit("delete", { index, file });
     },
   },
 });

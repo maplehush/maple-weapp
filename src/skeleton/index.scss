@@ -1,53 +1,90 @@
+.m-skeleton {
+  width: 100%;
+  &__block {
+    position: relative;
+    overflow: hidden;
+    background: var(--m-skeleton-bg, var(--m-fill-color-2));
+    border-radius: var(--m-skeleton-radius, 10rpx);
+  }
+  &--shimmer &__block::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--m-fill-color-3),
+      transparent
+    );
+    animation: m-skeleton-shimmer 1.6s ease-in-out infinite;
+  }
+  &--pulse &__block {
+    animation: m-skeleton-pulse 1.6s ease-in-out infinite alternate;
+  }
+  &__flex {
+    display: flex;
+    gap: 24rpx;
+  }
+  &__content {
+    flex: 1;
+    min-width: 0;
+  }
+  &__avatar {
+    width: 88rpx;
+    height: 88rpx;
+    flex-shrink: 0;
+    &--circle {
+      border-radius: 50%;
+    }
+  }
+  &__title {
+    width: 45%;
+    height: 32rpx;
+    margin-bottom: 20rpx;
+  }
+  &__row {
+    width: 100%;
+    height: var(--m-skeleton-row-height, 28rpx);
+    margin-bottom: 20rpx;
+    &--short {
+      width: 65%;
+    }
+  }
+  &__cover {
+    width: 100%;
+    height: 280rpx;
+    margin-bottom: 20rpx;
+  }
+  &__thumb {
+    width: 100%;
+    height: 180rpx;
+    margin-bottom: 14rpx;
+  }
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24rpx;
+  }
+}
+@keyframes m-skeleton-shimmer {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
 @keyframes m-skeleton-pulse {
   from {
     opacity: 1;
   }
-
   to {
     opacity: 0.45;
   }
 }
-
-.m-skeleton {
-  display: block;
-
-  &__rows {
-    display: flex;
-    flex-direction: column;
-    gap: 20rpx;
-
-    &--animated {
-      .m-skeleton__row {
-        animation: m-skeleton-shimmer 1.6s ease-in-out infinite;
-      }
-    }
-  }
-
-  &__row {
-    height: var(--m-skeleton-row-height, 28rpx);
-    border-radius: var(--m-skeleton-radius, 10rpx);
-    background: var(
-      --m-skeleton-bg,
-      linear-gradient(
-        90deg,
-        var(--m-fill-color-1) 25%,
-        var(--m-fill-color-3) 50%,
-        var(--m-fill-color-1) 75%
-      )
-    );
-    background-size: 200% 100%;
-
-    &:last-child {
-      width: 65%;
-    }
-  }
-}
-
-@keyframes m-skeleton-shimmer {
-  from {
-    background-position: 200% 0;
-  }
-  to {
-    background-position: -200% 0;
+@media (prefers-reduced-motion: reduce) {
+  .m-skeleton__block,
+  .m-skeleton__block::after {
+    animation: none;
   }
 }

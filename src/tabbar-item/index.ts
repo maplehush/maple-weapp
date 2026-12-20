@@ -1,13 +1,17 @@
 import { SuperComponent } from "../common/super-component";
 
 interface TabbarParentInstance {
-  onChildTap: (value: string) => void;
+  onChildTap: (value: string, index?: number) => void;
+  getRelationNodes: (relation: string) => unknown[];
   syncChildren: () => void;
 }
 
 SuperComponent({
-  externalClasses: ['m-class-active'],
+  externalClasses: ["m-class-active"],
   properties: {
+    name: { type: String, optionalTypes: [null], value: null },
+    dot: { type: Boolean, value: false },
+    badge: { type: null, value: "" },
     value: { type: String, value: "" },
     icon: { type: String, value: "" },
     label: { type: String, value: "" },
@@ -16,7 +20,7 @@ SuperComponent({
   data: { active: false },
   relations: { "../tabbar/index": { type: "ancestor" } },
   observers: {
-    value() {
+    "value, name"() {
       const parents = this.getRelationNodes(
         "../tabbar/index",
       ) as unknown as TabbarParentInstance[];
@@ -32,7 +36,12 @@ SuperComponent({
       const parents = this.getRelationNodes(
         "../tabbar/index",
       ) as unknown as TabbarParentInstance[];
-      parents.forEach((parent) => parent.onChildTap(this.data.value));
+      parents.forEach((parent) =>
+        parent.onChildTap(
+          this.data.name ?? this.data.value,
+          parent.getRelationNodes("../tabbar-item/index").indexOf(this),
+        ),
+      );
     },
   },
 });

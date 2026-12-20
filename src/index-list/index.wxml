@@ -1,0 +1,34 @@
+<view class="m-index-list m-class" style="height: {{height}}; {{customStyle}}">
+  <view wx:if="{{sticky && activeAnchor}}" class="m-index-list__sticky m-class-sticky"><text class="m-index-list__sticky-text">{{activeAnchor}}</text></view>
+  <scroll-view
+    scroll-y
+    scroll-into-view="{{scrollIntoView}}"
+    scroll-top="{{scrollTop}}"
+    bindscroll="onScroll"
+    class="m-index-list__scroll"
+  >
+    <block wx:if="{{renderGroups.length}}"><view wx:for="{{renderGroups}}" wx:for-item="group" wx:key="id" id="m-index-group-{{group.id}}" class="m-index-list__group"><view class="m-index-list__anchor">{{group.index}}</view><view wx:for="{{group.items}}" wx:key="id" class="m-index-list__row" data-group="{{group.id}}" data-item="{{index}}" bindtap="onItemTap"><text>{{item.label}}</text><text wx:if="{{item.desc}}" class="m-index-list__desc">{{item.desc}}</text></view></view></block><slot wx:else />
+    <view style="height: {{tailHeight}}px;" />
+  </scroll-view>
+
+  <!-- 右侧悬浮索引条（支持点击与连续滑动） -->
+  <view
+    class="m-index-list__sidebar m-class-sidebar"
+    catchtouchmove="onSidebarTouchMove"
+    bindtouchend="onSidebarTouchEnd"
+    bindtouchcancel="onSidebarTouchEnd"
+  >
+    <view
+      wx:for="{{renderIndexes}}"
+      wx:key="*this"
+      class="m-index-list__item {{activeAnchor === item ? 'm-index-list__item--active' : ''}}"
+      data-index="{{index}}"
+      bindtouchstart="onSidebarTouchStart"
+    >
+      {{item}}
+    </view>
+  </view>
+
+  <!-- 中央毛玻璃大字气泡 -->
+  <view wx:if="{{showTip}}" class="m-index-list__tip"> {{activeAnchor}} </view>
+</view>

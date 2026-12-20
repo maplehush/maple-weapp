@@ -1,0 +1,24 @@
+<view
+  class="m-link m-link--{{theme}} m-link--{{size}} {{underline ? 'm-link--underline' : ''}} {{disabled ? 'm-link--disabled' : ''}} m-class"
+  style="{{customStyle}}"
+  hover-class="{{disabled ? '' : 'm-link--hover'}}"
+  hover-stay-time="70"
+  bindtap="onTap"
+>
+  <m-icon
+    wx:if="{{prefixIcon}}"
+    name="{{prefixIcon}}"
+    size="{{size === 'small' ? '26rpx' : size === 'large' ? '34rpx' : '30rpx'}}"
+    m-class="m-link__icon m-class-icon"
+  />
+  <view class="m-link__text m-class-content">
+    <text wx:if="{{content}}">{{content}}</text>
+    <slot wx:else />
+  </view>
+  <m-icon
+    wx:if="{{suffixIcon}}"
+    name="{{suffixIcon}}"
+    size="{{size === 'small' ? '26rpx' : size === 'large' ? '34rpx' : '30rpx'}}"
+    m-class="m-link__icon m-class-icon"
+  />
+</view>

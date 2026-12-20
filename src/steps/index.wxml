@@ -1,0 +1,3 @@
+<view class="m-steps m-steps--{{layout}} m-class" style="{{customStyle}}">
+  <slot />
+</view>

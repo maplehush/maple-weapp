@@ -1,11 +1,24 @@
 <view
-  class="m-divider m-divider--{{align}} {{dashed ? 'm-divider--dashed' : ''}} m-class"
-  style="{{customStyle}}"
+  wx:if="{{direction === 'vertical'}}"
+  class="m-divider m-divider--vertical {{dashed ? 'm-divider--dashed' : ''}} m-class"
+  style="{{color ? '--m-divider-color:' + color + ';' : ''}} {{customStyle}}"
+  aria-role="separator"
+  aria-orientation="vertical"
+/>
+<view
+  wx:else
+  class="m-divider m-divider--horizontal m-divider--{{align}} {{dashed ? 'm-divider--dashed' : ''}} m-class"
+  style="{{color ? '--m-divider-color:' + color + '; --m-divider-line-color:' + color + ';' : ''}} {{customStyle}}"
   aria-role="separator"
 >
   <view class="m-divider__line m-divider__line--left" />
-  <view wx:if="{{content}}" class="m-divider__content">{{content}}</view>
-  <view wx:else class="m-divider__content m-divider__content--slot">
+  <view wx:if="{{content}}" class="m-divider__content m-class-content"
+    >{{content}}</view
+  >
+  <view
+    wx:else
+    class="m-divider__content m-divider__content--slot m-class-content"
+  >
     <slot />
   </view>
   <view class="m-divider__line m-divider__line--right" />

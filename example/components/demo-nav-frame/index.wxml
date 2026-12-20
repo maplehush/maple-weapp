@@ -1,0 +1,14 @@
+<view
+  class="demo-nav-frame {{dark ? 'demo-nav-frame--dark' : ''}}"
+  style="{{background ? 'background:' + background + ';' : ''}}"
+  ><view class="demo-nav-frame__status" aria-hidden="true"
+    ><text>09:41</text><text>5G · 100%</text></view
+  ><view class="demo-nav-frame__stage"
+    ><slot /><view class="demo-nav-frame__capsule" aria-hidden="true"
+      ><view class="demo-nav-frame__dots"
+        ><view class="demo-nav-frame__dot" /><view
+          class="demo-nav-frame__dot demo-nav-frame__dot--lg" /><view
+          class="demo-nav-frame__dot" /></view
+      ><view class="demo-nav-frame__sep" /><view class="demo-nav-frame__target"
+        ><view class="demo-nav-frame__target-core" /></view></view></view
+></view>

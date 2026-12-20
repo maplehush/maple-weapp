@@ -1,3 +1,4 @@
+import { composeSpec } from './component-spec.mjs';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +14,8 @@ function runtime(component) {
   const timers = new Map();
   const context = {
     exports: {},
+    Date: class extends Date { static now() { return now; } },
+    Behavior: (value) => value,
     wx: { nextTick: (callback) => ticks.push(callback) },
     setTimeout(callback, delay) {
       const key = ++id;
@@ -27,6 +30,12 @@ function runtime(component) {
             spec = options;
           },
         };
+      if (name.includes('behaviors/transition')) {
+        const nested = { ...context, exports: {} };
+        vm.runInNewContext(ts.transpileModule(readFileSync(new URL('../../src/common/behaviors/transition.ts', import.meta.url), 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, nested);
+        return nested.exports;
+      }
+      if (name.includes('selector-theme')) return { selectorThemeBehavior: {} };
       return { buildThemeVarsStyle: () => '' };
     },
   };
@@ -39,6 +48,7 @@ function runtime(component) {
     }).outputText,
     context,
   );
+  spec = composeSpec(spec);
   const instance = {
     data: {
       ...Object.fromEntries(
@@ -124,7 +134,7 @@ test('transition mounts, waits two frames, and settles each phase once', () => {
   assert.equal(run.count('after-enter'), 1);
   x.setData({ visible: false });
   assert.equal(x.data.display, true);
-  run.advance(300);
+  run.advance(360);
   assert.equal(x.data.display, false);
   assert.equal(x.data.inited, true);
   assert.equal(run.count('after-leave'), 1);
@@ -177,10 +187,10 @@ test('initial visibility, zero duration fallback and destroy-on-hide work', () =
   x.setData({ visible: true, duration: 0, destroyOnHide: true });
   assert.equal(x.data.inited, false);
   run.attach();
-  run.advance(92);
+  run.advance(152);
   assert.equal(run.count('after-enter'), 1);
   x.setData({ visible: false });
-  run.advance(60);
+  run.advance(120);
   assert.equal(x.data.inited, false);
   assert.equal(run.count('after-leave'), 1);
 });
@@ -207,10 +217,10 @@ test('popup retains its portal through exit and ignores stale after-leave after 
   x.setData({ visible: false });
   assert.equal(x.data.realVisible, true);
   x.setData({ visible: true });
-  x.onAfterLeave();
+  x._finishLeave();
   assert.equal(x.data.realVisible, true);
   x.setData({ visible: false });
-  x.onAfterLeave();
+  x._finishLeave();
   assert.equal(x.data.realVisible, false);
   for (const [placement, expected] of [
     ['left', 'slide-left'],
@@ -256,13 +266,13 @@ test('collapse measures, animates both ways, ignores nested events and restores 
     currentTarget: { id: 'm-collapse-wrapper' },
   });
   assert.equal(x.data.animating, true);
-  run.advance(300);
+  run.advance(360);
   assert.equal(x.data.wrapperHeight, 'auto');
   await x.updateExpanded(false);
   assert.equal(x.data.wrapperHeight, '180px');
   run.advance(20);
   assert.equal(x.data.wrapperHeight, '0px');
-  run.advance(300);
+  run.advance(360);
   assert.equal(x.data.animating, false);
 });
 
@@ -312,4 +322,18 @@ test('native animation helpers make no setData calls and degrade safely', () => 
   exports.animatePulse(context, '.badge');
   exports.animateShake({}, '.unsupported');
   assert.deepEqual(cleared, ['.field', '.badge']);
+});
+
+
+test('transition phase durations preserve duration alias and reject early stale native events', () => {
+  const run = runtime('transition'), x = run.instance;
+  x.data.enterDuration = 280; x.data.leaveDuration = 220;
+  run.attach(); x.setData({ visible: true }); run.advance(32);
+  assert.equal(x.data.motionDuration, 280);
+  x.setData({ visible: false });
+  const event = { target: { id: 'm-tr-root' }, currentTarget: { id: 'm-tr-root' } };
+  x.onTransitionEnd(event); assert.equal(x.data.display, true);
+  run.advance(219); assert.equal(x.data.display, true);
+  run.advance(1); x.onTransitionEnd(event);
+  assert.equal(x.data.display, false); assert.equal(run.count('after-leave'), 1);
 });

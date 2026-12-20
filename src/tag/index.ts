@@ -20,6 +20,7 @@ export type TagShape = 'square' | 'round';
 SuperComponent({
   externalClasses: ['m-class-content', 'm-class-icon'],
   properties: {
+    icon: { type: String, value: '' },
     color: { type: String, value: 'default' as TagColor },
     variant: {
       type: String,

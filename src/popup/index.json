@@ -1,6 +1,6 @@
 {
   "component": true,
   "usingComponents": {
-    "m-transition": "../transition/index"
+    "m-icon": "../icon/index"
   }
 }

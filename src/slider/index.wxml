@@ -1,0 +1,74 @@
+<wxs src="./slider.wxs" module="sliderWxs" />
+
+<view
+  config="{{wxsConfig}}"
+  change:config="{{sliderWxs.onConfig}}"
+  class="m-slider {{disabled ? 'm-slider--disabled' : ''}} m-class"
+  style="{{customStyle}}"
+>
+  <text wx:if="{{showValue}}" class="m-slider__limit">{{min}}</text>
+
+  <view class="m-slider__track">
+    <view
+      class="m-slider__bar"
+      style="left: {{barLeft}}%; width: {{barWidth}}%; {{activeColor ? 'background-color:' + activeColor + ';' : ''}}"
+    />
+
+    <!-- 主滑块（单滑块模式或区间左滑块） -->
+    <view
+      class="m-slider__thumb m-slider__thumb--left"
+      style="left: {{p1}}%;"
+      data-thumb="left"
+      data-disabled="{{disabled}}"
+      data-min="{{safeMin}}"
+      data-max="{{safeMax}}"
+      data-step="{{safeStep}}"
+      data-range="{{range}}"
+      data-v1="{{v1}}"
+      data-v2="{{v2}}"
+      data-track-left="{{trackLeft}}"
+      data-track-width="{{trackWidth}}"
+      bindtouchstart="{{sliderWxs.onTouchStart}}"
+      catchtouchmove="{{sliderWxs.onTouchMove}}"
+      bindtouchend="{{sliderWxs.onTouchEnd}}"
+      bindtouchcancel="{{sliderWxs.onTouchCancel}}"
+    >
+      <view
+        wx:if="{{showTooltip && draggingThumb === 'left'}}"
+        class="m-slider__tooltip"
+      >
+        {{v1}}
+      </view>
+    </view>
+
+    <!-- 区间右滑块 -->
+    <view
+      wx:if="{{range}}"
+      class="m-slider__thumb m-slider__thumb--right"
+      style="left: {{p2}}%;"
+      data-thumb="right"
+      data-disabled="{{disabled}}"
+      data-min="{{safeMin}}"
+      data-max="{{safeMax}}"
+      data-step="{{safeStep}}"
+      data-range="{{range}}"
+      data-v1="{{v1}}"
+      data-v2="{{v2}}"
+      data-track-left="{{trackLeft}}"
+      data-track-width="{{trackWidth}}"
+      bindtouchstart="{{sliderWxs.onTouchStart}}"
+      catchtouchmove="{{sliderWxs.onTouchMove}}"
+      bindtouchend="{{sliderWxs.onTouchEnd}}"
+      bindtouchcancel="{{sliderWxs.onTouchCancel}}"
+    >
+      <view
+        wx:if="{{showTooltip && draggingThumb === 'right'}}"
+        class="m-slider__tooltip"
+      >
+        {{v2}}
+      </view>
+    </view>
+  </view>
+
+  <text wx:if="{{showValue}}" class="m-slider__limit">{{max}}</text>
+</view>

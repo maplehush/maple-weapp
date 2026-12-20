@@ -1,0 +1,58 @@
+.m-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  line-height: 1.4;
+  font-weight: 500;
+  vertical-align: middle;
+  transition: opacity var(--m-motion-duration-fast, 150ms) ease;
+
+  &--hover {
+    opacity: 0.72;
+  }
+
+  &--primary {
+    color: var(--m-primary-color);
+  }
+
+  &--default {
+    color: var(--m-text-primary);
+  }
+
+  &--success {
+    color: var(--m-success-color);
+  }
+
+  &--warning {
+    color: var(--m-warning-color);
+  }
+
+  &--danger {
+    color: var(--m-danger-color);
+  }
+
+  &--small {
+    font-size: 24rpx;
+  }
+
+  &--medium {
+    font-size: 28rpx;
+  }
+
+  &--large {
+    font-size: 32rpx;
+  }
+
+  &--underline &__text {
+    text-decoration: underline;
+    text-underline-offset: 6rpx;
+  }
+
+  &--disabled {
+    color: var(--m-disabled-text);
+  }
+
+  &__icon {
+    flex-shrink: 0;
+  }
+}

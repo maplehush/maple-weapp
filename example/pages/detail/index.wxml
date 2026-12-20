@@ -1,9 +1,15 @@
 <m-config-provider theme="{{theme}}" theme-vars="{{themeVars}}">
-  <m-navbar title="{{title}}" show-back="{{true}}" />
+  <m-navbar
+    title="{{title}}"
+    show-back="{{true}}"
+    bind:height-change="onDemoNavHeight"
+  />
 
-  <view class="ud-page">
+  <view
+    class="ud-page {{comp === 'navbar' ? 'ud-page--navbar' : ''}} {{comp === 'sticky' ? 'ud-page--sticky' : ''}}"
+  >
     <!-- 无框极简头部 -->
-    <view class="ud-header">
+    <view wx:if="{{comp !== 'scroll-list'}}" class="ud-header">
       <view class="ud-header__top">
         <view class="ud-header__title">{{title}}</view>
         <view class="ud-header__tag">{{tag}}</view>
@@ -11,823 +17,2367 @@
       <view class="ud-header__desc">{{desc}}</view>
     </view>
 
-    <block wx:if="{{comp === 'page-sheet'}}">
-      <view class="ud-pad ud-row"><text>毛玻璃遮罩</text><m-switch value="{{overlayBlur}}" bind:change="onOverlayBlurChange" /></view>
-      <view class="ud-section">原生底部抽屉</view>
-      <view class="ud-pad">
-        <m-button color="primary" bind:click="onPageSheetOpen">打开层叠页</m-button>
-      </view>
-      <m-page-sheet overlay-blur="{{overlayBlur}}"
-        visible="{{pageSheetVisible}}"
-        height="72vh"
-        title="原生层叠页"
-        subtitle="可以下滑或点击关闭"
-        theme="{{theme}}"
-        theme-vars="{{themeVars}}"
-        bind:close="onPageSheetClose"
-      >
-        <view class="ud-pad">
-          <m-button shape="round" block="{{true}}" bind:click="onPageSheetClose">关闭抽屉</m-button>
+    <block wx:if="{{comp === 'share-sheet'}}"><demo-block title="单行与多行分享选项"><m-button data-multi="{{false}}" bind:click="onShareOpen">单行分享面板</m-button><m-button data-multi="{{true}}" bind:click="onShareOpen">多行分享面板</m-button><text>微信好友项使用原生分享按钮，分享内容由页面 onShareAppMessage 配置。</text></demo-block><m-share-sheet visible="{{shareSheetVisible}}" title="分享给朋友" description="选择分享方式" options="{{shareMulti ? [sharePrimary, shareSecondary] : sharePrimary}}" bind:select="onShareSelect" bind:visible-change="onShareVisible" /></block>
+    <block wx:elif="{{comp === 'watermark'}}"><demo-block title="文字与图片水印"><m-cell title="多行文字"><m-switch slot="right" value="{{watermarkMulti}}" data-name="watermarkMulti" bind:change="onWatermarkOption" /></m-cell><m-cell title="图片优先"><m-switch slot="right" value="{{watermarkImage}}" data-name="watermarkImage" bind:change="onWatermarkOption" /></m-cell><m-cell title="全屏覆盖"><m-switch slot="right" value="{{watermarkFull}}" data-name="watermarkFull" bind:change="onWatermarkOption" /></m-cell><text>角度 {{watermarkRotate}}°（支持 0°）</text><m-slider min="{{-90}}" max="{{90}}" value="{{watermarkRotate}}" bind:change="onWatermarkRotate" /><text wx:if="{{watermarkError}}">绘制状态：{{watermarkError}}</text></demo-block><m-watermark content="{{watermarkMulti ? ['Maple Weapp', '内部预览'] : 'Maple Weapp'}}" image="{{watermarkImage ? demoWatermarkUrl : ''}}" full-page="{{watermarkFull}}" rotate="{{watermarkRotate}}" bind:error="onWatermarkError"><view style="padding: 48rpx; min-height: 500rpx;"><text>水印内容区，尝试点击按钮或滚动页面。</text><m-button bind:click="onWatermarkTap">验证水印下方点击</m-button><m-cell wx:for="{{6}}" wx:key="*this" title="演示内容 {{index + 1}}" /></view></m-watermark></block>
+    <block wx:elif="{{comp === 'fab'}}">
+      <demo-block title="拖拽吸附与操作菜单"><text>拖动悬浮按钮，松手贴边。点击展开三项操作。</text><m-cell title="允许拖动"><m-switch slot="right" value="{{fabDraggable}}" data-name="fabDraggable" bind:change="onFabOption" /></m-cell><m-cell title="贴边吸附"><m-switch slot="right" value="{{fabMagnetic}}" data-name="fabMagnetic" bind:change="onFabOption" /></m-cell><m-cell title="胶囊按钮"><m-switch slot="right" value="{{fabPill}}" data-name="fabPill" bind:change="onFabOption" /></m-cell><m-cell title="按钮配色" description="{{fabTheme}}" is-link data-key="fabTheme" bind:click="onChoiceOpen" /><text>{{fabPosition}}</text></demo-block>
+      <m-fab text="{{fabPill ? '新建作品' : ''}}" theme="{{fabTheme}}" draggable="{{fabDraggable}}" magnetic="{{fabMagnetic}}" actions="{{fabActions}}" bind:select="onFabSelect" bind:drag-end="onFabDrag" bind:click="onFabClick" />
+    </block>
+    <block wx:elif="{{comp === 'floating-panel'}}"><demo-block title="三档吸附面板"><text>拖动底部把手，或快捷切换高度。当前 {{panelHeight}}px</text><m-button wx:for="{{panelAnchors}}" wx:key="*this" data-height="{{item}}" bind:click="onPanelSet">{{item}}px</m-button><m-cell title="允许内容区拖动面板"><m-switch slot="right" value="{{panelContentDraggable}}" bind:change="onPanelContent" /></m-cell></demo-block><m-floating-panel id="demo-floating-panel" anchors="{{panelAnchors}}" content-draggable="{{panelContentDraggable}}" bind:height-change="onPanelHeight"><view style="padding: 24rpx;"><text>内容可独立滚动；开启内容拖动时，向上展开、列表顶部下拉收起。</text><m-cell wx:for="{{20}}" wx:key="*this" title="内容列表 {{index + 1}}" /></view></m-floating-panel></block>
+    <block wx:elif="{{comp === 'notify'}}">
+      <demo-block title="消息通知"><m-cell title="通知时长（ms）" description="{{notifyDuration}}" is-link data-key="notifyDuration" bind:click="onChoiceOpen" /><m-switch value="{{notifyPersistent}}" bind:change="onNotifyPersistent" /><text>常驻通知（手动关闭）</text>
+      <m-button wx:for="{{['primary','success','warning','danger']}}" wx:key="*this" data-type="{{item}}" bind:click="onNotifyTap">{{item}}</m-button></demo-block>
+      <m-notify id="m-notify" />
+    </block>
+    <block wx:elif="{{comp === 'result'}}"><demo-block title="通用结果页"><view class="result-tabs"><m-button wx:for="{{resultPresets}}" wx:key="value" size="small" color="{{resultCurrent.value === item.value ? 'primary' : 'default'}}" variant="{{resultCurrent.value === item.value ? 'solid' : 'outlined'}}" data-status="{{item.value}}" bind:click="onResultStatus">{{item.label}}</m-button></view><m-cell title="自定义图标"><m-switch slot="right" value="{{resultCustomIcon}}" bind:change="onResultCustom" /></m-cell><m-cell title="自定义 PNG 插画"><m-switch slot="right" value="{{resultCustomImage}}" bind:change="onResultImage" /></m-cell><m-result id="result-preview" image="{{resultCustomImage ? customResultImage : ''}}" status="{{resultCurrent.status}}" icon="{{resultCustomIcon ? 'sparkles' : ''}}" title="{{resultCurrent.title}}" description="{{resultCurrent.description}}" primary-button-text="主要操作" secondary-button-text="返回" bind:primary-click="onResultPrimary" bind:secondary-click="onResultSecondary" /></demo-block></block>
+    <block wx:if="{{comp === 'scroll-list'}}"
+      ><view class="sl-entry">
+        <!-- 顶部标题区 -->
+        <view class="sl-entry__head">
+          <view class="sl-entry__title-row">
+            <text class="sl-entry__title">ScrollList 滚动列表</text>
+            <text class="sl-entry__tag">m-scroll-list</text>
+          </view>
+          <text class="sl-entry__desc"
+            >三种布局模式、常驻分层下拉刷新与二维分页切片控制器</text
+          >
         </view>
-      </m-page-sheet>
+
+        <!-- 2×2 场景入口卡片网格 -->
+        <view class="sl-entry__grid">
+          <view
+            wx:for="{{scrollListDemos}}"
+            wx:key="id"
+            class="sl-entry__card"
+            hover-class="sl-entry__card--hover"
+            hover-stay-time="70"
+            data-scene="{{item.id}}"
+            bindtap="onScrollListScene"
+          >
+            <view class="sl-entry__card-top">
+              <text class="sl-entry__card-index">0{{index + 1}}</text>
+              <m-icon
+                name="chevron-right"
+                size="28rpx"
+                color="var(--m-text-placeholder)"
+              />
+            </view>
+            <text class="sl-entry__card-title">{{item.title}}</text>
+            <text class="sl-entry__card-desc">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </block>
+
+    <block wx:if="{{comp === 'dropdown-menu'}}">
+      <demo-block first index="01" title="双列单选与自定义筛选">
+        <m-dropdown-menu id="dropdown-demo"
+          ><m-dropdown-item
+            value="{{dropdownCategory}}"
+            options="{{dropdownCategories}}"
+            data-key="dropdownCategory"
+            bind:change="onDropdownValue" /><m-dropdown-item
+            value="{{dropdownSort}}"
+            options="{{dropdownSorts}}"
+            data-key="dropdownSort"
+            bind:change="onDropdownValue" /><m-dropdown-item title="筛选"
+            ><view style="padding: 32rpx"
+              ><view class="ud-row"
+                ><text>仅看有货</text
+                ><m-switch
+                  value="{{dropdownStock}}"
+                  data-key="dropdownStock"
+                  bind:change="onDropdownFilter" /></view
+              ><view class="ud-row"
+                ><text>包邮</text
+                ><m-switch
+                  value="{{dropdownFree}}"
+                  data-key="dropdownFree"
+                  bind:change="onDropdownFilter" /></view
+              ><view class="ud-row"
+                ><m-button bind:click="onDropdownReset">重置</m-button
+                ><m-button bind:click="onDropdownConfirm">确认</m-button></view
+              ></view
+            ></m-dropdown-item
+          ><m-dropdown-item title="禁用" disabled="{{true}}"
+        /></m-dropdown-menu>
+        <text>分类：{{dropdownCategory}} · 排序：{{dropdownSort}}</text>
+      </demo-block>
+    </block>
+    <block wx:if="{{comp === 'popover'}}">
+      <demo-block first index="01" title="12 方位与深浅主题"
+        ><m-cell title="气泡方位" description="{{popoverPlacement}}" is-link data-key="popoverPlacement" bind:click="onChoiceOpen" /><view
+          style="padding: 160rpx 100rpx; display: flex; justify-content: center; gap: 40rpx;"
+          ><m-popover
+            visible="{{popoverDark}}"
+            placement="{{popoverPlacement}}"
+            content="深色气泡"
+            data-key="popoverDark"
+            bind:visible-change="onPopoverVisible"
+            ><m-button>深色</m-button></m-popover
+          ><m-popover
+            visible="{{popoverLight}}"
+            placement="{{popoverPlacement}}"
+            theme="light"
+            content="浅色气泡"
+            data-key="popoverLight"
+            bind:visible-change="onPopoverVisible"
+            ><m-button>浅色</m-button></m-popover
+          ></view
+        ></demo-block
+      >
+      <demo-block index="02" title="带图标的操作菜单"
+        ><m-popover
+          visible="{{popoverMenu}}"
+          placement="bottom-start"
+          theme="light"
+          actions="{{popoverActions}}"
+          data-key="popoverMenu"
+          bind:visible-change="onPopoverVisible"
+          bind:select="onPopoverAction"
+          ><m-button>操作菜单</m-button></m-popover
+        ><view style="height: 320rpx"
+      /></demo-block>
+    </block>
+    <block wx:if="{{comp === 'swipe-cell'}}">
+      <demo-block first index="01" title="右滑收藏 / 左滑删除"
+        ><m-swipe-cell bind:click="onSwipeClick"
+          ><view slot="left" class="ud-swipe-action ud-swipe-action--favorite"
+            >收藏</view
+          ><view class="ud-swipe-body">左右滑动此行</view
+          ><view slot="right" class="ud-swipe-action">删除</view></m-swipe-cell
+        ></demo-block
+      >
+      <demo-block index="02" title="异步确认删除"
+        ><m-swipe-cell
+          wx:if="{{!swipeDeleted}}"
+          id="swipe-async"
+          async-close="{{true}}"
+          bind:click="onSwipeAsync"
+          ><view class="ud-swipe-body">左滑后点击删除，取消会保持展开</view
+          ><view slot="right" class="ud-swipe-action">删除</view></m-swipe-cell
+        ><view wx:else>已删除</view></demo-block
+      >
+      <demo-block index="03" title="禁用态"
+        ><m-swipe-cell disabled="{{true}}"
+          ><view class="ud-swipe-body">禁用手势与操作</view
+          ><view slot="right" class="ud-swipe-action">删除</view></m-swipe-cell
+        ></demo-block
+      >
+    </block>
+    <block wx:elif="{{comp === 'code-input'}}"
+      ><demo-block first index="01" title="长度、变体和格式化"
+        ><view class="ud-col"
+          ><m-cell title="验证码长度" description="{{codeLength}}" is-link data-key="codeLength" bind:click="onChoiceOpen" /><m-cell title="验证码变体" description="{{codeVariant}}" is-link data-key="codeVariant" bind:click="onChoiceOpen" /><m-cell title="格式化" description="{{codeFormatter}}" is-link data-key="codeFormatter" bind:click="onChoiceOpen" /></view
+        ><m-segmented options="{{codeSizes}}" value="{{codeSize}}" bind:change="onCodeSize" /><m-cell title="自定义格子尺寸"><m-switch slot="right" value="{{codeCustomSize}}" bind:change="onCodeCustomSize" /></m-cell><m-code-input
+          size="{{codeSize}}" item-width="{{codeCustomSize ? '72rpx' : ''}}" item-height="{{codeCustomSize ? '80rpx' : ''}}" font-size="{{codeCustomSize ? '30rpx' : ''}}" radius="{{codeCustomSize ? '8rpx' : ''}}"
+          value="{{codeValue}}"
+          length="{{codeLength}}"
+          variant="{{codeVariant}}"
+          formatter="{{codeFormatter}}"
+          status="{{codeStatus}}"
+          data-code-key="codeValue"
+          bind:change="onCodeInputChange"
+          bind:complete="onCodeComplete"
+        /><m-button size="small" bind:click="onCodeError"
+          >切换错误提示</m-button
+        ></demo-block
+      ><demo-block index="02" title="掩码、分隔符与禁用"
+        ><m-code-input value="123456" mask="{{true}}" /><m-code-input
+          value="1234"
+          length="4"
+          mask="*"
+          variant="filled" /><m-code-input
+          value="12345678"
+          length="8"
+          separator="-"
+          variant="underline" /><m-code-input
+          value="1234"
+          disabled="{{true}}" /></demo-block
+      ><demo-block index="03" title="联动虚拟键盘"
+        ><m-code-input
+          id="custom-code"
+          value="{{codeCustomValue}}"
+          formatter="number"
+          use-system-keyboard="{{false}}"
+          bind:focus="onCustomCodeFocus"
+          bind:complete="onCodeComplete" /><m-keyboard
+          visible="{{codeKeyboardVisible}}"
+          value="{{codeCustomValue}}"
+          maxlength="6"
+          data-code-key="codeCustomValue"
+          bind:change="onCodeInputChange"
+          bind:visible-change="onCustomCodeVisible" /></demo-block
+    ></block>
+    <block wx:if="{{comp === 'text'}}"
+      ><demo-block first index="01" title="七档语义色"
+        ><view wx:for="{{textTypes}}" wx:key="*this"
+          ><m-text type="{{item}}" text="{{item}}" /></view></demo-block
+      ><demo-block index="02" title="金额与等宽数字"
+        ><m-text
+          mode="price"
+          text="1234567.89"
+          size="48rpx"
+          split-decimal="{{true}}" /><m-text
+          text="9876543210"
+          tabular-nums="{{true}}"
+          decoration="underline" /></demo-block
+      ><demo-block index="03" title="脱敏与日期"
+        ><m-text
+          mode="phone"
+          text="13800138000"
+          encrypt="{{true}}"
+          call="{{true}}"
+          prefix-icon="phone" /><m-text
+          mode="name"
+          text="张小明"
+          encrypt="{{true}}" /><m-text
+          mode="date"
+          text="2024-02-29 12:34:56"
+          format="YYYY年MM月DD日 HH:mm:ss" /></demo-block
+      ><demo-block index="04" title="多行省略、图标与复制"
+        ><m-text text="{{longText}}" lines="2" prefix-icon="info" /><m-text
+          text="点击复制这段文本"
+          copyable="{{true}}"
+          selectable="{{true}}"
+          prefix-icon="copy" /><m-text
+          text="已结束"
+          decoration="line-through"
+          type="muted" /></demo-block
+    ></block>
+    <block wx:if="{{comp === 'keyboard'}}"
+      ><demo-block first index="01" title="五种模式与两套布局"
+        ><view class="ud-row"
+          ><m-cell title="键盘模式" description="{{keyboardType}}" is-link data-key="keyboardType" bind:click="onChoiceOpen" /><m-cell title="键盘布局" description="{{keyboardLayout}}" is-link data-key="keyboardLayout" bind:click="onChoiceOpen" /></view
+        ><view class="ud-row"
+          ><text>显示遮罩</text
+          ><m-switch
+            value="{{keyboardOverlay}}"
+            bind:change="onKeyboardOverlay" /></view
+        ><view
+          style="padding: 32rpx; border: 1px solid var(--m-border-color); border-radius: 16rpx;"
+          bindtap="onKeyboardOpen"
+          >{{keyboardValue || '点击输入，页面仍可滚动'}}</view
+        ><m-button bind:click="onKeyboardOpen">打开键盘</m-button
+        ><view style="height: 700rpx">向上滚动体验无遮罩交互</view></demo-block
+      ><m-keyboard
+        visible="{{keyboardVisible}}"
+        value="{{keyboardValue}}"
+        type="{{keyboardType}}"
+        layout="{{keyboardLayout}}"
+        overlay="{{keyboardOverlay}}"
+        title="虚拟键盘"
+        show-safe-badge="{{true}}"
+        bind:change="onKeyboardChange"
+        bind:visible-change="onKeyboardVisible"
+        bind:confirm="onKeyboardConfirm"
+    /></block>
+    <block wx:if="{{comp === 'album'}}"
+      ><demo-block first index="01" title="单图自适应"
+        ><m-album urls="{{albumSingle}}" /></demo-block
+      ><demo-block index="02" title="四图田字格"
+        ><m-album urls="{{albumFour}}" /></demo-block
+      ><demo-block index="03" title="九宫格"
+        ><m-album urls="{{albumNine}}" /></demo-block
+      ><demo-block index="04" title="十二图折叠 +3"
+        ><m-album urls="{{albumTwelve}}" max-count="9" /></demo-block
+    ></block>
+    <block wx:if="{{comp === 'count-down'}}"
+      ><demo-block first index="01" title="基础与毫秒级"
+        ><m-count-down time="{{3600000}}" /><m-count-down
+          time="{{10000}}"
+          millisecond="{{true}}"
+          format="mm:ss.SSS" /></demo-block
+      ><demo-block index="02" title="方块与圆角风格"
+        ><m-count-down
+          time="{{90000000}}"
+          theme="square"
+          format="DD 天 HH:mm:ss" /><m-count-down
+          time="{{3600000}}"
+          theme="round"
+          size="large" /></demo-block
+      ><demo-block index="03" title="开始 / 暂停 / 重置"
+        ><m-count-down
+          id="demo-count-down"
+          time="{{countTime}}"
+          auto-start="{{false}}"
+        /><view class="ud-row"
+          ><m-button data-method="start" bind:click="onCountCommand"
+            >开始</m-button
+          ><m-button data-method="pause" bind:click="onCountCommand"
+            >暂停</m-button
+          ><m-button data-method="reset" bind:click="onCountCommand"
+            >重置</m-button
+          ></view
+        ></demo-block
+      ></block
+    >
+    <block wx:if="{{comp === 'rate'}}"
+      ><demo-block first index="01" title="半星与滑动评分"
+        ><m-rate
+          value="{{rateValue}}"
+          allow-half="{{true}}"
+          texts="{{rateTexts}}"
+          show-text="{{true}}"
+          bind:change="onRateChange"
+        /><text>当前评分：{{rateValue}}</text></demo-block
+      ><demo-block index="02" title="整星与心形图标"
+        ><m-rate value="{{rateValue}}" bind:change="onRateChange" /><m-rate
+          value="{{rateValue}}"
+          icon="heart"
+          color="var(--m-danger-color)"
+          bind:change="onRateChange" /></demo-block
+      ><demo-block index="03" title="只读与禁用"
+        ><m-rate value="4" readonly="{{true}}" /><m-rate
+          value="3.5"
+          allow-half="{{true}}"
+          disabled="{{true}}" /></demo-block
+    ></block>
+    <block wx:if="{{comp === 'slider'}}"
+      ><demo-block first index="01" title="基础滑块"
+        ><m-slider
+          value="{{sliderValue}}"
+          show-value="{{true}}"
+          data-key="sliderValue"
+          bind:change="onSliderChange"
+        /><text>当前值：{{sliderValue}}</text></demo-block
+      ><demo-block index="02" title="步长 10 与自定义色"
+        ><m-slider
+          value="{{sliderStep}}"
+          step="10"
+          active-color="#10b981"
+          data-key="sliderStep"
+          bind:change="onSliderChange" /></demo-block
+      ><demo-block index="03" title="双滑块区间"
+        ><m-slider
+          value="{{sliderRange}}"
+          range="{{true}}"
+          data-key="sliderRange"
+          bind:change="onSliderChange"
+        /><text>区间：{{sliderRange}}</text></demo-block
+      ><demo-block index="04" title="禁用与小数步长"
+        ><m-slider value="50" disabled="{{true}}" /><m-slider
+          value="{{0.3}}"
+          min="0"
+          max="1"
+          step="{{0.1}}"
+          show-value="{{true}}" /></demo-block
+    ></block>
+
+    <block wx:if="{{comp === 'overlay'}}"
+      ><demo-block first index="01" title="半透明与毛玻璃遮罩"
+        ><m-button data-blur="{{false}}" bind:click="onOverlayDemo"
+          >基础遮罩</m-button
+        ><m-button data-blur="{{true}}" bind:click="onOverlayDemo"
+          >毛玻璃遮罩</m-button
+        ></demo-block
+      ><m-overlay
+        visible="{{overlayDemoVisible}}"
+        blur="{{overlayDemoBlur}}"
+        bind:click="onOverlayDemoClose"
+        ><view class="demo-overlay-card" catchtap="onOverlayDemoClose"
+          >居中插槽内容 · 点击关闭</view
+        ></m-overlay
+      ></block
+    >
+    <block wx:if="{{comp === 'sticky'}}"
+      ><demo-block
+        first
+        index="01"
+        title="长页面吸顶"
+        desc="上滑后吸附在导航栏下方"
+        ><m-sticky offset-top="{{stickyOffset}}" bind:change="onStickyChange"
+          ><view class="demo-sticky-bar"
+            >{{stickyFixed ? '已吸顶' : '继续向上滑动'}} · offset-top:
+            {{stickyOffset}}px</view
+          ></m-sticky
+        ><view wx:for="{{layerLongList}}" wx:key="*this" class="demo-layer-row"
+          >长列表内容 #{{item}}</view
+        ></demo-block
+      ></block
+    >
+    <block wx:if="{{comp === 'grid'}}"
+      ><demo-block first index="01" title="4 列基础描边"
+        ><m-grid
+          ><m-grid-item
+            wx:for="{{gridItems}}"
+            wx:key="text"
+            icon="{{item.icon}}"
+            text="{{item.text}}"
+            dot="{{index===1}}"
+            badge="{{index===2?'8':''}}"
+            bind:click="onGridItem" /></m-grid></demo-block
+      ><demo-block index="02" title="3 列卡片间距"
+        ><m-grid column="3" gutter="16"
+          ><m-grid-item
+            wx:for="{{gridItems}}"
+            wx:key="text"
+            icon="{{item.icon}}"
+            text="{{item.text}}"
+            description="描述文案"
+            bind:click="onGridItem" /></m-grid></demo-block
+      ><demo-block index="03" title="正方形与横排"
+        ><m-grid square="{{true}}"
+          ><m-grid-item
+            wx:for="{{gridItems}}"
+            wx:key="text"
+            icon="{{item.icon}}"
+            text="{{item.text}}" /></m-grid
+        ><m-grid column="2" direction="horizontal"
+          ><m-grid-item icon="house" text="首页" /><m-grid-item
+            icon="compass"
+            text="发现" /></m-grid></demo-block
+    ></block>
+
+    <block wx:if="{{comp === 'calendar'}}">
+      <demo-block first index="01" title="弹窗单选"
+        ><m-cell
+          title="选择单个日期"
+          value="{{calendarResult}}"
+          is-link="{{true}}"
+          data-type="single"
+          bind:click="onCalendarOpen"
+      /></demo-block>
+      <demo-block index="02" title="弹窗区间选择"
+        ><m-button data-type="range" bind:click="onCalendarOpen"
+          >选择入住 / 离店日期</m-button
+        ></demo-block
+      >
+      <demo-block index="03" title="多选与自定义角标"
+        ><m-button data-type="multiple" bind:click="onCalendarOpen"
+          >选择多个日期（含价格与休息日）</m-button
+        ></demo-block
+      >
+      <demo-block index="04" title="页面内嵌平铺模式"
+        ><view class="demo-calendar-card"
+          ><m-calendar
+            use-popup="{{false}}"
+            value="{{calendarInlineValue}}"
+            min-date="2024-02-01"
+            max-date="2024-03-31"
+            marks="{{calendarMarks}}"
+            first-day-of-week="1"
+            bind:select="onCalendarInline" /></view
+        ><text>已选：{{calendarInlineLabel}}</text></demo-block
+      >
+      <m-calendar
+        visible="{{calendarVisible}}"
+        type="{{calendarMode}}"
+        value="{{calendarValues[calendarMode]}}"
+        min-date="2024-02-01"
+        max-date="2024-03-31"
+        marks="{{calendarMarks}}"
+        start-text="入住"
+        end-text="离店"
+        bind:visible-change="onCalendarVisible"
+        bind:confirm="onCalendarConfirm"
+      />
+    </block>
+
+    <block wx:if="{{comp === 'picker'}}"
+      ><demo-block first index="01" title="单列城市"
+        ><m-button data-key="pickerVisible" bind:click="onOpenSelector"
+          >{{pickerLabel}}</m-button
+        ><m-picker
+          visible="{{pickerVisible}}"
+          columns="{{cityColumns}}"
+          value="{{pickerValue}}"
+          data-key="pickerVisible"
+          bind:visible-change="onSelectorVisible"
+          bind:confirm="onPickerConfirm" /></demo-block
+      ><demo-block index="02" title="省市多列联动"
+        ><m-button data-key="multiPickerVisible" bind:click="onOpenSelector"
+          >{{multiLabel}}</m-button
+        ><m-picker
+          visible="{{multiPickerVisible}}"
+          columns="{{multiColumns}}"
+          value="{{multiValue}}"
+          data-key="multiPickerVisible"
+          bind:pick="onMultiPick"
+          bind:visible-change="onSelectorVisible"
+          bind:confirm="onMultiConfirm" /></demo-block
+    ></block>
+    <block wx:if="{{comp === 'date-time-picker'}}"
+      ><demo-block first index="01" title="四种时间模式"
+        ><view class="ud-row"
+          ><m-button
+            wx:for="{{dateModes}}"
+            wx:key="*this"
+            data-mode="{{item}}"
+            bind:click="onDateMode"
+            >{{item}}</m-button
+          ></view
+        ><text>当前值：{{dateValue}}</text
+        ><m-date-time-picker
+          visible="{{datePickerVisible}}"
+          mode="{{dateMode}}"
+          value="{{dateValue}}"
+          start-year="2020"
+          end-year="2030"
+          data-key="datePickerVisible"
+          bind:visible-change="onSelectorVisible"
+          bind:confirm="onDateConfirm" /></demo-block
+    ></block>
+    <block wx:if="{{comp === 'cascader'}}"
+      ><m-cell title="垂直步骤风格"><m-switch slot="right" value="{{cascadeStep}}" bind:change="onCascadeTheme" /></m-cell><demo-block first index="01" title="省市区三级级联"
+        ><m-button data-key="cascaderVisible" bind:click="onOpenSelector"
+          >{{cascaderLabel}}</m-button
+        ><m-cascader
+          visible="{{cascaderVisible}}"
+          theme="{{cascadeStep ? 'step' : 'tab'}}" options="{{cascaderOptions}}"
+          value="{{cascaderValue}}"
+          data-key="cascaderVisible"
+          bind:visible-change="onSelectorVisible"
+          bind:finish="onCascaderFinish" /></demo-block
+    ></block>
+
+    <block wx:if="{{comp === 'steps'}}"
+      ><demo-block first index="01" title="水平步骤与点击切换"
+        ><m-steps
+          current="{{stepCurrent}}"
+          current-status="{{stepStatus}}"
+          readonly="{{false}}"
+          bind:change="onStepsChange"
+          ><m-step-item title="提交订单" content="确认信息" /><m-step-item
+            title="进行付款"
+            content="支付处理" /><m-step-item
+            title="完成"
+            content="等待送达" /></m-steps
+        ><m-button bind:click="onStepError">切换错误态</m-button></demo-block
+      ><demo-block index="02" title="圆点步骤"
+        ><m-steps
+          current="{{stepCurrent}}"
+          theme="dot"
+          readonly="{{false}}"
+          bind:change="onStepsChange"
+          ><m-step-item title="步骤一" /><m-step-item
+            title="步骤二" /><m-step-item
+            title="步骤三" /></m-steps></demo-block
+      ><demo-block index="03" title="垂直流程"
+        ><m-steps current="1" layout="vertical"
+          ><m-step-item title="已提交" content="信息确认完成" /><m-step-item
+            title="处理中"
+            content="正在处理请求" /><m-step-item
+            title="已完成" /></m-steps></demo-block
+    ></block>
+    <block wx:if="{{comp === 'side-bar'}}"><demo-block title="左右分栏双向联动"><view class="demo-side-layout"><m-side-bar value="{{sideValue}}" bind:change="onSideChange"><m-side-bar-item wx:for="{{sideCategories}}" wx:key="key" value="{{index}}" label="{{item.label}}" dot="{{item.badge === 'dot'}}" badge="{{item.badge !== 'dot' ? item.badge : ''}}" /></m-side-bar><scroll-view id="sidebar-right-scroll" class="demo-side-content" scroll-y scroll-with-animation scroll-into-view="{{sideTarget}}" bindscroll="onSideScroll" bindtouchstart="onSideTouch"><view wx:for="{{sideCategories}}" wx:key="key" id="side-group-{{index}}" class="demo-side-group"><view>{{item.label}}</view><view wx:for="{{item.items}}" wx:key="*this" class="demo-side-card">{{item}}</view></view><view class="demo-side-tail" /></scroll-view></view></demo-block><demo-block title="禁用状态"><view style="height: 200rpx;"><m-side-bar><m-side-bar-item label="可用" /><m-side-bar-item label="暂未开放" disabled /></m-side-bar></view></demo-block></block>
+    <block wx:if="{{comp === 'index-list'}}"><demo-block title="IndexList 分组吸顶"><m-index-list groups="{{indexGroups}}" height="960rpx" /></demo-block></block>
+    <block wx:if="{{comp === 'row'}}"
+      ><demo-block first index="01" title="24 栅格与间距"
+        ><m-row gutter="20"
+          ><m-col span="8"><view class="demo-grid-cell">8</view></m-col
+          ><m-col span="8"><view class="demo-grid-cell">8</view></m-col
+          ><m-col span="8"><view class="demo-grid-cell">8</view></m-col></m-row
+        ><m-row gutter="20"
+          ><m-col span="12"><view class="demo-grid-cell">12</view></m-col
+          ><m-col span="12"
+            ><view class="demo-grid-cell">12</view></m-col
+          ></m-row
+        ><m-row gutter="20"
+          ><m-col span="6"><view class="demo-grid-cell">6</view></m-col
+          ><m-col span="12"><view class="demo-grid-cell">12</view></m-col
+          ><m-col span="6"><view class="demo-grid-cell">6</view></m-col></m-row
+        ></demo-block
+      ><demo-block index="02" title="偏移与居中"
+        ><m-row
+          ><m-col span="8" offset="8"
+            ><view class="demo-grid-cell">offset 8</view></m-col
+          ></m-row
+        ><m-row justify="center"
+          ><m-col span="6"
+            ><view class="demo-grid-cell">center</view></m-col
+          ></m-row
+        ></demo-block
+      ></block
+    >
+    <block wx:if="{{comp === 'link'}}"
+      ><demo-block first index="01" title="语义色"
+        ><view class="ud-row"
+          ><m-link content="主色" /><m-link
+            theme="default"
+            content="默认" /><m-link theme="success" content="成功" /><m-link
+            theme="warning"
+            content="警告" /><m-link
+            theme="danger"
+            content="危险" /></view></demo-block
+      ><demo-block index="02" title="尺寸、下划线与图标"
+        ><m-link size="small" content="小链接" /><m-link
+          underline="{{true}}"
+          prefix-icon="link"
+          suffix-icon="external-link"
+          content="查看文档" /><m-link size="large" content="大链接" /><m-link
+          disabled="{{true}}"
+          content="禁用链接" /></demo-block
+      ><demo-block index="03" title="原生路由"
+        ><m-link
+          content="回到首页"
+          url="/pages/index/index"
+          open-type="reLaunch" /></demo-block
+    ></block>
+    <block wx:if="{{comp === 'tabbar'}}"
+      ><demo-block index="01" title="基础标签栏" first="{{true}}"
+        ><view class="demo-tabbar-box"
+          ><m-tabbar
+            fixed="{{false}}"
+            safe-area-inset-bottom="{{false}}"
+            value="{{tb1}}"
+            data-key="tb1"
+            bind:change="onTbChange"
+            ><m-tabbar-item
+              name="home"
+              icon="house"
+              label="首页" /><m-tabbar-item
+              name="explore"
+              icon="compass"
+              label="发现" /><m-tabbar-item
+              name="msg"
+              icon="message-circle"
+              label="消息" /><m-tabbar-item
+              name="user"
+              icon="user"
+              label="我的" /></m-tabbar></view></demo-block
+      ><demo-block index="02" title="红点与数字徽标" first="{{false}}"
+        ><view class="demo-tabbar-box"
+          ><m-tabbar
+            fixed="{{false}}"
+            safe-area-inset-bottom="{{false}}"
+            value="{{tb2}}"
+            data-key="tb2"
+            bind:change="onTbChange"
+            ><m-tabbar-item
+              name="home"
+              icon="house"
+              label="首页" /><m-tabbar-item
+              name="explore"
+              icon="compass"
+              label="发现"
+              dot="{{true}}" /><m-tabbar-item
+              name="msg"
+              icon="message-circle"
+              label="消息"
+              badge="8" /><m-tabbar-item
+              name="user"
+              icon="user"
+              label="我的"
+              badge="99+" /></m-tabbar></view></demo-block
+      ><demo-block index="03" title="毛玻璃与自定义主色" first="{{false}}"
+        ><view class="demo-tabbar-box"
+          ><m-tabbar
+            fixed="{{false}}"
+            safe-area-inset-bottom="{{false}}"
+            value="{{tb3}}"
+            data-key="tb3"
+            bind:change="onTbChange"
+            custom-style="--m-primary-color: #10b981;"
+            ><m-tabbar-item
+              name="grid"
+              icon="layout-grid"
+              label="组件" /><m-tabbar-item
+              name="star"
+              icon="star"
+              label="精选" /><m-tabbar-item
+              name="user"
+              icon="user"
+              label="我的" /></m-tabbar></view></demo-block
+      ><demo-block index="04" title="禁用与图标标签" first="{{false}}"
+        ><view class="demo-tabbar-box"
+          ><m-tabbar
+            fixed="{{false}}"
+            safe-area-inset-bottom="{{false}}"
+            value="{{tb4}}"
+            data-key="tb4"
+            bind:change="onTbChange"
+            ><m-tabbar-item
+              name="home"
+              icon="house"
+              label="首页" /><m-tabbar-item
+              name="msg"
+              icon="message-circle"
+              label="消息"
+              disabled="{{true}}" /><m-tabbar-item
+              name="user"
+              icon="user"
+              label="我的" /></m-tabbar></view></demo-block
+    ></block>
+
+    <block wx:if="{{comp === 'page-sheet'}}">
+      <view class="ud-pad ud-row"
+        ><text>毛玻璃遮罩</text
+        ><m-switch value="{{overlayBlur}}" bind:change="onOverlayBlurChange"
+      /></view>
+      <m-cell title="显示顶部短杠"><m-switch slot="right" value="{{pageSheetHandle}}" bind:change="onPageSheetHandle" /></m-cell>
+      <demo-block index="01" title="原生底部抽屉" first="{{true}}">
+        <view>
+          <m-button color="primary" bind:click="onPageSheetOpen"
+            >打开层叠页</m-button
+          >
+        </view>
+        <m-page-sheet
+          overlay-blur="{{overlayBlur}}"
+          show-handle="{{pageSheetHandle}}"
+          visible="{{pageSheetVisible}}"
+          height="72vh"
+          title="原生层叠页"
+          subtitle="可以下滑或点击关闭"
+          theme="{{theme}}"
+          theme-vars="{{themeVars}}"
+          bind:close="onPageSheetClose"
+        >
+          <view>
+            <m-button
+              shape="round"
+              block="{{true}}"
+              bind:click="onPageSheetClose"
+              >关闭抽屉</m-button
+            >
+          </view>
+        </m-page-sheet>
+      </demo-block>
     </block>
 
     <block wx:if="{{comp === 'upload'}}">
-      <view class="ud-section">选择、预览和删除图片</view>
-      <view class="ud-pad">
-        <m-upload
-          files="{{uploadFiles}}"
-          max-count="{{6}}"
-          max-size="{{5242880}}"
-          bind:add="onUploadAdd"
-          bind:remove="onUploadRemove"
-          bind:oversize="onUploadOversize"
-          bind:error="onUploadError"
+      <demo-block index="01" title="选择、预览和删除图片" first="{{true}}">
+        <view>
+          <m-upload
+            files="{{uploadFiles}}"
+            max-count="{{6}}"
+            max-select-count="{{2}}"
+            max-size="{{5242880}}"
+            bind:add="onUploadAdd"
+            bind:remove="onUploadRemove"
+            bind:oversize="onUploadOversize"
+            bind:error="onUploadError"
+          />
+        </view>
+      </demo-block>
+      <demo-block index="02" title="上传中与失败状态">
+        <view>
+          <m-upload
+            files="{{uploadStatusFiles}}"
+            max-count="{{2}}"
+            bind:retry="onUploadRetry"
+            bind:remove="onUploadStatusRemove"
+          />
+        </view>
+        <m-privacy-popup
+          overlay-blur="{{overlayBlur}}"
+          theme="{{theme}}"
+          theme-vars="{{themeVars}}"
         />
-      </view>
-      <view class="ud-section">上传中与失败状态</view>
-      <view class="ud-pad">
-        <m-upload files="{{uploadStatusFiles}}" max-count="{{2}}" deletable="{{false}}" />
-      </view>
-      <m-privacy-popup overlay-blur="{{overlayBlur}}" theme="{{theme}}" theme-vars="{{themeVars}}" />
+      </demo-block>
     </block>
 
     <block wx:if="{{comp === 'swiper'}}">
-      <view class="ud-section">圆点指示器</view>
-      <view class="ud-pad"><m-swiper list="{{swiperList}}" indicator="dots" /></view>
-      <view class="ud-section">胶囊指示器</view>
-      <view class="ud-pad"><m-swiper list="{{swiperList}}" indicator="dots-bar" autoplay="{{false}}" /></view>
-      <view class="ud-section">数字指示器与露边卡片</view>
-      <m-swiper
-        list="{{swiperList}}"
-        indicator="fraction"
-        previous-margin="48rpx"
-        next-margin="48rpx"
-        autoplay="{{false}}"
-      />
+      <demo-block index="01" title="圆点指示器" first="{{true}}">
+        <view><m-swiper list="{{swiperList}}" indicator="dots" /></view>
+      </demo-block>
+      <demo-block index="02" title="胶囊指示器">
+        <view
+          ><m-swiper
+            list="{{swiperList}}"
+            indicator="dots-bar"
+            autoplay="{{false}}"
+        /></view>
+      </demo-block>
+      <demo-block index="03" title="数字指示器与露边卡片">
+        <m-swiper
+          list="{{swiperList}}"
+          indicator="fraction"
+          previous-margin="48rpx"
+          next-margin="48rpx"
+          autoplay="{{false}}"
+        />
+      </demo-block>
     </block>
 
     <block wx:if="{{comp === 'progress'}}">
-      <view class="ud-section">01 线形与语义状态</view>
-      <view class="ud-pad ud-col">
-        <m-progress percentage="{{progressVal}}" />
-        <m-progress percentage="100" status="success" />
-        <m-progress percentage="45" status="warning" />
-        <m-progress percentage="25" status="error" show-info="{{false}}" />
-      </view>
-      <view class="ud-section">02 环形与自定义尺寸</view>
-      <view class="ud-pad ud-row">
-        <m-progress theme="circle" percentage="{{progressVal}}" />
-        <m-progress theme="circle" percentage="100" status="success" size="120rpx" stroke-width="8rpx" />
-      </view>
+      <demo-block index="01" title="线形与语义状态" first="{{true}}">
+        <view class="ud-col">
+          <m-progress percentage="{{progressVal}}" />
+          <m-progress percentage="100" status="success" />
+          <m-progress percentage="45" status="warning" />
+          <m-progress percentage="25" status="error" show-info="{{false}}" />
+        </view>
+      </demo-block>
+      <demo-block index="02" title="环形与自定义尺寸">
+        <view class="ud-row">
+          <m-progress theme="circle" percentage="{{progressVal}}" />
+          <m-progress
+            theme="circle"
+            percentage="100"
+            status="success"
+            size="120rpx"
+            stroke-width="8rpx"
+          />
+        </view>
+        <view class="ud-grid-3">
+          <m-button
+            size="small"
+            block="{{true}}"
+            variant="outlined"
+            disabled="{{progressVal <= 0}}"
+            bind:click="onDecrease"
+            >-10%</m-button
+          >
+          <m-button
+            size="small"
+            block="{{true}}"
+            variant="filled"
+            bind:click="onResetPct"
+            >重置</m-button
+          >
+          <m-button
+            size="small"
+            block="{{true}}"
+            color="primary"
+            disabled="{{progressVal >= 100}}"
+            bind:click="onIncrease"
+            >+10%</m-button
+          >
+        </view>
+      </demo-block>
     </block>
     <block wx:if="{{comp === 'stepper'}}">
-      <view class="ud-section">阶段 B · 填充与描边</view>
-      <view class="ud-pad ud-row">
-        <m-stepper variant="filled" />
-        <m-stepper variant="outlined" />
-        <m-stepper variant="outlined" size="small" />
-      </view>
-
-      <view class="ud-section">01 受控值与范围</view>
-      <view class="ud-pad ud-col">
-        <m-stepper value="{{stepperVal}}" min="0" max="10" bind:change="onStepperChange" />
-        <view>当前值：{{stepperVal}}</view>
-      </view>
-      <view class="ud-section">02 小数、尺寸与禁用</view>
-      <view class="ud-pad ud-col">
-        <m-stepper default-value="{{0.1}}" step="{{0.2}}" />
-        <m-stepper size="small" disable-input="{{true}}" />
-        <m-stepper disabled="{{true}}" />
-      </view>
+      <demo-block index="01" title="填充与描边" first="{{true}}">
+        <view class="ud-row">
+          <m-stepper variant="filled" />
+          <m-stepper variant="outlined" />
+          <m-stepper variant="outlined" size="small" />
+        </view>
+      </demo-block>
+      <demo-block index="02" title="受控值与范围">
+        <view class="ud-col">
+          <m-stepper
+            value="{{stepperVal}}"
+            min="0"
+            max="10"
+            bind:change="onStepperChange"
+          />
+          <view>当前值：{{stepperVal}}</view>
+        </view>
+      </demo-block>
+      <demo-block index="03" title="小数、尺寸与禁用">
+        <view class="ud-col">
+          <m-stepper default-value="{{0.1}}" step="{{0.2}}" />
+          <m-stepper size="small" disable-input="{{true}}" />
+          <m-stepper disabled="{{true}}" />
+        </view>
+      </demo-block>
+      <demo-block index="04" title="三段连体">
+        <m-stepper variant="joined" />
+      </demo-block>
+      <demo-block index="05" title="电商圆钮">
+        <m-stepper
+          shape="circle"
+          custom-style="--m-stepper-btn-bg: transparent; --m-stepper-plus-bg: var(--m-primary-color); --m-stepper-plus-color: #fff;"
+        />
+      </demo-block>
+      <demo-block index="06" title="自定义连体配色">
+        <view class="ud-col">
+          <m-stepper
+            variant="joined"
+            custom-style="--m-stepper-border-color: #d97706; --m-stepper-btn-color: #d97706; --m-stepper-bg: #fff7ed;"
+          />
+          <m-stepper
+            variant="joined"
+            custom-style="--m-stepper-border-color: #059669; --m-stepper-btn-color: #059669; --m-stepper-bg: #ecfdf5;"
+          />
+        </view>
+      </demo-block>
     </block>
     <block wx:if="{{comp === 'collapse'}}">
-      <view class="ud-section">01 多项展开</view>
-      <m-collapse value="{{collapseVal}}" bind:change="onCollapseChange">
-        <m-collapse-item name="1" title="基础说明" value="查看详情">支持同时展开多个面板。</m-collapse-item>
-        <m-collapse-item name="2" title="更多内容">点击标题切换内容。</m-collapse-item>
-        <m-collapse-item name="3" title="禁用面板" disabled="{{true}}">禁用内容</m-collapse-item>
-      </m-collapse>
-      <view class="ud-section">02 手风琴模式</view>
-      <m-collapse accordion="{{true}}" value="{{accordionVal}}" bind:change="onAccordionChange">
-        <m-collapse-item name="1" title="第一项">每次只展开一项。</m-collapse-item>
-        <m-collapse-item name="2" title="第二项">展开后第一项关闭。</m-collapse-item>
-      </m-collapse>
+      <demo-block index="01" title="多项展开" first="{{true}}">
+        <m-collapse value="{{collapseVal}}" bind:change="onCollapseChange">
+          <m-collapse-item name="1" title="基础说明" value="查看详情"
+            >支持同时展开多个面板。</m-collapse-item
+          >
+          <m-collapse-item name="2" title="更多内容"
+            >点击标题切换内容。</m-collapse-item
+          >
+          <m-collapse-item name="3" title="禁用面板" disabled="{{true}}"
+            >禁用内容</m-collapse-item
+          >
+        </m-collapse>
+      </demo-block>
+      <demo-block index="02" title="手风琴模式">
+        <m-collapse
+          accordion="{{true}}"
+          value="{{accordionVal}}"
+          bind:change="onAccordionChange"
+        >
+          <m-collapse-item name="1" title="第一项"
+            >每次只展开一项。</m-collapse-item
+          >
+          <m-collapse-item name="2" title="第二项"
+            >展开后第一项关闭。</m-collapse-item
+          >
+        </m-collapse>
+      </demo-block>
     </block>
     <block wx:if="{{comp === 'back-top'}}">
-      <view class="ud-section">阶段 B · 主色浮起圆钮</view>
-      <view class="ud-pad"><m-back-top theme="primary" fixed="{{false}}" text="返回顶部" /></view>
+      <demo-block first index="01" title="切换形态、配色与入场动画">
+        <m-segmented
+          options="{{btShapeOptions}}"
+          value="{{btShapeIdx}}"
+          bind:change="onBtShape"
+        />
+        <m-segmented
+          options="{{btThemeOptions}}"
+          value="{{btThemeIdx}}"
+          bind:change="onBtTheme"
+        />
+        <m-segmented
+          size="sm"
+          options="{{btTransitionOptions}}"
+          value="{{btTransIdx}}"
+          bind:change="onBtTrans"
+        />
+      </demo-block>
 
-      <view class="ud-section">01 圆形与胶囊</view>
-      <view class="ud-pad ud-row">
-        <m-back-top fixed="{{false}}" />
-        <m-back-top fixed="{{false}}" text="回到顶部" />
-      </view>
-      <view class="ud-section">02 页面滚动</view>
-      <view class="ud-pad" style="height: 1600rpx">向下滚动，点击悬浮按钮回到顶部。</view>
-      <m-back-top text="顶部" />
+      <demo-block
+        index="02"
+        title="局部滚动列表体验"
+        desc="向下滑动列表超过 120px 触发浮现，点击平滑回顶"
+      >
+        <view class="demo-scroll-box">
+          <scroll-view
+            scroll-y
+            scroll-top="{{btTargetTop}}"
+            scroll-with-animation
+            class="demo-scroll-box__list"
+            bindscroll="onBtScroll"
+          >
+            <view
+              wx:for="{{btList}}"
+              wx:key="*this"
+              class="demo-scroll-box__item"
+            >
+              列表内容项 #{{item}}
+            </view>
+          </scroll-view>
+
+          <m-back-top
+            fixed="{{false}}"
+            scroll-top="{{btScrollTop}}"
+            visibility-height="{{120}}"
+            shape="{{btShapeIdx === '0' ? 'round' : 'pill'}}"
+            theme="{{btThemeIdx === '0' ? 'primary' : 'default'}}"
+            transition="{{btTransitions[btTransIdx]}}"
+            right="24rpx"
+            bottom="24rpx"
+            bind:click="onBtBackToTop"
+          />
+        </view>
+      </demo-block>
+      <demo-block
+        index="03"
+        title="整页滚动回顶"
+        desc="上滑页面超过 240px 后点击右下角主色按钮"
+      >
+        <view class="demo-page-list"
+          ><view
+            wx:for="{{pageList}}"
+            wx:key="*this"
+            class="demo-page-list__item"
+            >整页内容卡片 #{{item}}</view
+          ></view
+        >
+      </demo-block>
+      <m-back-top
+        fixed="{{true}}"
+        scroll-top="{{pageScrollTop}}"
+        visibility-height="{{240}}"
+        shape="{{btShapeIdx === '0' ? 'round' : 'pill'}}"
+        theme="{{btThemeIdx === '0' ? 'primary' : 'default'}}"
+        transition="{{btTransitions[btTransIdx]}}"
+      />
     </block>
     <block wx:if="{{comp === 'privacy-popup'}}">
-      <view class="ud-pad ud-row"><text>毛玻璃遮罩</text><m-switch value="{{overlayBlur}}" bind:change="onOverlayBlurChange" /></view>
-      <view class="ud-section">01 隐私保护授权</view>
-      <view class="ud-pad"><m-button bind:click="onPrivacyOpen">查看隐私授权弹窗</m-button></view>
-      <m-privacy-popup overlay-blur="{{overlayBlur}}"
-        visible="{{privacyVisible}}"
-        theme="{{theme}}"
-        theme-vars="{{themeVars}}"
-        bind:close="onPrivacyClose"
-      />
+      <view class="ud-pad ud-row"
+        ><text>毛玻璃遮罩</text
+        ><m-switch value="{{overlayBlur}}" bind:change="onOverlayBlurChange"
+      /></view>
+      <demo-block index="01" title="隐私保护授权" first="{{true}}">
+        <view
+          ><m-button bind:click="onPrivacyOpen"
+            >查看隐私授权弹窗</m-button
+          ></view
+        >
+        <m-privacy-popup
+          overlay-blur="{{overlayBlur}}"
+          visible="{{privacyVisible}}"
+          theme="{{theme}}"
+          theme-vars="{{themeVars}}"
+          bind:close="onPrivacyClose"
+        />
+      </demo-block>
     </block>
 
     <block wx:if="{{comp === 'transition'}}">
-      <view class="ud-section">双帧安全过渡 · 9 种预设</view>
-      <view class="ud-pad ud-col">
-        <m-switch value="{{transitionVisible}}" bind:change="onTransitionVisibleChange" />
-        <view class="ud-row"><m-button wx:for="{{transitionNames}}" wx:key="*this" size="small" color="{{transitionName === item ? 'primary' : 'default'}}" data-name="{{item}}" bind:click="onTransitionNameChange">{{item}}</m-button></view>
-        <view style="overflow: hidden; min-height: 180rpx; padding: 12rpx;">
-          <m-transition visible="{{transitionVisible}}" name="{{transitionName}}" duration="{{300}}">
-            <view style="padding: 40rpx; border-radius: 18rpx; color: var(--m-text-inverse); background: var(--m-primary-color);">{{transitionName}}</view>
+      <demo-block
+        first
+        index="01"
+        title="双帧安全过渡 · 9 种预设"
+        desc="点击下方任意预设自动重播入场动效"
+      >
+        <!-- 固定高度圆角舞台（overflow: hidden 裁切 slide 轨迹） -->
+        <view class="demo-tr-stage">
+          <m-transition
+            visible="{{trVisible}}"
+            name="{{trName}}"
+            duration="{{280}}"
+          >
+            <view class="demo-tr-card">
+              <m-icon
+                name="sparkles"
+                size="40rpx"
+                color="var(--m-primary-color)"
+              />
+              <view class="demo-tr-card__title">{{trName}}</view>
+              <view class="demo-tr-card__desc">maple-weapp 原生过渡舞台</view>
+            </view>
           </m-transition>
         </view>
-      </view>
+
+        <view
+          style="display: flex; align-items: center; justify-content: space-between; padding: 8rpx 4rpx;"
+        >
+          <text style="font-size: 26rpx; color: var(--m-text-secondary)"
+            >显隐开关</text
+          >
+          <m-switch value="{{trVisible}}" bind:change="onTrToggle" />
+        </view>
+
+        <view class="demo-tr-grid">
+          <m-button
+            wx:for="{{trNames}}"
+            block="{{true}}"
+            m-class="demo-tr-btn"
+            wx:key="*this"
+            size="small"
+            color="{{trName === item ? 'primary' : 'default'}}"
+            variant="{{trName === item ? 'solid' : 'outlined'}}"
+            data-name="{{item}}"
+            bind:click="onTrPick"
+          >
+            {{item}}
+          </m-button>
+        </view>
+      </demo-block>
     </block>
 
     <!-- ==================== Button 按钮 ==================== -->
     <block wx:if="{{comp === 'button'}}">
-      <view class="ud-section">阶段 A · color × variant</view>
-      <view class="ud-pad ud-col">
-        <view>solid</view>
-        <view class="ud-grid-3">
-          <m-button color="primary" variant="solid" block="{{true}}" bind:click="onButtonTap">主色</m-button>
-          <m-button color="danger" variant="solid" block="{{true}}" bind:click="onButtonTap">危险</m-button>
-          <m-button color="success" variant="solid" block="{{true}}" bind:click="onButtonTap">成功</m-button>
+      <demo-block index="01" title="颜色与形态变体" first="{{true}}">
+        <view class="ud-col">
+          <view
+            wx:for="{{buttonVariants}}"
+            wx:key="*this"
+            wx:for-item="variant"
+            class="ud-col"
+          >
+            <text>{{variant}}</text>
+            <view class="ud-grid-2">
+              <m-button
+                wx:for="{{buttonColors}}"
+                wx:key="*this"
+                color="{{item}}"
+                variant="{{variant}}"
+                block="{{true}}"
+                bind:click="onButtonTap"
+                >{{item}}</m-button
+              >
+            </view>
+          </view>
         </view>
-        <view>outlined</view>
-        <view class="ud-grid-3">
-          <m-button color="primary" variant="outlined" block="{{true}}" bind:click="onButtonTap">主色</m-button>
-          <m-button color="danger" variant="outlined" block="{{true}}" bind:click="onButtonTap">危险</m-button>
-          <m-button color="success" variant="outlined" block="{{true}}" bind:click="onButtonTap">成功</m-button>
+      </demo-block>
+      <demo-block index="02" title="尺寸、形状与图标">
+        <view class="ud-col">
+          <view class="ud-grid-3">
+            <m-button
+              wx:for="{{buttonSizes}}"
+              wx:key="*this"
+              color="primary"
+              size="{{item}}"
+              shape="round"
+              block="{{true}}"
+              bind:click="onButtonTap"
+              >{{item}}</m-button
+            >
+          </view>
+          <m-button
+            color="primary"
+            shape="round"
+            icon="sparkles"
+            block="{{true}}"
+            bind:click="onButtonTap"
+            >通栏胶囊按钮</m-button
+          >
         </view>
-        <view>dashed</view>
-        <view class="ud-grid-3">
-          <m-button color="primary" variant="dashed" block="{{true}}" bind:click="onButtonTap">主色</m-button>
-          <m-button color="danger" variant="dashed" block="{{true}}" bind:click="onButtonTap">危险</m-button>
-          <m-button color="success" variant="dashed" block="{{true}}" bind:click="onButtonTap">成功</m-button>
+      </demo-block>
+      <demo-block index="03" title="禁用态与加载态">
+        <view class="ud-grid-2">
+          <m-button color="primary" disabled="{{true}}" block="{{true}}"
+            >禁用态</m-button
+          >
+          <m-button
+            color="primary"
+            loading="{{btnLoading}}"
+            block="{{true}}"
+            bind:click="onTriggerBtnLoading"
+            >{{btnLoading ? '加载中…' : '点击体验加载'}}</m-button
+          >
         </view>
-        <view>filled</view>
-        <view class="ud-grid-3">
-          <m-button color="primary" variant="filled" block="{{true}}" bind:click="onButtonTap">主色</m-button>
-          <m-button color="danger" variant="filled" block="{{true}}" bind:click="onButtonTap">危险</m-button>
-          <m-button color="success" variant="filled" block="{{true}}" bind:click="onButtonTap">成功</m-button>
-        </view>
-        <view>text</view>
-        <view class="ud-grid-3">
-          <m-button color="primary" variant="text" block="{{true}}" bind:click="onButtonTap">主色</m-button>
-          <m-button color="danger" variant="text" block="{{true}}" bind:click="onButtonTap">危险</m-button>
-          <m-button color="success" variant="text" block="{{true}}" bind:click="onButtonTap">成功</m-button>
-        </view>
-      </view>
-
-      <view class="ud-section">01 组件主题与变体</view>
-      <view class="ud-pad ud-col">
-        <view class="ud-grid-3">
-          <m-button color="primary" block="{{true}}" data-label="主按钮" bind:click="onButtonTap">主按钮</m-button>
-          <m-button color="default" block="{{true}}" data-label="默认" bind:click="onButtonTap">默认</m-button>
-          <m-button color="danger" block="{{true}}" data-label="危险" bind:click="onButtonTap">危险</m-button>
-        </view>
-        <view class="ud-grid-3">
-          <m-button color="primary" variant="outlined" block="{{true}}" data-label="描边主钮" bind:click="onButtonTap">
-            描边
-          </m-button>
-          <m-button color="default" variant="outlined" block="{{true}}" data-label="描边默认" bind:click="onButtonTap">
-            描边
-          </m-button>
-          <m-button color="danger" variant="outlined" block="{{true}}" data-label="描边危险" bind:click="onButtonTap">
-            描边
-          </m-button>
-        </view>
-        <view class="ud-grid-3">
-          <m-button color="primary" variant="text" block="{{true}}" data-label="文字主钮" bind:click="onButtonTap">
-            文字
-          </m-button>
-          <m-button color="default" variant="text" block="{{true}}" data-label="文字默认" bind:click="onButtonTap">
-            文字
-          </m-button>
-          <m-button color="danger" variant="text" block="{{true}}" data-label="文字危险" bind:click="onButtonTap">
-            文字
-          </m-button>
-        </view>
-      </view>
-
-      <view class="ud-section">02 尺寸与形状</view>
-      <view class="ud-pad ud-col">
-        <view class="ud-grid-3">
-          <m-button color="primary" size="small" shape="round" block="{{true}}" bind:click="onButtonTap">小号</m-button>
-          <m-button color="primary" size="medium" shape="round" block="{{true}}" bind:click="onButtonTap">
-            中号
-          </m-button>
-          <m-button color="primary" size="large" shape="round" block="{{true}}" bind:click="onButtonTap">大号</m-button>
-        </view>
-        <m-button color="primary" shape="round" block="{{true}}" icon="sparkles" bind:click="onButtonTap">
-          带图标通栏胶囊按钮
-        </m-button>
-      </view>
-
-      <view class="ud-section">03 禁用与加载态</view>
-      <view class="ud-pad ud-grid-2">
-        <m-button color="primary" block="{{true}}" disabled="{{true}}">禁用态</m-button>
-        <m-button color="primary" block="{{true}}" loading="{{btnLoading}}" bind:click="onTriggerBtnLoading">
-          {{btnLoading ? '加载中...' : '点击体验加载'}}
-        </m-button>
-      </view>
+      </demo-block>
     </block>
 
     <!-- ==================== Tag 标签 ==================== -->
     <block wx:elif="{{comp === 'tag'}}">
-      <view class="ud-section">阶段 A · 七组预设色 × 三形态</view>
-      <view class="ud-pad ud-col">
-        <view class="ud-row">
-          <m-tag color="blue" variant="outlined">blue</m-tag>
-          <m-tag color="cyan" variant="outlined">cyan</m-tag>
-          <m-tag color="green" variant="outlined">green</m-tag>
-          <m-tag color="orange" variant="outlined">orange</m-tag>
-          <m-tag color="red" variant="outlined">red</m-tag>
-          <m-tag color="purple" variant="outlined">purple</m-tag>
-          <m-tag color="magenta" variant="outlined">magenta</m-tag>
+      <demo-block index="01" title="七组预设色 × 三形态" first="{{true}}">
+        <view class="ud-col">
+          <view class="ud-row">
+            <m-tag color="blue" variant="outlined">blue</m-tag>
+            <m-tag color="cyan" variant="outlined">cyan</m-tag>
+            <m-tag color="green" variant="outlined">green</m-tag>
+            <m-tag color="orange" variant="outlined">orange</m-tag>
+            <m-tag color="red" variant="outlined">red</m-tag>
+            <m-tag color="purple" variant="outlined">purple</m-tag>
+            <m-tag color="magenta" variant="outlined">magenta</m-tag>
+          </view>
+          <view class="ud-row">
+            <m-tag color="blue" variant="filled">blue</m-tag>
+            <m-tag color="cyan" variant="filled">cyan</m-tag>
+            <m-tag color="green" variant="filled">green</m-tag>
+            <m-tag color="orange" variant="filled">orange</m-tag>
+            <m-tag color="red" variant="filled">red</m-tag>
+            <m-tag color="purple" variant="filled">purple</m-tag>
+            <m-tag color="magenta" variant="filled">magenta</m-tag>
+          </view>
+          <view class="ud-row">
+            <m-tag color="blue" variant="solid">blue</m-tag>
+            <m-tag color="cyan" variant="solid">cyan</m-tag>
+            <m-tag color="green" variant="solid">green</m-tag>
+            <m-tag color="orange" variant="solid">orange</m-tag>
+            <m-tag color="red" variant="solid">red</m-tag>
+            <m-tag color="purple" variant="solid">purple</m-tag>
+            <m-tag color="magenta" variant="solid">magenta</m-tag>
+          </view>
         </view>
+      </demo-block>
+      <demo-block index="02" title="浅底细描边（outlined）">
         <view class="ud-row">
-          <m-tag color="blue" variant="filled">blue</m-tag>
-          <m-tag color="cyan" variant="filled">cyan</m-tag>
-          <m-tag color="green" variant="filled">green</m-tag>
-          <m-tag color="orange" variant="filled">orange</m-tag>
-          <m-tag color="red" variant="filled">red</m-tag>
-          <m-tag color="purple" variant="filled">purple</m-tag>
-          <m-tag color="magenta" variant="filled">magenta</m-tag>
+          <m-tag color="default">默认</m-tag>
+          <m-tag color="primary">主题</m-tag>
+          <m-tag color="success">成功</m-tag>
+          <m-tag color="warning">警示</m-tag>
+          <m-tag color="danger">危险</m-tag>
         </view>
-        <view class="ud-row">
-          <m-tag color="blue" variant="solid">blue</m-tag>
-          <m-tag color="cyan" variant="solid">cyan</m-tag>
-          <m-tag color="green" variant="solid">green</m-tag>
-          <m-tag color="orange" variant="solid">orange</m-tag>
-          <m-tag color="red" variant="solid">red</m-tag>
-          <m-tag color="purple" variant="solid">purple</m-tag>
-          <m-tag color="magenta" variant="solid">magenta</m-tag>
+      </demo-block>
+      <demo-block index="03" title="实心与描边">
+        <view class="ud-col">
+          <view class="ud-row">
+            <m-tag color="primary" variant="solid">实心主题</m-tag>
+            <m-tag color="success" variant="solid">实心成功</m-tag>
+            <m-tag color="danger" variant="solid">实心危险</m-tag>
+          </view>
+          <view class="ud-row">
+            <m-tag color="primary" variant="outlined" shape="round"
+              >描边胶囊</m-tag
+            >
+            <m-tag
+              wx:if="{{tagVisible}}"
+              color="warning"
+              variant="outlined"
+              shape="round"
+              closable="{{true}}"
+              bind:close="onCloseTag"
+            >
+              可关闭
+            </m-tag>
+            <m-tag wx:else color="default" bind:click="onRestoreTag"
+              >点击恢复标签</m-tag
+            >
+            <m-tag color="primary" size="small" shape="round">小号</m-tag>
+            <m-tag color="primary" size="large" shape="round">大号</m-tag>
+          </view>
         </view>
-      </view>
-
-      <view class="ud-section">01 浅底细描边（outlined）</view>
-      <view class="ud-pad ud-row">
-        <m-tag color="default">默认</m-tag>
-        <m-tag color="primary">主题</m-tag>
-        <m-tag color="success">成功</m-tag>
-        <m-tag color="warning">警示</m-tag>
-        <m-tag color="danger">危险</m-tag>
-      </view>
-
-      <view class="ud-section">02 实心与描边</view>
-      <view class="ud-pad ud-col">
-        <view class="ud-row">
-          <m-tag color="primary" variant="solid">实心主题</m-tag>
-          <m-tag color="success" variant="solid">实心成功</m-tag>
-          <m-tag color="danger" variant="solid">实心危险</m-tag>
-        </view>
-        <view class="ud-row">
-          <m-tag color="primary" variant="outlined" shape="round">描边胶囊</m-tag>
-          <m-tag
-            wx:if="{{tagVisible}}"
-            color="warning"
-            variant="outlined"
-            shape="round"
-            closable="{{true}}"
-            bind:close="onCloseTag"
-          >
-            可关闭
-          </m-tag>
-          <m-tag wx:else color="default" bind:click="onRestoreTag">点击恢复标签</m-tag>
-          <m-tag color="primary" size="small" shape="round">小号</m-tag>
-          <m-tag color="primary" size="large" shape="round">大号</m-tag>
-        </view>
-      </view>
+      </demo-block>
     </block>
 
     <!-- ==================== Icon 图标 ==================== -->
     <block wx:elif="{{comp === 'icon'}}">
-      <view class="ud-section">01 常用图标（点击查看名称）</view>
-      <view class="ud-pad ud-icon-grid">
-        <view
-          wx:for="{{icons}}"
-          wx:key="*this"
-          class="ud-icon-cell"
-          hover-class="ud-hover"
-          data-name="{{item}}"
-          bindtap="onCopyIconName"
-        >
-          <m-icon
-            name="{{item}}"
-            size="40rpx"
-            color="var(--m-text-primary)"
-            spin="{{item === 'loader-circle'}}"
-          />
-          <view class="ud-icon-name">{{item}}</view>
+      <demo-block
+        wx:for="{{iconGroups}}"
+        wx:for-item="group"
+        wx:for-index="groupIndex"
+        wx:key="title"
+        index="{{groupIndex + 1}}"
+        title="{{group.title}}"
+        first="{{groupIndex === 0}}"
+      >
+        <view class="ud-icon-grid">
+          <view
+            wx:for="{{group.icons}}"
+            wx:key="*this"
+            class="ud-icon-cell"
+            hover-class="ud-hover"
+            data-name="{{item}}"
+            bindtap="onCopyIconName"
+          >
+            <m-icon
+              name="{{item}}"
+              size="40rpx"
+              color="var(--m-text-primary)"
+              spin="{{item === 'loader-circle'}}"
+            />
+            <view class="ud-icon-name">{{item}}</view>
+          </view>
         </view>
-      </view>
-      <view class="ud-section">02 图片、单色遮罩与外部字体前缀</view>
-      <view class="ud-pad ud-row">
-        <m-icon name="{{demoIconSvg}}" size="48rpx" />
-        <m-icon name="{{demoIconSvg}}" mask="{{true}}" size="48rpx" color="var(--m-primary-color)" />
-        <m-icon prefix="preview-icon" name="star" size="48rpx" color="var(--m-primary-color)" />
-      </view>
+      </demo-block>
+      <demo-block index="06" title="图片、单色遮罩与外部字体前缀">
+        <view class="ud-row">
+          <m-icon name="{{demoIconSvg}}" size="48rpx" />
+          <m-icon
+            name="{{demoIconSvg}}"
+            mask="{{true}}"
+            size="48rpx"
+            color="var(--m-primary-color)"
+          />
+          <m-icon
+            prefix="preview-icon"
+            name="star"
+            size="48rpx"
+            color="var(--m-primary-color)"
+          />
+        </view>
+      </demo-block>
     </block>
 
     <!-- ==================== Image 图片 ==================== -->
     <block wx:elif="{{comp === 'image'}}">
-      <view class="ud-section">01 渐进式加载与圆角</view>
-      <view class="ud-pad">
-        <view class="ud-img-box">
+      <demo-block
+        first
+        index="01"
+        title="加载成功与点击预览"
+        desc="点击任意图片可唤起原生全屏大图预览"
+      >
+        <view
+          style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16rpx;"
+        >
           <m-image
-            src="{{imageError ? invalidImageUrl : demoImageUrl}}"
+            wx:for="{{imgList}}"
+            wx:key="*this"
+            src="{{item}}"
+            width="100%"
+            height="220rpx"
+            radius="20rpx"
             mode="aspectFill"
-            placeholder="mesh"
-            radius="24rpx"
+            preview="{{true}}"
+            lazy-load="{{false}}"
+            preview-urls="{{imgList}}"
           />
         </view>
-      </view>
-      <view class="ud-pad ud-mt">
-        <m-button color="default" block="{{true}}" bind:click="onToggleImageError">
-          {{imageError ? '恢复图片' : '体验裂图兜底'}}
-        </m-button>
-      </view>
+      </demo-block>
+
+      <demo-block index="02" title="加载中与加载失败兜底">
+        <view
+          style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16rpx;"
+        >
+          <view class="demo-img-box">
+            <m-image
+              src=""
+              width="100%"
+              height="200rpx"
+              radius="20rpx"
+              show-loading
+            />
+            <text class="demo-img-label">加载中占位</text>
+          </view>
+          <view class="demo-img-box">
+            <m-image
+              src="{{invalidImageUrl}}"
+              width="100%"
+              height="200rpx"
+              radius="20rpx"
+              show-error
+            />
+            <text class="demo-img-label">加载失败兜底</text>
+          </view>
+        </view>
+      </demo-block>
+
+      <demo-block index="03" title="常用裁剪模式与圆形头像">
+        <view
+          style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16rpx;"
+        >
+          <view class="demo-img-box">
+            <m-image
+              src="{{imgList[0]}}"
+              width="100%"
+              height="160rpx"
+              radius="16rpx"
+              mode="aspectFill"
+            />
+            <text class="demo-img-label">aspectFill</text>
+          </view>
+          <view class="demo-img-box">
+            <m-image
+              src="{{imgList[0]}}"
+              width="100%"
+              height="160rpx"
+              radius="16rpx"
+              mode="aspectFit"
+            />
+            <text class="demo-img-label">aspectFit</text>
+          </view>
+          <view class="demo-img-box">
+            <m-image
+              src="{{imgList[0]}}"
+              width="160rpx"
+              height="160rpx"
+              radius="999rpx"
+              mode="aspectFill"
+            />
+            <text class="demo-img-label">圆形裁剪</text>
+          </view>
+        </view>
+      </demo-block>
     </block>
 
     <!-- ==================== Input 输入框 ==================== -->
+    <block wx:elif="{{comp === 'form'}}"><include src="./form-demo.wxml" /></block>
+    <block wx:elif="{{comp === 'avatar-group'}}">
+      <demo-block index="01" title="头像组" first="{{true}}">
+        <m-avatar-group
+          max="{{avatarMax}}"
+          cascading="{{avatarCascading}}"
+          bind:more-click="onAvatarMore"
+        >
+          <m-avatar src="{{demoAvatarUrl}}" alt="A" /><m-avatar src="{{demoAvatarUrl2}}" alt="B" /><m-avatar alt="C" /><m-avatar
+            alt="D"
+          /><m-avatar alt="E" />
+        </m-avatar-group>
+        <view class="ud-row">
+          <m-button size="small" bind:click="onAvatarDirection"
+            >切换叠放方向</m-button
+          >
+          <m-stepper
+            value="{{avatarMax}}"
+            min="{{2}}"
+            max="{{5}}"
+            bind:change="onAvatarMaxChange"
+          />
+        </view>
+      </demo-block>
+    </block>
     <block wx:elif="{{comp === 'input'}}">
-      <view class="ud-section">阶段 A · 四形态与校验态</view>
-      <view class="ud-pad ud-col">
-        <m-input variant="outlined" status="" placeholder="outlined " tips="" clearable="{{true}}" />
-        <m-input variant="outlined" status="error" placeholder="outlined error" tips="error" clearable="{{true}}" />
-        <m-input variant="outlined" status="warning" placeholder="outlined warning" tips="warning" clearable="{{true}}" />
-        <m-input variant="filled" status="" placeholder="filled " tips="" clearable="{{true}}" />
-        <m-input variant="filled" status="error" placeholder="filled error" tips="error" clearable="{{true}}" />
-        <m-input variant="filled" status="warning" placeholder="filled warning" tips="warning" clearable="{{true}}" />
-        <m-input variant="borderless" status="" placeholder="borderless " tips="" clearable="{{true}}" />
-        <m-input variant="borderless" status="error" placeholder="borderless error" tips="error" clearable="{{true}}" />
-        <m-input variant="borderless" status="warning" placeholder="borderless warning" tips="warning" clearable="{{true}}" />
-        <m-input variant="underlined" status="" placeholder="underlined " tips="" clearable="{{true}}" />
-        <m-input variant="underlined" status="error" placeholder="underlined error" tips="error" clearable="{{true}}" />
-        <m-input variant="underlined" status="warning" placeholder="underlined warning" tips="warning" clearable="{{true}}" />
-      </view>
-
-      <view class="ud-section">01 基础与密码输入</view>
-      <view class="ud-strip">
+      <demo-block first index="01" title="四种形态与默认留白">
         <m-input
-          label="用户名"
-          placeholder="请输入昵称"
+          wx:for="{{inputVariants}}"
+          wx:key="*this"
+          variant="{{item}}"
+          placeholder="{{item}}"
+        />
+        <m-input
+          variant="borderless"
+          paddingless="{{true}}"
+          placeholder="borderless · paddingless"
+        />
+        <m-input
+          variant="underlined"
+          paddingless="{{true}}"
+          placeholder="underlined · paddingless"
+        />
+      </demo-block>
+      <demo-block index="02" title="密码、清除与校验状态">
+        <m-input
+          label="昵称"
           value="{{inputVal}}"
           clearable="{{true}}"
           bind:change="onInputChange"
         />
-        <m-input label="密码" placeholder="请输入密码" password="{{true}}" clearable="{{true}}" />
-        <m-input label="禁用态" default-value="不可编辑内容" disabled="{{true}}" bordered="{{false}}" />
-      </view>
-
-      <view class="ud-section">02 错误提示与图标</view>
-      <view class="ud-strip">
+        <m-input label="密码" password="{{true}}" clearable="{{true}}" />
         <m-input
-          prefix-icon="search"
-          label="邮箱"
-          default-value="invalid-email"
           status="error"
-          tips="请输入正确的邮箱格式"
-          bordered="{{false}}"
+          error-message="请输入有效的邮箱地址"
+          placeholder="外部错误提示"
         />
-      </view>
-      <view class="ud-section">03 后缀插槽</view>
-      <view class="ud-strip">
-        <m-input label="验证码" type="number" maxlength="{{6}}" placeholder="请输入验证码">
+        <m-input
+          status="warning"
+          error-message="请确认输入内容"
+          placeholder="警示状态"
+        />
+        <m-input disabled="{{true}}" default-value="禁用状态" />
+      </demo-block>
+      <demo-block index="03" title="验证码倒计时">
+        <m-input
+          label="验证码"
+          value="{{code}}"
+          type="number"
+          maxlength="{{6}}"
+          bind:change="onCodeChange"
+          placeholder="请输入 6 位验证码"
+        >
           <m-button
             slot="suffix"
             color="primary"
             variant="text"
             size="small"
-            data-label="验证码演示"
-            bind:click="onButtonTap"
+            disabled="{{countdown > 0}}"
+            bind:click="onSendCode"
+            >{{countdown > 0 ? countdown + 's 后重试' : '发送验证码'}}</m-button
           >
-            发送验证码
-          </m-button>
         </m-input>
-      </view>
+      </demo-block>
     </block>
 
     <!-- ==================== Search 搜索框 ==================== -->
     <block wx:elif="{{comp === 'search'}}">
-      <view class="ud-section">阶段 B · 搜索形态与聚焦</view>
-      <view class="ud-pad ud-col">
-        <m-search variant="filled" placeholder="填充形态 · 点击查看光晕" />
-        <m-search variant="outlined" shape="square" placeholder="描边形态" />
-        <m-search variant="outlined" disabled="{{true}}" placeholder="禁用描边" />
-      </view>
-
-      <view class="ud-section">01 胶囊搜索栏（带动作区）</view>
-      <view class="ud-strip ud-strip--pad">
-        <view class="ud-pad">
-          <m-search
-            value="{{searchVal}}"
-            placeholder="搜索壁纸、效率工具..."
-            action="搜索"
-            bind:change="onSearchChange"
-            bind:search="onSearchConfirm"
-            bind:action-click="onSearchConfirm"
-          />
-        </view>
-      </view>
-
-      <view class="ud-section">02 方形圆角搜索栏</view>
-      <view class="ud-strip ud-strip--pad">
-        <view class="ud-pad">
-          <m-search shape="square" placeholder="方形圆角样式" />
-        </view>
-      </view>
-      <view class="ud-section">03 取消动作</view>
-      <view class="ud-pad">
-        <m-search action="取消" placeholder="点击右侧体验取消事件" bind:cancel="onSearchCancel" />
-      </view>
+      <demo-block first index="01" title="输入后展示取消动作">
+        <m-search
+          value="{{searchVal}}"
+          action="取消"
+          action-trigger="input"
+          bind:change="onSearchChange"
+          bind:cancel="onSearchCancel"
+          bind:search="onSearchConfirm"
+        />
+        <m-search
+          shape="square"
+          action="取消"
+          placeholder="方形搜索框，输入后展示取消"
+        />
+      </demo-block>
+      <demo-block index="02" title="聚焦、常驻和隐藏动作">
+        <m-search
+          action="取消"
+          action-trigger="focus"
+          placeholder="聚焦后展示动作"
+        />
+        <m-search
+          action="搜索"
+          action-trigger="always"
+          placeholder="常驻动作"
+          bind:action-click="onSearchConfirm"
+        />
+        <m-search action="取消" action-trigger="never" placeholder="隐藏动作" />
+        <m-search action="取消" disabled="{{true}}" default-value="禁用搜索" />
+      </demo-block>
     </block>
 
     <!-- ==================== Checkbox 复选框 ==================== -->
     <block wx:elif="{{comp === 'checkbox'}}">
-      <view class="ud-section">01 独立勾选（协议场景）</view>
-      <view class="ud-strip">
-        <view class="ud-strip-row">
-          <m-checkbox value="{{agreeChecked}}" shape="round" bind:change="onAgreeChange">
-            我已阅读并同意《用户协议》与《隐私政策》
-          </m-checkbox>
-        </view>
-      </view>
-
-      <view class="ud-section">02 分组多选</view>
-      <view class="ud-strip">
-        <view class="ud-strip-row">
-          <m-checkbox-group value="{{checkboxGroupVal}}" bind:change="onCheckboxGroupChange">
-            <m-checkbox name="maple" label="炽枫橙主题" />
-            <m-checkbox name="sakura" label="绯樱红主题" />
-            <m-checkbox name="forest" label="森林绿主题（禁用）" disabled="{{true}}" />
-          </m-checkbox-group>
-        </view>
-      </view>
+      <demo-block first index="01" title="加粗对勾与形状">
+        <m-checkbox label="方形复选框" default-value="{{true}}" />
+        <m-checkbox label="圆形复选框" shape="round" />
+        <m-checkbox
+          label="禁用已选"
+          default-value="{{true}}"
+          disabled="{{true}}"
+        />
+        <m-checkbox label="禁用未选" disabled="{{true}}" />
+      </demo-block>
+      <demo-block index="02" title="分组多选">
+        <m-checkbox-group
+          value="{{checkboxGroupVal}}"
+          bind:change="onCheckboxGroupChange"
+        >
+          <m-checkbox name="maple" label="选项 A" />
+          <m-checkbox name="sakura" label="选项 B" />
+          <m-checkbox
+            name="forest"
+            label="选项 C（禁用）"
+            disabled="{{true}}"
+          />
+        </m-checkbox-group>
+      </demo-block>
     </block>
 
     <!-- ==================== Radio 单选框 ==================== -->
     <block wx:elif="{{comp === 'radio'}}">
-      <view class="ud-section">01 分组单选（当前：{{radioVal}}）</view>
-      <view class="ud-strip">
-        <view class="ud-strip-row">
-          <m-radio-group value="{{radioVal}}" bind:change="onRadioChange">
-            <m-radio name="light" label="浅色模式" />
-            <m-radio name="dark" label="暗夜深色模式" />
-            <m-radio name="system" label="跟随系统（禁用）" disabled="{{true}}" />
-          </m-radio-group>
-        </view>
-      </view>
+      <demo-block first index="01" title="精致小圆点">
+        <m-radio-group value="{{radioVal}}" bind:change="onRadioChange">
+          <m-radio name="light" label="浅色模式" />
+          <m-radio name="dark" label="深色模式" />
+          <m-radio name="system" label="跟随系统（禁用）" disabled="{{true}}" />
+        </m-radio-group>
+      </demo-block>
+      <demo-block index="02" title="对勾单选">
+        <m-radio-group icon="check" shape="square" default-value="a">
+          <m-radio name="a" label="选项 A" /><m-radio name="b" label="选项 B" />
+        </m-radio-group>
+      </demo-block>
+      <demo-block index="03" title="水平排列">
+        <m-radio-group direction="horizontal" default-value="a">
+          <m-radio name="a" label="选项 A" /><m-radio
+            name="b"
+            label="选项 B"
+          /><m-radio name="c" label="选项 C" />
+        </m-radio-group>
+      </demo-block>
+      <demo-block index="04" title="描边与实心按钮组">
+        <m-radio-group
+          option-type="button"
+          button-style="outline"
+          default-value="a"
+        >
+          <m-radio name="a" label="选项 A" /><m-radio
+            name="b"
+            label="选项 B"
+          /><m-radio name="c" label="禁用" disabled="{{true}}" />
+        </m-radio-group>
+        <m-radio-group
+          option-type="button"
+          button-style="solid"
+          default-value="a"
+        >
+          <m-radio name="a" label="选项 A" /><m-radio
+            name="b"
+            label="选项 B"
+          /><m-radio name="c" label="选项 C" />
+        </m-radio-group>
+      </demo-block>
     </block>
 
     <!-- ==================== Badge 徽标 ==================== -->
     <block wx:elif="{{comp === 'badge'}}">
-      <view class="ud-section">阶段 C · 语义色与抗干扰环</view><view class="ud-pad ud-row"><m-badge count="8" color="var(--m-danger-color)"><m-avatar alt="危" /></m-badge><m-badge count="18" color="var(--m-primary-color)"><m-avatar alt="信" /></m-badge><m-badge count="28" color="var(--m-success-color)"><m-avatar alt="成" /></m-badge></view>
-
-      <view class="ud-section">01 红点与数字角标</view>
-      <view class="ud-strip">
-        <view class="ud-strip-row">
-          <view class="ud-row" style="gap: 48rpx">
-            <m-badge dot="{{true}}">
-              <m-avatar alt="枫" shape="round" />
-            </m-badge>
-            <m-badge count="{{8}}">
-              <m-avatar alt="叶" shape="round" />
-            </m-badge>
-            <m-badge count="{{128}}" max-count="{{99}}">
-              <m-avatar alt="馆" shape="round" />
-            </m-badge>
-            <m-badge count="NEW" color="var(--m-primary-color)">
-              <m-avatar icon="sparkles" shape="round" />
-            </m-badge>
+      <demo-block index="01" title="语义色与抗干扰环" first="{{true}}"
+        ><view class="ud-row"
+          ><m-badge count="8" color="var(--m-danger-color)"
+            ><m-avatar alt="危" /></m-badge
+          ><m-badge count="18" color="var(--m-primary-color)"
+            ><m-avatar alt="信" /></m-badge
+          ><m-badge count="28" color="var(--m-success-color)"
+            ><m-avatar alt="成" /></m-badge
+        ></view>
+      </demo-block>
+      <demo-block index="02" title="红点与数字角标">
+        <view class="ud-strip">
+          <view class="ud-strip-row">
+            <view class="ud-row" style="gap: 48rpx">
+              <m-badge dot="{{true}}">
+                <m-avatar alt="枫" shape="round" />
+              </m-badge>
+              <m-badge count="{{8}}">
+                <m-avatar alt="叶" shape="round" />
+              </m-badge>
+              <m-badge count="{{128}}" max-count="{{99}}">
+                <m-avatar alt="馆" shape="round" />
+              </m-badge>
+              <m-badge count="NEW" color="var(--m-primary-color)">
+                <m-avatar icon="sparkles" shape="round" />
+              </m-badge>
+            </view>
           </view>
         </view>
-      </view>
-      <view class="ud-section">02 独立徽标、零值与偏移</view>
-      <view class="ud-pad ud-row">
-        <m-badge standalone="{{true}}" count="{{8}}" />
-        <m-badge standalone="{{true}}" count="{{0}}" show-zero="{{true}}" />
-        <m-badge standalone="{{true}}" count="NEW" color="var(--m-primary-color)" />
-        <m-badge count="{{9}}" offset="{{[-8, 8]}}"><m-avatar size="small" alt="移" /></m-badge>
-      </view>
+      </demo-block>
+      <demo-block index="03" title="独立徽标、零值与偏移">
+        <view class="ud-row">
+          <m-badge standalone="{{true}}" count="{{8}}" />
+          <m-badge standalone="{{true}}" count="{{0}}" show-zero="{{true}}" />
+          <m-badge
+            standalone="{{true}}"
+            count="NEW"
+            color="var(--m-primary-color)"
+          />
+          <m-badge count="{{9}}" offset="{{[-8, 8]}}"
+            ><m-avatar size="small" alt="移"
+          /></m-badge>
+        </view>
+      </demo-block>
     </block>
 
     <!-- ==================== Avatar 头像 ==================== -->
     <block wx:elif="{{comp === 'avatar'}}">
-      <view class="ud-section">阶段 C · 叠放头像环</view><view class="ud-pad ud-row"><m-avatar stacked="{{true}}" alt="甲" /><m-avatar stacked="{{true}}" alt="乙" custom-style="margin-left: -40rpx;" /><m-avatar stacked="{{true}}" alt="丙" custom-style="margin-left: -40rpx;" /></view>
-
-      <view class="ud-section">01 尺寸与形状</view>
-      <view class="ud-strip">
-        <view class="ud-strip-row">
-          <view class="ud-row" style="align-items: center; gap: 28rpx">
-            <m-avatar size="small" alt="S" />
-            <m-avatar size="medium" alt="M" />
-            <m-avatar size="large" alt="L" />
-            <m-avatar size="medium" shape="round" icon="sparkles" />
+      <demo-block index="01" title="尺寸与形状" first="{{true}}">
+        <view class="ud-strip">
+          <view class="ud-strip-row">
+            <view class="ud-row" style="align-items: center; gap: 28rpx">
+              <m-avatar size="small" alt="S" />
+              <m-avatar size="medium" alt="M" />
+              <m-avatar size="large" alt="L" />
+              <m-avatar size="medium" shape="round" icon="sparkles" />
+            </view>
           </view>
         </view>
-      </view>
-
-      <view class="ud-section">02 图片与裂图兜底</view>
-      <view class="ud-strip">
-        <view class="ud-strip-row">
-          <view class="ud-row" style="align-items: center; gap: 28rpx">
-            <m-avatar size="large" src="{{demoImageUrl}}" />
-            <m-avatar size="large" shape="round" src="{{demoImageUrl}}" />
-            <m-avatar size="large" src="{{invalidImageUrl}}" alt="兜底" />
+      </demo-block>
+      <demo-block index="02" title="图片与裂图兜底">
+        <view class="ud-strip">
+          <view class="ud-strip-row">
+            <view class="ud-row" style="align-items: center; gap: 28rpx">
+              <m-avatar size="large" src="{{demoAvatarUrl}}" />
+              <m-avatar size="large" shape="round" src="{{demoAvatarUrl2}}" />
+              <m-avatar size="large" src="{{invalidImageUrl}}" alt="兜底" />
+            </view>
           </view>
         </view>
-      </view>
+      </demo-block>
+      <demo-block index="03" title="头像组">
+        <m-avatar-group
+          max="{{avatarMax}}"
+          cascading="{{avatarCascading}}"
+          bind:more-click="onAvatarMore"
+        >
+          <m-avatar src="{{demoAvatarUrl}}" alt="A" /><m-avatar src="{{demoAvatarUrl2}}" alt="B" /><m-avatar alt="C" /><m-avatar
+            alt="D"
+          /><m-avatar alt="E" />
+        </m-avatar-group>
+        <view class="ud-row">
+          <m-button size="small" bind:click="onAvatarDirection"
+            >切换叠放方向</m-button
+          >
+          <m-stepper
+            value="{{avatarMax}}"
+            min="{{2}}"
+            max="{{5}}"
+            bind:change="onAvatarMaxChange"
+          />
+        </view>
+      </demo-block>
     </block>
 
     <!-- ==================== Divider 分割线 ==================== -->
     <block wx:elif="{{comp === 'divider'}}">
-      <view class="ud-section">01 实线、虚线与文案对齐</view>
-      <view class="ud-strip ud-strip--pad">
-        <view class="ud-pad">
-          <m-divider />
-          <m-divider content="居中文字" />
-          <m-divider content="左侧文字" align="left" />
-          <m-divider content="右侧虚线" align="right" dashed="{{true}}" />
-          <m-divider><m-icon name="sparkles" size="28rpx" color="var(--m-primary-color)" /></m-divider>
+      <demo-block index="01" title="实线、虚线与文案对齐" first="{{true}}">
+        <view class="ud-strip ud-strip--pad">
+          <view>
+            <m-divider />
+            <m-divider content="居中文字" />
+            <m-divider content="左侧文字" align="left" />
+            <m-divider content="右侧虚线" align="right" dashed="{{true}}" />
+            <m-divider
+              ><m-icon
+                name="sparkles"
+                size="28rpx"
+                color="var(--m-primary-color)"
+            /></m-divider>
+          </view>
         </view>
-      </view>
+      </demo-block>
+      <demo-block
+        index="02"
+        title="垂直分割线"
+        desc="适用于行内操作链接、状态标签分隔"
+      >
+        <view
+          style="display: flex; align-items: center; font-size: 26rpx; color: var(--m-primary-color);"
+        >
+          <text>编辑</text><m-divider direction="vertical" /> <text>分享</text
+          ><m-divider direction="vertical" dashed="{{true}}" />
+          <text style="color: var(--m-danger-color)">删除</text
+          ><m-divider direction="vertical" color="var(--m-primary-color)" />
+          <text>更多</text>
+        </view>
+      </demo-block>
+      <demo-block index="03" title="自定义高度与间距">
+        <view class="ud-row"
+          ><text>高度 48rpx</text
+          ><m-divider
+            direction="vertical"
+            custom-style="--m-divider-vertical-height: 48rpx; --m-divider-vertical-margin: 24rpx;"
+          /><text>自定义间距</text></view
+        >
+      </demo-block>
     </block>
 
     <!-- ==================== Loading 加载 ==================== -->
     <block wx:elif="{{comp === 'loading'}}">
-      <view class="ud-section">01 风格与排布</view>
-      <view class="ud-strip">
-        <view class="ud-strip-row">
-          <m-loading text="环形加载中..." />
-          <m-loading theme="aurora" text="极光加载中..." />
+      <demo-block first index="01" title="风格对比与排列方向">
+        <view class="demo-grid-2">
+          <view class="demo-tile">
+            <m-loading theme="circular" text="环形加载..." />
+          </view>
+          <view class="demo-tile">
+            <m-loading theme="aurora" text="极光加载..." />
+          </view>
+          <view class="demo-tile">
+            <m-loading theme="circular" layout="vertical" text="垂直环形" />
+          </view>
+          <view class="demo-tile">
+            <m-loading theme="aurora" layout="vertical" text="垂直极光" />
+          </view>
         </view>
-        <view class="ud-strip-row" style="justify-content: space-around">
-          <m-loading layout="vertical" size="52rpx" text="垂直环形" />
-          <m-loading theme="aurora" layout="vertical" size="52rpx" text="垂直极光" />
+      </demo-block>
+
+      <demo-block index="02" title="尺寸阶梯与主题色">
+        <view class="demo-grid-2">
+          <view class="demo-tile">
+            <m-loading size="32rpx" text="小号 32rpx" />
+          </view>
+          <view class="demo-tile">
+            <m-loading size="52rpx" text="大号 52rpx" />
+          </view>
+          <view class="demo-tile">
+            <m-loading color="var(--m-success-color)" text="成功绿" />
+          </view>
+          <view class="demo-tile">
+            <m-loading color="var(--m-warning-color)" text="琥珀橙" />
+          </view>
         </view>
-      </view>
+      </demo-block>
     </block>
 
     <!-- ==================== Textarea 多行文本 ==================== -->
     <block wx:elif="{{comp === 'textarea'}}">
-      <view class="ud-section">阶段 B · 四形态与校验态</view>
-      <view class="ud-pad ud-col">
-        <m-textarea variant="outlined" status="" placeholder="outlined " maxlength="80" />
-        <m-textarea variant="outlined" status="error" placeholder="outlined error" maxlength="80" />
-        <m-textarea variant="outlined" status="warning" placeholder="outlined warning" maxlength="80" />
-        <m-textarea variant="filled" status="" placeholder="filled " maxlength="80" />
-        <m-textarea variant="filled" status="error" placeholder="filled error" maxlength="80" />
-        <m-textarea variant="filled" status="warning" placeholder="filled warning" maxlength="80" />
-        <m-textarea variant="borderless" status="" placeholder="borderless " maxlength="80" />
-        <m-textarea variant="borderless" status="error" placeholder="borderless error" maxlength="80" />
-        <m-textarea variant="borderless" status="warning" placeholder="borderless warning" maxlength="80" />
-        <m-textarea variant="underlined" status="" placeholder="underlined " maxlength="80" />
-        <m-textarea variant="underlined" status="error" placeholder="underlined error" maxlength="80" />
-        <m-textarea variant="underlined" status="warning" placeholder="underlined warning" maxlength="80" />
-      </view>
-
-      <view class="ud-section">01 通栏模式（带字数统计）</view>
-      <view class="ud-strip">
+      <demo-block first index="01" title="默认两行自适应">
+        <m-textarea placeholder="输入内容后自动增高" maxlength="{{200}}" />
+      </demo-block>
+      <demo-block index="02" title="一行起步">
+        <m-textarea min-rows="{{1}}" placeholder="从一行开始输入" />
+      </demo-block>
+      <demo-block index="03" title="最多四行，超出内部滚动">
+        <m-textarea max-rows="{{4}}" placeholder="输入多行内容体验内部滚动" />
+      </demo-block>
+      <demo-block index="04" title="四种形态">
         <m-textarea
-          label="反馈建议"
-          placeholder="写下你的使用体验或功能建议..."
-          value="{{textareaVal}}"
-          maxlength="{{120}}"
-          bind:change="onTextareaChange"
+          wx:for="{{inputVariants}}"
+          wx:key="*this"
+          variant="{{item}}"
+          placeholder="{{item}}"
+          min-rows="{{1}}"
         />
-      </view>
-
-      <view class="ud-section">02 边框自适应模式</view>
-      <view class="ud-pad">
-        <m-textarea placeholder="输入内容自动撑高..." bordered="{{true}}" auto-height="{{true}}" maxlength="{{200}}" />
-      </view>
+        <m-textarea disabled="{{true}}" default-value="禁用的多行文本" />
+      </demo-block>
     </block>
 
     <!-- ==================== ActionSheet 动作面板 ==================== -->
     <block wx:elif="{{comp === 'action-sheet'}}">
-      <view class="ud-pad ud-row"><text>毛玻璃遮罩</text><m-switch value="{{overlayBlur}}" bind:change="onOverlayBlurChange" /></view>
-      <view class="ud-section">01 触发示例</view>
-      <view class="ud-strip">
-        <view class="ud-strip-row" hover-class="ud-hover" bindtap="onOpenActionSheet">
-          <view class="ud-label">唤起底部动作面板（含副标题与危险项）</view>
-          <m-icon name="chevron-right" size="28rpx" color="var(--m-text-placeholder)" />
+      <view class="ud-pad ud-row"
+        ><text>毛玻璃遮罩</text
+        ><m-switch value="{{overlayBlur}}" bind:change="onOverlayBlurChange"
+      /></view>
+      <demo-block index="01" title="触发示例" first="{{true}}">
+        <view class="ud-strip">
+          <view
+            class="ud-strip-row"
+            hover-class="ud-hover"
+            bindtap="onOpenActionSheet"
+          >
+            <view class="ud-label">唤起底部动作面板（含副标题与危险项）</view>
+            <m-icon
+              name="chevron-right"
+              size="28rpx"
+              color="var(--m-text-placeholder)"
+            />
+          </view>
         </view>
-      </view>
+      </demo-block>
     </block>
 
     <!-- ==================== NoticeBar 通告栏 ==================== -->
     <block wx:elif="{{comp === 'notice-bar'}}">
-      <view class="ud-section">阶段 C · 四组语义色</view><view class="ud-pad ud-col"><m-notice-bar theme="info" content="信息提示" /><m-notice-bar theme="warning" content="警告提示" /><m-notice-bar theme="danger" content="危险提示" /><m-notice-bar theme="success" content="操作成功" /></view>
-
-      <view class="ud-section">01 四套主题色阶</view>
-      <view class="ud-col">
+      <demo-block first index="01" title="四组语义色阶">
         <m-notice-bar
-          theme="primary"
-          content="欢迎查看 maple-weapp 组件展台"
-          is-link="{{true}}"
-          bind:click="onNoticeLink"
+          theme="info"
+          content="maple-weapp 基于纯原生 TS + Sass，零运行时依赖。"
         />
         <m-notice-bar
           theme="warning"
-          prefix-icon="circle-alert"
-          content="当前处于本地开发模式，已启用可关闭按钮"
-          closable="{{true}}"
+          content="当前处于本地开发模式，已启用可关闭按钮。"
+          closable
         />
-        <m-notice-bar theme="error" prefix-icon="wifi-off" content="网络连接已断开，请检查网络设置后重试" />
-        <m-notice-bar theme="default" content="这是一条中性默认风格的系统提示通告" />
-      </view>
+        <m-notice-bar
+          theme="danger"
+          prefix-icon="wifi-off"
+          content="网络连接已断开，请检查网络设置后重试。"
+        />
+        <m-notice-bar theme="success" content="内容已加载，可以继续操作。" />
+      </demo-block>
+
+      <demo-block index="02" title="跳转箭头与多行折行">
+        <m-notice-bar
+          theme="info"
+          content="查看组件设计与交互说明"
+          is-link="{{true}}"
+          bind:click="onNoticeTap"
+        />
+        <m-notice-bar
+          theme="warning"
+          content="当通告文案较长且需要完整阅读时，组件默认自动折行展示，避免关键提示被截断。"
+        />
+      </demo-block>
     </block>
 
     <!-- ==================== Switch 开关 ==================== -->
     <block wx:elif="{{comp === 'switch'}}">
-      <view class="ud-section">01 基础与尺寸</view>
-      <view class="ud-strip">
-        <view class="ud-strip-row">
-          <view class="ud-label">Medium（默认）：{{switchVal ? '开启' : '关闭'}}</view>
-          <m-switch value="{{switchVal}}" bind:change="onSwitchChange" />
+      <demo-block index="01" title="基础与尺寸" first="{{true}}">
+        <view class="ud-strip">
+          <view class="ud-strip-row">
+            <view class="ud-label"
+              >Medium（默认）：{{switchVal ? '开启' : '关闭'}}</view
+            >
+            <m-switch value="{{switchVal}}" bind:change="onSwitchChange" />
+          </view>
+          <view class="ud-strip-row">
+            <view class="ud-label">Small 小尺寸</view>
+            <m-switch size="small" default-value="{{true}}" />
+          </view>
+          <view class="ud-strip-row">
+            <view class="ud-label">Large 大尺寸</view>
+            <m-switch size="large" default-value="{{false}}" />
+          </view>
         </view>
-        <view class="ud-strip-row">
-          <view class="ud-label">Small 小尺寸</view>
-          <m-switch size="small" default-value="{{true}}" />
+      </demo-block>
+      <demo-block index="02" title="状态与局部定制">
+        <view class="ud-strip">
+          <view class="ud-strip-row">
+            <view class="ud-label">加载态</view>
+            <m-switch value="{{true}}" loading="{{true}}" />
+          </view>
+          <view class="ud-strip-row">
+            <view class="ud-label">开启禁用态</view>
+            <m-switch value="{{true}}" disabled="{{true}}" />
+          </view>
+          <view class="ud-strip-row">
+            <view class="ud-label">关闭禁用态</view>
+            <m-switch value="{{false}}" disabled="{{true}}" />
+          </view>
+          <view class="ud-strip-row">
+            <view class="ud-label">局部覆写翡翠绿</view>
+            <m-switch
+              default-value="{{true}}"
+              custom-style="--m-switch-checked-color: #10b981;"
+            />
+          </view>
         </view>
-        <view class="ud-strip-row">
-          <view class="ud-label">Large 大尺寸</view>
-          <m-switch size="large" default-value="{{false}}" />
-        </view>
-      </view>
-
-      <view class="ud-section">02 状态与局部定制</view>
-      <view class="ud-strip">
-        <view class="ud-strip-row">
-          <view class="ud-label">加载态</view>
-          <m-switch value="{{true}}" loading="{{true}}" />
-        </view>
-        <view class="ud-strip-row">
-          <view class="ud-label">开启禁用态</view>
-          <m-switch value="{{true}}" disabled="{{true}}" />
-        </view>
-        <view class="ud-strip-row">
-          <view class="ud-label">关闭禁用态</view>
-          <m-switch value="{{false}}" disabled="{{true}}" />
-        </view>
-        <view class="ud-strip-row">
-          <view class="ud-label">局部覆写翡翠绿</view>
-          <m-switch default-value="{{true}}" custom-style="--m-switch-checked-color: #10b981;" />
-        </view>
-      </view>
+      </demo-block>
     </block>
 
     <!-- ==================== Cell 单元格 ==================== -->
     <block wx:elif="{{comp === 'cell'}}">
-      <view class="ud-section">01 分组单元格</view>
-      <view class="ud-pad">
-        <m-cell-group inset="{{true}}">
-          <m-cell title="外观与主题" value="4 套皮肤" is-link="{{true}}" bind:click="onButtonTap" />
-          <m-cell title="存储与缓存管理" value="1.92 MB" is-link="{{true}}" bind:click="onButtonTap" />
-          <m-cell title="关于组件库" value="v1.0.0" />
-        </m-cell-group>
-      </view>
+      <demo-block index="01" title="分组单元格" first="{{true}}">
+        <view>
+          <m-cell-group inset="{{true}}">
+            <m-cell
+              title="外观与主题"
+              value="4 套皮肤"
+              is-link="{{true}}"
+              bind:click="onButtonTap"
+            />
+            <m-cell
+              title="存储与缓存管理"
+              value="1.92 MB"
+              is-link="{{true}}"
+              bind:click="onButtonTap"
+            />
+            <m-cell title="关于组件库" value="v1.0.0" />
+          </m-cell-group>
+        </view>
+      </demo-block>
     </block>
 
     <!-- ==================== Skeleton 骨架屏 ==================== -->
     <block wx:elif="{{comp === 'skeleton'}}">
-      <view class="ud-section">01 状态切换</view>
-      <view class="ud-strip">
-        <view class="ud-strip-row">
-          <view class="ud-label">显示骨架占位</view>
-          <m-switch value="{{skeletonLoading}}" bind:change="onToggleSkeleton" />
+      <demo-block first index="01" title="全局开关与动效模式">
+        <m-cell-group inset>
+          <m-cell title="显示骨架占位 (loading)">
+            <m-switch
+              slot="right"
+              value="{{skLoading}}"
+              bind:change="onSkToggle"
+            />
+          </m-cell>
+        </m-cell-group>
+        <m-segmented
+          size="sm"
+          options="{{skAnimOptions}}"
+          value="{{skAnimIdx}}"
+          bind:change="onSkAnim"
+        />
+      </demo-block>
+
+      <demo-block index="02" title="纯文本段落（preset='text'）">
+        <view class="demo-card">
+          <m-skeleton
+            loading="{{skLoading}}"
+            animation="{{skAnims[skAnimIdx]}}"
+            preset="text"
+            rows="{{3}}"
+          >
+            <view class="demo-card__title">maple-weapp 设计哲学</view>
+            <view class="demo-card__desc"
+              >以三级 CSS 变量驱动深浅色与品牌换肤，保持纯原生渲染性能。</view
+            >
+          </m-skeleton>
         </view>
-      </view>
-      <view class="ud-pad ud-mt">
-        <m-skeleton loading="{{skeletonLoading}}" rows="{{3}}" animated="{{true}}">
-          <view class="ud-label">加载完成后的真实内容展示区。</view>
-        </m-skeleton>
-      </view>
+      </demo-block>
+
+      <demo-block index="03" title="头像图文（preset='avatar-text'）">
+        <view class="demo-card">
+          <m-skeleton
+            loading="{{skLoading}}"
+            animation="{{skAnims[skAnimIdx]}}"
+            preset="avatar-text"
+            rows="{{2}}"
+          >
+            <view style="display: flex; align-items: center; gap: 20rpx">
+              <m-avatar alt="M" />
+              <view>
+                <view class="demo-card__title">Maple Design</view>
+                <view class="demo-card__desc">纯原生组件与主题演示</view>
+              </view>
+            </view>
+          </m-skeleton>
+        </view>
+      </demo-block>
+
+      <demo-block index="04" title="封面卡片与双列网格（card / grid）">
+        <view class="demo-card">
+          <m-skeleton
+            loading="{{skLoading}}"
+            animation="{{skAnims[skAnimIdx]}}"
+            preset="card"
+          >
+            <view class="demo-card__title">封面内容已就绪</view>
+            <view class="demo-card__desc"
+              >适用于文章封面、活动卡片或商品详情首屏占位。</view
+            >
+          </m-skeleton>
+        </view>
+        <view class="demo-card">
+          <m-skeleton
+            loading="{{skLoading}}"
+            animation="{{skAnims[skAnimIdx]}}"
+            preset="grid"
+          >
+            <view
+              style="display: grid; grid-template-columns: 1fr 1fr; gap: 16rpx"
+            >
+              <view class="demo-card__sub">网格卡片 A</view>
+              <view class="demo-card__sub">网格卡片 B</view>
+            </view>
+          </m-skeleton>
+        </view>
+      </demo-block>
     </block>
 
     <!-- ==================== Empty 空状态 ==================== -->
     <block wx:elif="{{comp === 'empty'}}">
-      <view class="ud-section">01 基础空态</view>
-      <view class="ud-pad">
-        <m-empty
-          icon="image"
-          title="暂无收藏作品"
-          description="去展馆点亮你喜欢的壁纸红心吧"
-          action-text="去逛逛"
-          bind:action="onEmptyAction"
+      <demo-block first index="01" title="四套语义预设（preset）">
+        <m-segmented
+          size="sm"
+          options="{{emptyPresetOptions}}"
+          value="{{emptyPresetIdx}}"
+          bind:change="onEmptyPreset"
         />
-      </view>
+        <view class="demo-card">
+          <m-empty preset="{{emptyPresets[emptyPresetIdx]}}">
+            <m-button
+              color="primary"
+              size="small"
+              shape="round"
+              bind:click="onEmptyAction"
+            >
+              {{emptyPresetIdx === '2' || emptyPresetIdx === '3' ? '重新加载' :
+              '刷新列表'}}
+            </m-button>
+          </m-empty>
+        </view>
+      </demo-block>
+
+      <demo-block index="02" title="紧凑卡片模式（compact）">
+        <m-empty
+          compact
+          preset="search"
+          title="暂无匹配组件"
+          description="试试输入 button、form 或 toast"
+        />
+      </demo-block>
+      <demo-block index="03" title="自定义图片与底部描述">
+        <m-empty
+          image="{{customEmptyImg}}"
+          image-size="180rpx"
+          title="暂无收藏内容"
+          description="这里支持传入自定义插画或品牌图形"
+        >
+          <m-button
+            color="primary"
+            size="small"
+            shape="round"
+            bind:click="onEmptyAction"
+            >去探索内容</m-button
+          >
+          <view
+            style="margin-top: 20rpx; font-size: 24rpx; color: var(--m-text-placeholder);"
+            >或前往帮助中心查看完整接入文档</view
+          >
+        </m-empty>
+      </demo-block>
     </block>
 
     <!-- ==================== Navbar / Tabs / Segmented ==================== -->
     <block wx:elif="{{comp === 'navbar'}}">
-      <view class="ud-section">01 真实运行态</view>
-      <view class="ud-strip">
-        <view class="ud-strip-row">
-          <view class="ud-label">当前页面顶部即为 &lt;m-navbar&gt; 真实效果，自动避让状态栏与右上角微信胶囊。</view>
-        </view>
-      </view>
+      <m-notice-bar
+        theme="info"
+        content="预览说明：下方状态栏与胶囊仅模拟微信原生环境。真实胶囊由微信客户端渲染，并非 m-navbar 组件自带。"
+      />
+      <demo-block first index="01" title="基础居中与右侧操作">
+        <demo-nav-frame>
+          <m-navbar z-index="{{0}}"
+            fixed="{{false}}" placeholder="{{false}}"
+            safe-area-inset-top="{{false}}"
+            title="组件详情"
+            left-text="返回"
+          >
+            <text
+              slot="right"
+              style="font-size: 26rpx; color: var(--m-primary-color); font-weight: 600;"
+              >保存</text
+            >
+          </m-navbar>
+        </demo-nav-frame>
+      </demo-block>
+
+      <demo-block index="02" title="左对齐标题与副标题">
+        <demo-nav-frame>
+          <m-navbar z-index="{{0}}"
+            fixed="{{false}}" placeholder="{{false}}"
+            safe-area-inset-top="{{false}}"
+            show-back="{{false}}"
+            title="枫叶组件库"
+            subtitle="Pure Native WeApp UI"
+            title-align="left"
+          />
+        </demo-nav-frame>
+      </demo-block>
+
+      <demo-block index="03" title="自定义背景色与反白文字">
+        <demo-nav-frame dark="{{true}}" background="var(--m-primary-color)">
+          <m-navbar z-index="{{0}}"
+            fixed="{{false}}" placeholder="{{false}}"
+            safe-area-inset-top="{{false}}"
+            title="品牌主题顶栏"
+            background="var(--m-primary-color)"
+            title-color="#ffffff"
+          />
+        </demo-nav-frame>
+        <demo-nav-frame dark="{{true}}" background="#1d2129">
+          <m-navbar z-index="{{0}}"
+            fixed="{{false}}" placeholder="{{false}}"
+            safe-area-inset-top="{{false}}"
+            title="深邃暗夜顶栏"
+            background="linear-gradient(135deg, #1d2129 0%, #334155 100%)"
+            title-color="#ffffff"
+          />
+        </demo-nav-frame>
+      </demo-block>
+
+      <demo-block index="04" title="内嵌搜索框（自定义 title 插槽）">
+        <demo-nav-frame>
+          <m-navbar z-index="{{0}}" fixed="{{false}}" placeholder="{{false}}" safe-area-inset-top="{{false}}" title="">
+            <view slot="title" class="demo-nav-search">
+              <m-icon
+                name="search"
+                size="28rpx"
+                color="var(--m-text-placeholder)"
+              />
+              <text class="demo-nav-search__ph">搜索组件、图标或 Token...</text>
+            </view>
+            <m-icon slot="right" name="sliders-horizontal" size="34rpx" />
+          </m-navbar>
+        </demo-nav-frame>
+      </demo-block>
+
+      <demo-block index="05" title="自定义左侧双图标与右侧消息">
+        <demo-nav-frame>
+          <m-navbar z-index="{{0}}"
+            fixed="{{false}}" placeholder="{{false}}"
+            safe-area-inset-top="{{false}}"
+            show-back="{{false}}"
+            title="探索发现"
+          >
+            <view
+              slot="left"
+              style="display: flex; align-items: center; gap: 20rpx"
+            >
+              <m-icon name="chevron-left" size="36rpx" />
+              <m-icon name="layout-grid" size="32rpx" />
+            </view>
+            <view
+              slot="right"
+              style="display: flex; align-items: center; gap: 20rpx"
+            >
+              <m-icon name="search" size="34rpx" />
+              <m-badge dot>
+                <m-icon name="message-circle" size="34rpx" />
+              </m-badge>
+            </view>
+          </m-navbar>
+        </demo-nav-frame>
+      </demo-block>
+      <demo-block index="06" title="左侧双键胶囊"
+        ><demo-nav-frame
+          ><m-navbar z-index="{{0}}"
+            fixed="{{false}}" placeholder="{{false}}"
+            safe-area-inset-top="{{false}}"
+            left-capsule="{{true}}"
+            title="标题文字"
+            bind:home="onDemoHome" /></demo-nav-frame
+        ><demo-nav-frame dark="{{true}}" background="var(--m-primary-color)"
+          ><m-navbar z-index="{{0}}"
+            fixed="{{false}}" placeholder="{{false}}"
+            safe-area-inset-top="{{false}}"
+            left-capsule="{{true}}"
+            capsule-theme="dark"
+            background="var(--m-primary-color)"
+            title-color="#fff"
+            title="深色双胶囊"
+            bind:home="onDemoHome" /></demo-nav-frame
+      ></demo-block>
     </block>
 
     <block wx:elif="{{comp === 'tabs'}}">
-      <view class="ud-section">阶段 B · 指示条与柔和胶囊</view>
-      <view class="ud-pad ud-col">
-        <m-tabs variant="line" options="{{tabOptions}}" value="{{tabValue}}" bind:change="onTabChange" />
-        <m-tabs variant="pill" pill-style="soft" options="{{tabOptions}}" value="{{tabValue}}" bind:change="onTabChange" />
-      </view>
-
-      <view class="ud-section">01 横向胶囊标签（当前：{{tabValue}}）</view>
-      <view class="ud-strip ud-strip--pad">
-        <m-tabs options="{{tabOptions}}" value="{{tabValue}}" bind:change="onTabChange" />
-      </view>
+      <demo-block index="01" title="指示条与柔和胶囊" first="{{true}}">
+        <view class="ud-col">
+          <m-tabs
+            variant="line"
+            options="{{tabOptions}}"
+            value="{{tabValue}}"
+            bind:change="onTabChange"
+          />
+          <m-tabs
+            variant="pill"
+            pill-style="soft"
+            options="{{tabOptions}}"
+            value="{{tabValue}}"
+            bind:change="onTabChange"
+          />
+        </view>
+      </demo-block>
+      <demo-block index="02" title="横向胶囊标签（当前：{{tabValue}}）">
+        <view class="ud-strip ud-strip--pad">
+          <m-tabs
+            options="{{tabOptions}}"
+            value="{{tabValue}}"
+            bind:change="onTabChange"
+          />
+        </view>
+      </demo-block>
     </block>
 
     <block wx:elif="{{comp === 'segmented'}}">
-      <view class="ud-section">阶段 B · 白卡与主色滑块</view>
-      <view class="ud-pad ud-col">
-        <m-segmented theme="default" options="{{segOptions}}" value="{{segValue}}" bind:change="onSegChange" />
-        <m-segmented theme="primary" options="{{segOptions}}" value="{{segValue}}" bind:change="onSegChange" />
-      </view>
+      <demo-block first index="01" title="两项与三项切换">
+        <m-segmented
+          options="{{seg2Options}}"
+          value="{{seg2}}"
+          bind:change="onSeg2"
+        />
+        <m-segmented
+          options="{{seg3Options}}"
+          value="{{seg3}}"
+          bind:change="onSeg3"
+        />
+      </demo-block>
 
-      <view class="ud-section">01 默认尺寸（md）</view>
-      <view class="ud-pad">
-        <m-segmented options="{{segOptions}}" value="{{segValue}}" bind:change="onSegChange" />
-      </view>
-      <view class="ud-section">02 紧凑尺寸（sm）</view>
-      <view class="ud-pad">
-        <m-segmented options="{{segOptions}}" value="{{segValue}}" size="sm" bind:change="onSegChange" />
-      </view>
+      <demo-block index="02" title="四项与主色滑块">
+        <m-segmented
+          options="{{seg4Options}}"
+          value="{{seg4}}"
+          bind:change="onSeg4"
+        />
+        <m-segmented
+          theme="primary"
+          options="{{seg4Options}}"
+          value="{{seg4}}"
+          bind:change="onSeg4"
+        />
+      </demo-block>
+
+      <demo-block index="03" title="尺寸阶梯（sm / md / lg）">
+        <m-segmented size="sm" options="{{segSizeOptions}}" default-value="0" />
+        <m-segmented size="md" options="{{segSizeOptions}}" default-value="1" />
+        <m-segmented size="lg" options="{{segSizeOptions}}" default-value="2" />
+      </demo-block>
     </block>
 
     <!-- ==================== Dialog / Toast / Popup / LoadMore ==================== -->
     <block wx:elif="{{comp === 'dialog'}}">
-      <view class="ud-section">01 触发示例</view>
-      <view class="ud-strip">
-        <view class="ud-strip-row" hover-class="ud-hover" data-danger="0" bindtap="onOpenDialog">
-          <view class="ud-label">常规确认框</view>
-          <m-icon name="chevron-right" size="28rpx" color="var(--m-text-placeholder)" />
+      <demo-block index="01" title="触发示例" first="{{true}}">
+        <view class="ud-strip">
+          <view
+            class="ud-strip-row"
+            hover-class="ud-hover"
+            data-danger="0"
+            bindtap="onOpenDialog"
+          >
+            <view class="ud-label">常规确认框</view>
+            <m-icon
+              name="chevron-right"
+              size="28rpx"
+              color="var(--m-text-placeholder)"
+            />
+          </view>
+          <view
+            class="ud-strip-row"
+            hover-class="ud-hover"
+            data-danger="1"
+            bindtap="onOpenDialog"
+          >
+            <view class="ud-label">危险操作确认框（警示红）</view>
+            <m-icon
+              name="chevron-right"
+              size="28rpx"
+              color="var(--m-text-placeholder)"
+            />
+          </view>
         </view>
-        <view class="ud-strip-row" hover-class="ud-hover" data-danger="1" bindtap="onOpenDialog">
-          <view class="ud-label">危险操作确认框（警示红）</view>
-          <m-icon name="chevron-right" size="28rpx" color="var(--m-text-placeholder)" />
-        </view>
-      </view>
+      </demo-block>
     </block>
 
     <block wx:elif="{{comp === 'toast'}}">
-      <view class="ud-section">01 触发示例</view>
-      <view class="ud-strip">
-        <view class="ud-strip-row" hover-class="ud-hover" data-type="info" bindtap="onShowToast">
-          <view class="ud-label">Info 轻提示</view>
-          <m-icon name="chevron-right" size="28rpx" color="var(--m-text-placeholder)" />
-        </view>
-        <view class="ud-strip-row" hover-class="ud-hover" data-type="success" bindtap="onShowToast">
-          <view class="ud-label">Success 成功提示</view>
-          <m-icon name="chevron-right" size="28rpx" color="var(--m-text-placeholder)" />
-        </view>
-        <view class="ud-strip-row" hover-class="ud-hover" data-type="error" bindtap="onShowToast">
-          <view class="ud-label">Error 错误提示</view>
-          <m-icon name="chevron-right" size="28rpx" color="var(--m-text-placeholder)" />
-        </view>
-      </view>
+      <demo-block first index="01" title="头部轻通知（position='top'）">
+        <m-cell-group inset>
+          <m-cell
+            title="常规提示 (info)"
+            arrow
+            clickable
+            bind:click="onToastTopInfo"
+          />
+          <m-cell
+            title="成功提示 (success)"
+            arrow
+            clickable
+            bind:click="onToastTopSuccess"
+          />
+          <m-cell
+            title="警告提示 (warning)"
+            arrow
+            clickable
+            bind:click="onToastTopWarning"
+          />
+          <m-cell
+            title="错误提示 (error)"
+            arrow
+            clickable
+            bind:click="onToastTopError"
+          />
+        </m-cell-group>
+      </demo-block>
+
+      <demo-block index="02" title="居中强聚焦（position='center'）">
+        <m-cell-group inset>
+          <m-cell
+            title="居中纯文字胶囊"
+            arrow
+            clickable
+            bind:click="onToastCenterText"
+          />
+          <m-cell
+            title="居中成功方卡"
+            arrow
+            clickable
+            bind:click="onToastCenterSuccess"
+          />
+          <m-cell
+            title="居中加载中（防穿透 1.5s）"
+            arrow
+            clickable
+            bind:click="onToastCenterLoading"
+          />
+        </m-cell-group>
+      </demo-block>
+
+      <demo-block index="03" title="自定义表面质感与单次样式">
+        <m-cell-group inset>
+          <m-cell
+            title="顶部酷黑磨砂 (surface='dark')"
+            arrow
+            clickable
+            bind:click="onToastTopDark"
+          />
+          <m-cell
+            title="居中纯净白卡 (surface='light')"
+            arrow
+            clickable
+            bind:click="onToastCenterLight"
+          />
+          <m-cell
+            title="自定义主题色背景 (customStyle)"
+            arrow
+            clickable
+            bind:click="onToastCustomStyle"
+          />
+        </m-cell-group>
+      </demo-block>
     </block>
 
-    <block wx:elif="{{comp === 'popup'}}">
-      <view class="ud-section">01 弹出位置</view>
-      <view class="ud-strip">
-        <view class="ud-strip-row" hover-class="ud-hover" data-placement="bottom" bindtap="onOpenPopup">
-          <view class="ud-label">底部抽屉弹出</view>
-          <m-icon name="chevron-right" size="28rpx" color="var(--m-text-placeholder)" />
-        </view>
-        <view class="ud-strip-row" hover-class="ud-hover" data-placement="center" bindtap="onOpenPopup">
-          <view class="ud-label">居中模态弹出</view>
-          <m-icon name="chevron-right" size="28rpx" color="var(--m-text-placeholder)" />
-        </view>
-      </view>
-    </block>
+    <block wx:elif="{{comp === 'popup'}}"
+      ><demo-block first index="01" title="基础五向弹出"
+        ><view class="ud-row"
+          ><m-button
+            wx:for="{{popupDirections}}"
+            wx:key="*this"
+            data-placement="{{item}}"
+            bind:click="onOpenPopup"
+            >{{item}}</m-button
+          ></view
+        ></demo-block
+      ><demo-block index="02" title="应用示例"
+        ><m-button
+          data-placement="bottom"
+          data-application="actions"
+          bind:click="onOpenPopup"
+          >底部标题与操作栏</m-button
+        ><m-button
+          data-placement="center"
+          data-application="poster"
+          bind:click="onOpenPopup"
+          >居中海报与底部关闭钮</m-button
+        ></demo-block
+      ></block
+    >
 
     <block wx:elif="{{comp === 'load-more'}}">
-      <view class="ud-section">01 切换状态</view>
-      <view class="ud-pad ud-grid-2">
-        <m-button color="default" block="{{true}}" data-status="idle" bind:click="onChangeLoadMore">空闲</m-button>
-        <m-button color="default" block="{{true}}" data-status="loading" bind:click="onChangeLoadMore">加载中</m-button>
-        <m-button color="default" block="{{true}}" data-status="nomore" bind:click="onChangeLoadMore">无更多</m-button>
-        <m-button color="default" block="{{true}}" data-status="error" bind:click="onChangeLoadMore">加载失败</m-button>
-      </view>
-      <view class="ud-pad ud-mt">
-        <m-load-more status="{{loadMoreStatus}}" bind:retry="onRetryLoadMore" />
-      </view>
+      <demo-block index="01" title="切换状态" first="{{true}}">
+        <view class="ud-grid-2">
+          <m-button
+            color="{{loadMoreStatus === 'idle' ? 'primary' : 'default'}}"
+            variant="{{loadMoreStatus === 'idle' ? 'solid' : 'outlined'}}"
+            block="{{true}}"
+            data-status="idle"
+            bind:click="onChangeLoadMore"
+            >空闲</m-button
+          >
+          <m-button
+            color="{{loadMoreStatus === 'loading' ? 'primary' : 'default'}}"
+            variant="{{loadMoreStatus === 'loading' ? 'solid' : 'outlined'}}"
+            block="{{true}}"
+            data-status="loading"
+            bind:click="onChangeLoadMore"
+            >加载中</m-button
+          >
+          <m-button
+            color="{{loadMoreStatus === 'nomore' ? 'primary' : 'default'}}"
+            variant="{{loadMoreStatus === 'nomore' ? 'solid' : 'outlined'}}"
+            block="{{true}}"
+            data-status="nomore"
+            bind:click="onChangeLoadMore"
+            >无更多</m-button
+          >
+          <m-button
+            color="{{loadMoreStatus === 'error' ? 'primary' : 'default'}}"
+            variant="{{loadMoreStatus === 'error' ? 'solid' : 'outlined'}}"
+            block="{{true}}"
+            data-status="error"
+            bind:click="onChangeLoadMore"
+            >加载失败</m-button
+          >
+        </view>
+        <view class="demo-lm-card"
+          ><view class="demo-lm-placeholder">列表内容 #1</view
+          ><view class="demo-lm-placeholder">列表内容 #2</view>
+          <m-load-more
+            status="{{loadMoreStatus}}"
+            bind:retry="onRetryLoadMore"
+          />
+        </view>
+      </demo-block>
+      <demo-block index="02" title="四态静态一览"
+        ><view class="demo-lm-card"
+          ><m-load-more status="idle" /><m-load-more
+            status="loading" /><m-load-more status="no-more" /><m-load-more
+            status="error" /></view
+      ></demo-block>
     </block>
   </view>
 
@@ -836,20 +2386,31 @@
     theme-vars="{{themeVars}}"
     visible="{{popupVisible}}"
     placement="{{popupPlacement}}"
+    title="{{popupTitle}}"
+    cancel-text="{{popupCancel}}"
+    confirm-text="{{popupConfirm}}"
+    closeable="{{true}}"
+    overlay-blur="{{overlayBlur}}"
+    close-position="{{popupPoster ? 'bottom-center' : 'top-right'}}"
+    transparent="{{popupPoster}}"
     bind:close="onClosePopup"
+    bind:cancel="onClosePopup"
+    bind:confirm="onPopupConfirm"
+    bind:visible-change="onClosePopup"
+    ><view wx:if="{{popupPoster}}" class="demo-poster"
+      ><m-icon name="gift" size="88rpx" color="#fff" /><view>秋枫好礼</view
+      ><text>居中透明活动卡</text></view
+    ><view wx:else class="ud-popup-inner"
+      ><view class="ud-popup-title">Popup 弹出层</view
+      ><view class="ud-popup-desc">当前位置：{{popupPlacement}}</view
+      ><m-button bind:click="onClosePopup">关闭</m-button></view
+    ></m-popup
   >
-    <view class="ud-popup-inner">
-      <view class="ud-popup-title">Popup 弹出层</view>
-      <view class="ud-popup-desc">
-        当前位置：{{popupPlacement}}，基于 &lt;root-portal&gt; 渲染，天然压在底部 TabBar 之上。
-      </view>
-      <m-button color="primary" block="{{true}}" shape="round" bind:click="onClosePopup">关闭</m-button>
-    </view>
-  </m-popup>
 
   <m-dialog id="m-dialog" theme="{{theme}}" theme-vars="{{themeVars}}" />
   <m-toast id="m-toast" />
-  <m-action-sheet overlay-blur="{{overlayBlur}}"
+  <m-action-sheet
+    overlay-blur="{{overlayBlur}}"
     visible="{{actionSheetVisible}}"
     description="请选择要执行的操作"
     items="{{actionSheetItems}}"
@@ -858,4 +2419,5 @@
     bind:select="onSelectActionSheet"
     bind:close="onCloseActionSheet"
   />
+<m-picker visible="{{choiceVisible}}" title="{{choiceTitle}}" value="{{choiceValue}}" columns="{{choiceColumns}}" bind:confirm="onChoiceConfirm" bind:visible-change="onChoiceVisible" />
 </m-config-provider>

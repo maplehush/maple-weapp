@@ -1,0 +1,9 @@
+@use "./theme-vars" as *;
+
+// Theme classes for isolated components, without page-level selectors.
+.m-theme-light {
+  @include m-theme-light-vars;
+}
+.m-theme-dark {
+  @include m-theme-dark-vars;
+}

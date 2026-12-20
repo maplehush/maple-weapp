@@ -1,0 +1,29 @@
+<view
+  class="m-grid-item m-grid-item--{{direction}} {{border ? 'm-grid-item--bordered' : ''}} {{hasGutter ? 'm-grid-item--card' : ''}} {{square ? 'm-grid-item--square' : ''}} m-class"
+  style="{{customStyle}}"
+  hover-class="{{clickable ? 'm-grid-item--hover' : ''}}"
+  hover-stay-time="70"
+  bindtap="onTap"
+>
+  <view class="m-grid-item__inner">
+    <view wx:if="{{icon}}" class="m-grid-item__icon-wrap">
+      <m-icon
+        name="{{icon}}"
+        size="{{iconSize}}"
+        color="{{iconColor}}"
+        m-class="m-class-icon"
+      />
+      <view wx:if="{{dot}}" class="m-grid-item__dot" />
+      <view wx:elif="{{badge}}" class="m-grid-item__badge">{{badge}}</view>
+    </view>
+    <view class="m-grid-item__body">
+      <view wx:if="{{text}}" class="m-grid-item__text m-class-text"
+        >{{text}}</view
+      >
+      <view wx:if="{{description}}" class="m-grid-item__desc"
+        >{{description}}</view
+      >
+    </view>
+    <slot />
+  </view>
+</view>

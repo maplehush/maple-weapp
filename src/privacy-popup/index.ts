@@ -1,12 +1,12 @@
-import { SuperComponent } from '../common/super-component';
+import { SuperComponent } from "../common/super-component";
 import {
   getPortalTheme,
   subscribePortalTheme,
-} from '../common/utils/theme-context';
+} from "../common/utils/theme-context";
 
 type PrivacyResolveFn = (params: {
   buttonId?: string;
-  event: 'agree' | 'disagree';
+  event: "agree" | "disagree";
 }) => void;
 
 const active = new WeakSet<object>();
@@ -25,9 +25,14 @@ interface WxPrivacyApi {
 }
 
 SuperComponent({
-  externalClasses: ['m-class-overlay', 'm-class-header', 'm-class-body', 'm-class-footer'],
+  externalClasses: [
+    "m-class-overlay",
+    "m-class-header",
+    "m-class-body",
+    "m-class-footer",
+  ],
   properties: {
-    overlayBlur: { type: Boolean, value: true },
+    overlayBlur: { type: Boolean, value: false },
     /** 支持外部受控展示（如展台演示） */
     visible: {
       type: Boolean,
@@ -35,31 +40,31 @@ SuperComponent({
     },
     title: {
       type: String,
-      value: '用户隐私保护提示',
+      value: "用户隐私保护提示",
     },
     desc: {
       type: String,
-      value: '在你使用当前功能前，请仔细阅读并同意',
+      value: "在你使用当前功能前，请仔细阅读并同意",
     },
     protocolName: {
       type: String,
-      value: '《小程序隐私保护指引》',
+      value: "《小程序隐私保护指引》",
     },
     subDesc: {
       type: String,
-      value: '如你同意该指引，请点击“同意并继续”开始使用。',
+      value: "如你同意该指引，请点击“同意并继续”开始使用。",
     },
     confirmText: {
       type: String,
-      value: '同意并继续',
+      value: "同意并继续",
     },
     cancelText: {
       type: String,
-      value: '暂不同意',
+      value: "暂不同意",
     },
     theme: {
       type: String,
-      value: '',
+      value: "",
     },
     themeVars: {
       type: Object,
@@ -70,8 +75,8 @@ SuperComponent({
 
   data: {
     innerVisible: false,
-    portalTheme: 'light',
-    portalVarsStyle: '',
+    portalTheme: "light",
+    portalVarsStyle: "",
   },
 
   observers: {
@@ -93,14 +98,14 @@ SuperComponent({
       sync();
       subscriptions.set(this, subscribePortalTheme(sync));
       const api = wx as unknown as WxPrivacyApi;
-      if (typeof api.onNeedPrivacyAuthorization === 'function') {
+      if (typeof api.onNeedPrivacyAuthorization === "function") {
         const listener = (resolve: PrivacyResolveFn) => {
-          if (typeof resolve !== 'function') return;
+          if (typeof resolve !== "function") return;
           if (!active.has(this)) {
-            resolve({ event: 'disagree' });
+            resolve({ event: "disagree" });
             return;
           }
-          pending.get(this)?.({ event: 'disagree' });
+          pending.get(this)?.({ event: "disagree" });
           pending.set(this, resolve);
           this.setData({ innerVisible: true });
         };
@@ -116,7 +121,7 @@ SuperComponent({
       if (listener)
         (wx as unknown as WxPrivacyApi).offNeedPrivacyAuthorization?.(listener);
       listeners.delete(this);
-      pending.get(this)?.({ event: 'disagree' });
+      pending.get(this)?.({ event: "disagree" });
       pending.delete(this);
     },
   },
@@ -124,28 +129,28 @@ SuperComponent({
   methods: {
     onOpenContract() {
       const api = wx as unknown as WxPrivacyApi;
-      if (typeof api.openPrivacyContract === 'function') {
+      if (typeof api.openPrivacyContract === "function") {
         api.openPrivacyContract({ fail: () => {} });
       }
-      this.triggerEvent('open-contract');
+      this.triggerEvent("open-contract");
     },
 
     onDisagree() {
       if (!this.data.innerVisible) return;
       this.setData({ innerVisible: false });
-      pending.get(this)?.({ event: 'disagree' });
+      pending.get(this)?.({ event: "disagree" });
       pending.delete(this);
-      this.triggerEvent('disagree');
-      this.triggerEvent('close');
+      this.triggerEvent("disagree");
+      this.triggerEvent("close");
     },
 
     onAgree() {
       if (!this.data.innerVisible) return;
       this.setData({ innerVisible: false });
-      pending.get(this)?.({ buttonId: 'm-privacy-agree-btn', event: 'agree' });
+      pending.get(this)?.({ buttonId: "m-privacy-agree-btn", event: "agree" });
       pending.delete(this);
-      this.triggerEvent('agree');
-      this.triggerEvent('close');
+      this.triggerEvent("agree");
+      this.triggerEvent("close");
     },
   },
 });

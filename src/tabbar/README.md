@@ -60,3 +60,20 @@
 ## CSS Variables
 
 无单独列出的组件变量。
+
+## 标签项别名与徽标
+
+TabbarItem 新增 name（默认 null），非 null 时优先于原 value；旧 value 接口继续可用。dot 默认为 false，badge 默认为空字符串，可设数字或 99+ 等文案。禁用项不会触发切换。Tabbar 的 value / default-value 与 change 事件保持不变。独立展台包含基础、徽标、自定义主色及禁用四组嵌入式演示。
+
+
+## 再次点击当前项
+
+`bind:reclick` 在已激活项再次点击时派发 `{ value, index }`，不修改值、不触发 change。index 为实际子项顺序（从 0 开始），name 别名继续优先于 value。change 也补充 index，原受控/非受控行为不变；禁用项不派发事件。
+
+```xml
+<m-tabbar value="{{active}}" bind:change="onChange" bind:reclick="onReclick">
+  <m-tabbar-item value="home" icon="house" label="首页" />
+</m-tabbar>
+```
+
+可在 reclick 处理函数中判断滚动位置，滚动时回顶、已在顶部时刷新。组件只派发事件，不自动刷新业务数据。

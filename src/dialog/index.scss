@@ -1,5 +1,5 @@
-@use '../styles/mixins' as *;
-@use '../styles/theme-vars' as *;
+@use "../styles/mixins" as *;
+@use "../styles/theme-vars" as *;
 
 .m-dialog-portal {
   display: contents;
@@ -144,6 +144,7 @@
 }
 
 .m-dialog-mask--blur {
+  -webkit-backdrop-filter: blur(var(--m-overlay-blur));
   backdrop-filter: blur(var(--m-overlay-blur));
 }
 

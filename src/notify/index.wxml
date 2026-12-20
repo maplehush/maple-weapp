@@ -1,0 +1,20 @@
+<root-portal wx:if="{{realVisible}}" enable="{{true}}">
+  <view
+    id="m-notify-motion"
+    bindtransitionend="onTransitionEnd"
+    class="m-notify m-notify--{{innerType}} {{transitionActive ? 'm-notify--active' : ''}} m-notify--{{transitionStatus}} m-theme-{{portalTheme}} m-class"
+    style="--m-notify-duration: {{transitionActive ? resolvedEnterDuration : resolvedLeaveDuration}}ms; top: {{topOffset}}px; {{portalVarsStyle}}{{customStyle}}"
+    bindtap="onTap"
+  >
+    <m-icon
+      name="{{iconName}}"
+      size="32rpx"
+      color="#ffffff"
+      m-class="m-notify__icon"
+    />
+    <text class="m-notify__text">{{innerMessage}}</text>
+    <view wx:if="{{innerClosable}}" class="m-notify__close" catchtap="hide">
+      <m-icon name="x" size="28rpx" color="#ffffff" />
+    </view>
+  </view>
+</root-portal>

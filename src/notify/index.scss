@@ -1,0 +1,67 @@
+@use "../styles/theme-vars" as *;
+
+.m-notify {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: var(--m-z-notify, 1500);
+  padding: 20rpx 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  color: #ffffff;
+  font-size: 26rpx;
+  font-weight: 500;
+  line-height: 1.4;
+  box-sizing: border-box;
+  opacity: 0;
+  transform: translate3d(0, -100%, 0);
+  transition:
+    transform var(--m-notify-duration, 220ms) cubic-bezier(0.22, 1, 0.36, 1),
+    opacity var(--m-notify-duration, 220ms) ease;
+
+  &.m-theme-light {
+    @include m-theme-light-vars;
+  }
+
+  &.m-theme-dark {
+    @include m-theme-dark-vars;
+  }
+
+  &--active {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  &--primary {
+    background-color: var(--m-primary-color, #2563eb);
+  }
+
+  &--success {
+    background-color: var(--m-success-color, #10b981);
+  }
+
+  &--warning {
+    background-color: var(--m-warning-color, #f59e0b);
+  }
+
+  &--danger {
+    background-color: var(--m-danger-color, #ef4444);
+  }
+
+  &__icon,
+  &__close {
+    flex-shrink: 0;
+    display: inline-flex;
+  }
+
+  &__text {
+    text-align: center;
+    word-break: break-word;
+  }
+}
+
+.m-notify--leaving {
+  pointer-events: none;
+}

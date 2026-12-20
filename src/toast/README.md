@@ -1,56 +1,75 @@
 # Toast 轻提示
 
-## 阶段 C 升级
-
-浮层使用全局毛玻璃、细描边与浮层微投影，状态徽章消费语义浅底变量。新增 `m-class-content`（正文）、`m-class-icon`（图标），保留原函数调用、主题订阅和定时关闭逻辑。
-
-顶部悬浮轻提示，支持 `Toast.info()` / `Toast.success()` / `Toast.error()` 命令式调用，页面卸载自动清理定时器。
+通过 root-portal 展示顶部轻通知或居中提示，使用 Transition 完成入场和退出动画。
 
 ## 引入
 
 ```json
-{
-  "usingComponents": {
-    "m-toast": "maple-weapp/toast/index"
-  }
-}
+{ "usingComponents": { "m-toast": "maple-weapp/toast/index" } }
 ```
-
-## 使用
 
 ```xml
 <m-toast id="m-toast" />
 ```
 
 ```ts
-Toast.success({ message: '已保存至相册' });
+import { Toast } from 'maple-weapp';
+
+Toast.success({ title: '操作成功', position: 'top' });
+Toast.show({ title: '操作已完成', position: 'center', icon: '' });
+Toast.loading({ title: '加载中…', duration: 1500 });
 ```
 
-## 属性（Props）
+## 命令式参数
 
-| 属性         | 类型     | 默认值 | 说明           |
-| ------------ | -------- | ------ | -------------- |
-| z-index      | `Number` | `1200` | 层级           |
-| custom-style | `String` | `''`   | 根节点内联样式 |
+Toast.show/info/success/warning/error/loading 均接收字符串或以下选项对象。
 
-## 事件（Events）
+| 选项        | 类型             | 默认值       | 说明                                                       |
+| ----------- | ---------------- | ------------ | ---------------------------------------------------------- |
+| title       | String           | 空字符串     | 主文案，也支持 message                                     |
+| theme       | String           | info         | info / success / warning / error / loading，也支持 type    |
+| description | String           | 空字符串     | 次要说明                                                   |
+| icon        | String           | 对应主题图标 | 空字符串隐藏图标                                           |
+| position    | String           | top          | top / center                                               |
+| surface     | String           | auto         | auto / dark / light。auto 在顶部跟随主题，居中采用深色磨砂 |
+| direction   | String           | auto         | auto / row / column。居中有图标时自动竖排                  |
+| duration    | Number           | 2200         | 自动关闭毫秒数，0 为持续显示                               |
+| forbidClick | Boolean          | false        | 阻止整页点击和触摸穿透                                     |
+| customStyle | String           | 空字符串     | 单次调用的行内样式                                         |
+| context     | Page / Component | 当前页面     | 指定组件所在上下文                                         |
+| selector    | String           | #m-toast     | 指定实例选择器                                             |
 
-无自定义事件。
+loading() 默认 position=center、duration=0、forbidClick=true，调用参数可以覆盖这些默认值。Toast.hide(options?) 与 Toast.clear(options?) 关闭实例。
 
-## 插槽与外部样式类
+message/type 与 title/theme 都可用于现有调用方。两者同时传入时 title/theme 优先。
 
-- 无插槽。
+## 组件属性
 
-外部样式类见 External Classes 表。
+| 属性         | 类型   | 默认值   | 说明                                |
+| ------------ | ------ | -------- | ----------------------------------- |
+| z-index      | Number | 1200     | Portal 层级                         |
+| custom-style | String | 空字符串 | 常驻样式，可与单次 customStyle 组合 |
 
 ## External Classes
 
-| 类名 | 说明 |
-| :--- | :--- |
-| `m-class` | 根节点 |
-| `m-class-content` | 主体内容 |
-| `m-class-icon` | 图标区域 |
+| 类名            | 说明     |
+| --------------- | -------- |
+| m-class         | 提示卡片 |
+| m-class-content | 正文区域 |
+| m-class-icon    | 图标区域 |
 
 ## CSS Variables
 
-无单独列出的组件变量。
+| 变量              | 用途                          |
+| ----------------- | ----------------------------- |
+| --m-toast-bg      | 卡片背景                      |
+| --m-toast-color   | 正文颜色                      |
+| --m-toast-radius  | 卡片圆角                      |
+| --m-toast-padding | 卡片内边距                    |
+| --m-toast-shadow  | 卡片阴影                      |
+| --m-toast-top     | 顶部位置，默认导航高度加 12px |
+
+组件不提供业务事件或内容插槽。显示、关闭和销毁会清理定时器，主题变化会更新自动表面质感。
+
+
+动效采用挂载初态后延迟 32ms 激活，退场保留视图，监听主动画节点的 transitionend 后清理；缺失事件时以动画时长 + 120ms 兜底。快速重开会作废旧回调，卸载会清理定时器，退场期间禁用点击。

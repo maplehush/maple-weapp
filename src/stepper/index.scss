@@ -1,92 +1,163 @@
-.m-stepper {
-  --m-stepper-size: 56rpx;
-
+:host {
   display: inline-flex;
-  align-items: center;
-  gap: 8rpx;
-
-  &--small {
-    --m-stepper-size: 46rpx;
-  }
-
-  &__btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: var(--m-stepper-size);
-    height: var(--m-stepper-size);
-    border-radius: 14rpx;
-    background-color: var(--m-stepper-btn-bg, var(--m-fill-color-2));
-    color: var(--m-text-primary, #18181b);
-    font-size: 32rpx;
-    font-weight: 600;
-    line-height: 1;
-
-    &--disabled {
-      color: var(--m-text-disabled, #c4c4cc);
-      opacity: 0.55;
-    }
-  }
-
-  &__input {
-    width: 72rpx;
-    height: var(--m-stepper-size);
-    border-radius: 14rpx;
-    background-color: var(--m-stepper-input-bg, var(--m-fill-color-2));
-    font-size: var(--m-font-size-base, 28rpx);
-    font-weight: 600;
-    color: var(--m-text-primary, #18181b);
-    text-align: center;
-  }
-
-  &--disabled {
-    opacity: 0.55;
-  }
+  width: fit-content;
+  align-self: flex-start;
 }
-
 .m-stepper {
+  width: fit-content;
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
-  gap: 8rpx;
+  gap: var(--m-stepper-gap, 8rpx);
 
   &__btn {
-    width: var(--m-stepper-size);
-    height: var(--m-stepper-size);
-    border-radius: 14rpx;
+    position: relative;
+    width: var(--m-stepper-btn-size, var(--m-stepper-size, 56rpx));
+    height: var(--m-stepper-btn-size, var(--m-stepper-size, 56rpx));
+    border-radius: var(--m-stepper-radius, 12rpx);
     background-color: var(--m-stepper-btn-bg, var(--m-fill-color-2));
-    color: var(--m-text-primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    color: var(--m-stepper-btn-color, var(--m-text-primary));
+    box-sizing: border-box;
+    flex-shrink: 0;
     transition:
-      transform 0.12s ease,
-      background-color 0.15s ease;
+      opacity 140ms ease,
+      transform 140ms ease;
 
-    &:active:not(&--disabled) {
-      transform: scale(0.94);
-      background-color: var(--m-fill-color-3);
+    /* 横线（减号与加号共用） */
+    &::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 22rpx;
+      height: 3rpx;
+      border-radius: 999rpx;
+      background-color: currentcolor;
+      transform: translate(-50%, -50%);
+    }
+
+    /* 竖线（仅加号） */
+    &--plus {
+      background-color: var(
+        --m-stepper-plus-bg,
+        var(--m-stepper-btn-bg, var(--m-fill-color-2))
+      );
+      color: var(
+        --m-stepper-plus-color,
+        var(--m-stepper-btn-color, var(--m-text-primary))
+      );
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 3rpx;
+        height: 22rpx;
+        border-radius: 999rpx;
+        background-color: currentcolor;
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    &--hover {
+      opacity: 0.72;
     }
 
     &--disabled {
-      opacity: 0.4;
+      background-color: var(--m-disabled-bg);
+      color: var(--m-disabled-text);
+      border-color: var(--m-disabled-border);
     }
   }
 
-  &--outlined &__btn {
-    background-color: var(--m-bg-container);
-    border: 2rpx solid var(--m-border-level-2-color);
-    box-shadow: var(--m-shadow-btn-default);
-  }
-
   &__input {
-    min-width: 64rpx;
+    width: var(--m-stepper-input-width, 76rpx);
+    height: var(--m-stepper-btn-size, var(--m-stepper-size, 56rpx));
+    border-radius: var(--m-stepper-radius, 12rpx);
+    background-color: var(--m-stepper-input-bg, var(--m-fill-color-1));
+    color: var(--m-stepper-input-color, var(--m-text-primary));
     text-align: center;
-    font-size: 28rpx;
+    font-size: 26rpx;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-    color: var(--m-text-primary);
+  }
+
+  /* 1. 三段连体一体化（variant="joined"） */
+  &--joined {
+    gap: 0;
+    border-radius: var(--m-stepper-radius, 14rpx);
+    border: 2rpx solid
+      var(--m-stepper-border-color, var(--m-border-level-2-color));
+    background-color: var(--m-stepper-bg, var(--m-bg-container));
+    overflow: hidden;
+
+    .m-stepper__btn {
+      border-radius: 0;
+      background-color: var(--m-stepper-btn-bg, transparent);
+    }
+
+    .m-stepper__input {
+      border-radius: 0;
+      background-color: var(--m-stepper-input-bg, transparent);
+      border-left: 2rpx solid
+        var(--m-stepper-border-color, var(--m-border-color));
+      border-right: 2rpx solid
+        var(--m-stepper-border-color, var(--m-border-color));
+    }
+  }
+
+  /* 2. 圆形电商风格（shape="circle"） */
+  &--circle {
+    .m-stepper__btn {
+      border-radius: 50%;
+    }
+
+    .m-stepper__input {
+      background-color: transparent;
+      width: 64rpx;
+    }
   }
 }
-.m-stepper__btn {
-  box-sizing: border-box;
+
+.m-stepper--small {
+  --m-stepper-size: 46rpx;
+}
+.m-stepper--outlined .m-stepper__btn {
+  border: 2rpx solid
+    var(--m-stepper-border-color, var(--m-border-level-2-color));
+}
+.m-stepper--circle .m-stepper__btn--minus {
+  border: 2rpx solid
+    var(--m-stepper-border-color, var(--m-border-level-2-color));
+}
+.m-stepper .m-stepper__btn--plus:not(.m-stepper__btn--disabled) {
+  background-color: var(
+    --m-stepper-plus-bg,
+    var(--m-stepper-btn-bg, var(--m-fill-color-2))
+  );
+}
+.m-stepper .m-stepper__btn--disabled,
+.m-stepper--disabled .m-stepper__input {
+  background-color: var(--m-disabled-bg);
+  color: var(--m-disabled-text);
+  border-color: var(--m-disabled-border);
+}
+
+.m-stepper--joined .m-stepper__btn--plus:not(.m-stepper__btn--disabled) {
+  background-color: var(
+    --m-stepper-plus-bg,
+    var(--m-stepper-btn-bg, transparent)
+  );
+}
+
+.m-stepper--disabled {
+  border-color: var(--m-disabled-border);
+}
+.m-stepper--disabled .m-stepper__btn,
+.m-stepper--disabled .m-stepper__input {
+  background-color: var(--m-disabled-bg);
+  color: var(--m-disabled-text);
+  border-color: var(--m-disabled-border);
+  opacity: 1;
 }

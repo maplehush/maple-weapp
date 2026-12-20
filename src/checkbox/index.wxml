@@ -7,8 +7,12 @@
   aria-disabled="{{disabled || groupDisabled}}"
   bindtap="onTap"
 >
-  <view class="m-checkbox__box m-class-icon m-checkbox__box--{{shape}} {{_innerValue ? 'm-checkbox__box--checked' : ''}}">
-    <m-icon wx:if="{{_innerValue}}" name="check" size="24rpx" color="#ffffff" />
+  <view
+    class="m-checkbox__box m-class-icon m-checkbox__box--{{shape}} {{_innerValue ? 'm-checkbox__box--checked' : ''}} {{disabled || groupDisabled ? 'm-checkbox__box--disabled' : ''}}"
+  >
+    <view
+      class="m-checkbox__tick {{_innerValue ? 'm-checkbox__tick--checked' : ''}} {{disabled || groupDisabled ? 'm-checkbox__tick--disabled' : ''}}"
+    />
   </view>
   <view class="m-checkbox__label m-class-content">
     <block wx:if="{{label}}">{{label}}</block>

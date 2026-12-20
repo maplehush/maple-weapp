@@ -1,20 +1,33 @@
-import { COMPONENT_GROUPS, findGroupById } from '../shared/registry';
-import { getPreviewTheme, getThemeVars, syncNativeChrome } from '../../utils/theme';
+import { getInitialThemeData } from "../../utils/theme";
+import {
+  attachTabTheme,
+  detachTabTheme,
+  showNativeTab,
+} from "../../utils/tab-page";
+import {
+  COMPONENT_COUNT,
+  CATEGORY_COMPONENT_COUNT,
+  CATEGORY_COUNT,
+} from "../shared/component-stats";
+import { COMPONENT_GROUPS, findGroupById } from "../shared/registry";
 
 Page({
   data: {
-    theme: 'light' as 'light' | 'dark',
-    themeVars: {} as Record<string, string>,
+    ...getInitialThemeData(),
+    componentCount: COMPONENT_COUNT,
+    demoCount: CATEGORY_COMPONENT_COUNT,
+    categoryCount: CATEGORY_COUNT,
     groups: COMPONENT_GROUPS,
   },
 
+  onLoad() {
+    attachTabTheme(this);
+  },
+  onUnload() {
+    detachTabTheme(this);
+  },
   onShow() {
-    const { mode, primaryKey } = getPreviewTheme();
-    syncNativeChrome(mode);
-    this.setData({
-      theme: mode,
-      themeVars: getThemeVars(primaryKey),
-    });
+    showNativeTab(this, 0);
   },
 
   onOpenGroup(e: WechatMiniprogram.BaseEvent) {
@@ -23,11 +36,5 @@ Page({
     wx.navigateTo({
       url: `/pages/category/index?id=${encodeURIComponent(id)}`,
     });
-  },
-
-  onTabChange(e: WechatMiniprogram.CustomEvent<{ value: string }>) {
-    if (e.detail.value === 'settings') {
-      wx.redirectTo({ url: '/pages/mine/index' });
-    }
   },
 });

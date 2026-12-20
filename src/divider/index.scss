@@ -9,7 +9,11 @@
   &__line {
     flex: 1;
     height: 0;
-    border-top: 1rpx solid var(--m-divider-line-color, var(--m-border-level-2-color, rgb(24 24 27 / 14%)));
+    border-top: 1rpx solid
+      var(
+        --m-divider-line-color,
+        var(--m-border-level-2-color, rgb(24 24 27 / 14%))
+      );
   }
 
   &--dashed {
@@ -36,6 +40,22 @@
   &--right {
     .m-divider__line--right {
       flex: 0 0 48rpx;
+    }
+  }
+}
+
+.m-divider {
+  &--vertical {
+    display: inline-block;
+    flex: none;
+    width: 0;
+    height: var(--m-divider-vertical-height, 26rpx);
+    margin: 0 var(--m-divider-vertical-margin, 16rpx);
+    vertical-align: middle;
+    border-left: 2rpx solid var(--m-divider-color, var(--m-border-color));
+
+    &.m-divider--dashed {
+      border-left-style: dashed;
     }
   }
 }

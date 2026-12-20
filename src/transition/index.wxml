@@ -1,8 +1,8 @@
 <view
   id="m-tr-root"
   wx:if="{{inited}}"
-  class="m-tr {{phaseClass}} m-class"
-  style="{{display ? '' : 'display:none;'}} --m-tr-duration: {{duration}}ms; {{customStyle}}"
+  class="m-tr {{phaseClass}} {{status === 'leave' ? 'm-tr--leaving' : ''}} m-class"
+  style="{{display ? '' : 'display:none;'}} --m-tr-duration: {{motionDuration}}ms; {{customStyle}}"
   catch:transitionend="onTransitionEnd"
 >
   <slot />

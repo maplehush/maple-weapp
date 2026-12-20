@@ -1,0 +1,51 @@
+<m-popup
+  theme="{{portalTheme}}"
+  theme-vars="{{portalVars}}"
+  visible="{{visible}}"
+  placement="bottom"
+  round
+  bind:visible-change="onPopupVisibleChange"
+>
+  <view class="m-dt-picker m-class" style="{{customStyle}}">
+    <view class="m-dt-picker__header">
+      <view class="m-dt-picker__action m-dt-picker__cancel" bindtap="onCancel"
+        >{{cancelText}}</view
+      >
+      <view class="m-dt-picker__title">{{title}}</view>
+      <view class="m-dt-picker__action m-dt-picker__confirm" bindtap="onConfirm"
+        >{{confirmText}}</view
+      >
+    </view>
+
+    <view class="m-dt-picker__body"
+      ><view class="m-dt-picker__highlight" />
+      <picker-view
+        class="m-dt-picker__view"
+        indicator-class="m-dt-picker__indicator"
+        indicator-style="height: 44px; border-top: 0 solid transparent; border-bottom: 0 solid transparent;"
+        mask-style="background-image: none;"
+        value="{{selectedIndexes}}"
+        bindchange="onPickerChange"
+      >
+        <picker-view-column
+          wx:for="{{renderColumns}}"
+          wx:for-item="col"
+          wx:for-index="colIdx"
+          wx:key="key"
+        >
+          <view
+            wx:for="{{col.options}}"
+            wx:for-item="opt"
+            wx:for-index="optIdx"
+            wx:key="value"
+            class="m-dt-picker__item {{selectedIndexes[colIdx] === optIdx ? 'm-dt-picker__item--active' : ''}}"
+          >
+            {{opt.label}}
+          </view>
+        </picker-view-column>
+      </picker-view>
+      <view class="m-dt-picker__fade m-dt-picker__fade--top" /><view
+        class="m-dt-picker__fade m-dt-picker__fade--bottom"
+    /></view>
+  </view>
+</m-popup>

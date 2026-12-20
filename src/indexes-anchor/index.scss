@@ -1,0 +1,14 @@
+.m-indexes-anchor {
+  padding: 12rpx 32rpx;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: var(--m-text-secondary);
+  background-color: var(--m-bg-page);
+  box-sizing: border-box;
+
+  &--sticky {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+}

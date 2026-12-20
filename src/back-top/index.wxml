@@ -1,10 +1,8 @@
-<view
-  wx:if="{{visible}}"
-  class="m-back-top m-back-top--{{theme}} {{fixed ? 'm-back-top--fixed' : ''}} m-class"
-  style="{{fixed ? 'bottom:' + bottom + '; right:' + right + '; z-index:' + zIndex + ';' : ''}} {{customStyle}}"
-  hover-class="m-back-top--hover"
-  bindtap="onTap"
->
-  <m-icon m-class="m-class-icon" name="{{icon}}" size="34rpx" />
-  <view wx:if="{{text}}" class="m-back-top__text">{{text}}</view>
+<view class="m-back-top-host {{fixed ? 'm-back-top-host--fixed' : 'm-back-top-host--local'}}" style="right: {{right}}; bottom: {{bottom}}; z-index: {{zIndex}};">
+  <m-transition visible="{{resolvedVisible}}" name="{{transition}}" duration="{{duration}}">
+    <view class="m-back-top m-back-top--{{shape || (theme === 'half-round' ? 'pill' : 'round')}} m-back-top--{{theme === 'primary' ? 'primary' : 'default'}} m-class" style="{{customStyle}}" hover-class="m-back-top--hover" hover-stay-time="70" bindtap="onTap">
+      <m-icon name="{{icon}}" size="36rpx" m-class="m-class-icon" />
+      <text wx:if="{{text}}" class="m-back-top__text">{{text}}</text>
+    </view>
+  </m-transition>
 </view>

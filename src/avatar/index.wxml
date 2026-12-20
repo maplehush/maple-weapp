@@ -1,9 +1,15 @@
 <view
-  class="m-avatar m-avatar--{{shape}} {{stacked ? 'm-avatar--stacked' : ''}} m-class"
-  style="width: {{computedSize}}; height: {{computedSize}}; {{customStyle}}"
+  class="m-avatar m-avatar--{{inGroup ? groupShape : shape}} {{stacked ? 'm-avatar--stacked' : ''}} {{inGroup ? 'm-avatar--grouped' : ''}} m-class"
+  style="width: {{computedSize}}; height: {{computedSize}}; {{customStyle}}; {{inGroup ? 'position: relative; z-index:' + groupZIndex + ';' : ''}} {{inGroup && !groupFirst ? 'margin-left: var(--m-avatar-group-offset, -16rpx);' : ''}} {{groupHidden ? 'display:none;' : ''}}"
   bindtap="onTap"
 >
-  <image wx:if="{{src && !failed}}" class="m-avatar__img" src="{{src}}" mode="aspectFill" binderror="onError" />
+  <image
+    wx:if="{{src && !failed}}"
+    class="m-avatar__img"
+    src="{{src}}"
+    mode="aspectFill"
+    binderror="onError"
+  />
   <view wx:elif="{{alt}}" class="m-avatar__text">{{alt}}</view>
   <m-icon
     wx:else

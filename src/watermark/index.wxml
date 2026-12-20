@@ -1,0 +1,8 @@
+<view class="m-watermark-wrap {{fullPage ? 'm-watermark-wrap--full' : ''}} m-class" style="{{customStyle}}">
+  <slot />
+  <view
+    wx:if="{{bgImage}}"
+    class="m-watermark__layer {{fullPage ? 'm-watermark__layer--full' : ''}}"
+    style="z-index: {{zIndex}}; opacity: {{resolvedOpacity}}; background-image: url('{{bgImage}}'); background-size: {{bgSize}};"
+  />
+</view>

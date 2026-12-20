@@ -1,0 +1,7 @@
+<view
+  class="m-sticky {{disabled ? '' : 'm-sticky--enabled'}} m-class"
+  style="{{disabled ? '' : 'top:' + resolvedOffset + 'px; z-index:' + zIndex + ';'}} {{customStyle}}"
+>
+  <view class="m-sticky__sentinel" />
+  <slot />
+</view>

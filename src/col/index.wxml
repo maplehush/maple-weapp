@@ -1,0 +1,3 @@
+<view class="m-col m-class" style="{{colStyle}}{{customStyle}}">
+  <slot />
+</view>

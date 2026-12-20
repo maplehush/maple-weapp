@@ -11,6 +11,21 @@ const SIZE_MAP: Record<AvatarSize, string> = {
 };
 
 SuperComponent({
+  relations: {
+    '../avatar-group/index': {
+      type: 'ancestor',
+      unlinked() {
+        this.syncFromGroup({
+          inGroup: false,
+          isFirst: true,
+          hidden: false,
+          zIndex: 0,
+          size: '',
+          shape: '',
+        });
+      },
+    },
+  },
   properties: {
     stacked: { type: Boolean, value: false },
     src: {
@@ -39,6 +54,12 @@ SuperComponent({
   },
 
   data: {
+    inGroup: false,
+    groupFirst: true,
+    groupHidden: false,
+    groupZIndex: 0,
+    groupSize: '' as string | number,
+    groupShape: '',
     failed: false,
     computedSize: '88rpx',
     computedIconSize: '38.72rpx',
@@ -50,27 +71,42 @@ SuperComponent({
         this.setData({ failed: false });
       }
     },
-    size(val: string | number) {
-      if (
+    'size, groupSize, inGroup'() {
+      this.syncSize();
+    },
+  },
+
+  methods: {
+    syncSize() {
+      const val = this.data.inGroup ? this.data.groupSize : this.data.size;
+      const size =
         typeof val === 'string' &&
         Object.prototype.hasOwnProperty.call(SIZE_MAP, val)
-      ) {
-        const size = SIZE_MAP[val as AvatarSize];
-        this.setData({
-          computedSize: size,
-          computedIconSize: `calc(${size} * 0.44)`,
-        });
-        return;
-      }
-      const size = addUnit(val) || '88rpx';
+          ? SIZE_MAP[val as AvatarSize]
+          : addUnit(val) || '88rpx';
       this.setData({
         computedSize: size,
         computedIconSize: `calc(${size} * 0.44)`,
       });
     },
-  },
-
-  methods: {
+    syncFromGroup(cfg: {
+      inGroup: boolean;
+      isFirst: boolean;
+      hidden: boolean;
+      zIndex: number;
+      size: string | number;
+      shape: string;
+    }) {
+      this.setData({
+        inGroup: cfg.inGroup,
+        groupFirst: cfg.isFirst,
+        groupHidden: cfg.hidden,
+        groupZIndex: cfg.zIndex,
+        groupSize: cfg.size,
+        groupShape: cfg.shape,
+      });
+      this.syncSize();
+    },
     onError(e: WechatMiniprogram.ImageError) {
       this.setData({ failed: true });
       this.triggerEvent('error', e.detail);

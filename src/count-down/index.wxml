@@ -1,0 +1,20 @@
+<view
+  class="m-count-down m-count-down--{{theme}} m-count-down--{{size}} m-class"
+  style="{{customStyle}}"
+>
+  <slot wx:if="{{useSlot}}" />
+
+  <block wx:elif="{{theme === 'square' || theme === 'round'}}">
+    <block wx:if="{{parts.showDays}}">
+      <view class="m-count-down__block">{{parts.dd}}</view>
+      <text class="m-count-down__sep">天</text>
+    </block>
+    <view class="m-count-down__block">{{parts.hh}}</view>
+    <text class="m-count-down__sep">:</text>
+    <view class="m-count-down__block">{{parts.mm}}</view>
+    <text class="m-count-down__sep">:</text>
+    <view class="m-count-down__block">{{parts.ss}}</view>
+  </block>
+
+  <text wx:else class="m-count-down__text">{{formattedTime}}</text>
+</view>

@@ -1,0 +1,117 @@
+.sl-demo-row {
+  padding: 36rpx 28rpx;
+  margin: 16rpx 24rpx;
+  background: var(--m-bg-container);
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 28rpx;
+}
+.sl-demo-footer {
+  padding: 24rpx;
+  text-align: center;
+  background: var(--m-bg-container);
+  font-size: 22rpx;
+  color: var(--m-text-secondary);
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+}
+.sl-demo-controls {
+  display: flex;
+  gap: 20rpx;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 24rpx;
+  font-size: 24rpx;
+}
+.sl-demo-skeleton {
+  padding: 32rpx;
+}
+.sl-demo-embedded {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+.sl-demo-tabs {
+  display: flex;
+  flex-shrink: 0;
+  background: var(--m-bg-container);
+}
+.sl-demo-tabs view {
+  flex: 1;
+  padding: 24rpx;
+  text-align: center;
+}
+.sl-demo-tabs .active {
+  color: var(--m-primary-color);
+  font-weight: 600;
+}
+.sl-demo-feeds {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.sl-demo-feed {
+  height: 100%;
+}
+.sl-demo-glass {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: var(--m-bg-glass, rgba(255, 255, 255, 0.72));
+  backdrop-filter: blur(20px);
+}
+
+.sl-toolbar {
+  padding: 20rpx 24rpx;
+  background-color: var(--m-bg-container, #fff);
+  border-bottom: 1rpx solid var(--m-border-color, #ebeef5);
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.sl-state-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx dashed var(--m-border-color, #ebeef5);
+}
+
+.sl-switch-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16rpx;
+}
+
+.sl-switch-cell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12rpx 20rpx;
+  border-radius: 14rpx;
+  background-color: var(--m-fill-color-1, #f5f7fa);
+  box-sizing: border-box;
+
+  &__label {
+    font-size: 24rpx;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--m-text-primary, #1f1f1f);
+  }
+}
+
+.sl-action-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14rpx;
+}
+
+.sl-grid-btn {
+  padding: 0 10rpx !important;
+  font-size: 22rpx !important;
+}

@@ -3,7 +3,11 @@
     "pages/index/index",
     "pages/category/index",
     "pages/detail/index",
-    "pages/mine/index"
+    "pages/mine/index",
+    "pages/scroll-list/viewport/index",
+    "pages/scroll-list/embedded/index",
+    "pages/scroll-list/states/index",
+    "pages/scroll-list/header-offset/index"
   ],
   "window": {
     "navigationStyle": "custom",
@@ -57,9 +61,66 @@
     "m-loading": "maple-weapp/loading/index",
     "m-load-more": "maple-weapp/load-more/index",
     "m-pull-refresh": "maple-weapp/pull-refresh/index",
-    "m-transition": "maple-weapp/transition/index"
+    "m-transition": "maple-weapp/transition/index",
+    "m-form": "maple-weapp/form/index",
+    "m-form-item": "maple-weapp/form-item/index",
+    "m-avatar-group": "maple-weapp/avatar-group/index",
+    "demo-block": "./components/demo-block/index",
+    "demo-nav-frame": "./components/demo-nav-frame/index",
+    "m-row": "maple-weapp/row/index",
+    "m-col": "maple-weapp/col/index",
+    "m-link": "maple-weapp/link/index",
+    "m-steps": "maple-weapp/steps/index",
+    "m-step-item": "maple-weapp/step-item/index",
+    "m-side-bar": "maple-weapp/side-bar/index",
+    "m-side-bar-item": "maple-weapp/side-bar-item/index",
+    "m-indexes": "maple-weapp/indexes/index",
+    "m-indexes-anchor": "maple-weapp/indexes-anchor/index",
+    "m-picker": "maple-weapp/picker/index",
+    "m-date-time-picker": "maple-weapp/date-time-picker/index",
+    "m-cascader": "maple-weapp/cascader/index",
+    "m-calendar": "maple-weapp/calendar/index",
+    "m-overlay": "maple-weapp/overlay/index",
+    "m-sticky": "maple-weapp/sticky/index",
+    "m-grid": "maple-weapp/grid/index",
+    "m-grid-item": "maple-weapp/grid-item/index",
+    "m-count-down": "maple-weapp/count-down/index",
+    "m-rate": "maple-weapp/rate/index",
+    "m-slider": "maple-weapp/slider/index",
+    "m-dropdown-menu": "maple-weapp/dropdown-menu/index",
+    "m-dropdown-item": "maple-weapp/dropdown-item/index",
+    "m-popover": "maple-weapp/popover/index",
+    "m-swipe-cell": "maple-weapp/swipe-cell/index",
+    "m-scroll-list": "maple-weapp/scroll-list/index",
+    "m-keyboard": "maple-weapp/keyboard/index",
+    "m-album": "maple-weapp/album/index",
+    "m-code-input": "maple-weapp/code-input/index",
+    "m-text": "maple-weapp/text/index",
+    "m-notify": "maple-weapp/notify/index",
+    "m-result": "maple-weapp/result/index",
+    "m-fab": "maple-weapp/fab/index",
+    "m-floating-panel": "maple-weapp/floating-panel/index",
+    "m-share-sheet": "maple-weapp/share-sheet/index",
+    "m-watermark": "maple-weapp/watermark/index",
+    "m-index-list": "maple-weapp/index-list/index"
   },
   "darkmode": true,
   "themeLocation": "theme.json",
-  "sitemapLocation": "sitemap.json"
+  "sitemapLocation": "sitemap.json",
+  "tabBar": {
+    "custom": true,
+    "color": "#71717a",
+    "selectedColor": "#2563eb",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "组件"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的"
+      }
+    ]
+  }
 }

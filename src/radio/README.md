@@ -49,10 +49,10 @@
 
 ## External Classes
 
-| 类名 | 说明 |
-| :--- | :--- |
-| `m-class` | 根节点 |
-| `m-class-icon` | 图标区域 |
+| 类名              | 说明     |
+| :---------------- | :------- |
+| `m-class`         | 根节点   |
+| `m-class-icon`    | 图标区域 |
 | `m-class-content` | 主体内容 |
 
 ## CSS Variables
@@ -60,3 +60,9 @@
 | 变量名                    | 默认值                   | 说明   |
 | ------------------------- | ------------------------ | ------ |
 | `--m-radio-checked-color` | `var(--m-primary-color)` | 选中色 |
+
+## 图标与形状
+
+icon 支持 dot / check，shape 支持 circle / square。未设置时继承 RadioGroup。外盒默认 38rpx，内部圆点为 14rpx，对勾使用 单路径 SVG Mask。禁用态统一消费 disabled Token。
+
+组件通过 group 的 option-type 支持描边或实心按钮组，尺寸与首尾位置由 relations 同步。移出组后清空组配置。

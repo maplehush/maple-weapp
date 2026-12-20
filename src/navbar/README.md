@@ -1,68 +1,101 @@
 # Navbar 导航栏
 
-## 阶段 B · 统一毛玻璃与语义类
-
-glass 形态采用 `--m-bg-glass`、24rpx 模糊及 160% 饱和度，返回按钮按压采用二级透明填充。新增 `m-class-header` 标题区、`m-class-icon` 返回图标。
-
-自适应状态栏与微信胶囊避让的自定义顶栏，支持整屏真居中标题、副标题、毛玻璃与暗底预览态。
+自动适配状态栏及微信胶囊。支持居中标题、左对齐副标题，以及可用宽度内铺满的自定义标题插槽。
 
 ## 引入
 
 ```json
-{
-  "usingComponents": {
-    "m-navbar": "maple-weapp/navbar/index"
-  }
-}
+{ "usingComponents": { "m-navbar": "maple-weapp/navbar/index" } }
 ```
 
 ## 使用
 
 ```xml
-<m-navbar title="全馆搜索" title-align="center" show-back="{{true}}" />
-<m-navbar title="枫叶收藏馆" subtitle="视觉画廊" title-align="left" />
+<m-navbar title="组件详情" show-back="{{true}}" left-text="返回" />
+<m-navbar fixed="{{false}}" safe-area-inset-top="{{false}}" title="品牌顶栏" background="var(--m-primary-color)" title-color="#ffffff" />
+<m-navbar title="" fixed="{{false}}" safe-area-inset-top="{{false}}">
+  <m-search slot="title" placeholder="搜索组件、图标或 Token" />
+</m-navbar>
 ```
 
-## 属性（Props）
+使用搜索槽时需额外注册 m-search。title 为空时标题插槽占据左右操作区之间的可用宽度。
 
-| 属性         | 类型      | 默认值     | 说明                                                          |
-| ------------ | --------- | ---------- | ------------------------------------------------------------- |
-| subtitle     | `String`  | `''`       | 副标题（适合左对齐主 Tab）                                    |
-| title-align  | `String`  | `'center'` | 标题对齐：`center`（100% 整屏真居中）/ `left`                 |
-| variant      | `String`  | `'glass'`  | 外观：`glass` / `solid` / `overlay`（暗底预览，返回键带圆托） |
-| title        | `String`  | `''`       | 主标题                                                        |
-| show-back    | `Boolean` | `false`    | 是否显示左侧返回按钮                                          |
-| fixed        | `Boolean` | `true`     | 是否固定在顶部                                                |
-| placeholder  | `Boolean` | `true`     | 是否生成等高占位块                                            |
-| glass        | `Boolean` | `true`     | 是否开启毛玻璃背景                                            |
-| bordered     | `Boolean` | `true`     | 是否显示底部分割线                                            |
-| z-index      | `Number`  | `50`       | 层级                                                          |
-| custom-style | `String`  | `''`       | 根节点内联样式                                                |
+## Props
 
-## 事件（Events）
+| 属性                | 类型    | 默认值   | 说明                                         |
+| ------------------- | ------- | -------- | -------------------------------------------- |
+| title               | String  | 空字符串 | 主标题                                       |
+| subtitle            | String  | 空字符串 | 副标题                                       |
+| title-align         | String  | center   | center / left                                |
+| variant             | String  | glass    | glass / solid / overlay                      |
+| show-back           | Boolean | false    | 返回箭头                                     |
+| left-text           | String  | 空字符串 | 可选返回文案，点击派发 back 并尝试返回上一页 |
+| safe-area-inset-top | Boolean | true     | 自动预留顶部状态栏高度                       |
+| background          | String  | 空字符串 | 自定义背景，支持渐变                         |
+| title-color         | String  | 空字符串 | 自定义标题、返回图标和副标题色               |
+| fixed               | Boolean | true     | 固定定位                                     |
+| placeholder         | Boolean | true     | 固定定位时生成等高占位                       |
+| glass               | Boolean | true     | 启用毛玻璃                                   |
+| bordered            | Boolean | true     | 显示底部分隔线                               |
+| z-index             | Number  | 50       | 层级                                         |
+| custom-style        | String  | 空字符串 | 外层样式                                     |
 
-| 事件名             | 参数                 | 说明                         |
-| ------------------ | -------------------- | ---------------------------- |
-| bind:back          | `-`                  | 点击返回按钮时触发           |
-| bind:height-change | `{ height: number }` | 测量完成返回顶栏总高度（px） |
+## Events
 
-## 插槽与外部样式类
+| 事件          | detail     | 说明                                  |
+| ------------- | ---------- | ------------------------------------- |
+| back          | {}         | 返回区域点击                          |
+| height-change | { height } | 实际总高度，包含 bottom 插槽，单位 px |
 
-- 插槽：`left`、`title`、`right`、`bottom`
+## Slots
 
-外部样式类见 External Classes 表。
+left、title、right、bottom。
 
 ## External Classes
 
-| 类名 | 说明 |
-| :--- | :--- |
-| `m-class` | 根节点 |
-| `m-class-header` | 头部 / 标签 / 标题区域 |
-| `m-class-icon` | 图标区域 |
+m-class 为外层，m-class-header 为标题区域，m-class-icon 为返回图标。
 
 ## CSS Variables
 
-| 变量名                | 默认值                        | 说明         |
-| --------------------- | ----------------------------- | ------------ |
-| `--m-navbar-bg`       | `var(--m-bg-container)` | 背景色       |
-| `--m-navbar-glass-bg` | `var(--m-bg-glass)`     | 毛玻璃背景色 |
+--m-navbar-bg、--m-navbar-glass-bg、--m-navbar-color、--m-navbar-subtitle-color、--m-navbar-title-size、--m-navbar-border-color 可分别定制背景、玻璃背景、文字、副标题、字号及分隔线。
+
+## 原生胶囊归属与演示环境
+
+微信右上角胶囊由微信客户端原生渲染，**不是 m-navbar 自带的控件**。展台与 H5 文档中的状态栏和胶囊是不可交互的模拟环境，仅用于展示安全区与胶囊避让；生产页面无需再绘制胶囊。
+
+顶栏内部区域使用 16rpx 间距；居中标题结合两侧操作区域的实际宽度计算安全空间，过长标题省略，避免与右侧操作重叠。内嵌示例使用 fixed=false、safe-area-inset-top=false。
+
+## 左侧双键胶囊
+
+| 属性 | 默认值 | 说明 |
+| --- | --- | --- |
+| left-capsule | false | 开启「返回 / 首页」双键；开启后显示首页键 |
+| show-home | false | 普通模式单独显示首页按钮 |
+| home-url | /pages/index/index | 首页路径；设为空仅派发 home 事件 |
+| capsule-theme | light | light / dark，深色背景设置 dark；overlay 自动反白 |
+
+```xml
+<m-navbar left-capsule="{{true}}" title="组件详情" bind:home="onHome" />
+<m-navbar left-capsule="{{true}}" capsule-theme="dark" background="var(--m-primary-color)" title-color="#fff" title="深色双胶囊" />
+```
+
+胶囊高度取微信原生菜单按钮实测值，不可用时回退 32px。home 事件 detail 为 `{ url }`，随后优先 switchTab，失败时 reLaunch。返回保留原有 back 事件及 navigateBack 行为。模拟框中的右胶囊仍属于演示环境。
+
+
+展台每条独立导航示例均由 demo-nav-frame 包裹，叠加仿真微信胶囊，fixed=false、placeholder=false。该胶囊仅为演示，组件依然自动避让微信客户端真实胶囊；演示胶囊不拦截触摸。
+
+
+本轮仅精修展台：胶囊 174×64rpx，右侧 16rpx、底部 12rpx；预览 Navbar 显式设 zIndex=0，避免默认层级盖住模拟胶囊。组件源码及真实客户端避让逻辑保持不变。
+
+
+## 标题手势回顶
+
+`back-top-trigger` 支持 `double`（默认，300ms 内双击）、`single`、`none`；`auto-back-top` 默认 true，触发时调用 `wx.pageScrollTo({ scrollTop: 0, duration: 280 })`；`haptics` 默认 true。`bind:back-top` 的 detail 为 `{ trigger: 'single' | 'double' }`，以 bubbles / composed 向上跨组件边界冒泡。时间戳不进入 data，左右操作区隔离点击，状态栏安全区不拦截。
+
+```xml
+<m-navbar title="双击标题回顶" />
+<m-navbar title="单击回顶" back-top-trigger="single" />
+<m-navbar title="交给外部列表" auto-back-top="{{false}}" bind:back-top="onListBackTop" />
+```
+
+在自定义标题内放置搜索框等交互控件时，可使用 `back-top-trigger="none"` 关闭标题手势。

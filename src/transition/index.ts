@@ -1,27 +1,30 @@
-import { SuperComponent } from '../common/super-component';
+import { SuperComponent } from "../common/super-component";
 
 export type MTransitionName =
-  | 'fade'
-  | 'fade-up'
-  | 'fade-down'
-  | 'zoom'
-  | 'dialog-bounce'
-  | 'slide-up'
-  | 'slide-down'
-  | 'slide-left'
-  | 'slide-right';
+  | "fade"
+  | "fade-up"
+  | "fade-down"
+  | "zoom"
+  | "dialog-bounce"
+  | "slide-up"
+  | "slide-down"
+  | "slide-left"
+  | "slide-right";
 
 SuperComponent<
   {
     inited: boolean;
     display: boolean;
-    status: 'enter' | 'leave' | '';
+    status: "enter" | "leave" | "";
     phaseClass: string;
+    motionDuration: number;
   },
   {
     visible: { type: BooleanConstructor; value: boolean };
     name: { type: StringConstructor; value: string };
     duration: { type: NumberConstructor; value: number };
+    enterDuration: { type: NumberConstructor; value: number };
+    leaveDuration: { type: NumberConstructor; value: number };
     destroyOnHide: { type: BooleanConstructor; value: boolean };
   },
   {
@@ -29,6 +32,7 @@ SuperComponent<
     leave: () => void;
     onTransitionEnd: (event?: WechatMiniprogram.CustomEvent) => void;
     clearTimers: () => void;
+    _duration: (entering: boolean) => number;
   },
   {
     _enterTimer: ReturnType<typeof setTimeout> | null;
@@ -36,15 +40,25 @@ SuperComponent<
     _generation: number;
     _attached: boolean;
     _started: boolean;
+    _startedAt: number;
+    _phaseDuration: number;
   }
 >({
   properties: {
     visible: { type: Boolean, value: false },
-    name: { type: String, value: 'fade' },
+    name: { type: String, value: "fade" },
     duration: { type: Number, value: 240 },
+    enterDuration: { type: Number, value: -1 },
+    leaveDuration: { type: Number, value: -1 },
     destroyOnHide: { type: Boolean, value: false },
   },
-  data: { inited: false, display: false, status: '', phaseClass: '' },
+  data: {
+    inited: false,
+    display: false,
+    status: "",
+    phaseClass: "",
+    motionDuration: 240,
+  },
   observers: {
     visible(visible: boolean) {
       if (!this._attached) return;
@@ -65,6 +79,16 @@ SuperComponent<
     },
   },
   methods: {
+    _duration(entering: boolean) {
+      const phase = entering
+        ? this.data.enterDuration
+        : this.data.leaveDuration;
+      return Number.isFinite(phase) && phase >= 0
+        ? phase
+        : Number.isFinite(this.data.duration)
+          ? Math.max(0, this.data.duration)
+          : 240;
+    },
     clearTimers() {
       if (this._enterTimer != null) clearTimeout(this._enterTimer);
       if (this._finishTimer != null) clearTimeout(this._finishTimer);
@@ -77,7 +101,7 @@ SuperComponent<
       const generation = ++this._generation;
       const { name } = this.data;
       this._started = false;
-      this.$emit('before-enter');
+      this.$emit("before-enter");
       if (
         !this._attached ||
         !this.data.visible ||
@@ -88,7 +112,8 @@ SuperComponent<
         {
           inited: true,
           display: true,
-          status: 'enter',
+          status: "enter",
+          motionDuration: this._duration(true),
           phaseClass: `m-tr--${name}-enter`,
         },
         () => {
@@ -97,16 +122,19 @@ SuperComponent<
             this._enterTimer = setTimeout(() => {
               if (!this._attached || generation !== this._generation) return;
               this._started = true;
-              this.setData({ phaseClass: `m-tr--${name}-enter-active` });
-              this.$emit('enter');
+              this._startedAt = Date.now();
+              this._phaseDuration = this._duration(true);
+              this.setData({
+                phaseClass: `m-tr--${name}-enter-active`,
+                motionDuration: this._phaseDuration,
+              });
+              this.$emit("enter");
               if (!this._attached || generation !== this._generation) return;
-              const duration = Number.isFinite(this.data.duration)
-                ? Math.max(0, this.data.duration)
-                : 240;
+              const duration = this._phaseDuration;
               this._finishTimer = setTimeout(() => {
                 if (this._attached && generation === this._generation)
                   this.onTransitionEnd();
-              }, duration + 60);
+              }, duration + 120);
             }, 32);
           });
         },
@@ -117,40 +145,43 @@ SuperComponent<
       this.clearTimers();
       const generation = ++this._generation;
       this._started = true;
-      this.$emit('before-leave');
+      this.$emit("before-leave");
       if (
         !this._attached ||
         this.data.visible ||
         generation !== this._generation
       )
         return;
+      this._startedAt = Date.now();
+      this._phaseDuration = this._duration(false);
       this.setData({
-        status: 'leave',
+        status: "leave",
+        motionDuration: this._phaseDuration,
         phaseClass: `m-tr--${this.data.name}-leave-active`,
       });
-      this.$emit('leave');
+      this.$emit("leave");
       if (!this._attached || generation !== this._generation) return;
-      const duration = Number.isFinite(this.data.duration)
-        ? Math.max(0, this.data.duration)
-        : 240;
+      const duration = this._phaseDuration;
       this._finishTimer = setTimeout(() => {
         if (this._attached && generation === this._generation)
           this.onTransitionEnd();
-      }, duration + 60);
+      }, duration + 120);
     },
     onTransitionEnd(event?: WechatMiniprogram.CustomEvent) {
       if (event && event.target.id !== event.currentTarget.id) return;
       if (!this._attached || !this._started || !this.data.status) return;
-      const entering = this.data.status === 'enter';
+      if (event && Date.now() - this._startedAt < this._phaseDuration - 16)
+        return;
+      const entering = this.data.status === "enter";
       this.clearTimers();
       this._started = false;
       this.setData({
-        status: '',
-        phaseClass: '',
+        status: "",
+        phaseClass: "",
         display: entering,
         inited: entering || !this.data.destroyOnHide,
       });
-      this.$emit(entering ? 'after-enter' : 'after-leave');
+      this.$emit(entering ? "after-enter" : "after-leave");
     },
   },
 });

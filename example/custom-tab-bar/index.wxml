@@ -1,0 +1,12 @@
+<view class="m-theme-{{theme}}" style="{{themeVarsStyle}}">
+  <m-tabbar
+    value="{{active}}"
+    fixed
+    safe-area-inset-bottom
+    bind:change="onChange"
+    bind:reclick="onReclick"
+  >
+    <m-tabbar-item value="0" icon="layout-grid" label="组件" />
+    <m-tabbar-item value="1" icon="user" label="我的" />
+  </m-tabbar>
+</view>

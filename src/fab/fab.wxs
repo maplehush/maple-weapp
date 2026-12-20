@@ -1,0 +1,101 @@
+function clamp(v, min, max) {
+  return Math.max(min, Math.min(max, v));
+}
+function applyPosition(owner, x, y, animate) {
+  var el = owner.selectComponent(".m-fab");
+  if (el)
+    el.setStyle({
+      transform: "translate3d(" + x + "px, " + y + "px, 0)",
+      transition: animate
+        ? "transform 260ms cubic-bezier(0.22, 1, 0.36, 1)"
+        : "none",
+    });
+}
+function onConfig(cfg, old, owner) {
+  if (!cfg) return;
+  var state = owner.getState();
+  state.config = cfg;
+  state.dragging = false;
+  state.x = cfg.x;
+  state.y = cfg.y;
+  applyPosition(owner, cfg.x, cfg.y, true);
+}
+function onTouchStart(e, owner) {
+  var state = owner.getState(),
+    cfg = state.config,
+    touch = e.touches[0];
+  state.suppressTap = false;
+  if (e.touches.length !== 1) {
+    onTouchCancel(e, owner);
+    return;
+  }
+  if (!cfg || !cfg.draggable || !touch || e.touches.length !== 1) return;
+  state.dragging = true;
+  state.moved = false;
+  state.id = touch.identifier;
+  state.startX = touch.clientX;
+  state.startY = touch.clientY;
+  state.baseX = state.x;
+  state.baseY = state.y;
+}
+function onTouchMove(e, owner) {
+  var state = owner.getState(),
+    touch = e.touches[0],
+    cfg = state.config;
+  if (!state.dragging) return;
+  if (!touch || e.touches.length !== 1 || touch.identifier !== state.id) {
+    onTouchCancel(e, owner);
+    return;
+  }
+  var dx = touch.clientX - state.startX,
+    dy = touch.clientY - state.startY;
+  if (!state.moved && Math.abs(dx) < 4 && Math.abs(dy) < 4) return;
+  state.moved = true;
+  state.suppressTap = true;
+  state.x = clamp(state.baseX + dx, cfg.minX, cfg.maxX);
+  state.y = clamp(state.baseY + dy, cfg.minY, cfg.maxY);
+  applyPosition(owner, state.x, state.y, false);
+  return false;
+}
+function onTouchEnd(e, owner) {
+  var state = owner.getState(),
+    cfg = state.config;
+  if (!state.dragging) return;
+  state.dragging = false;
+  if (!state.moved) return;
+  if (cfg.magnetic)
+    state.x = state.x <= (cfg.minX + cfg.maxX) / 2 ? cfg.minX : cfg.maxX;
+  applyPosition(owner, state.x, state.y, true);
+  owner.callMethod("onDragFinish", {
+    x: state.x,
+    y: state.y,
+    side: state.x <= (cfg.minX + cfg.maxX) / 2 ? "left" : "right",
+    revision: cfg.revision,
+  });
+  return false;
+}
+function onTouchCancel(e, owner) {
+  var state = owner.getState();
+  if (!state.dragging) return;
+  state.dragging = false;
+  state.suppressTap = true;
+  state.x = state.baseX;
+  state.y = state.baseY;
+  applyPosition(owner, state.x, state.y, true);
+}
+function onTap(e, owner) {
+  var state = owner.getState();
+  if (state.suppressTap) {
+    state.suppressTap = false;
+    return;
+  }
+  owner.callMethod("onMainTap", {});
+}
+module.exports = {
+  onConfig: onConfig,
+  onTouchStart: onTouchStart,
+  onTouchMove: onTouchMove,
+  onTouchEnd: onTouchEnd,
+  onTouchCancel: onTouchCancel,
+  onTap: onTap,
+};

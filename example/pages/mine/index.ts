@@ -1,44 +1,37 @@
-import { getCatalogStats } from '../shared/registry';
-import { getPreviewTheme, getThemeVars, PRIMARY_PRESETS, setPreviewTheme, syncNativeChrome } from '../../utils/theme';
+import { getInitialThemeData } from "../../utils/theme";
+import {
+  attachTabTheme,
+  detachTabTheme,
+  showNativeTab,
+} from "../../utils/tab-page";
+import { getCatalogStats } from "../shared/registry";
+import { PRIMARY_PRESETS, setPreviewTheme } from "../../utils/theme";
 
 Page({
   data: {
-    theme: 'light' as 'light' | 'dark',
-    primaryKey: 'default',
-    themeVars: {} as Record<string, string>,
+    ...getInitialThemeData(),
     presets: PRIMARY_PRESETS,
     stats: getCatalogStats(),
   },
 
+  onLoad() {
+    attachTabTheme(this);
+  },
+  onUnload() {
+    detachTabTheme(this);
+  },
   onShow() {
-    const { mode, primaryKey } = getPreviewTheme();
-    syncNativeChrome(mode);
-    this.setData({
-      theme: mode,
-      primaryKey,
-      themeVars: getThemeVars(primaryKey),
-    });
+    showNativeTab(this, 1);
   },
 
   onToggleDark(e: WechatMiniprogram.CustomEvent<{ value: boolean }>) {
-    const nextMode = e.detail.value ? 'dark' : 'light';
-    const next = setPreviewTheme({ mode: nextMode });
-    this.setData({ theme: next.mode, themeVars: getThemeVars(next.primaryKey, next.mode) });
+    const nextMode = e.detail.value ? "dark" : "light";
+    setPreviewTheme({ mode: nextMode });
   },
 
   onSelectPrimary(e: WechatMiniprogram.BaseEvent) {
     const key = e.currentTarget.dataset.key as string;
     if (!key) return;
-    const next = setPreviewTheme({ primaryKey: key });
-    this.setData({
-      primaryKey: next.primaryKey,
-      themeVars: getThemeVars(next.primaryKey),
-    });
-  },
-
-  onTabChange(e: WechatMiniprogram.CustomEvent<{ value: string }>) {
-    if (e.detail.value === 'components') {
-      wx.redirectTo({ url: '/pages/index/index' });
-    }
+    setPreviewTheme({ primaryKey: key });
   },
 });

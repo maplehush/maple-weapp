@@ -1,0 +1,67 @@
+<view
+  class="m-result m-result--{{resolvedTheme}} m-class"
+  style="{{customStyle}}"
+>
+  <!-- 1. 语义图标 / 自定义图片 -->
+  <view class="m-result__visual">
+    <slot wx:if="{{useImageSlot}}" name="image" />
+    <block wx:if="{{!useImageSlot}}">
+      <image
+        wx:if="{{image}}"
+        class="m-result__image"
+        src="{{image}}"
+        mode="aspectFit"
+      />
+      <view wx:else class="m-result__badge">
+        <slot wx:if="{{useIconSlot}}" name="icon" />
+        <m-icon
+          wx:if="{{!useIconSlot}}"
+          name="{{resolvedIcon}}"
+          size="68rpx"
+          color="currentColor"
+        />
+      </view>
+    </block>
+  </view>
+
+  <!-- 2. 强结论标题 -->
+  <view wx:if="{{title}}" class="m-result__title m-class-title">{{title}}</view>
+  <slot wx:else name="title" />
+
+  <!-- 3. 辅助说明 -->
+  <view wx:if="{{description}}" class="m-result__desc m-class-desc"
+    >{{description}}</view
+  >
+  <slot wx:else name="description" />
+
+  <!-- 4. 可选扩展区 -->
+  <view class="m-result__extra"> <slot name="extra" /><slot /> </view>
+
+  <!-- 5. 主次操作区 -->
+  <view
+    wx:if="{{primaryButtonText || secondaryButtonText}}"
+    class="m-result__actions"
+  >
+    <m-button
+      wx:if="{{primaryButtonText}}"
+      block
+      color="primary"
+      size="large"
+      bind:click="onPrimaryTap"
+    >
+      {{primaryButtonText}}
+    </m-button>
+    <m-button
+      wx:if="{{secondaryButtonText}}"
+      block
+      variant="outlined"
+      size="large"
+      bind:click="onSecondaryTap"
+    >
+      {{secondaryButtonText}}
+    </m-button>
+  </view>
+  <view wx:else class="m-result__actions-slot">
+    <slot name="actions" />
+  </view>
+</view>

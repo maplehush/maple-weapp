@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "m-popup": "../popup/index",
+    "m-icon": "../icon/index"
+  }
+}

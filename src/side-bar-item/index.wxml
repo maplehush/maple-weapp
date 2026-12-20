@@ -1,0 +1,14 @@
+<view
+  id="m-side-bar-item-{{index}}"
+  class="m-side-bar-item {{active ? 'm-side-bar-item--active' : ''}} {{isPrevActive ? 'm-side-bar-item--prev' : ''}} {{isNextActive ? 'm-side-bar-item--next' : ''}} {{disabled ? 'm-side-bar-item--disabled' : ''}} m-class"
+  style="{{customStyle}}"
+  bindtap="onTap"
+>
+  <view wx:if="{{active}}" class="m-side-bar-item__bar" />
+  <view class="m-side-bar-item__inner">
+    <m-icon wx:if="{{icon}}" name="{{icon}}" size="30rpx" />
+    <text class="m-side-bar-item__label">{{label}}</text>
+    <view wx:if="{{dot}}" class="m-side-bar-item__dot" />
+    <view wx:elif="{{badge}}" class="m-side-bar-item__badge">{{badge}}</view>
+  </view>
+</view>

@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="./docs/public/logo.svg" width="80" height="80" alt="Maple Weapp" />
+</p>
+
 # maple-weapp
 
 纯原生微信小程序 UI 组件库。组件源码在 `src/`，独立展台在 `example/`，构建产物在 `dist/`。
@@ -29,6 +33,14 @@ npm run docs:dev
 ```
 
 访问 [本地文档站](http://localhost:5173/)。修改组件说明后可运行 `npm run docs:sync`。生产构建使用 `npm run docs:build`，使用 `npm run docs:preview` 预览构建结果。
+
+首页采用 Bento 交互卡片，组件总览为 `/components/overview`，日志为 `/changelog`；`/components/` 与 `/guide/changelog` 保留兼容。侧栏、总览与 ⌘K / Ctrl+K 搜索共用自动生成的组件目录，配套组件归入主演示分类，数量随源码同步。搜索支持中英文、模糊匹配与方向键 / Enter / ESC 操作。
+
+Web 示例片段放在 `docs/.vitepress/examples/<组件名>.md`，同步时追加到对应组件文档；不要直接编辑生成的 `docs/components/`。全局 `<DemoCard>` 接收 `title`、`description`、`demo-id`、`default-collapsed` 与 `collapse-height`（默认 216px），支持默认插槽或 `#wxml` / `#ts` / `#json` / `#scss`；单文件隐藏切换条，复制只包含当前代码。`demo-id` 与 H5 演示中的 `id="demo-xxx"` 或 `data-demo="xxx"` 对应，可定位并高亮手机内的演示块。
+
+`PhoneSimulator` 复用现有演示注册表和弹层上下文，工具条显示实际小程序路由，并提供刷新与扫码浮层。发布真实小程序码后，将图片放入 `docs/public/` 并在 `themeConfig.miniProgramQr` 配置图片路径（例如 `/mp-qrcode.png`）；未配置时显示待发布提示。
+
+PageSheet、Dialog、ActionSheet、PrivacyPopup 的 H5 演示仅在手机视口内展示，支持统一进退场、深浅色、键盘操作及重置；Dialog 异步请求会在重置/卸载时取消。文档同步自动运行 `node scripts/check-h5-demos.mjs`：检查全部预览路由与注册表，配套组件参考页验证其主演示映射，缺失会阻止构建。
 
 ## 宿主接入
 

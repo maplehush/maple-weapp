@@ -1,8 +1,19 @@
-<view class="m-image m-class" style="{{computedRadius ? 'border-radius:' + computedRadius + ';' : ''}} {{customStyle}}">
-  <view wx:if="{{!loaded && !failed && placeholder === 'mesh'}}" class="m-image__mesh" />
+<view
+  class="m-image m-class"
+  bindtap="onTap"
+  style="{{computedWidth ? 'width:' + computedWidth + ';' : ''}} {{computedHeight ? 'height:' + computedHeight + ';' : ''}} {{computedRadius ? 'border-radius:' + computedRadius + ';' : ''}} {{customStyle}}"
+>
+  <view
+    wx:if="{{!loaded && !failed && showLoading && placeholder === 'mesh'}}"
+    class="m-image__mesh"
+  />
 
-  <view wx:if="{{failed}}" class="m-image__error">
-    <m-icon name="image" size="44rpx" color="var(--m-text-placeholder, #a1a1aa)" />
+  <view wx:if="{{failed && showError}}" class="m-image__error">
+    <m-icon
+      name="image"
+      size="44rpx"
+      color="var(--m-text-placeholder, #a1a1aa)"
+    />
   </view>
 
   <image
@@ -11,6 +22,9 @@
     src="{{src}}"
     mode="{{mode}}"
     lazy-load="{{lazyLoad}}"
+    webp="{{webp}}"
+    fade-show="{{fadeShow}}"
+    show-menu-by-longpress="{{showMenuByLongpress}}"
     bindload="onLoad"
     binderror="onError"
   />

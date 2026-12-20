@@ -1,0 +1,29 @@
+# Watermark 水印
+
+离屏 Canvas 绘制文字或图片，导出为平铺背景；覆盖层 pointer-events:none，不拦截下方按钮与滚动。
+
+```xml
+<m-watermark content="{{['Maple Weapp','内部预览']}}" rotate="{{-22}}" bind:error="onWatermarkError">
+  <view>带水印的内容区域</view>
+</m-watermark>
+```
+
+| 属性                 | 默认值                     | 说明                                              |
+| -------------------- | -------------------------- | ------------------------------------------------- |
+| content              | 空                         | 单行字符串或多行数组，0 值保留                    |
+| image                | 空                         | 非空时优先绘制图片，支持平台可加载的本地/网络图片 |
+| width / height       | 120 / 64                   | 水印块大小 px，分别至少 40 / 30，上限 1024        |
+| gapX / gapY          | 40 / 40                    | 间距 px，允许 0，上限 1024                        |
+| rotate               | -22                        | 旋转角度，支持 0，范围 -360 至 360                |
+| fontSize / fontColor | 14 / rgba(128,128,128,0.2) | 字号 px（1 至 256）与字体颜色                     |
+| opacity              | 1                          | 覆盖层透明度，限制为 0 至 1                       |
+| zIndex               | 99                         | 层级                                              |
+| fullPage             | false                      | false 包裹局部内容，true 固定全屏覆盖             |
+
+支持默认内容插槽、m-class 和 customStyle。局部模式需要内容具有高度；全屏请挂在页面顶层，避免被祖先 transform/层叠上下文影响。水印是视觉标记，不能防止截图编辑或内容复制。
+文字每行最多 2048 字符，最多 32 行；横向文字限制为水印块宽度，多行、旋转可能超出块区域，需调整尺寸/间距。DPR 限制在 1 至 2，且物理像素边长不超过 2048，避免异常参数创建过大画布。图片绘制可能因平台网络域名或格式支持失败。
+
+绘制在 ready 后执行，连续属性变化合并；每次新绘制取消旧图片回调，卸载后不更新视图。空文字清空背景。图片失败不回退文字，发 error，由业务决定下一步。
+error 携带 `{code}`：unsupported（无离屏 Canvas）、context-unavailable、image-load-failed、render-failed、export-failed、export-too-large（导出数据超过 900000 字符，需减小尺寸/图片复杂度）。不抛出未捕获异常，也不保留上次错误水印。
+优先检测画布实际提供的 toDataURL；不可用或失败时尝试 canvasToTempFilePath，再读取为 Base64，并清理本次产生的临时导出文件。不同客户端导出支持仍需真机确认，失败可通过 error 感知。
+H5 全屏模式限定在文档站手机预览内部，不覆盖站点页面。

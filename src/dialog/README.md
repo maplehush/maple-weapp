@@ -6,7 +6,7 @@
 
 ## 阶段 A 新能力
 
-新增 `overlay-blur`（Boolean，默认 `true`），函数调用同样支持 `Dialog.confirm({ overlayBlur: false })`。遮罩采用全局模糊变量，卡片采用提亮浮层与微投影；保留现有 Portal、Promise 与事件逻辑。
+新增 `overlay-blur`（Boolean，默认 `false`），函数调用同样支持 `Dialog.confirm({ overlayBlur: false })`。遮罩采用全局模糊变量，卡片采用提亮浮层与微投影；保留现有 Portal、Promise 与事件逻辑。
 
 
 外部样式类见 External Classes 表。
@@ -37,7 +37,7 @@ const ok = await Dialog.confirm({ title: '确认删除', content: '删除后不�
 
 | 属性                   | 类型               | 默认值         | 说明                            |
 | ---------------------- | ------------------ | -------------- | ------------------------------- |
-| overlay-blur | `Boolean` | `true` | 是否开启毛玻璃背景模糊遮罩 |
+| overlay-blur | `Boolean` | `false` | 是否开启毛玻璃背景模糊遮罩 |
 | z-index                | `Number`           | `1100`         | 层级                            |
 | theme                  | `String`           | `'light'`      | 透传主题模式与变量串            |
 | theme-vars             | `Object \| String` | `{}`           | 自定义 CSS 变量对象或声明串     |

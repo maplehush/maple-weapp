@@ -1,0 +1,39 @@
+.m-floating-panel {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--m-floating-panel-bg, var(--m-bg-container, #ffffff));
+  border-radius: 32rpx 32rpx 0 0;
+  box-shadow: 0 -12rpx 36rpx rgb(0 0 0 / 10%);
+  box-sizing: border-box;
+  will-change: transform;
+
+  &--safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  &__header {
+    height: 60rpx;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__bar {
+    width: 72rpx;
+    height: 8rpx;
+    border-radius: 999rpx;
+    background-color: var(--m-border-color, #d9d9d9);
+  }
+
+  &__content {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

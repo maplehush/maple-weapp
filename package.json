@@ -25,7 +25,9 @@
     "docs:build": "npm --prefix docs run build",
     "docs:preview": "npm --prefix docs run preview",
     "test:motion": "node --test scripts/tests/motion.test.mjs",
-    "check": "npm run typecheck && npm run test:motion"
+    "test:components": "node --test scripts/tests/round1.test.mjs scripts/tests/polish-b.test.mjs scripts/tests/round3.test.mjs scripts/tests/custom-tab.test.mjs scripts/tests/popup-round.test.mjs scripts/tests/backtop.test.mjs",
+    "check": "npm run sync:components && npm run typecheck && npm run test:motion && npm run test:components",
+    "sync:components": "node scripts/sync-component-stats.mjs"
   },
   "keywords": [
     "wechat",

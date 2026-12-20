@@ -1,0 +1,142 @@
+function applyHeight(owner, state, animate) {
+  var cfg = state.config,
+    panel = owner.selectComponent(".m-floating-panel"),
+    content = owner.selectComponent(".m-floating-panel__content");
+  if (panel)
+    panel.setStyle({
+      transform: "translate3d(0, " + (cfg.maxHeight - state.height) + "px, 0)",
+      transition: animate
+        ? "transform 280ms cubic-bezier(0.22, 1, 0.36, 1)"
+        : "none",
+    });
+  if (content)
+    content.setStyle({
+      height:
+        Math.max(0, state.height - cfg.headerHeight - cfg.safeBottom) + "px",
+      flex: "none",
+    });
+}
+function nearestAnchor(anchors, target) {
+  var best = anchors[0];
+  for (var i = 1; i < anchors.length; i += 1)
+    if (Math.abs(anchors[i] - target) < Math.abs(best - target))
+      best = anchors[i];
+  return best;
+}
+function onConfig(cfg, old, owner) {
+  if (!cfg) return;
+  var state = owner.getState();
+  state.config = cfg;
+  state.dragging = false;
+  state.height = cfg.height;
+  applyHeight(owner, state, true);
+}
+function onScroll(e, owner) {
+  owner.getState().scrollTop = e.detail.scrollTop || 0;
+}
+function onTouchStart(e, owner) {
+  var state = owner.getState(),
+    cfg = state.config,
+    touch = e.touches[0];
+  if (e.touches.length !== 1) {
+    onTouchCancel(e, owner);
+    return;
+  }
+  if (!cfg || !touch || e.touches.length !== 1) return;
+  var content = e.currentTarget.dataset.content;
+  if (content && !cfg.contentDraggable) return;
+  state.dragging = true;
+  state.direction = "";
+  state.content = content;
+  state.id = touch.identifier;
+  state.startX = touch.clientX;
+  state.startY = touch.clientY;
+  state.startHeight = state.height;
+  state.moved = false;
+  state.lastY = touch.clientY;
+  state.lastTime = e.timeStamp;
+  state.velocity = 0;
+}
+function onTouchMove(e, owner) {
+  var state = owner.getState(),
+    touch = e.touches[0],
+    cfg = state.config;
+  if (!state.dragging) return;
+  if (!touch || e.touches.length !== 1 || touch.identifier !== state.id) {
+    onTouchCancel(e, owner);
+    return;
+  }
+  var dx = touch.clientX - state.startX,
+    dy = state.startY - touch.clientY;
+  if (!state.direction) {
+    if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+    if (Math.abs(dx) > Math.abs(dy)) {
+      state.direction = "scroll";
+      return;
+    }
+    if (
+      state.content &&
+      !(
+        (dy > 0 && state.startHeight < cfg.maxHeight) ||
+        (dy < 0 && (state.scrollTop || 0) <= 0)
+      )
+    ) {
+      state.direction = "scroll";
+      return;
+    }
+    state.direction = "panel";
+  }
+  if (state.direction !== "panel") return;
+  state.moved = true;
+  var raw = state.startHeight + dy,
+    min = cfg.anchors[0],
+    max = cfg.maxHeight;
+  state.height =
+    raw > max
+      ? max + (raw - max) * 0.25
+      : raw < min
+        ? min - (min - raw) * 0.25
+        : raw;
+  var dt = e.timeStamp - state.lastTime;
+  if (dt > 0)
+    state.velocity = Math.max(
+      -2,
+      Math.min(2, (state.lastY - touch.clientY) / dt),
+    );
+  state.lastY = touch.clientY;
+  state.lastTime = e.timeStamp;
+  applyHeight(owner, state, false);
+  return false;
+}
+function onTouchEnd(e, owner) {
+  var state = owner.getState(),
+    cfg = state.config;
+  if (!state.dragging) return;
+  state.dragging = false;
+  if (!state.moved) return;
+  // A pause before release discards stale momentum. Slow drags use nearest position.
+  var velocity = e.timeStamp - state.lastTime <= 80 ? state.velocity : 0;
+  var projection = Math.abs(velocity) > 0.35 ? velocity * 120 : 0;
+  state.height = nearestAnchor(cfg.anchors, state.height + projection);
+  applyHeight(owner, state, true);
+  owner.callMethod("onAnchorSettled", {
+    height: state.height,
+    revision: cfg.revision,
+  });
+  return false;
+}
+function onTouchCancel(e, owner) {
+  var state = owner.getState();
+  if (!state.dragging) return;
+  state.dragging = false;
+  state.height = state.startHeight;
+  applyHeight(owner, state, true);
+}
+module.exports = {
+  onConfig: onConfig,
+  onScroll: onScroll,
+  onTouchStart: onTouchStart,
+  onTouchMove: onTouchMove,
+  onTouchEnd: onTouchEnd,
+  onTouchCancel: onTouchCancel,
+};

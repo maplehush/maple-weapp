@@ -2,7 +2,7 @@
 
 ## 阶段 C 升级
 
-新增 `overlay-blur`（Boolean，默认 true），通过原生 page-container 的 overlay-style 实现毛玻璃；保留原生返回拦截、下拉关闭和 after-leave。新增 `overlay-style`（String，默认空），用于直接覆盖原生遮罩样式。原生遮罩没有可绑定的 WXML 节点，因此 m-class-overlay 为预留类，请使用 overlay-style 定制。m-class-header / m-class-body / m-class-footer 对应标题、滚动正文、新增 footer 插槽。主体使用提亮浮层与微投影，拖拽条使用四级填充。
+新增 `overlay-blur`（Boolean，默认 false），通过原生 page-container 的 overlay-style 实现毛玻璃；保留原生返回拦截、下拉关闭和 after-leave。新增 `overlay-style`（String，默认空），用于直接覆盖原生遮罩样式。原生遮罩没有可绑定的 WXML 节点，因此 m-class-overlay 为预留类，请使用 overlay-style 定制。m-class-header / m-class-body / m-class-footer 对应标题、滚动正文、新增 footer 插槽。主体使用提亮浮层与微投影，拖拽条为 72rpx × 8rpx，使用边框色与浅灰兜底。
 
 基于微信小程序原生 `<page-container>` 封装的高占比底部模态抽屉，天然支持跟手下滑关闭、安卓物理返回键拦截与压过自定义底栏。
 
@@ -42,7 +42,7 @@
 
 | 属性                | 类型              | 默认值    | 说明                                 |
 | ------------------- | ----------------- | --------- | ------------------------------------ |
-| overlay-blur | `Boolean` | `true` | 是否开启毛玻璃背景模糊遮罩 |
+| overlay-blur | `Boolean` | `false` | 是否开启毛玻璃背景模糊遮罩 |
 | overlay-style | `String` | `''` | 原生遮罩样式；覆盖默认模糊与背景 |
 | visible             | `Boolean`         | `false`   | 是否展示抽屉                         |
 | title               | `String`          | `''`      | 顶部主标题                           |
@@ -86,3 +86,5 @@
 | 变量名              | 默认值                                 | 说明       |
 | ------------------- | -------------------------------------- | ---------- |
 | `--m-page-sheet-bg` | `var(--m-bg-container, #ffffff)` | 抽屉背景色 |
+
+遮罩默认基础半透明；overlay-blur=true 时通过原生 overlay-style 同时输出 -webkit-backdrop-filter 与 backdrop-filter。show-handle 默认 true，可关闭。

@@ -1,0 +1,43 @@
+<view
+  class="m-code-input m-code-input--{{variant}} m-code-input--{{resolvedSize}} m-code-input--{{status}} {{disabled ? 'm-code-input--disabled' : ''}} {{compact ? 'm-code-input--compact' : ''}} m-class"
+  style="{{cellStyle ? cellStyle + ';' : ''}}{{customStyle}}"
+  bindtouchstart="onBoxTouchStart"
+  bindtap="onBoxTap"
+>
+  <!-- 屏外单原生输入框：保留输入/粘贴通道，快捷填充以真机支持为准 -->
+  <input
+    wx:if="{{useSystemKeyboard && !disabled}}"
+    class="m-code-input__native"
+    type="{{resolvedInputType}}"
+    value="{{innerValue}}"
+    maxlength="{{-1}}"
+    focus="{{nativeFocus}}"
+    cursor-spacing="24"
+    cursor-color="transparent"
+    confirm-type="done"
+    bindconfirm="onConfirm"
+    bindinput="onInput"
+    bindfocus="onFocus"
+    bindblur="onBlur"
+  />
+
+  <view class="m-code-input__cells" style="gap: min({{computedGutter}}, {{100 / (resolvedLength * 3)}}%);">
+    <block wx:for="{{cells}}" wx:key="index">
+      <view
+        class="m-code-input__cell {{item.active ? 'm-code-input__cell--active' : ''}} {{item.filled ? 'm-code-input__cell--filled' : ''}} m-class-cell"
+      >
+        <view wx:if="{{item.isDot}}" class="m-code-input__dot" />
+        <text wx:elif="{{item.display}}" class="m-code-input__char"
+          >{{item.display}}</text
+        >
+        <view wx:elif="{{item.active && !item.filled}}" class="m-code-input__cursor" />
+      </view>
+
+      <text
+        wx:if="{{item.showSeparatorAfter}}"
+        class="m-code-input__separator m-class-separator"
+        >{{separator}}</text
+      >
+    </block>
+  </view>
+</view>

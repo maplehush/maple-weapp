@@ -4,11 +4,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "sync": "node scripts/sync-docs.mjs",
+    "sync": "node scripts/sync-docs.mjs && node ../scripts/check-h5-demos.mjs",
     "dev": "npm run sync && vitepress dev . --port 5173",
-    "build": "npm run sync && vitepress build .",
+    "build": "npm run test:search && npm run sync && vitepress build .",
     "preview": "vitepress preview . --port 4173",
-    "typecheck": "npm run sync && vue-tsc --noEmit"
+    "typecheck": "npm run sync && vue-tsc --noEmit",
+    "test:search": "node --test scripts/tests/component-search.test.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

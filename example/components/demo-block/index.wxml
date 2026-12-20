@@ -1,0 +1,13 @@
+<view class="demo-block {{first ? 'demo-block--first' : ''}}">
+  <view class="demo-block__head">
+    <view class="demo-block__title-wrap">
+      <view class="demo-block__bar" />
+      <text class="demo-block__title">{{title}}</text>
+    </view>
+    <text wx:if="{{index}}" class="demo-block__index">{{index}}</text>
+  </view>
+  <view wx:if="{{desc}}" class="demo-block__desc">{{desc}}</view>
+  <view class="demo-block__body">
+    <slot />
+  </view>
+</view>

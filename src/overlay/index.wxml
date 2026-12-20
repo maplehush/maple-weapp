@@ -1,0 +1,11 @@
+<root-portal wx:if="{{realVisible}}" enable="{{usePortal}}">
+  <view
+    id="m-overlay-motion"
+    class="m-overlay {{transitionActive ? 'm-overlay--active' : ''}} m-overlay--{{transitionStatus}} {{blur ? 'm-overlay--blur' : ''}} m-theme-{{portalTheme}} m-class"
+    style="z-index: {{zIndex}}; transition-duration: {{resolvedDuration}}ms; {{backgroundColor ? 'background-color:' + backgroundColor + ';' : ''}} {{portalVars}}{{customStyle}}"
+    bindtransitionend="onTransitionEnd"
+    catchtouchmove="{{lockScroll ? 'noop' : ''}}"
+    bindtap="onTap"
+    ><slot
+  /></view>
+</root-portal>

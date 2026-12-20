@@ -1,21 +1,42 @@
-<view
-  class="m-textarea m-textarea--{{bordered === false ? 'borderless' : variant}} m-textarea--{{status}} {{focused ? 'm-textarea--focused' : ''}} {{disabled ? 'm-textarea--disabled' : ''}} m-class"
-  style="{{customStyle}}"
->
-  <view wx:if="{{label}}" class="m-textarea__label">{{label}}</view>
+<view class="m-textarea-wrap m-class" style="{{customStyle}}">
+  <view
+    class="m-textarea m-textarea--{{bordered === false ? 'borderless' : variant}} m-textarea--{{status}} {{focused ? 'm-textarea--focused' : ''}} {{disabled ? 'm-textarea--disabled' : ''}}"
+    bindtouchstart="onControlTap"
+    bindtap="onControlTap"
+  >
+    <view wx:if="{{label}}" class="m-textarea__label">{{label}}</view>
 
-  <textarea
-    class="m-textarea__control m-class-content"
-    value="{{_innerValue}}"
-    placeholder="{{placeholder}}"
-    placeholder-class="m-textarea__placeholder"
-    maxlength="{{maxlength}}"
-    auto-height="{{autoHeight}}"
-    disabled="{{disabled}}"
-    bindinput="onInput"
-    bindfocus="onFocus"
-    bindblur="onBlur"
-  />
+    <textarea
+      class="m-textarea__control m-class-content"
+      style="min-height: var(--m-textarea-min-height, {{resolvedMinRows * 44}}rpx); {{lockedHeight ? 'height:' + lockedHeight + ';' : ''}}"
+      value="{{_innerValue}}"
+      placeholder="{{placeholder}}"
+      placeholder-class="m-textarea__placeholder"
+      maxlength="{{maxlength}}"
+      auto-height="{{useAutoHeight}}"
+      disabled="{{disabled || readonly}}"
+      cursor-color="{{resolvedCursorColor}}"
+      bindlinechange="onLineChange"
+      bindinput="onInput"
+      bindfocus="onFocus"
+      bindkeyboardheightchange="onKeyboardHeightChange"
+      bindblur="onBlur"
+    />
 
-  <view wx:if="{{showCount && maxlength > 0}}" class="m-textarea__count">{{count}} / {{maxlength}}</view>
+    <view
+      wx:if="{{showCount && maxlength > 0}}"
+      class="m-textarea__count {{showGrip && bordered !== false && (variant === 'outlined' || variant === 'filled') ? 'm-textarea__count--with-grip' : ''}}"
+      >{{count}} / {{maxlength}}</view
+    >
+    <view
+      wx:if="{{showGrip && bordered !== false && (variant === 'outlined' || variant === 'filled')}}"
+      class="m-textarea__grip"
+    />
+  </view>
+
+  <view
+    wx:if="{{errorMessage}}"
+    class="m-textarea__message m-textarea__message--{{status}}"
+    >{{errorMessage}}</view
+  >
 </view>

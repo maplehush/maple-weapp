@@ -2,6 +2,9 @@ export const componentCatalog = [
   {
     text: '基础组件',
     items: [
+      { id: 'text', en: 'Text', zh: '文本' },
+      { id: 'row', en: 'Layout', zh: '布局' },
+      { id: 'link', en: 'Link', zh: '链接' },
       { id: 'button', en: 'Button', zh: '按钮' },
       { id: 'icon', en: 'Icon', zh: '图标' },
       { id: 'divider', en: 'Divider', zh: '分割线' },
@@ -12,6 +15,12 @@ export const componentCatalog = [
   {
     text: '导航组件',
     items: [
+      { id: 'fab', en: 'Fab', zh: '悬浮按钮' },
+      { id: 'dropdown-menu', en: 'DropdownMenu', zh: '下拉菜单' },
+      { id: 'sticky', en: 'Sticky', zh: '吸顶容器' },
+      { id: 'steps', en: 'Steps', zh: '步骤条' },
+      { id: 'side-bar', en: 'SideBar', zh: '侧边栏' },
+      { id: 'index-list', en: 'IndexList', zh: '索引' },
       { id: 'navbar', en: 'Navbar', zh: '导航栏' },
       { id: 'tabbar', en: 'Tabbar', zh: '标签栏' },
       { id: 'tabs', en: 'Tabs', zh: '标签页' },
@@ -22,6 +31,15 @@ export const componentCatalog = [
   {
     text: '表单组件',
     items: [
+      { id: 'code-input', en: 'CodeInput', zh: '验证码输入' },
+      { id: 'keyboard', en: 'Keyboard', zh: '键盘' },
+      { id: 'slider', en: 'Slider', zh: '滑动选择器' },
+      { id: 'rate', en: 'Rate', zh: '评分' },
+      { id: 'calendar', en: 'Calendar', zh: '日历' },
+      { id: 'picker', en: 'Picker', zh: '选择器' },
+      { id: 'date-time-picker', en: 'DateTimePicker', zh: '时间选择器' },
+      { id: 'cascader', en: 'Cascader', zh: '级联选择器' },
+      { id: 'form', en: 'Form', zh: '表单' },
       { id: 'switch', en: 'Switch', zh: '开关' },
       { id: 'input', en: 'Input', zh: '输入框' },
       { id: 'textarea', en: 'Textarea', zh: '多行输入' },
@@ -35,10 +53,16 @@ export const componentCatalog = [
   {
     text: '数据展示',
     items: [
+      { id: 'watermark', en: 'Watermark', zh: '水印' },
+      { id: 'album', en: 'Album', zh: '相册' },
+      { id: 'scroll-list', en: 'ScrollList', zh: '滚动列表' },
+      { id: 'count-down', en: 'CountDown', zh: '倒计时' },
+      { id: 'grid', en: 'Grid', zh: '宫格' },
       { id: 'cell', en: 'Cell', zh: '单元格' },
       { id: 'tag', en: 'Tag', zh: '标签' },
       { id: 'badge', en: 'Badge', zh: '徽标' },
       { id: 'avatar', en: 'Avatar', zh: '头像' },
+      { id: 'avatar-group', en: 'AvatarGroup', zh: '头像组' },
       { id: 'image', en: 'Image', zh: '图片' },
       { id: 'swiper', en: 'Swiper', zh: '轮播图' },
       { id: 'progress', en: 'Progress', zh: '进度条' },
@@ -48,6 +72,13 @@ export const componentCatalog = [
   {
     text: '反馈组件',
     items: [
+      { id: 'share-sheet', en: 'ShareSheet', zh: '分享面板' },
+      { id: 'floating-panel', en: 'FloatingPanel', zh: '浮动面板' },
+      { id: 'notify', en: 'Notify', zh: '消息通知' },
+      { id: 'result', en: 'Result', zh: '结果页' },
+      { id: 'popover', en: 'Popover', zh: '弹出气泡' },
+      { id: 'swipe-cell', en: 'SwipeCell', zh: '滑动操作' },
+      { id: 'overlay', en: 'Overlay', zh: '遮罩层' },
       { id: 'toast', en: 'Toast', zh: '轻提示' },
       { id: 'popup', en: 'Popup', zh: '弹出层' },
       { id: 'page-sheet', en: 'PageSheet', zh: '半屏页' },
@@ -66,3 +97,19 @@ export const componentCatalog = [
     ],
   },
 ];
+
+export const companionParents = {
+  "cell-group": "cell",
+  "checkbox-group": "checkbox",
+  col: "row",
+  "collapse-item": "collapse",
+  "dropdown-item": "dropdown-menu",
+  "form-item": "form",
+  "grid-item": "grid",
+  "indexes-anchor": "index-list",
+  "pull-refresh": "scroll-list",
+  "radio-group": "radio",
+  "side-bar-item": "side-bar",
+  "step-item": "steps",
+  "tabbar-item": "tabbar",
+};

@@ -1,0 +1,48 @@
+<wxs src="./fab.wxs" module="fabWxs" />
+
+<view
+  wx:if="{{ready}}"
+  class="m-fab m-fab--{{side}} m-class"
+  style="z-index: {{zIndex}}; transform: translate3d({{initX}}px, {{initY}}px, 0); {{customStyle}}"
+  prop="{{gesture}}"
+  change:prop="{{fabWxs.onConfig}}"
+>
+  <!-- 展开的子菜单列表 -->
+  <view wx:if="{{actions.length > 0 && expanded}}" class="m-fab__actions">
+    <view
+      wx:for="{{actions}}"
+      wx:key="index"
+      class="m-fab__action {{item.disabled ? 'm-fab__action--disabled' : ''}}"
+      hover-class="m-fab__action--hover"
+      hover-stay-time="60"
+      data-index="{{index}}"
+      catchtap="onActionTap"
+    >
+      <text wx:if="{{item.text}}" class="m-fab__action-label">{{item.text}}</text>
+      <view class="m-fab__action-btn">
+        <m-icon name="{{item.icon}}" size="34rpx" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 主悬浮按钮 -->
+  <view
+    class="m-fab__btn m-fab__btn--{{theme}} {{text ? 'm-fab__btn--pill' : ''}} {{expanded ? 'm-fab__btn--expanded' : ''}} m-class-btn"
+    hover-class="m-fab__btn--hover"
+    hover-stay-time="60"
+    bindtouchstart="{{fabWxs.onTouchStart}}"
+    bindtouchmove="{{fabWxs.onTouchMove}}"
+    bindtouchend="{{fabWxs.onTouchEnd}}"
+    bindtouchcancel="{{fabWxs.onTouchCancel}}"
+    catchtap="{{fabWxs.onTap}}"
+  >
+    <slot>
+      <m-icon
+        name="{{icon}}"
+        size="42rpx"
+        m-class="m-fab__icon {{expanded ? 'm-fab__icon--rotated' : ''}}"
+      />
+      <text wx:if="{{text}}" class="m-fab__text">{{text}}</text>
+    </slot>
+  </view>
+</view>

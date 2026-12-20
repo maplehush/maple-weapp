@@ -1,55 +1,140 @@
 <script setup lang="ts">
-import { ref } from 'vue';
-const tabs = [
-  { id: 'gallery', label: '画廊', icon: 'layout-grid' },
-  { id: 'toolbox', label: '百宝箱', icon: 'briefcase', badge: 'NEW' },
-  { id: 'lab', label: '万花筒', icon: 'sparkles' },
-  { id: 'profile', label: '我的', icon: 'user', badge: '3' },
-];
-const active = ref('gallery');
+import { inject, ref } from "vue";
+import { demoToastKey } from "../context";
+const toast = inject(demoToastKey);
+function onTab(group: { active: string }, value: string, index: number) {
+  if (group.active === value) {
+    toast?.(`reclick: ${value}（index: ${index}）`);
+    return;
+  }
+  group.active = value;
+}
+const groups = ref([
+  {
+    title: "基础标签栏",
+    active: "home",
+    color: "",
+    tabs: [
+      { id: "home", icon: "house", label: "首页" },
+      { id: "explore", icon: "compass", label: "发现" },
+      { id: "msg", icon: "message-circle", label: "消息" },
+      { id: "user", icon: "user", label: "我的" },
+    ],
+  },
+  {
+    title: "红点与数字徽标",
+    active: "home",
+    color: "",
+    tabs: [
+      { id: "home", icon: "house", label: "首页" },
+      { id: "explore", icon: "compass", label: "发现", badge: "•" },
+      { id: "msg", icon: "message-circle", label: "消息", badge: "8" },
+      { id: "user", icon: "user", label: "我的", badge: "99+" },
+    ],
+  },
+  {
+    title: "毛玻璃与自定义主色",
+    active: "grid",
+    color: "#10b981",
+    tabs: [
+      { id: "grid", icon: "layout-grid", label: "组件" },
+      { id: "star", icon: "star", label: "精选" },
+      { id: "user", icon: "user", label: "我的" },
+    ],
+  },
+  {
+    title: "禁用标签项",
+    active: "home",
+    color: "",
+    tabs: [
+      { id: "home", icon: "house", label: "首页" },
+      { id: "msg", icon: "message-circle", label: "消息", disabled: true },
+      { id: "user", icon: "user", label: "我的" },
+    ],
+  },
+]);
 </script>
-
 <template>
-  <div class="mp-sec">点击切换底部标签</div>
-  <div
-    class="mp-card"
-    role="status"
-    style="text-align: center; margin-bottom: 14px; font-weight: 700; color: var(--m-primary-color)"
-  >
-    当前选中：{{ tabs.find((t) => t.id === active)?.label }}
-  </div>
-  <div
-    class="mp-card"
-    style="display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 4px; border-radius: 16px"
-  >
-    <button
-      v-for="t in tabs"
-      :key="t.id"
-      type="button"
-      style="position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer"
-      :style="{
-        color: active === t.id ? 'var(--m-primary-color)' : 'var(--m-text-secondary)',
-      }"
-      :aria-pressed="active === t.id"
-      @click="active = t.id"
+  <section v-for="group in groups" :key="group.title">
+    <h3 class="mp-sec">{{ group.title }}</h3>
+    <div
+      class="tabbar-demo"
+      :style="{ '--active-color': group.color || 'var(--m-primary-color)' }"
+      role="tablist"
+      :aria-label="group.title"
     >
-      <span
-        v-if="t.badge"
-        style="
-          position: absolute;
-          top: -2px;
-          right: 0;
-          font-size: 9px;
-          padding: 1px 4px;
-          border-radius: 99px;
-          background: #ef4444;
-          color: #fff;
-          font-weight: 700;
-        "
-        >{{ t.badge }}</span
+      <button
+        v-for="(tab, index) in group.tabs"
+        :key="tab.id"
+        type="button"
+        role="tab"
+        :disabled="'disabled' in tab && tab.disabled"
+        :aria-selected="group.active === tab.id"
+        :class="{ active: group.active === tab.id }"
+        @click="onTab(group, tab.id, index)"
       >
-      <span :class="`m-icon-glyph m-icon-${t.icon}`" style="font-size: 18px" aria-hidden="true" />
-      <span style="font-size: 10.5px">{{ t.label }}</span>
-    </button>
-  </div>
+        <span class="tab-icon"
+          ><i :class="['m-icon-glyph', 'm-icon-' + tab.icon]" /><small
+            v-if="'badge' in tab"
+            :class="{ dot: tab.badge === '•' }"
+            >{{ tab.badge === "•" ? "" : tab.badge }}</small
+          ></span
+        ><span>{{ tab.label }}</span>
+      </button>
+    </div>
+    <p class="tab-status">
+      当前选中：{{ group.active }} · 再次点击可触发 reclick
+    </p>
+  </section>
 </template>
+<style scoped>
+.tabbar-demo {
+  display: flex;
+  border: 1px solid var(--m-border-color);
+  border-radius: 10px;
+  background: var(--m-bg-glass);
+  backdrop-filter: blur(12px);
+  padding: 10px 0;
+}
+.tabbar-demo button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--m-text-secondary);
+  font-size: 12px;
+}
+.tabbar-demo .active {
+  color: var(--active-color);
+}
+.tabbar-demo button:disabled {
+  color: var(--m-disabled-text);
+}
+.tab-icon {
+  position: relative;
+  font-size: 20px;
+}
+.tab-icon small {
+  position: absolute;
+  left: 80%;
+  top: -4px;
+  background: var(--m-danger-color);
+  color: white;
+  font-size: 10px;
+  border-radius: 8px;
+  padding: 0 3px;
+  white-space: nowrap;
+}
+.tab-status {
+  font-size: 12px;
+  color: var(--m-text-secondary);
+  margin-top: 6px;
+}
+.tab-icon small.dot {
+  width: 6px;
+  height: 6px;
+  padding: 0;
+  border-radius: 50%;
+}
+</style>

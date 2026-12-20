@@ -1,0 +1,19 @@
+<view class="m-dropdown-menu m-class" style="{{customStyle}}">
+  <view class="m-dropdown-menu__bar">
+    <view
+      wx:for="{{barItems}}"
+      wx:key="index"
+      class="m-dropdown-menu__trigger {{activeIndex === index ? 'm-dropdown-menu__trigger--active' : ''}} {{item.disabled ? 'm-dropdown-menu__trigger--disabled' : ''}}"
+      data-index="{{index}}"
+      bindtap="onBarTap"
+    >
+      <text class="m-dropdown-menu__title">{{item.title}}</text>
+      <m-icon
+        name="chevron-down"
+        size="28rpx"
+        m-class="m-dropdown-menu__arrow {{activeIndex === index ? 'm-dropdown-menu__arrow--open' : ''}}"
+      />
+    </view>
+  </view>
+  <slot />
+</view>

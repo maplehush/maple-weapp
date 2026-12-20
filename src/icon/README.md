@@ -52,3 +52,29 @@
 ## CSS Variables
 
 无单独列出的组件变量。
+
+## 内置分组图标（81 枚）
+
+### 方向与导航
+
+`chevron-left`、`chevron-right`、`chevron-up`、`chevron-down`、`arrow-left`、`arrow-up`、`arrow-down`、`arrow-up-right`、`arrow-right`、`compass`、`menu`、`external-link`、`log-out`、`link`
+
+### 反馈与状态
+
+`check`、`circle-check`、`circle-x`、`circle-alert`、`info`、`loader-circle`、`wifi-off`、`bell`、`message-circle`、`circle-help`、`triangle-alert`、`ban`、`shield-check`、`thumbs-up`
+
+### 编辑与媒体
+
+`search`、`download`、`copy`、`share-2`、`trash-2`、`refresh-cw`、`pencil`、`eye`、`eye-off`、`image`、`play`、`camera`、`upload`、`paperclip`、`list-filter`、`plus`、`minus`、`send`、`qr-code`、`scan-line`
+
+### 布局与主题
+
+`sliders-horizontal`、`layout-grid`、`rows-2`、`layers`、`sun`、`moon`、`palette`、`settings`、`sparkles`
+
+### 业务与个人
+
+`x`、`ellipsis`、`heart`、`briefcase`、`clock`、`user`、`globe`、`lock`、`mail`、`calendar`、`star`、`bookmark`、`tag`、`inbox`、`package`、`folder`、`file-text`、`phone`、`map-pin`、`shopping-bag`、`credit-card`、`gift`、`zap`
+
+白名单与分组统一维护于 src/icon/icons.config.json；运行 `npm run build:icons` 同步字体、类型和 ICON_GROUPS。分组必须无重复且完整覆盖白名单，脚本会校验。原生展台与 H5 图标墙使用相同分组，支持查看或复制名称；H5 同时支持搜索。
+
+新增 `house` 首页图标。

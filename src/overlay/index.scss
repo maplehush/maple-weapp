@@ -1,0 +1,40 @@
+@use "../styles/theme-vars" as *;
+
+.m-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: var(--m-bg-overlay, rgb(0 0 0 / 55%));
+  opacity: 0;
+  transition-property: opacity;
+  transition-timing-function: ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  &.m-theme-light {
+    @include m-theme-light-vars;
+  }
+
+  &.m-theme-dark {
+    @include m-theme-dark-vars;
+  }
+
+  &--blur {
+    background-color: var(--m-bg-overlay-blur, rgb(0 0 0 / 36%));
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+
+  &--active {
+    opacity: 1;
+  }
+}
+
+.m-overlay__transition {
+  position: fixed;
+  inset: 0;
+}
+
+.m-overlay--leaving {
+  pointer-events: none;
+}

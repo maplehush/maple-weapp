@@ -1,0 +1,46 @@
+<view
+  class="m-rate {{disabled ? 'm-rate--disabled' : ''}} m-class"
+  style="{{customStyle}}"
+>
+  <view
+    class="m-rate__list"
+    style="gap: {{gap}};"
+    bindtouchstart="onTouchStart"
+    catchtouchmove="{{disabled || readonly ? '' : 'onTouchMove'}}"
+    bindtouchend="onTouchEnd"
+    bindtouchcancel="onTouchEnd"
+  >
+    <view
+      wx:for="{{items}}"
+      wx:key="index"
+      class="m-rate__item"
+      style="width: {{size}}; height: {{size}};"
+      data-index="{{item.index}}"
+      bindtap="onItemTap"
+    >
+      <!-- 底层未选中图标 -->
+      <m-icon
+        name="{{icon}}"
+        size="{{size}}"
+        color="{{voidColor || 'var(--m-border-level-2-color)'}}"
+        m-class="m-rate__icon m-class-icon"
+      />
+      <!-- 顶层高亮图标（半星裁切 50% 宽度） -->
+      <view
+        wx:if="{{item.fill !== 'empty'}}"
+        class="m-rate__active {{item.fill === 'half' ? 'm-rate__active--half' : ''}}"
+      >
+        <m-icon
+          name="{{icon}}"
+          size="{{size}}"
+          color="{{disabled ? 'var(--m-disabled-text)' : color}}"
+          m-class="m-rate__icon m-class-icon"
+        />
+      </view>
+    </view>
+  </view>
+
+  <text wx:if="{{showText && currentText}}" class="m-rate__text m-class-text">
+    {{currentText}}
+  </text>
+</view>

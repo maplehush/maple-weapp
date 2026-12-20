@@ -1,14 +1,18 @@
 <script setup lang="ts">
-import { inject, onUnmounted, ref } from 'vue';
+import { inject, onUnmounted, ref } from "vue";
 
-import { demoToastKey } from '../context';
+import { demoToastKey } from "../context";
 
 const toast = inject(demoToastKey);
 const max = 6;
-const colors = ['#2563eb', '#c2410c', '#047857', '#6d28d9'];
+const maxSelectCount = ref(2);
+const maxSize = ref(2);
+const deletableWhenUploading = ref(false);
+const retryable = ref(true);
+const colors = ["#2563eb", "#c2410c", "#047857", "#6d28d9"];
 const files = ref([
-  { id: 1, color: colors[0], progress: 100 },
-  { id: 2, color: colors[1], progress: 100 },
+  { id: 1, color: colors[0], progress: 100, failed: false },
+  { id: 2, color: colors[1], progress: 0, failed: true },
 ]);
 const timers = new Map<number, ReturnType<typeof setInterval>>();
 let nextId = 3;
@@ -19,28 +23,59 @@ function stopUpload(id: number) {
   timers.delete(id);
 }
 
-function addFile() {
-  if (files.value.length >= max) return;
-  const id = nextId++;
-  files.value.push({ id, color: colors[(id - 1) % colors.length], progress: 0 });
+function startUpload(id: number) {
+  const file = files.value.find((item) => item.id === id);
+  if (!file) return;
+  stopUpload(id);
+  file.failed = false;
+  file.progress = 0;
   timers.set(
     id,
     setInterval(() => {
-      const file = files.value.find((item) => item.id === id);
-      if (!file) {
+      const current = files.value.find((item) => item.id === id);
+      if (!current) {
         stopUpload(id);
         return;
       }
-      file.progress += 20;
-      if (file.progress === 100) {
+      current.progress = Math.min(100, current.progress + 20);
+      if (current.progress === 100) {
         stopUpload(id);
-        toast?.('示例图片上传完成', 'success');
+        toast?.("示例图片上传完成", "success");
       }
     }, 180),
   );
 }
+function addFiles(oversize = false) {
+  const count = Math.min(max - files.value.length, maxSelectCount.value || max);
+  if (count <= 0) return;
+  const size = oversize ? 3 : 1;
+  if (maxSize.value > 0 && size > maxSize.value) {
+    toast?.(`文件为 ${size} MB，超过 ${maxSize.value} MB 上限`, "error");
+    return;
+  }
+  for (let i = 0; i < (oversize ? 1 : count); i++) {
+    const id = nextId++;
+    files.value.push({
+      id,
+      color: colors[(id - 1) % colors.length],
+      progress: 0,
+      failed: false,
+    });
+    startUpload(id);
+  }
+}
+function retry(id: number) {
+  const file = files.value.find((item) => item.id === id);
+  if (retryable.value && file?.failed) startUpload(id);
+}
 
 function removeFile(id: number) {
+  const file = files.value.find((item) => item.id === id);
+  if (
+    !file ||
+    (!file.failed && file.progress < 100 && !deletableWhenUploading.value)
+  )
+    return;
   stopUpload(id);
   files.value = files.value.filter((item) => item.id !== id);
 }
@@ -50,11 +85,58 @@ onUnmounted(() => timers.forEach((timer) => clearInterval(timer)));
 
 <template>
   <h3 class="mp-sec">模拟图片上传（{{ files.length }} / {{ max }}）</h3>
+  <div class="upload-controls">
+    <label
+      >单次选择
+      <select v-model.number="maxSelectCount">
+        <option :value="1">1 张</option>
+        <option :value="2">2 张</option>
+        <option :value="0">不限</option>
+      </select></label
+    >
+    <label
+      >大小上限
+      <select v-model.number="maxSize">
+        <option :value="2">2 MB</option>
+        <option :value="0">不限</option>
+      </select></label
+    >
+    <label
+      ><input
+        v-model="deletableWhenUploading"
+        type="checkbox"
+      />上传中可删除</label
+    >
+    <label><input v-model="retryable" type="checkbox" />失败可重试</label>
+    <button
+      type="button"
+      class="mp-btn mp-btn--default mp-btn--sm"
+      :disabled="files.length >= max"
+      @click="addFiles(true)"
+    >
+      模拟选择 3 MB 图片
+    </button>
+  </div>
   <div class="upload-grid">
-    <div v-for="file in files" :key="file.id" class="upload-tile" :style="{ backgroundColor: file.color }">
+    <div
+      v-for="file in files"
+      :key="file.id"
+      class="upload-tile"
+      :style="{ backgroundColor: file.color }"
+    >
       <span class="m-icon-glyph m-icon-image tile-icon" aria-hidden="true" />
+      <button
+        v-if="file.failed"
+        type="button"
+        class="upload-overlay"
+        :disabled="!retryable"
+        :aria-label="`重试图片 ${file.id}`"
+        @click="retry(file.id)"
+      >
+        {{ retryable ? "点击重试" : "上传失败" }}
+      </button>
       <div
-        v-if="file.progress < 100"
+        v-else-if="file.progress < 100"
         class="upload-overlay"
         role="progressbar"
         :aria-label="`示例图片 ${file.id} 上传进度`"
@@ -62,11 +144,22 @@ onUnmounted(() => timers.forEach((timer) => clearInterval(timer)));
       >
         {{ file.progress }}%
       </div>
-      <button type="button" class="remove-tile" :aria-label="`删除图片 ${file.id}`" @click="removeFile(file.id)">
+      <button
+        v-if="file.failed || file.progress === 100 || deletableWhenUploading"
+        type="button"
+        class="remove-tile"
+        :aria-label="`删除图片 ${file.id}`"
+        @click="removeFile(file.id)"
+      >
         <span class="m-icon-glyph m-icon-x" aria-hidden="true" />
       </button>
     </div>
-    <button v-if="files.length < max" type="button" class="upload-tile add-tile" @click="addFile">
+    <button
+      v-if="files.length < max"
+      type="button"
+      class="upload-tile add-tile"
+      @click="addFiles()"
+    >
       <span aria-hidden="true">+</span>
       添加图片
     </button>
@@ -74,6 +167,18 @@ onUnmounted(() => timers.forEach((timer) => clearInterval(timer)));
 </template>
 
 <style scoped>
+.upload-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 12px;
+}
+.upload-controls label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
 .upload-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -92,6 +197,8 @@ onUnmounted(() => timers.forEach((timer) => clearInterval(timer)));
   font-size: 23px;
 }
 .upload-overlay {
+  z-index: 2;
+  color: white;
   position: absolute;
   inset: 0;
   display: grid;
@@ -101,6 +208,7 @@ onUnmounted(() => timers.forEach((timer) => clearInterval(timer)));
   font-weight: 700;
 }
 .remove-tile {
+  z-index: 5;
   position: absolute;
   top: 4px;
   right: 4px;

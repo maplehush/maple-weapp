@@ -7,7 +7,9 @@
   bindtap="onTap"
   hover-class="m-tabbar-item--hover"
 >
-  <m-icon wx:if="{{icon}}" name="{{icon}}" size="40rpx" />
+  <m-badge wx:if="{{icon}}" dot="{{dot}}" count="{{badge}}"
+    ><m-icon name="{{icon}}" size="40rpx"
+  /></m-badge>
   <view wx:if="{{label}}" class="m-tabbar-item__label">{{label}}</view>
   <slot />
 </view>

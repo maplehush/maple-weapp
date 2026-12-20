@@ -1,11 +1,40 @@
-<view class="m-empty {{compact ? 'm-empty--compact' : ''}} m-class" style="{{customStyle}}">
-  <view class="m-empty__icon-wrap m-class-icon">
-    <m-icon name="{{icon}}" size="{{compact ? '48rpx' : '64rpx'}}" color="var(--m-text-placeholder)" />
-  </view>
-  <text class="m-empty__title m-class-content">{{title}}</text>
-  <text wx:if="{{description}}" class="m-empty__desc m-class-content">{{description}}</text>
+<view
+  class="m-empty {{compact ? 'm-empty--compact' : ''}} m-class"
+  style="{{customStyle}}"
+>
+  <view class="m-empty__visual"
+    ><slot wx:if="{{useImageSlot}}" name="image" />
+    <block wx:if="{{!useImageSlot}}">
+      <image
+        wx:if="{{image}}"
+        class="m-empty__image m-class-icon"
+        src="{{image}}"
+        mode="aspectFit"
+        style="width: {{computedImageSize}}; height: {{computedImageSize}};"
+      />
+      <view wx:elif="{{resolvedIcon}}" class="m-empty__icon-wrap m-class-icon">
+        <m-icon
+          name="{{resolvedIcon}}"
+          size="{{compact ? '48rpx' : '96rpx'}}"
+          color="var(--m-text-placeholder, #a1a1aa)"
+        />
+      </view> </block
+  ></view>
+  <text
+    wx:if="{{resolvedTitle}}"
+    class="m-empty__title m-class-content m-class-title"
+    >{{resolvedTitle}}</text
+  >
+  <text
+    wx:if="{{resolvedDescription}}"
+    class="m-empty__desc m-class-content m-class-desc"
+    >{{resolvedDescription}}</text
+  >
   <view wx:if="{{actionText}}" class="m-empty__action">
-    <m-button color="primary" size="small" bind:click="onAction">{{actionText}}</m-button>
+    <m-button color="primary" size="medium" shape="round" bind:click="onAction"
+      >{{actionText}}</m-button
+    >
   </view>
-  <slot />
+  <view wx:else class="m-empty__action-slot"><slot name="action" /></view>
+  <view class="m-empty__footer"><slot /></view>
 </view>

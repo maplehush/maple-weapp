@@ -1,14 +1,25 @@
 <script setup lang="ts">
 import { useData, withBase } from 'vitepress';
-import { computed, onUnmounted, provide, ref } from 'vue';
+import { computed, onMounted, onUnmounted, provide, ref } from 'vue';
+
+import { useDocTheme } from '../composables/useDocTheme';
 
 import { DEMO_MAP } from '../demos';
-import { type DemoToast, demoToastKey } from '../demos/context';
+import { type DemoToast, demoToastKey, demoScreenKey, demoOverlayKey } from '../demos/context';
 
 const props = defineProps<{ demoId: string; title: string }>();
 const { isDark } = useData();
+const { getActiveSkin } = useDocTheme();
+const skinStyle = computed(() => ({ '--m-primary-color': getActiveSkin().hex, '--m-primary-rgb': getActiveSkin().rgb.replaceAll(',', '') }));
+// Keep the hydration render identical to SSR, then apply the persisted appearance.
+const mounted = ref(false);
+onMounted(() => { mounted.value = true; });
 const activeDemo = computed(() => DEMO_MAP[props.demoId]);
 const resetSeed = ref(0);
+const screen = ref<HTMLElement>();
+provide(demoScreenKey, screen);
+const overlayOpen = ref(false);
+provide(demoOverlayKey, overlayOpen);
 const screenBody = ref<HTMLElement>();
 const qrDialog = ref<HTMLDialogElement>();
 const toast = ref<{ text: string; type: string }>();
@@ -34,22 +45,41 @@ function resetDemo() {
 <template>
   <section class="mp-preview" :aria-label="`${title} 手机预览`">
     <div class="mp-utility-bar">
-      <button class="mp-util-btn" type="button" :disabled="!activeDemo" @click="resetDemo">
+      <button
+        class="mp-util-btn"
+        type="button"
+        :disabled="!activeDemo"
+        @click="resetDemo"
+      >
         <span class="m-icon-glyph m-icon-refresh-cw" aria-hidden="true" />
         重置演示
       </button>
-      <button class="mp-util-btn" type="button" aria-haspopup="dialog" @click="qrDialog?.showModal()">小程序码</button>
+      <button
+        class="mp-util-btn"
+        type="button"
+        aria-haspopup="dialog"
+        @click="qrDialog?.showModal()"
+      >
+        小程序码
+      </button>
     </div>
 
     <div class="mp-phone-frame">
-      <div class="mp-screen" :class="isDark ? 'm-theme-dark' : 'm-theme-light'">
+      <div
+        ref="screen"
+        class="mp-screen"
+        :style="mounted ? skinStyle : undefined"
+        :class="[mounted && isDark ? 'm-theme-dark' : 'm-theme-light', { 'm-demo-overlay-open': overlayOpen }]"
+      >
         <div class="mp-statusbar" aria-hidden="true">
           <span>9:41</span><span class="mp-island" /><span>5G 100%</span>
         </div>
         <div class="mp-navbar">
           <span class="m-icon-glyph m-icon-chevron-left" aria-hidden="true" />
           <span class="mp-nav-title" :title="title">{{ title }}</span>
-          <span class="mp-capsule" aria-hidden="true"><span>•••</span><i /><span>⊙</span></span>
+          <span class="mp-capsule" aria-hidden="true"
+            ><span>•••</span><i /><span>⊙</span></span
+          >
         </div>
 
         <div ref="screenBody" class="mp-body">
@@ -61,18 +91,32 @@ function resetDemo() {
         </div>
 
         <div class="mp-toast-layer" role="status">
-          <span v-if="toast" class="mp-toast-pill" :data-type="toast.type">{{ toast.text }}</span>
+          <span v-if="toast" class="mp-toast-pill" :data-type="toast.type">{{
+            toast.text
+          }}</span>
         </div>
         <div class="mp-home-bar" aria-hidden="true" />
       </div>
     </div>
 
-    <dialog ref="qrDialog" class="mp-qr-dialog" aria-label="小程序码" @click.self="qrDialog?.close()">
+    <dialog
+      ref="qrDialog"
+      class="mp-qr-dialog"
+      aria-label="小程序码"
+      @click.self="qrDialog?.close()"
+    >
       <div class="mp-qr-card">
         <img :src="withBase('/logo.svg')" alt="" width="64" height="64" />
         <h2>小程序码</h2>
         <p>真机展台的小程序码将在发布后提供。</p>
-        <button class="mp-util-btn" type="button" autofocus @click="qrDialog?.close()">关闭</button>
+        <button
+          class="mp-util-btn"
+          type="button"
+          autofocus
+          @click="qrDialog?.close()"
+        >
+          关闭
+        </button>
       </div>
     </dialog>
   </section>

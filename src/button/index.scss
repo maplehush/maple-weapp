@@ -180,9 +180,9 @@
 /* 彻底压制微信基础库原生 button[disabled] 白灰样式 */
 button.m-button[disabled],
 button.m-button.m-button--disabled {
-  color: var(--m-text-disabled) !important;
-  background-color: var(--m-fill-color-2) !important;
-  border-color: var(--m-border-color) !important;
+  color: var(--m-disabled-text) !important;
+  background-color: var(--m-disabled-bg) !important;
+  border-color: var(--m-disabled-border) !important;
   box-shadow: none !important;
   opacity: 1;
 }
@@ -194,7 +194,7 @@ button.m-button.m-button--text.m-button--disabled {
 }
 
 /* 加载态：保留原主色与变体，仅适度降透明度提示进行中 */
-button.m-button.m-button--loading {
+button.m-button.m-button--loading:not(.m-button--disabled) {
   opacity: 0.68;
   pointer-events: none;
 }

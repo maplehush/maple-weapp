@@ -1,43 +1,57 @@
 <script setup lang="ts">
-import { computed, inject, ref } from 'vue';
+import { computed, inject, ref } from "vue";
 
-import iconConfig from '../../../../../src/icon/icons.config.json';
-import { demoToastKey } from '../context';
+import iconConfig from "../../../../../src/icon/icons.config.json";
+import { demoToastKey } from "../context";
 
 const toast = inject(demoToastKey);
-const keyword = ref('');
-const filteredIcons = computed(() => {
+const keyword = ref("");
+const filteredGroups = computed(() => {
   const query = keyword.value.trim().toLowerCase();
-  return iconConfig.icons.filter((name) => name.includes(query));
+  return iconConfig.groups
+    .map((group) => ({
+      ...group,
+      icons: group.icons.filter((name) => name.includes(query)),
+    }))
+    .filter((group) => group.icons.length);
 });
 
 async function copyIcon(name: string) {
   try {
     await navigator.clipboard.writeText(name);
-    toast?.(`已复制：${name}`, 'success');
+    toast?.(`已复制：${name}`, "success");
   } catch {
-    toast?.(`无法复制图标名称：${name}`, 'error');
+    toast?.(`无法复制图标名称：${name}`, "error");
   }
 }
 </script>
 
 <template>
-  <input v-model="keyword" class="icon-search" type="search" aria-label="搜索图标" placeholder="搜索 Lucide 图标" />
-  <p v-if="!filteredIcons.length" class="icon-empty">没有匹配的图标。</p>
-  <div v-else class="icon-grid">
-    <button
-      v-for="name in filteredIcons"
-      :key="name"
-      type="button"
-      class="mp-card icon-tile"
-      :title="name"
-      :aria-label="`复制 ${name}`"
-      @click="copyIcon(name)"
-    >
-      <span :class="['m-icon-glyph', `m-icon-${name}`]" aria-hidden="true" />
-      <span class="icon-name">{{ name }}</span>
-    </button>
-  </div>
+  <input
+    v-model="keyword"
+    class="icon-search"
+    type="search"
+    aria-label="搜索图标"
+    placeholder="搜索 Lucide 图标"
+  />
+  <p v-if="!filteredGroups.length" class="icon-empty">没有匹配的图标。</p>
+  <section v-for="group in filteredGroups" :key="group.title">
+    <h3 class="mp-sec">{{ group.title }}（{{ group.icons.length }}）</h3>
+    <div class="icon-grid">
+      <button
+        v-for="name in group.icons"
+        :key="name"
+        type="button"
+        class="mp-card icon-tile"
+        :title="name"
+        :aria-label="`复制 ${name}`"
+        @click="copyIcon(name)"
+      >
+        <span :class="['m-icon-glyph', `m-icon-${name}`]" aria-hidden="true" />
+        <span class="icon-name">{{ name }}</span>
+      </button>
+    </div>
+  </section>
 </template>
 
 <style scoped>

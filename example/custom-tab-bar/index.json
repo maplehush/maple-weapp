@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "m-tabbar": "maple-weapp/tabbar/index",
+    "m-tabbar-item": "maple-weapp/tabbar-item/index"
+  }
+}

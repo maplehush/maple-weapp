@@ -1,0 +1,43 @@
+<wxs src="./panel.wxs" module="panelWxs" />
+
+<view
+  class="m-floating-panel {{safeAreaInsetBottom ? 'm-floating-panel--safe' : ''}} m-class"
+  style="height: {{maxHeight}}px; z-index: {{zIndex}}; transform: translate3d(0, {{initTranslateY}}px, 0); {{customStyle}}"
+  change:prop="{{panelWxs.onConfig}}"
+  prop="{{gesture}}"
+>
+  <!-- 顶部拖拽把手区 -->
+  <view
+    wx:if="{{showHeader}}"
+    class="m-floating-panel__header m-class-header"
+    data-anchors="{{sortedAnchors}}"
+    data-height="{{currentHeight}}"
+    bindtouchstart="{{panelWxs.onTouchStart}}"
+    bindtouchmove="{{panelWxs.onTouchMove}}"
+    bindtouchend="{{panelWxs.onTouchEnd}}"
+    bindtouchcancel="{{panelWxs.onTouchCancel}}"
+  >
+    <slot name="header">
+      <view class="m-floating-panel__bar" />
+    </slot>
+  </view>
+
+  <!-- 内容滚动区 -->
+  <scroll-view
+    class="m-floating-panel__content m-class-content"
+    style="height: {{currentHeight - gesture.headerHeight - gesture.safeBottom > 0 ? currentHeight - gesture.headerHeight - gesture.safeBottom : 0}}px; flex: none;"
+    data-content="{{true}}"
+    bindscroll="{{panelWxs.onScroll}}"
+    scroll-y="{{true}}"
+    enhanced="{{true}}"
+    show-scrollbar="{{false}}"
+    data-anchors="{{sortedAnchors}}"
+    data-height="{{currentHeight}}"
+    bindtouchstart="{{panelWxs.onTouchStart}}"
+    bindtouchmove="{{panelWxs.onTouchMove}}"
+    bindtouchend="{{panelWxs.onTouchEnd}}"
+    bindtouchcancel="{{panelWxs.onTouchCancel}}"
+  >
+    <slot />
+  </scroll-view>
+</view>

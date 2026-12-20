@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "usingComponents": {
+    "m-load-more": "../load-more/index",
+    "m-empty": "../empty/index",
+    "m-back-top": "../back-top/index"
+  }
+}

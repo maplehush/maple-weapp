@@ -1,0 +1,6 @@
+<view
+  class="m-row m-row--justify-{{justify}} m-row--align-{{align}} {{wrap ? 'm-row--wrap' : ''}} m-class"
+  style="{{rowStyle}}{{customStyle}}"
+>
+  <slot />
+</view>

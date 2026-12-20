@@ -1,0 +1,162 @@
+.m-keyboard {
+  background-color: var(--m-keyboard-bg, var(--m-fill-color-1, #f2f3f5));
+  color: var(--m-text-primary, #1f1f1f);
+  padding-bottom: 12rpx;
+  user-select: none;
+
+  &__header {
+    height: 80rpx;
+    padding: 0 24rpx;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--m-bg-container, #ffffff);
+    border-top: 1rpx solid var(--m-border-color, #e5e7eb);
+    border-bottom: 1rpx solid var(--m-border-color, #e5e7eb);
+  }
+
+  &__safe {
+    display: inline-flex;
+    align-items: center;
+    gap: 8rpx;
+    font-size: 24rpx;
+    font-weight: 500;
+    color: var(--m-text-secondary, #6b7280);
+  }
+
+  &__title {
+    font-size: 26rpx;
+    font-weight: 600;
+    color: var(--m-text-primary, #1f1f1f);
+  }
+
+  &__close {
+    min-width: 72rpx;
+    height: 60rpx;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    color: var(--m-text-secondary, #6b7280);
+
+    &--hover {
+      opacity: 0.65;
+    }
+  }
+
+  &__done {
+    font-size: 28rpx;
+    font-weight: 600;
+    color: var(--m-primary-color, #2563eb);
+  }
+
+  /* 通用按键 */
+  &__key {
+    height: 100rpx;
+    border-radius: 14rpx;
+    background-color: var(--m-keyboard-key-bg, var(--m-bg-container, #ffffff));
+    color: var(--m-text-primary, #1f1f1f);
+    font-size: 40rpx;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2rpx 0 rgb(0 0 0 / 8%);
+    box-sizing: border-box;
+
+    &--hover {
+      background-color: var(--m-fill-color-2, #e5e7eb);
+    }
+
+    &--func {
+      background-color: var(--m-fill-color-2, #e5e7eb);
+      font-size: 28rpx;
+    }
+
+    &--empty {
+      background-color: transparent;
+      box-shadow: none;
+    }
+
+    &--span2 {
+      grid-column: span 2;
+    }
+
+    &--span3 {
+      grid-column: span 3;
+    }
+
+    &--plate {
+      height: 82rpx;
+      font-size: 30rpx;
+      font-weight: 500;
+    }
+
+    &--delete {
+      height: 100rpx;
+    }
+
+    &--confirm {
+      flex: 1;
+      height: auto;
+      background-color: var(--m-primary-color, #2563eb);
+      color: #ffffff;
+      font-size: 32rpx;
+      font-weight: 600;
+      box-shadow: none;
+
+      &-hover {
+        opacity: 0.85;
+      }
+    }
+  }
+
+  /* compact 布局 */
+  &__compact {
+    display: flex;
+    gap: 12rpx;
+    padding: 14rpx;
+  }
+
+  &__compact-left {
+    flex: 3;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12rpx;
+  }
+
+  &__compact-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12rpx;
+  }
+
+  /* standard 布局 */
+  &__standard {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12rpx;
+    padding: 14rpx;
+  }
+
+  /* 车牌号布局 */
+  &__plate {
+    padding: 14rpx 10rpx;
+    display: flex;
+    flex-direction: column;
+    gap: 12rpx;
+  }
+
+  &__plate-grid {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: 8rpx;
+  }
+
+  &__plate-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12rpx;
+  }
+}

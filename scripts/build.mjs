@@ -1,3 +1,5 @@
+import { auditDemoAssets } from './audit-demo-assets.mjs';
+import { COMPONENT_ALIASES } from './component-aliases.mjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -5,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import * as sass from 'sass';
+import { syncComponentStats } from './component-inventory.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const src = path.join(root, 'src');
@@ -55,7 +58,7 @@ function audit(out) {
     if (ext === '.json') {
       const manifest = JSON.parse(fs.readFileSync(file, 'utf8'));
       if (manifest.component !== true) continue;
-      components++;
+      if (!COMPONENT_ALIASES[relative.split(path.sep)[0]]) components++;
       for (const target of Object.values(manifest.usingComponents ?? {})) {
         if (typeof target !== 'string' || !/^\.\.?\//.test(target)) {
           errors.push(`${relative}: 组件依赖必须使用相对路径 ${target}`);
@@ -75,13 +78,21 @@ function audit(out) {
     }
   }
 
-  for (const relative of ['index.js', 'index.d.ts', 'styles/tokens.wxss', 'icon/LICENSE']) {
+  for (const relative of ['index.js', 'index.d.ts', 'styles/tokens.wxss', 'styles/theme.wxss', 'icon/LICENSE']) {
     if (!fs.existsSync(path.join(out, relative))) errors.push(`缺少 ${relative}`);
   }
   if (!components) errors.push('未找到组件产物');
 
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'example/app.json'), 'utf8'));
   for (const [tag, target] of Object.entries(manifest.usingComponents)) {
+    if (typeof target === 'string' && target.startsWith('./components/')) {
+      const local = path.resolve(root, 'example', target);
+      if (!fs.existsSync(local + '.json') || !fs.existsSync(local + '.wxml') ||
+          !fs.existsSync(local + '.ts') || !fs.existsSync(local + '.scss')) {
+        errors.push(`展台本地组件 ${tag} 缺少源码：${target}`);
+      }
+      continue;
+    }
     if (!/^maple-weapp\/[a-z-]+\/index$/.test(target) ||
         !fs.existsSync(path.join(out, target.slice('maple-weapp/'.length) + '.json'))) {
       errors.push(`展台组件 ${tag} 无法从 npm 包解析：${target}`);
@@ -102,7 +113,9 @@ function replaceOutput(staged, destination, backup) {
   }
 }
 
-function build() {
+async function build() {
+  await syncComponentStats();
+  await auditDemoAssets(root);
   const staging = fs.mkdtempSync(path.join(root, '.build-'));
   const stagedDist = path.join(staging, 'dist');
   const stagedExample = path.join(staging, 'example-package');
@@ -123,12 +136,18 @@ function build() {
 }
 
 if (watch) {
-  function rebuild() {
+  let building = false;
+  let pending = false;
+  async function rebuild() {
+    if (building) { pending = true; return; }
+    building = true;
     try {
-      build();
-    } catch (error) {
-      console.error('[maple-weapp] 构建失败：', error.message);
-    }
+      do {
+        pending = false;
+        try { await build(); }
+        catch (error) { console.error('[maple-weapp] 构建失败：', error.message); }
+      } while (pending);
+    } finally { building = false; }
   }
 
   let timer;
@@ -136,8 +155,8 @@ if (watch) {
     clearTimeout(timer);
     timer = setTimeout(rebuild, 200);
   });
-  rebuild();
+  await rebuild();
   console.info('[maple-weapp] 正在监听 src/ 变更。');
 } else {
-  build();
+  await build();
 }

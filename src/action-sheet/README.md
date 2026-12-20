@@ -2,7 +2,7 @@
 
 ## 阶段 C 升级
 
-新增 `overlay-blur`（Boolean，默认 true），向内部 Popup 透传；主体使用提亮浮层与微投影，按压采用一级透明填充，取消分隔带使用页面底色。新增 m-class-overlay / m-class-header / m-class-body / m-class-footer，分别用于遮罩、说明、选项列表、取消区。
+新增 `overlay-blur`（Boolean，默认 false），向内部 Popup 透传；主体使用提亮浮层与微投影，按压采用一级透明填充，取消分隔带使用页面底色。新增 m-class-overlay / m-class-header / m-class-body / m-class-footer，分别用于遮罩、说明、选项列表、取消区。
 
 基于 `<m-popup>` 封装的底部操作菜单，支持顶部说明、副标题、禁用态与危险红项。
 
@@ -26,7 +26,7 @@
 
 | 属性                   | 类型                | 默认值    | 说明                                                       |
 | ---------------------- | ------------------- | --------- | ---------------------------------------------------------- |
-| overlay-blur | `Boolean` | `true` | 是否开启毛玻璃背景模糊遮罩 |
+| overlay-blur | `Boolean` | `false` | 是否开启毛玻璃背景模糊遮罩 |
 | visible                | `Boolean`           | `false`   | 是否展示                                                   |
 | description            | `String`            | `''`      | 顶部说明文案                                               |
 | items                  | `ActionSheetItem[]` | `[]`      | 选项数组 `{ label, subname?, value?, danger?, disabled? }` |

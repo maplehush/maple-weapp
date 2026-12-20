@@ -45,10 +45,30 @@
 
 ## External Classes
 
-| 类名 | 说明 |
-| :--- | :--- |
+| 类名      | 说明   |
+| :-------- | :----- |
 | `m-class` | 根节点 |
 
 ## CSS Variables
 
 无单独列出的组件变量。
+
+## 布局与按钮组
+
+| 属性         | 类型   | 默认值   | 说明                                 |
+| ------------ | ------ | -------- | ------------------------------------ |
+| direction    | String | vertical | vertical / horizontal                |
+| option-type  | String | default  | default / button                     |
+| button-style | String | outline  | outline / solid                      |
+| size         | String | medium   | small / medium / large，作用于按钮组 |
+| icon         | String | dot      | dot / check                          |
+| shape        | String | circle   | circle / square                      |
+
+```xml
+<m-radio-group option-type="button" button-style="solid" default-value="a">
+  <m-radio name="a" label="选项 A" />
+  <m-radio name="b" label="选项 B" />
+</m-radio-group>
+```
+
+配置通过 relations 同步至后代 Radio。value 受控时等待父级回传选中值，禁用组选项不能触发变更。按钮组采用横向布局，首尾圆角与共享边框依据组内实际顺序计算。

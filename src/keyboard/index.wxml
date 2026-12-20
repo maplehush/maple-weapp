@@ -1,0 +1,201 @@
+<m-popup
+  visible="{{visible}}"
+  placement="bottom"
+  overlay="{{overlay}}"
+  close-on-overlay-click="{{closeOnOverlayClick}}"
+  round="{{false}}"
+  lock-scroll="{{overlay}}"
+  theme="{{portalTheme}}"
+  theme-vars="{{portalVars}}"
+  bind:visible-change="onPopupVisibleChange"
+>
+  <view class="m-keyboard m-class" style="{{customStyle}}">
+    <!-- 顶部栏 -->
+    <view class="m-keyboard__header m-class-header">
+      <view class="m-keyboard__header-left">
+        <slot name="header">
+          <view wx:if="{{showSafeBadge}}" class="m-keyboard__safe">
+            <m-icon
+              name="shield-check"
+              size="28rpx"
+              color="var(--m-primary-color)"
+            />
+            <text>{{title || '安全键盘'}}</text>
+          </view>
+          <text wx:elif="{{title}}" class="m-keyboard__title">{{title}}</text>
+        </slot>
+      </view>
+      <view
+        class="m-keyboard__close"
+        hover-class="m-keyboard__close--hover"
+        hover-stay-time="60"
+        bindtap="onHeaderTap"
+      >
+        <text
+          wx:if="{{layout === 'standard' || type === 'plate'}}"
+          class="m-keyboard__done"
+          >{{confirmText}}</text
+        >
+        <m-icon wx:else name="chevron-down" size="36rpx" />
+      </view>
+    </view>
+
+    <!-- 1. 车牌号专用键盘 -->
+    <view wx:if="{{type === 'plate'}}" class="m-keyboard__plate">
+      <block wx:if="{{plateMode === 'province'}}">
+        <view class="m-keyboard__plate-grid">
+          <view
+            wx:for="{{provinces}}"
+            wx:key="*this"
+            class="m-keyboard__key m-keyboard__key--plate m-class-key"
+            hover-class="m-keyboard__key--hover"
+            hover-stay-time="60"
+            data-key="{{item}}"
+            bindtap="onKeyTap"
+          >
+            {{item}}
+          </view>
+        </view>
+      </block>
+      <block wx:else>
+        <view class="m-keyboard__plate-grid">
+          <view
+            wx:for="{{plateAlnum}}"
+            wx:key="*this"
+            class="m-keyboard__key m-keyboard__key--plate m-class-key"
+            hover-class="m-keyboard__key--hover"
+            hover-stay-time="60"
+            data-key="{{item}}"
+            bindtap="onKeyTap"
+          >
+            {{item}}
+          </view>
+        </view>
+      </block>
+
+      <view class="m-keyboard__plate-actions">
+        <view
+          class="m-keyboard__key m-keyboard__key--func"
+          hover-class="m-keyboard__key--hover"
+          hover-stay-time="60"
+          bindtap="onTogglePlateMode"
+        >
+          {{plateMode === 'province' ? 'ABC' : '省市'}}
+        </view>
+        <view
+          class="m-keyboard__key m-keyboard__key--func"
+          hover-class="m-keyboard__key--hover"
+          hover-stay-time="60"
+          bindtap="onDeleteTap"
+        >
+          <m-icon name="delete" size="38rpx" />
+        </view>
+      </view>
+    </view>
+
+    <!-- 2. compact 布局（类微信支付右侧双功能区） -->
+    <view wx:elif="{{layout === 'compact'}}" class="m-keyboard__compact">
+      <view class="m-keyboard__compact-left">
+        <view
+          wx:for="{{digits}}"
+          wx:key="*this"
+          wx:if="{{index < 9}}"
+          class="m-keyboard__key m-class-key"
+          hover-class="m-keyboard__key--hover"
+          hover-stay-time="60"
+          data-key="{{item}}"
+          bindtap="onKeyTap"
+        >
+          {{item}}
+        </view>
+
+        <!-- 末行：0 + 辅助键 -->
+        <view
+          class="m-keyboard__key {{extraKey ? 'm-keyboard__key--span2' : 'm-keyboard__key--span3'}} m-class-key"
+          hover-class="m-keyboard__key--hover"
+          hover-stay-time="60"
+          data-key="{{digits[9]}}"
+          bindtap="onKeyTap"
+        >
+          {{digits[9]}}
+        </view>
+        <view
+          wx:if="{{extraKey}}"
+          class="m-keyboard__key m-class-key"
+          hover-class="m-keyboard__key--hover"
+          hover-stay-time="60"
+          data-key="{{extraKey}}"
+          bindtap="onKeyTap"
+        >
+          {{extraKey}}
+        </view>
+      </view>
+
+      <view class="m-keyboard__compact-right">
+        <view
+          class="m-keyboard__key m-keyboard__key--delete"
+          hover-class="m-keyboard__key--hover"
+          hover-stay-time="60"
+          bindtap="onDeleteTap"
+        >
+          <m-icon name="delete" size="42rpx" />
+        </view>
+        <view
+          class="m-keyboard__key m-keyboard__key--confirm"
+          hover-class="m-keyboard__key--confirm-hover"
+          hover-stay-time="60"
+          bindtap="onConfirmTap"
+        >
+          {{confirmText}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 3. standard 布局（标准 3×4 网格） -->
+    <view wx:else class="m-keyboard__standard">
+      <view
+        wx:for="{{digits}}"
+        wx:key="*this"
+        wx:if="{{index < 9}}"
+        class="m-keyboard__key m-class-key"
+        hover-class="m-keyboard__key--hover"
+        hover-stay-time="60"
+        data-key="{{item}}"
+        bindtap="onKeyTap"
+      >
+        {{item}}
+      </view>
+
+      <view
+        wx:if="{{extraKey}}"
+        class="m-keyboard__key m-keyboard__key--func m-class-key"
+        hover-class="m-keyboard__key--hover"
+        hover-stay-time="60"
+        data-key="{{extraKey}}"
+        bindtap="onKeyTap"
+      >
+        {{extraKey}}
+      </view>
+      <view wx:else class="m-keyboard__key m-keyboard__key--empty" />
+
+      <view
+        class="m-keyboard__key m-class-key"
+        hover-class="m-keyboard__key--hover"
+        hover-stay-time="60"
+        data-key="{{digits[9]}}"
+        bindtap="onKeyTap"
+      >
+        {{digits[9]}}
+      </view>
+
+      <view
+        class="m-keyboard__key m-keyboard__key--func"
+        hover-class="m-keyboard__key--hover"
+        hover-stay-time="60"
+        bindtap="onDeleteTap"
+      >
+        <m-icon name="delete" size="40rpx" />
+      </view>
+    </view>
+  </view>
+</m-popup>

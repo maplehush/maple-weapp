@@ -1,0 +1,10 @@
+<scroll-view
+  scroll-y
+  scroll-top="{{scrollTop}}"
+  scroll-with-animation
+  bindscroll="onScroll"
+  class="m-side-bar m-class"
+  style="width: {{width}}; {{customStyle}}"
+>
+  <slot />
+</scroll-view>

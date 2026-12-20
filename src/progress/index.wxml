@@ -1,10 +1,24 @@
 <view
-  wx:if="{{theme === 'circle'}}"
-  class="m-progress m-progress--circle m-progress--{{status}} m-class"
-  style="width: {{computedSize}}; height: {{computedSize}}; --m-progress-percent: {{clamped}}; --m-progress-stroke: {{computedStroke}}; {{color ? '--m-progress-color:' + color + ';' : ''}} {{trackColor ? '--m-progress-track-color:' + trackColor + ';' : ''}} {{customStyle}}"
+  wx:if="{{(type || theme) === 'circle'}}"
+  class="m-progress m-progress--circle m-progress-circle m-progress--{{status}} m-class"
+  style="width: {{computedSize}}; height: {{computedSize}}; --m-progress-stroke: {{computedStroke}}; {{color ? '--m-progress-color:' + color + ';' : ''}} {{trackColor ? '--m-progress-track-color:' + trackColor + ';' : ''}} {{customStyle}}"
 >
-  <view class="m-progress__ring" />
-  <view wx:if="{{showInfo}}" class="m-progress__circle-text">{{clamped}}%</view>
+  <view class="m-progress-circle__track" />
+  <view class="m-progress-circle__half m-progress-circle__half--right">
+    <view
+      class="m-progress-circle__ring m-progress-circle__ring--right"
+      style="transform: rotate({{rightDeg}}deg); transition: {{rightTransition}};"
+    />
+  </view>
+  <view class="m-progress-circle__half m-progress-circle__half--left">
+    <view
+      class="m-progress-circle__ring m-progress-circle__ring--left"
+      style="transform: rotate({{leftDeg}}deg); transition: {{leftTransition}};"
+    />
+  </view>
+  <view wx:if="{{showInfo}}" class="m-progress__circle-text m-class-content"
+    ><slot>{{clamped}}%</slot></view
+  >
 </view>
 
 <view
@@ -15,5 +29,7 @@
   <view class="m-progress__track" style="height: {{computedStroke}};">
     <view class="m-progress__bar" style="width: {{clamped}}%;" />
   </view>
-  <view wx:if="{{showInfo}}" class="m-progress__text">{{clamped}}%</view>
+  <view wx:if="{{showInfo}}" class="m-progress__text m-class-content"
+    >{{clamped}}%</view
+  >
 </view>

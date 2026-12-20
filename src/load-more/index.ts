@@ -1,41 +1,19 @@
-import { SuperComponent } from '../common/super-component';
-
-SuperComponent<
-  Record<never, never>,
-  {
-    status: { type: StringConstructor; value: string };
-    loadingText: { type: StringConstructor; value: string };
-    nomoreText: { type: StringConstructor; value: string };
-    errorText: { type: StringConstructor; value: string };
-  },
-  {
-    onRetry: () => void;
-  }
->({
+import { SuperComponent } from "../common/super-component";
+SuperComponent({
   properties: {
-    /** idle | loading | nomore | error */
-    status: {
-      type: String,
-      value: 'idle',
-    },
-    loadingText: {
-      type: String,
-      value: '正在加载更多...',
-    },
-    nomoreText: {
-      type: String,
-      value: '已经到底啦',
-    },
-    errorText: {
-      type: String,
-      value: '加载失败，轻触重试',
-    },
+    status: { type: String, value: "idle" },
+    loadingText: { type: String, value: "正在加载更多..." },
+    nomoreText: { type: String, value: "已经到底啦" },
+    noMoreText: { type: String, optionalTypes: [null], value: null },
+    idleText: { type: String, value: "上拉或点击加载更多" },
+    errorText: { type: String, optionalTypes: [null], value: null },
+    errorPrefix: { type: String, value: "加载失败，" },
+    errorActionText: { type: String, value: "点击重试" },
   },
-
   methods: {
-    onRetry() {
-      if (this.data.status !== 'error') return;
-      this.$emit('retry', {});
+    onTap() {
+      if (this.data.status === "error") this.$emit("retry", {});
+      else if (this.data.status === "idle") this.$emit("load", {});
     },
   },
 });

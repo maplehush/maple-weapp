@@ -1,0 +1,64 @@
+<m-popup
+  theme="{{portalTheme}}"
+  theme-vars="{{portalVarsStyle}}"
+  visible="{{visible}}"
+  placement="bottom"
+  round="{{true}}"
+  overlay="{{overlay}}"
+  close-on-overlay-click="{{closeOnOverlayClick}}"
+  bind:visible-change="onPopupVisibleChange"
+>
+  <view class="m-share-sheet m-class" style="{{customStyle}}">
+    <view wx:if="{{title || description}}" class="m-share-sheet__header m-class-header">
+      <view wx:if="{{title}}" class="m-share-sheet__title">{{title}}</view>
+      <view wx:if="{{description}}" class="m-share-sheet__desc">{{description}}</view>
+    </view>
+
+    <view class="m-share-sheet__rows">
+      <scroll-view
+        wx:for="{{renderRows}}"
+        wx:for-item="row"
+        wx:for-index="rowIndex"
+        wx:key="key"
+        class="m-share-sheet__row"
+        scroll-x="{{true}}"
+        enhanced="{{true}}"
+        show-scrollbar="{{false}}"
+      >
+        <view class="m-share-sheet__row-inner">
+          <button
+            wx:for="{{row.items}}"
+            wx:key="key"
+            class="m-share-sheet__item {{item.disabled ? 'm-share-sheet__item--disabled' : ''}}"
+            hover-class="{{item.disabled ? 'none' : 'm-share-sheet__item--hover'}}"
+            hover-stay-time="60"
+            disabled="{{item.disabled}}"
+            open-type="{{item.disabled ? '' : item.openType || ''}}"
+            data-row="{{rowIndex}}"
+            data-index="{{index}}"
+            bindtap="onSelect"
+          >
+            <view
+              class="m-share-sheet__icon-box"
+              style="{{item.bgColor ? 'background-color:' + item.bgColor + ';' : ''}}{{item.color ? 'color:' + item.color + ';' : ''}}"
+            >
+              <m-icon name="{{item.icon}}" size="44rpx" color="{{item.color || ''}}" />
+            </view>
+            <text class="m-share-sheet__name">{{item.name}}</text>
+            <text wx:if="{{item.description}}" class="m-share-sheet__item-desc">{{item.description}}</text>
+          </button>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view
+      wx:if="{{cancelText}}"
+      class="m-share-sheet__cancel m-class-cancel"
+      hover-class="m-share-sheet__cancel--hover"
+      hover-stay-time="60"
+      bindtap="onCancel"
+    >
+      {{cancelText}}
+    </view>
+  </view>
+</m-popup>

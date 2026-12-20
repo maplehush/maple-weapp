@@ -1,0 +1,62 @@
+.m-count-down {
+  display: inline-flex;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+  color: var(--m-text-primary);
+
+  &__text {
+    font-size: 28rpx;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  &__block {
+    min-width: 48rpx;
+    height: 48rpx;
+    padding: 0 10rpx;
+    border-radius: 10rpx;
+    background-color: var(--m-count-down-bg, var(--m-primary-color));
+    color: var(--m-count-down-color, #ffffff);
+    font-size: 24rpx;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  &--round &__block {
+    border-radius: 999rpx;
+  }
+
+  &__sep {
+    margin: 0 8rpx;
+    font-size: 24rpx;
+    font-weight: 700;
+    color: var(--m-count-down-sep-color, var(--m-text-secondary));
+  }
+
+  &--small {
+    .m-count-down__text {
+      font-size: 24rpx;
+    }
+
+    .m-count-down__block {
+      min-width: 40rpx;
+      height: 40rpx;
+      font-size: 20rpx;
+    }
+  }
+
+  &--large {
+    .m-count-down__text {
+      font-size: 34rpx;
+    }
+
+    .m-count-down__block {
+      min-width: 56rpx;
+      height: 56rpx;
+      font-size: 28rpx;
+    }
+  }
+}

@@ -1,0 +1,37 @@
+.m-swipe-cell {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+
+  &__wrapper {
+    position: relative;
+    width: 100%;
+    will-change: transform;
+  }
+
+  &__left,
+  &__right {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: stretch;
+  }
+
+  &__left {
+    left: 0;
+    transform: translate3d(-100%, 0, 0);
+  }
+
+  &__right {
+    right: 0;
+    transform: translate3d(100%, 0, 0);
+  }
+
+  &__body {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    background-color: var(--m-bg-container);
+  }
+}

@@ -1,5 +1,5 @@
-import { SuperComponent } from '../common/super-component';
-import { buildThemeVarsStyle } from '../common/utils/validator';
+import { SuperComponent } from "../common/super-component";
+import { buildThemeVarsStyle } from "../common/utils/validator";
 
 export interface ActionSheetItem {
   label: string;
@@ -10,16 +10,21 @@ export interface ActionSheetItem {
 }
 
 SuperComponent({
-  externalClasses: ['m-class-overlay', 'm-class-header', 'm-class-body', 'm-class-footer'],
+  externalClasses: [
+    "m-class-overlay",
+    "m-class-header",
+    "m-class-body",
+    "m-class-footer",
+  ],
   properties: {
-    overlayBlur: { type: Boolean, value: true },
+    overlayBlur: { type: Boolean, value: false },
     visible: {
       type: Boolean,
       value: false,
     },
     description: {
       type: String,
-      value: '',
+      value: "",
     },
     items: {
       type: Array,
@@ -27,7 +32,7 @@ SuperComponent({
     },
     cancelText: {
       type: String,
-      value: '取消',
+      value: "取消",
     },
     showCancel: {
       type: Boolean,
@@ -39,16 +44,16 @@ SuperComponent({
     },
     theme: {
       type: String,
-      value: 'light',
+      value: "light",
     },
     themeVars: { type: Object, optionalTypes: [String], value: {} },
   },
 
-  data: { varsStyle: '' },
+  data: { varsStyle: "" },
   observers: {
     themeVars(vars: string | Record<string, string | number>) {
       this.setData({
-        varsStyle: typeof vars === 'string' ? vars : buildThemeVarsStyle(vars),
+        varsStyle: typeof vars === "string" ? vars : buildThemeVarsStyle(vars),
       });
     },
   },
@@ -60,23 +65,23 @@ SuperComponent({
       if (!Number.isInteger(index) || index < 0) return;
       const item = (this.data.items as ActionSheetItem[])[index];
       if (!item || item.disabled) return;
-      this.triggerEvent('select', {
+      this.triggerEvent("select", {
         item,
         index,
         value: item.value ?? item.label,
       });
-      this.triggerEvent('close');
+      this.triggerEvent("close");
     },
 
     onCancel() {
       if (!this.data.visible || !this.data.showCancel) return;
-      this.triggerEvent('cancel');
-      this.triggerEvent('close');
+      this.triggerEvent("cancel");
+      this.triggerEvent("close");
     },
 
     onClose() {
       if (!this.data.visible || !this.data.closeOnOverlayClick) return;
-      this.triggerEvent('close');
+      this.triggerEvent("close");
     },
   },
 });

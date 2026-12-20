@@ -53,10 +53,10 @@
 
 ## External Classes
 
-| 类名 | 说明 |
-| :--- | :--- |
-| `m-class` | 根节点 |
-| `m-class-icon` | 图标区域 |
+| 类名              | 说明     |
+| :---------------- | :------- |
+| `m-class`         | 根节点   |
+| `m-class-icon`    | 图标区域 |
 | `m-class-content` | 主体内容 |
 
 ## CSS Variables
@@ -64,3 +64,7 @@
 | 变量名                       | 默认值                   | 说明   |
 | ---------------------------- | ------------------------ | ------ |
 | `--m-checkbox-checked-color` | `var(--m-primary-color)` | 选中色 |
+
+## 勾选与禁用样式
+
+对勾采用 单路径 SVG Mask与弹性缩放，选中盒默认 38rpx，可用 --m-checkbox-size 覆盖。禁用盒、边框和文案统一消费 --m-disabled-bg、--m-disabled-border、--m-disabled-text。

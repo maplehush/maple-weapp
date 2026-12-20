@@ -1,10 +1,36 @@
-<view class="m-skeleton m-class" style="{{customStyle}}">
-  <view
-    wx:if="{{loading}}"
-    class="m-skeleton__rows {{animated ? 'm-skeleton__rows--animated' : ''}}"
-    aria-label="正在加载"
-  >
-    <view wx:for="{{rowKeys}}" wx:key="*this" class="m-skeleton__row" />
+<view wx:if="{{loading}}" class="m-skeleton m-skeleton--{{animated ? animation : 'none'}} m-class" style="{{customStyle}}">
+  <view wx:if="{{image && preset !== 'card' && preset !== 'grid'}}" class="m-skeleton__block m-skeleton__cover" />
+  <!-- 卡片封面预设 -->
+  <block wx:if="{{preset === 'card'}}">
+    <view class="m-skeleton__block m-skeleton__cover" />
+    <view wx:if="{{title}}" class="m-skeleton__block m-skeleton__title" style="margin-top: 20rpx;" />
+    <view class="m-skeleton__block m-skeleton__row" />
+    <view class="m-skeleton__block m-skeleton__row m-skeleton__row--short" />
+  </block>
+
+  <!-- 双列网格预设 -->
+  <view wx:elif="{{preset === 'grid'}}" class="m-skeleton__grid">
+    <view wx:for="{{[0, 1]}}" wx:key="*this" class="m-skeleton__grid-item">
+      <view class="m-skeleton__block m-skeleton__thumb" />
+      <view class="m-skeleton__block m-skeleton__row" style="margin-top: 14rpx;" />
+      <view class="m-skeleton__block m-skeleton__row m-skeleton__row--short" />
+    </view>
   </view>
-  <block wx:else><slot /></block>
+
+  <!-- 头像+图文 / 纯文本预设 -->
+  <view wx:else class="m-skeleton__flex">
+    <view
+      wx:if="{{avatar || preset === 'avatar-text'}}"
+      class="m-skeleton__block m-skeleton__avatar m-skeleton__avatar--{{avatarShape}}"
+    />
+    <view class="m-skeleton__content">
+      <view wx:if="{{title}}" class="m-skeleton__block m-skeleton__title" />
+      <view
+        wx:for="{{rowList}}"
+        wx:key="*this"
+        class="m-skeleton__block m-skeleton__row {{index === rowList.length - 1 ? 'm-skeleton__row--short' : ''}}"
+      />
+    </view>
+  </view>
 </view>
+<slot wx:else />

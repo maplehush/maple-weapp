@@ -1,63 +1,54 @@
-/* index.scss */
-.m-checkbox {
-  display: inline-flex;
-  align-items: center;
-  gap: 16rpx;
+@use "../common/styles/checkmark";
 
+.m-checkbox {
   &__box {
-    display: flex;
+    position: relative;
+    width: var(--m-checkbox-size, 38rpx);
+    height: var(--m-checkbox-size, 38rpx);
+    border-radius: 10rpx;
+    background-color: var(--m-bg-container);
+    border: 2rpx solid var(--m-border-level-2-color);
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     box-sizing: border-box;
-    width: var(--m-checkbox-size, 40rpx);
-    height: var(--m-checkbox-size, 40rpx);
-    border-radius: 10rpx;
-    border: 2rpx solid var(--m-border-level-2-color, rgb(24 24 27 / 22%));
-    background-color: var(--m-bg-container);
-    flex-shrink: 0;
     transition:
-      background-color 0.18s ease,
-      border-color 0.18s ease;
+      background-color var(--m-motion-duration-fast, 150ms) ease,
+      border-color var(--m-motion-duration-fast, 150ms) ease;
 
     &--round {
       border-radius: 50%;
     }
 
     &--checked {
-      background-color: var(
-        --m-checkbox-checked-color,
-        var(--m-primary-color, #1677ff)
-      );
-      border-color: var(
-        --m-checkbox-checked-color,
-        var(--m-primary-color, #1677ff)
-      );
+      background-color: var(--m-checkbox-checked-color, var(--m-primary-color));
+      border-color: var(--m-checkbox-checked-color, var(--m-primary-color));
+    }
+
+    &--disabled {
+      background-color: var(--m-disabled-bg);
+      border-color: var(--m-disabled-border);
     }
   }
 
-  &__label {
-    font-size: var(--m-font-size-base, 28rpx);
-    color: var(--m-text-primary, #18181b);
-    line-height: 1.4;
-  }
-
-  &--disabled {
-    opacity: 0.48;
+  &__tick {
+    @include checkmark.checkmark;
   }
 }
 
-.m-checkbox__box--checked {
-  box-shadow: 0 2rpx 6rpx rgb(var(--m-primary-rgb) / 28%);
-  animation: m-checkbox-check-in 0.22s ease;
+.m-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 16rpx;
 }
-@keyframes m-checkbox-check-in {
-  0% {
-    transform: scale(0.88);
-  }
-  70% {
-    transform: scale(1.06);
-  }
-  100% {
-    transform: scale(1);
-  }
+.m-checkbox__box {
+  flex-shrink: 0;
+}
+.m-checkbox__label {
+  font-size: var(--m-font-size-base, 28rpx);
+  color: var(--m-text-primary);
+  line-height: 1.4;
+}
+.m-checkbox--disabled .m-checkbox__label {
+  color: var(--m-disabled-text);
 }

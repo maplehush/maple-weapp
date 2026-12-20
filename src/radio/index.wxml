@@ -1,17 +1,25 @@
-<!-- index.wxml -->
 <view
-  class="m-radio {{disabled || groupDisabled ? 'm-radio--disabled' : ''}} m-class"
+  class="m-radio {{groupOptionType === 'button' ? 'm-radio--button m-radio--' + groupSize : ''}} {{groupOptionType === 'button' && checked ? 'm-radio--btn-' + groupButtonStyle + '-checked' : ''}} {{groupFirst ? 'm-radio--first' : ''}} {{groupLast ? 'm-radio--last' : ''}} {{disabled || groupDisabled ? 'm-radio--disabled' : ''}} m-class"
   style="{{customStyle}}"
   aria-role="radio"
   aria-checked="{{checked}}"
   aria-disabled="{{disabled || groupDisabled}}"
   bindtap="onTap"
 >
-  <view class="m-radio__dot m-class-icon {{checked ? 'm-radio__dot--checked' : ''}}">
-    <view wx:if="{{checked}}" class="m-radio__inner" />
+  <view
+    wx:if="{{groupOptionType !== 'button'}}"
+    class="m-radio__circle m-radio__circle--{{shape || groupShape}} m-class-icon {{checked ? 'm-radio__circle--checked' : ''}} {{disabled || groupDisabled ? 'm-radio__circle--disabled' : ''}}"
+  >
+    <view
+      wx:if="{{(icon || groupIcon) === 'check'}}"
+      class="m-radio__tick {{checked ? 'm-radio__tick--checked' : ''}} {{disabled || groupDisabled ? 'm-radio__tick--disabled' : ''}}"
+    />
+    <view
+      wx:else
+      class="m-radio__dot {{checked ? 'm-radio__dot--checked' : ''}} {{disabled || groupDisabled ? 'm-radio__dot--disabled' : ''}}"
+    />
   </view>
-  <view class="m-radio__label m-class-content">
-    <block wx:if="{{label}}">{{label}}</block>
-    <block wx:else><slot /></block>
-  </view>
+  <view class="m-radio__label m-class-content"
+    ><block wx:if="{{label}}">{{label}}</block><block wx:else><slot /></block
+  ></view>
 </view>

@@ -1,0 +1,120 @@
+<m-config-provider theme="{{theme}}" theme-vars="{{themeVars}}">
+  <m-scroll-list
+    id="main-list"
+    wx:if="{{scene !== 'embedded'}}"
+    mode="viewport"
+    header-offset="{{scene === 'header-offset' ? headerHeight : 0}}"
+    skeleton="{{feeds[0].skeleton}}"
+    empty="{{feeds[0].empty}}"
+    empty-preset="{{feeds[0].emptyPreset}}"
+    refreshing="{{feeds[0].refreshing}}"
+    reloading="{{feeds[0].reloading}}"
+    load-status="{{feeds[0].loadStatus}}"
+    count="{{feeds[0].totalCount}}"
+    refresher-variant="{{variant}}"
+    show-complete-icon="{{showCompleteIcon}}"
+    show-update-time="{{showUpdateTime}}"
+    refresher-complete-delay="{{completeDuration}}"
+    refresh-banner="{{banner}}"
+    back-top="{{true}}"
+    bind:refresh="onRefresh"
+    bind:load="onMore"
+    bind:retry="onRetry"
+    bind:empty-action="onRetry"
+  >
+    <view wx:if="{{scene !== 'header-offset'}}" slot="header"
+      ><m-navbar
+        auto-back-top="{{false}}"
+        title="{{title}}"
+        show-back="{{true}}"
+        fixed="{{false}}"
+        placeholder="{{false}}" /><include src="./toolbar.wxml"
+    /></view>
+    <view slot="footer" class="sl-demo-footer"
+      >已加载 {{feeds[0].totalCount}} 条 · 下拉刷新 / 上拉加载</view
+    >
+    <view slot="skeleton" class="sl-demo-skeleton"
+      ><m-skeleton rows="{{6}}" loading="{{true}}"
+    /></view>
+
+    <view wx:if="{{scene === 'header-offset'}}"
+      ><include src="./toolbar.wxml"
+    /></view>
+    <block
+      wx:for="{{feeds[0].pages}}"
+      wx:for-item="chunk"
+      wx:for-index="pageIndex"
+      wx:key="index"
+      ><view wx:for="{{chunk}}" wx:key="id" class="sl-demo-row"
+        ><text>{{item.title}}</text><m-icon name="chevron-right" /></view
+    ></block>
+  </m-scroll-list>
+  <view wx:else class="sl-demo-embedded"
+    ><m-navbar
+      auto-back-top="{{false}}"
+      bind:back-top="onNavBackTop"
+      title="{{title}}"
+      show-back="{{true}}"
+      fixed="{{false}}"
+      placeholder="{{false}}"
+    /><view class="sl-demo-tabs"
+      ><view
+        data-index="0"
+        bindtap="onTab"
+        class="{{activeTab === 0 ? 'active' : ''}}"
+        >推荐</view
+      ><view
+        data-index="1"
+        bindtap="onTab"
+        class="{{activeTab === 1 ? 'active' : ''}}"
+        >收藏</view
+      ></view
+    ><view class="sl-demo-feeds"
+      ><view
+        wx:for="{{feeds}}"
+        wx:key="id"
+        wx:for-item="feed"
+        hidden="{{activeTab !== index}}"
+        class="sl-demo-feed"
+        ><m-scroll-list
+          id="embedded-list-{{index}}"
+          enable-back-to-top="{{activeTab === index}}"
+          mode="embedded"
+          skeleton="{{feed.skeleton}}"
+          empty="{{feed.empty}}"
+          empty-preset="{{feed.emptyPreset}}"
+          refreshing="{{feed.refreshing}}"
+          reloading="{{feed.reloading}}"
+          load-status="{{feed.loadStatus}}"
+          count="{{feed.totalCount}}"
+          back-top="{{true}}"
+          data-index="{{index}}"
+          bind:refresh="onRefresh"
+          bind:load="onMore"
+          bind:retry="onRetry"
+          bind:empty-action="onRetry"
+          ><view slot="skeleton"
+            ><m-skeleton rows="{{6}}" loading="{{true}}" /></view
+          ><block
+            wx:for="{{feed.pages}}"
+            wx:for-item="chunk"
+            wx:for-index="pageIndex"
+            wx:key="index"
+            ><view wx:for="{{chunk}}" wx:key="id" class="sl-demo-row"
+              >{{item.title}}</view
+            ></block
+          ></m-scroll-list
+        ></view
+      ></view
+    ></view
+  >
+  <view wx:if="{{scene === 'header-offset'}}" class="sl-demo-glass"
+    ><m-navbar
+      auto-back-top="{{false}}"
+      bind:back-top="onNavBackTop"
+      title="{{title}}"
+      show-back="{{true}}"
+      custom-style="--m-navbar-bg:transparent;background:transparent;"
+      bind:height-change="onNavHeight"
+  /></view>
+</m-config-provider>
