@@ -12,6 +12,7 @@ import TextDemo from './basic/TextDemo.vue';
 import KeyboardDemo from './form/KeyboardDemo.vue';
 import AlbumDemo from './display/AlbumDemo.vue';
 import ScrollListDemo from './display/ScrollListDemo.vue';
+import PagingListDemo from './display/PagingListDemo.vue';
 import DropdownMenuDemo from './nav/DropdownMenuDemo.vue';
 import PopoverDemo from './feedback/PopoverDemo.vue';
 import SwipeCellDemo from './feedback/SwipeCellDemo.vue';
@@ -36,7 +37,6 @@ import EmptyDemo from './status/EmptyDemo.vue';
 import SkeletonDemo from './status/SkeletonDemo.vue';
 import ToastDemo from './feedback/ToastDemo.vue';
 import DialogDemo from './feedback/DialogDemo.vue';
-import AvatarGroupDemo from './display/AvatarGroupDemo.vue';
 import FormDemo from './form/FormDemo.vue';
 import TransitionDemo from './basic/TransitionDemo.vue';
 import type { Component } from 'vue';
@@ -75,6 +75,7 @@ export const DEMO_MAP: Partial<Record<string, Component>> = {
   'code-input': CodeInputDemo, text: TextDemo,
   keyboard: KeyboardDemo, album: AlbumDemo,
   'scroll-list': ScrollListDemo,
+  'paging-list': PagingListDemo,
   'dropdown-menu': DropdownMenuDemo, popover: PopoverDemo, 'swipe-cell': SwipeCellDemo,
   'count-down': CountDownDemo, rate: RateDemo, slider: SliderDemo,
   overlay: OverlayDemo, sticky: StickyDemo, grid: GridDemo,
@@ -112,7 +113,6 @@ export const DEMO_MAP: Partial<Record<string, Component>> = {
   collapse: CollapseDemo,
   transition: TransitionDemo,
   form: FormDemo,
-  'avatar-group': AvatarGroupDemo,
   'page-sheet': PageSheetDemo,
   'action-sheet': ActionSheetDemo,
   'privacy-popup': PrivacyPopupDemo,

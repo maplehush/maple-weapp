@@ -6,7 +6,7 @@ import { useDocTheme } from "../composables/useDocTheme";
 import { useComponentCatalog } from "../composables/useComponentCatalog";
 const { isDark } = useData();
 const { currentSkin, skins, setSkin, getActiveSkin } = useDocTheme();
-const { totalCount, categoryCount } = useComponentCatalog();
+const { totalCount, categoryCount, nativeCount } = useComponentCatalog();
 const mounted = ref(false);
 onMounted(() => {
   mounted.value = true;
@@ -40,7 +40,7 @@ onBeforeUnmount(() => clearTimeout(timer));
         <MapleLogo :size="52" />
       </div>
       <div class="m-hero-badge">
-        纯原生微信小程序 · {{ totalCount }} 个原生组件 · 三级 CSS Token
+        纯原生微信小程序 · {{ totalCount }} 套组件（{{ nativeCount }} 个原生组件） · 三级 CSS Token
       </div>
       <h1 class="m-hero-title">maple-weapp</h1>
       <p class="m-hero-sub">
@@ -93,7 +93,7 @@ onBeforeUnmount(() => clearTimeout(timer));
         <div class="m-metrics-grid">
           <div class="m-metric-item">
             <div class="m-metric-num">{{ totalCount }}</div>
-            <div class="m-metric-label">纯原生组件</div>
+            <div class="m-metric-label">套组件（{{ nativeCount }} 个原生组件）</div>
           </div>
           <div class="m-metric-item">
             <div class="m-metric-num">{{ categoryCount }}</div>

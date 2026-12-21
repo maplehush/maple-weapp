@@ -4,7 +4,7 @@
   <view class="up-home">
     <view class="up-home__head">
       <view class="up-home__title">组件库</view>
-      <view class="up-home__sub">{{componentCount}} 个原生组件 · {{demoCount}} 个分类示例 · {{categoryCount}} 大分类</view>
+      <view class="up-home__sub">{{demoCount}} 套组件（{{componentCount}} 个原生组件） · {{categoryCount}} 大分类</view>
     </view>
 
     <view class="up-cat-list">

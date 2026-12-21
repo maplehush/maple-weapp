@@ -22,6 +22,7 @@ export const COMPONENT_GROUPS: ComponentGroup[] = [
     desc: "按钮、图标、布局与基础交互",
     icon: "layout-grid",
     items: [
+      {id:'config-provider',name:'ConfigProvider 全局配置',tag:'m-config-provider',desc:'全局主题、Token 覆写与弹层主题穿透'},
       {id:'text',name:'Text 文本',tag:'m-text',desc:'语义色、格式化与复制交互'},
       {
         id: "row",
@@ -167,7 +168,8 @@ export const COMPONENT_GROUPS: ComponentGroup[] = [
     items: [
       { id: 'watermark', name: 'Watermark 水印', tag: 'm-watermark', desc: '离屏绘制与无交互遮挡覆盖' },
       { id: 'album', name: 'Album 相册', tag: 'm-album', desc: '自适应网格与高清图预览' },
-      { id: 'scroll-list', name: 'ScrollList 滚动列表', tag: 'm-scroll-list', desc: '三种布局、下拉刷新与二维分页控制器' },
+      { id: 'scroll-list', name: 'ScrollList 滚动列表', tag: 'm-scroll-list', desc: '纵向、横向滚动与联动进度指示条' },
+      { id: 'paging-list', name: 'PagingList 分页列表', tag: 'm-paging-list', desc: '三种布局、下拉刷新与二维分页控制器' },
       { id: 'count-down', name: 'CountDown 倒计时', tag: 'm-count-down', desc: '动态计时与连续手势交互' },
       { id: 'grid', name: 'Grid 宫格', tag: 'm-grid', desc: '布局与交互展示' },
       {
@@ -193,12 +195,6 @@ export const COMPONENT_GROUPS: ComponentGroup[] = [
         name: "Avatar 头像",
         tag: "m-avatar",
         desc: "圆形/圆角矩形、三档尺寸与文字图标兜底",
-      },
-      {
-        id: "avatar-group",
-        name: "AvatarGroup 头像组",
-        tag: "m-avatar-group",
-        desc: "统一尺寸、叠放方向与溢出折叠",
       },
       {
         id: "image",
@@ -378,7 +374,7 @@ export function findGroupById(id: string): ComponentGroup | undefined {
 }
 
 export function findComponentById(id: string): ComponentItem | undefined {
-  if(id==='indexes')id='index-list';
+  if (id === "avatar-group") id = "avatar";
   for (const group of COMPONENT_GROUPS) {
     const found = group.items.find((item) => item.id === id);
     if (found) return found;

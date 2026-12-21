@@ -1,3 +1,4 @@
+import { COMPONENT_COUNT } from "../../../../example/pages/shared/component-stats";
 import { computed } from "vue";
 import { useData } from "vitepress";
 import type { ComponentEntry } from "./component-search";
@@ -45,5 +46,5 @@ export function useComponentCatalog() {
   const categoryCount = computed(
     () => groups.value.filter((group) => group.text !== "主题配置").length,
   );
-  return { groups, entries, totalCount, categoryCount };
+  return { groups, entries, totalCount, categoryCount, nativeCount: COMPONENT_COUNT };
 }

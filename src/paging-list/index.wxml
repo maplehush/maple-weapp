@@ -1,0 +1,284 @@
+<view
+  class="m-paging-list m-paging-list--{{mode}} m-class"
+  style="{{customStyle}}"
+>
+  <!-- 顶部固定区（viewport / embedded 模式） -->
+  <view
+    wx:if="{{mode !== 'page'}}"
+    class="m-paging-list__header m-class-header"
+    bind:back-top="onHeaderBackTop"
+  >
+    <slot name="header" />
+  </view>
+
+  <!-- 中部主体滚动区 -->
+  <view class="m-paging-list__main m-class-body">
+    <!-- 刷新结果顶部轻提示条 -->
+    <view
+      wx:if="{{bannerVisible && bannerMessage}}"
+      class="m-paging-list__banner {{bannerActive ? 'm-paging-list__banner--active' : ''}}"
+      style="{{resolvedHeaderOffset > 0 ? 'top:' + (resolvedHeaderOffset + (isPulling || innerTriggered ? 78 : 8)) + 'px;' : ''}}"
+    >
+      <text class="m-paging-list__banner-text">{{bannerMessage}}</text>
+    </view>
+
+    <!-- 毛玻璃透底模式（headerOffset > 0）专用悬浮刷新胶囊：精准显示在顶栏正下方 -->
+    <view
+      wx:if="{{refreshable && resolvedHeaderOffset > 0 && mode !== 'page'}}"
+      class="m-paging-list__float-refresher m-paging-list__refresher--{{refresherVariant}} m-paging-list__refresher--{{refresherStatus}} {{isPulling || innerTriggered ? 'm-paging-list__float-refresher--show' : ''}}"
+      style="top: {{resolvedHeaderOffset + 10}}px;"
+    >
+      <slot wx:if="{{useCustomRefresher}}" name="refresher" />
+      <view wx:else class="m-paging-list__refresher-inner">
+        <view
+          wx:if="{{refresherVariant !== 'dots' && !(refresherStatus === 'complete' && !showCompleteIcon)}}"
+          class="m-paging-list__stage"
+        >
+          <view class="m-paging-list__layer m-paging-list__layer--arrow">
+            <view
+              class="{{refresherVariant === 'arc' ? 'm-paging-list__arc' : 'm-paging-list__arrow'}}"
+            />
+          </view>
+          <view class="m-paging-list__layer m-paging-list__layer--spinner">
+            <view class="m-paging-list__spinner" />
+          </view>
+          <view
+            wx:if="{{showCompleteIcon}}"
+            class="m-paging-list__layer m-paging-list__layer--check"
+          >
+            <view class="m-paging-list__check" />
+          </view>
+        </view>
+        <view
+          wx:elif="{{refresherVariant === 'dots' && refresherStatus === 'complete' && showCompleteIcon}}"
+          class="m-paging-list__check"
+        />
+        <view
+          wx:elif="{{refresherVariant === 'dots'}}"
+          class="m-paging-list__dots"
+        >
+          <view class="m-paging-list__dot" />
+          <view class="m-paging-list__dot" />
+          <view class="m-paging-list__dot" />
+        </view>
+        <view class="m-paging-list__meta">
+          <text class="m-paging-list__status-text">{{statusText}}</text>
+          <text
+            wx:if="{{refresherVariant === 'detailed' && showUpdateTime && lastUpdateText}}"
+            class="m-paging-list__time-text"
+            >{{lastUpdateText}}</text
+          >
+        </view>
+      </view>
+    </view>
+
+    <!-- viewport / embedded 模式：原生 enhanced scroll-view -->
+    <scroll-view
+      wx:if="{{mode !== 'page'}}"
+      id="m-paging-list-view"
+      class="m-paging-list__scroll"
+      scroll-y="{{true}}"
+      enhanced="{{true}}"
+      bounces="{{true}}"
+      enable-back-to-top="{{enableBackToTop}}"
+      show-scrollbar="{{showScrollbar}}"
+      scroll-with-animation="{{fallbackAnimated}}"
+      scroll-top="{{fallbackScrollTop}}"
+      lower-threshold="{{lowerThreshold}}"
+      cache-extent="{{cacheExtent}}"
+      refresher-enabled="{{refreshable}}"
+      refresher-threshold="{{resolvedThreshold}}"
+      refresher-default-style="none"
+      refresher-background="{{refresherBackground}}"
+      refresher-triggered="{{innerTriggered}}"
+      bindrefresherpulling="onRefresherPulling"
+      bindrefresherrefresh="onRefresherRefresh"
+      bindrefresherrestore="onRefresherRestore"
+      bindrefresherabort="onRefresherAbort"
+      bindscrolltolower="onScrollToLower"
+      bindscroll="onScroll"
+    >
+      <!-- 原生自定义下拉刷新头（scroll-view 直接子节点，显式 px 高度防 iOS 塌陷） -->
+      <view
+        slot="refresher"
+        class="m-paging-list__refresher m-paging-list__refresher--{{refresherVariant}} m-paging-list__refresher--{{refresherStatus}} m-class-refresher"
+        style="height: {{resolvedThreshold}}px;"
+      >
+        <block wx:if="{{refreshable && resolvedHeaderOffset === 0}}">
+          <slot wx:if="{{useCustomRefresher}}" name="refresher" />
+          <view wx:else class="m-paging-list__refresher-inner">
+            <!-- 风格 1：detailed（默认：阻尼翻转箭头 + 旋转环 + 主题色对勾 + 更新时间） -->
+            <block wx:if="{{refresherVariant === 'detailed'}}">
+              <view
+                wx:if="{{!(refresherStatus === 'complete' && !showCompleteIcon)}}"
+                class="m-paging-list__stage"
+              >
+                <view class="m-paging-list__layer m-paging-list__layer--arrow">
+                  <view class="m-paging-list__arrow" />
+                </view>
+                <view
+                  class="m-paging-list__layer m-paging-list__layer--spinner"
+                >
+                  <view class="m-paging-list__spinner" />
+                </view>
+                <view
+                  wx:if="{{showCompleteIcon}}"
+                  class="m-paging-list__layer m-paging-list__layer--check"
+                >
+                  <view class="m-paging-list__check" />
+                </view>
+              </view>
+
+              <view class="m-paging-list__meta">
+                <text class="m-paging-list__status-text">{{statusText}}</text>
+                <text
+                  wx:if="{{showUpdateTime && lastUpdateText}}"
+                  class="m-paging-list__time-text"
+                  >{{lastUpdateText}}</text
+                >
+              </view>
+            </block>
+
+            <!-- 风格 2：arc（极简圆弧） -->
+            <block wx:elif="{{refresherVariant === 'arc'}}">
+              <view class="m-paging-list__stage">
+                <view class="m-paging-list__layer m-paging-list__layer--arrow">
+                  <view class="m-paging-list__arc" />
+                </view>
+                <view
+                  class="m-paging-list__layer m-paging-list__layer--spinner"
+                >
+                  <view class="m-paging-list__spinner" />
+                </view>
+                <view
+                  wx:if="{{showCompleteIcon}}"
+                  class="m-paging-list__layer m-paging-list__layer--check"
+                >
+                  <view class="m-paging-list__check" />
+                </view>
+              </view>
+              <text class="m-paging-list__status-text">{{statusText}}</text>
+            </block>
+
+            <!-- 风格 3：dots（三点脉冲） -->
+            <block wx:else>
+              <view
+                wx:if="{{refresherStatus === 'complete' && showCompleteIcon}}"
+                class="m-paging-list__check"
+              />
+              <view wx:else class="m-paging-list__dots">
+                <view class="m-paging-list__dot" />
+                <view class="m-paging-list__dot" />
+                <view class="m-paging-list__dot" />
+              </view>
+              <text class="m-paging-list__status-text">{{statusText}}</text>
+            </block>
+          </view>
+        </block>
+      </view>
+
+      <!-- 内容容器 -->
+      <view
+        class="m-paging-list__content {{reloading ? 'm-paging-list__content--reloading' : ''}}"
+        style="{{resolvedHeaderOffset > 0 ? 'padding-top:' + resolvedHeaderOffset + 'px;' : ''}}"
+      >
+        <block wx:if="{{skeleton}}">
+          <slot name="skeleton" />
+        </block>
+
+        <block wx:elif="{{empty}}">
+          <slot wx:if="{{useCustomEmpty}}" name="empty" />
+          <m-empty
+            wx:else
+            preset="{{emptyPreset}}"
+            title="{{emptyTitle || null}}"
+            description="{{emptyDescription || null}}"
+            action-text="{{emptyActionText}}"
+            bind:action="onEmptyAction"
+          />
+        </block>
+
+        <block wx:else>
+          <slot />
+
+          <view
+            wx:if="{{loadable && !(loadStatus === 'no-more' && minCountToShowNoMore > 0 && count > 0 && count < minCountToShowNoMore)}}"
+            class="m-paging-list__load-more"
+            bindtap="{{useCustomLoadMore ? 'onLoadMoreTap' : ''}}"
+          >
+            <slot wx:if="{{useCustomLoadMore}}" name="load-more" />
+            <m-load-more
+              wx:else
+              status="{{loadStatus}}"
+              idle-text="{{idleText}}"
+              loading-text="{{loadingText}}"
+              no-more-text="{{noMoreText}}"
+              error-text="{{errorText}}"
+              bind:retry="onRetry"
+              bind:load="onLoadMoreTap"
+            />
+          </view>
+        </block>
+      </view>
+    </scroll-view>
+
+    <!-- page 模式：委托页面原生滚动 -->
+    <view
+      wx:else
+      class="m-paging-list__content {{reloading ? 'm-paging-list__content--reloading' : ''}}"
+    >
+      <block wx:if="{{skeleton}}">
+        <slot name="skeleton" />
+      </block>
+      <block wx:elif="{{empty}}">
+        <slot wx:if="{{useCustomEmpty}}" name="empty" />
+        <m-empty
+          wx:else
+          preset="{{emptyPreset}}"
+          title="{{emptyTitle || null}}"
+          description="{{emptyDescription || null}}"
+          action-text="{{emptyActionText}}"
+          bind:action="onEmptyAction"
+        />
+      </block>
+      <block wx:else>
+        <slot />
+        <view
+          wx:if="{{loadable && !(loadStatus === 'no-more' && minCountToShowNoMore > 0 && count > 0 && count < minCountToShowNoMore)}}"
+          class="m-paging-list__load-more"
+          bindtap="{{useCustomLoadMore ? 'onLoadMoreTap' : ''}}"
+        >
+          <slot wx:if="{{useCustomLoadMore}}" name="load-more" />
+          <m-load-more
+            wx:else
+            status="{{loadStatus}}"
+            idle-text="{{idleText}}"
+            loading-text="{{loadingText}}"
+            no-more-text="{{noMoreText}}"
+            error-text="{{errorText}}"
+            bind:retry="onRetry"
+            bind:load="onLoadMoreTap"
+          />
+        </view>
+      </block>
+    </view>
+
+    <!-- 内置回顶部悬浮钮 -->
+    <view wx:if="{{backTop}}" class="m-paging-list__back-top">
+      <m-back-top
+        visible="{{showBackTop}}"
+        fixed="{{mode === 'page'}}"
+        auto-scroll="{{false}}"
+        bind:click="onBackTopClick"
+      />
+    </view>
+  </view>
+
+  <!-- 底部固定区（viewport / embedded 模式） -->
+  <view
+    wx:if="{{mode !== 'page'}}"
+    class="m-paging-list__footer m-class-footer"
+  >
+    <slot name="footer" />
+  </view>
+</view>

@@ -1,6 +1,6 @@
 import { composeSpec } from './component-spec.mjs';
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import test from "node:test";
@@ -359,12 +359,12 @@ test("sidebar resolves implicit indices, unmatched selections and disabled items
   children[0].spec.observers.value.call(children[0].instance);
   assert.equal(children[0].instance.data.active, true);
 });
-test("indexes locate across child selector scopes, deduplicate vibration and clear detached work", async () => {
+test("index-list locates across child selector scopes, deduplicate vibration and clear detached work", async () => {
   const timers = new Map();
   let serial = 0;
   const vibrations = [];
   const r = runtime(
-    "indexes/index.ts",
+    "index-list/index.ts",
     { vibrateShort: () => vibrations.push(true) },
     {
       setTimeout(fn) {
@@ -384,11 +384,8 @@ test("indexes locate across child selector scopes, deduplicate vibration and cle
     selector.includes("sidebar")
       ? { top: 0, height: 90 }
       : { top: 100, height: 400 };
-  i.getRelationNodes = () =>
-    ["A", "B", "C"].map((index, n) => ({
-      data: { index },
-      $rect: async () => ({ top: 100 + n * 200 }),
-    }));
+  i.data.groups = ["A", "B", "C"].map(index => ({index, items: []}));
+  i.$allRect = async () => [0,1,2].map(n => ({top: 100+n*200,height:200}));
   r.spec.lifetimes.attached.call(i);
   i.refreshAnchors();
   i._measureBar();
@@ -728,7 +725,19 @@ test("native and web catalogs have identical groups and all Batch 1–4 demos", 
     group.items.map((item) => item.id),
   );
   assert.equal(ids.length, new Set(ids).size);
-  assert.equal(ids.length, 67);
+  assert.equal(ids.length, 68);
+  assert(ids.includes('config-provider'));
+  assert(!ids.includes('avatar-group'));
+  assert.equal(companionParents['avatar-group'], 'avatar');
+  const mapped = new Set([...ids, ...Object.keys(companionParents)]);
+  const { componentInventory } = await import('../component-inventory.mjs');
+  const inventory = await componentInventory();
+  assert.equal(mapped.size, inventory.componentCount);
+  for (const component of inventory.components) assert(mapped.has(component.id), component.id);
+  const avatar = readFileSync('src/avatar/README.md', 'utf8');
+  assert(avatar.includes('## AvatarGroup 头像组'));
+  assert(avatar.includes('--m-avatar-group-offset'));
+
 });
 
 test("overlay retains its exit portal and ignores stale after-leave after reopening", () => {
@@ -1391,12 +1400,14 @@ test("documentation synchronization is complete and does not rewrite unchanged f
     })),
   );
   const links = menu.flatMap((group) => group.items.map((item) => item.link));
-  assert.equal(links.length, inventory.componentCount);
-  assert.equal(new Set(links).size, inventory.componentCount);
-  for (const component of inventory.components) assert(links.includes(`/components/${component.id}`));
+  assert.equal(links.length, inventory.categoryComponentCount);
+  assert.equal(new Set(links).size, inventory.categoryComponentCount);
+  for (const component of inventory.components) assert(links.includes(`/components/${component.id}`) || companionParents[component.id]);
   for (const [child, parent] of Object.entries(companionParents)) {
     const group = menu.find((group) => group.items.some((item) => item.link === `/components/${parent}`));
-    assert(group.items.some((item) => item.link === `/components/${child}`), child);
+    assert(group, parent);
+    assert(!links.includes(`/components/${child}`), child);
+    assert(readFileSync(`docs/components/${child}.md`, "utf8").includes(`demoId: "${parent}"`));
   }
   assert.match(readFileSync('docs/components/overview.md', 'utf8'), /<ComponentOverview \/>/);
   const watched = [
@@ -1578,7 +1589,7 @@ test("list controller normalizes paging options, supports flat lists and rejects
     );
 });
 
-test("scroll-list refresh enforces minimum residence, survives reentry and clears detached work", () => {
+test("paging-list refresh enforces minimum residence, survives reentry and clears detached work", () => {
   let now = 1000,
     id = 0;
   const timers = new Map(),
@@ -1590,7 +1601,7 @@ test("scroll-list refresh enforces minimum residence, survives reentry and clear
     }
   }
   const r = runtime(
-      "scroll-list/index.ts",
+      "paging-list/index.ts",
       {
         nextTick: (cb) => ticks.push(cb),
         vibrateShort() {},
@@ -1665,8 +1676,8 @@ test("scroll-list refresh enforces minimum residence, survives reentry and clear
   assert.equal(timers.size, 0);
 });
 
-test("scroll-list caches current native contexts, guards loads and updates back-top only on edges", () => {
-  const r = runtime("scroll-list/index.ts"),
+test("paging-list caches current native contexts, guards loads and updates back-top only on edges", () => {
+  const r = runtime("paging-list/index.ts"),
     list = r.instance,
     queries = [],
     scrolls = [],
@@ -1711,9 +1722,9 @@ test("scroll-list caches current native contexts, guards loads and updates back-
   queries[2]([{ node: { scrollTo: () => assert.fail("detached") } }]);
 });
 
-test("scroll-list pulling uses one patch per threshold edge, normalizes px heights and supports haptic opt-out", () => {
+test("paging-list pulling uses one patch per threshold edge, normalizes px heights and supports haptic opt-out", () => {
   let haptics = 0;
-  const r = runtime("scroll-list/index.ts", {
+  const r = runtime("paging-list/index.ts", {
       vibrateShort() {
         haptics++;
       },
@@ -1762,16 +1773,16 @@ test("scroll-list pulling uses one patch per threshold edge, normalizes px heigh
   assert.equal(r.patches.length, before);
 });
 
-test("scroll-list keeps the native refresher direct and sized, routes footer actions once and uses flow navbar headers", async () => {
+test("paging-list keeps the native refresher direct and sized, routes footer actions once and uses flow navbar headers", async () => {
   const { existsSync } = await import("node:fs");
-  assert.equal(existsSync("src/scroll-list/refresher.wxs"), false);
-  const template = readFileSync("src/scroll-list/index.wxml", "utf8"),
-    css = readFileSync("src/scroll-list/index.scss", "utf8"),
-    demo = readFileSync("example/pages/scroll-list/shared.wxml", "utf8");
+  assert.equal(existsSync("src/paging-list/refresher.wxs"), false);
+  const template = readFileSync("src/paging-list/index.wxml", "utf8"),
+    css = readFileSync("src/paging-list/index.scss", "utf8"),
+    demo = readFileSync("example/pages/paging-list/shared.wxml", "utf8");
   assert(!template.includes("<wxs"));
   assert(template.includes('slot="refresher"'));
   assert(template.includes("height: {{resolvedThreshold}}px;"));
-  assert(template.includes("m-scroll-list__float-refresher"));
+  assert(template.includes("m-paging-list__float-refresher"));
   assert(template.includes("resolvedHeaderOffset + 10"));
   assert(template.includes('bindrefresherpulling="onRefresherPulling"'));
   assert.equal((template.match(/bind:load="onLoadMoreTap"/g) || []).length, 2);
@@ -1779,7 +1790,7 @@ test("scroll-list keeps the native refresher direct and sized, routes footer act
   assert(css.includes("position: absolute;"));
   assert(demo.includes('fixed="{{false}}"'));
   assert(demo.includes('placeholder="{{false}}"'));
-  const r = runtime("scroll-list/index.ts"),
+  const r = runtime("paging-list/index.ts"),
     list = r.instance,
     events = [];
   list.$emit = (name) => events.push(name);
@@ -2367,12 +2378,12 @@ test('batch B scroll link debounces manual scrolling, protects click navigation 
   link.scroll(100,1100);const detached=[...timers.values()].at(-1);link.dispose();detached();assert.equal(selected.length,2);
 });
 
-test('batch B index-list groups expose current sticky title, item events and bottom alignment while alias remains available',async()=>{
+test('batch B index-list groups expose current sticky title, item events and bottom alignment with the canonical entry',async()=>{
   const r=runtime('index-list/index.ts'),i=r.instance,events=[];i.$emit=(name,detail)=>events.push({name,detail});i.getRelationNodes=()=>[];i.$rect=async selector=>({top:50,height:300});i.$allRect=async()=>[{top:50,height:200},{top:250,height:50}];i.data.groups=[{index:'A',title:'城市 A',items:[{label:'安庆',value:0}]},{index:'B',title:'城市 B',items:[{label:'北京'}]},{index:'A',items:[]}];r.spec.lifetimes.attached.call(i);await new Promise(setImmediate);
   assert.equal(i.data.renderGroups.length,2);assert.equal(i.data.activeTitle,'城市 A');assert.equal(i.data.tailHeight,250);
   i.onScroll({detail:{scrollTop:201}});assert.equal(i.data.activeTitle,'城市 B');assert.equal(events[0].name,'change');i.onItemTap({currentTarget:{dataset:{group:0,item:0}}});assert.equal(events[1].detail.item.value,0);assert.equal(events[1].detail.item.id,undefined);
   i.data.groups=[{index:'B',title:'更新标题',items:[]}];r.spec.observers['groups, indexList'].call(i);assert.equal(i.data.activeTitle,'更新标题');r.spec.lifetimes.detached.call(i);await new Promise(setImmediate);
-  assert.ok(runtime('indexes/index.ts').spec);const {componentInventory}=await import('../component-inventory.mjs');const inventory=await componentInventory();assert(inventory.components.some(component=>component.id==='index-list'));assert(!inventory.components.some(component=>component.id==='indexes'));
+  assert.equal(existsSync('src/indexes'),false);assert.equal(existsSync('src/indexes-anchor'),false);const {componentInventory}=await import('../component-inventory.mjs');const inventory=await componentInventory();assert(inventory.components.some(component=>component.id==='index-list'));assert(!inventory.components.some(component=>component.id==='indexes'));
 });
 
 test('batch B side bar centers the active child using scoped measurements and cancels detached work',async()=>{
@@ -2428,4 +2439,87 @@ test('visual round 6 keeps image/icon defaults outside native slots and puts the
   const page = readFileSync('example/pages/detail/index.wxml','utf8');
   assert.ok(page.indexOf('class="ud-header"') < page.indexOf("comp === 'result'"));
   assert.match(readFileSync('src/page-sheet/index.wxml','utf8'), /-webkit-backdrop-filter/);
+});
+
+
+test("lightweight scroll-list enforces single-axis indicators, forwards edges and repeats programmatic scrolling", () => {
+  const r = runtime('scroll-list/index.ts'), i = r.instance, events = [];
+  i.$emit = (name, detail) => events.push({name, detail});
+  const sync = (direction, indicator) => {
+    Object.assign(i.data, {direction, indicator});
+    r.spec.observers['direction, indicator, height, width'].call(i, direction, indicator, 360, '100%');
+  };
+  assert.equal(i.data.direction, 'vertical');
+  sync('vertical', true);
+  assert.equal(i.data.showIndicatorBar, false);
+  assert.equal(i.data.computedHeight, '360rpx');
+  i.onScrollToUpper(); i.onScrollToLower();
+  assert.deepEqual(events.map(e=>e.name), ['top','upper','bottom','lower']);
+  events.length = 0;
+  sync('horizontal', true);
+  assert.equal(i.data.showIndicatorBar, true);
+  i.onScrollToUpper(); i.onScrollToLower();
+  assert.deepEqual(events.map(e=>e.name), ['left','upper','right','lower']);
+  sync('horizontal', false);
+  assert.equal(i.data.showIndicatorBar, false);
+  i.scrollTo(60); assert.equal(i.data.innerScrollLeft, 60);
+  i.scrollTo(60); assert.notEqual(i.data.innerScrollLeft, 60);
+  i.scrollToStart(); assert.equal(i.data.innerScrollLeft, 0);
+  i.scrollToStart(); assert.notEqual(i.data.innerScrollLeft, 0);
+  sync('vertical', true);
+  i.scrollTo(Infinity); assert(Number.isFinite(i.data.innerScrollTop));
+  const patches = r.patches.length;
+  i.onScroll({scrollTop: 24});
+  assert.equal(r.patches.length, patches);
+  assert.equal(events.at(-1).detail.scrollTop, 24);
+});
+
+test("scroll-list WXS forwards each scroll once, clamps indicator edges and resets non-overflow content", () => {
+  const context = {module: {exports: {}}};
+  vm.runInNewContext(readFileSync('src/scroll-list/index.wxs','utf8'), context);
+  const styles = [], calls = [];
+  const owner = {callMethod: (name, detail) => calls.push({name, detail}), selectComponent: () => ({setStyle: style => styles.push(style.transform)})};
+  const dataset = {direction: 'horizontal', showIndicator: true, containerWidth: 100, trackWidth: 80, barWidth: 32};
+  const scroll = (scrollLeft, scrollWidth = 300) => context.module.exports.onScroll({detail:{scrollLeft, scrollWidth}, currentTarget:{dataset}},owner);
+  scroll(100); scroll(-10); scroll(400); scroll(0, 80);
+  assert.deepEqual(styles, ['translate3d(24.00rpx, 0, 0)','translate3d(0.00rpx, 0, 0)','translate3d(48.00rpx, 0, 0)','translate3d(0.00rpx, 0, 0)']);
+  dataset.direction = 'vertical'; scroll(100);
+  dataset.direction = 'horizontal'; dataset.showIndicator = false; scroll(100);
+  assert.equal(styles.length,4); assert.equal(calls.length,6);
+  const template = readFileSync('src/scroll-list/index.wxml','utf8');
+  assert.equal((template.match(/bind(?::)?scroll=/g)||[]).length,1);
+});
+
+test("scroll-list drops pending measurements after detach", async () => {
+  const r = runtime('scroll-list/index.ts'), i = r.instance;
+  let finish;
+  i.createSelectorQuery = () => ({select(){return this;},boundingClientRect(callback){finish=callback;return this;},exec(){}});
+  r.spec.lifetimes.attached.call(i);
+  i.data.showIndicatorBar = true;
+  const pending = i.measureContainer();
+  r.spec.lifetimes.detached.call(i);
+  const count = r.patches.length;
+  finish({width:320}); await pending;
+  assert.equal(r.patches.length,count);
+});
+
+
+test("paging-list supports refresh-only and load-only modes independently", () => {
+  const r = runtime('paging-list/index.ts'), i = r.instance, events = [];
+  i.$emit = (name, detail) => { events.push({name,detail}); if (name === 'refresh') i.data.refreshing = true; };
+  r.spec.lifetimes.attached.call(i);
+  i.data.loadable = false;
+  i.onScrollToLower(); i.onLoadMoreTap();
+  i.data.loadStatus = 'error'; i.onRetry();
+  assert.equal(events.length,0);
+  i.onRefresherRefresh();
+  assert.equal(events.length,1); assert.equal(events[0].name,'refresh');
+  r.spec.lifetimes.detached.call(i);
+  const loading = runtime('paging-list/index.ts'), j = loading.instance;
+  j.$emit = name => events.push({name});
+  j.data.refreshable = false; j.data.loadable = true;
+  loading.spec.lifetimes.attached.call(j);
+  j.onRefresherRefresh(); assert.equal(events.length,1);
+  j.onScrollToLower(); assert.equal(events.at(-1).name,'load');
+  loading.spec.lifetimes.detached.call(j);
 });

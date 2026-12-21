@@ -416,3 +416,14 @@
 .result-tabs{display:flex;flex-wrap:wrap;gap:12rpx;}
 
 .form-demo-card{padding:24rpx;border-radius:24rpx;background:var(--m-bg-container);overflow:hidden;} .form-demo-hint{display:block;font-size:22rpx;line-height:1.6;color:var(--m-text-secondary);}
+
+// Section titles and outer padding come from the shared demo-block.
+.demo-vertical-card { border-radius: 16rpx; background: var(--m-bg-container); overflow: hidden; }
+.demo-horizontal-row { display: inline-flex; align-items: center; gap: 16rpx; box-sizing: border-box; }
+.demo-v-item { padding: 24rpx; border-bottom: 1rpx solid var(--m-border-color); }
+.demo-v-item--last { border-bottom: 0; }
+.demo-v-item__title, .demo-v-item__desc { display: block; }
+.demo-v-item__desc { color: var(--m-text-secondary); font-size: 24rpx; }
+.demo-h-card { flex: 0 0 180rpx; padding: 30rpx 0; text-align: center; background: var(--m-bg-container); border-radius: 16rpx; }
+.demo-h-card__icon { font-size: 56rpx; }
+.demo-h-tag { flex-shrink: 0; padding: 14rpx 24rpx; border-radius: 999rpx; background: var(--m-bg-container); }

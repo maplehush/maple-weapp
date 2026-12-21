@@ -2,6 +2,7 @@ export const componentCatalog = [
   {
     text: '基础组件',
     items: [
+      { id: 'config-provider', en: 'ConfigProvider', zh: '全局配置' },
       { id: 'text', en: 'Text', zh: '文本' },
       { id: 'row', en: 'Layout', zh: '布局' },
       { id: 'link', en: 'Link', zh: '链接' },
@@ -55,6 +56,7 @@ export const componentCatalog = [
     items: [
       { id: 'watermark', en: 'Watermark', zh: '水印' },
       { id: 'album', en: 'Album', zh: '相册' },
+      { id: 'paging-list', en: 'PagingList', zh: '分页列表' },
       { id: 'scroll-list', en: 'ScrollList', zh: '滚动列表' },
       { id: 'count-down', en: 'CountDown', zh: '倒计时' },
       { id: 'grid', en: 'Grid', zh: '宫格' },
@@ -62,7 +64,6 @@ export const componentCatalog = [
       { id: 'tag', en: 'Tag', zh: '标签' },
       { id: 'badge', en: 'Badge', zh: '徽标' },
       { id: 'avatar', en: 'Avatar', zh: '头像' },
-      { id: 'avatar-group', en: 'AvatarGroup', zh: '头像组' },
       { id: 'image', en: 'Image', zh: '图片' },
       { id: 'swiper', en: 'Swiper', zh: '轮播图' },
       { id: 'progress', en: 'Progress', zh: '进度条' },
@@ -106,8 +107,7 @@ export const companionParents = {
   "dropdown-item": "dropdown-menu",
   "form-item": "form",
   "grid-item": "grid",
-  "indexes-anchor": "index-list",
-  "pull-refresh": "scroll-list",
+  "avatar-group": "avatar",
   "radio-group": "radio",
   "side-bar-item": "side-bar",
   "step-item": "steps",

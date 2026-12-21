@@ -1,0 +1,36 @@
+function onScroll(event, ownerInstance) {
+  var detail = event.detail || {};
+  ownerInstance.callMethod('onScroll', detail);
+  var dataset = event.currentTarget.dataset || {};
+
+  // 仅横向且开启指示条时计算滑块位移；纵向模式直接跳过
+  if (dataset.direction !== 'horizontal' || !dataset.showIndicator) {
+    return;
+  }
+
+  var scrollLeft = detail.scrollLeft || 0;
+  var scrollWidth = detail.scrollWidth || 0;
+  var containerWidth = dataset.containerWidth || 0;
+  var trackWidth = dataset.trackWidth || 80;
+  var barWidth = dataset.barWidth || 32;
+
+  var maxScroll = scrollWidth - containerWidth;
+  var progress = maxScroll > 0 ? scrollLeft / maxScroll : 0;
+  if (progress < 0) progress = 0;
+  if (progress > 1) progress = 1;
+
+  var maxOffset = trackWidth - barWidth;
+  if (maxOffset < 0) maxOffset = 0;
+
+  var offset = progress * maxOffset;
+  var bar = ownerInstance.selectComponent('.m-scroll-list__indicator-bar');
+  if (bar) {
+    bar.setStyle({
+      transform: 'translate3d(' + offset.toFixed(2) + 'rpx, 0, 0)',
+    });
+  }
+}
+
+module.exports = {
+  onScroll: onScroll,
+};

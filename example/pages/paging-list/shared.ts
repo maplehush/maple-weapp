@@ -20,7 +20,7 @@ const initialFeed = (id: number) => ({
   totalCount: 0,
 });
 const controllers = new WeakMap<object, MListController<Item>[]>();
-export function registerScrollListPage(
+export function registerPagingListPage(
   scene: "viewport" | "embedded" | "states" | "header-offset",
 ) {
   Page({
@@ -42,6 +42,8 @@ export function registerScrollListPage(
       revision: 0,
       variants: ["detailed", "arc", "dots"],
       variant: "detailed",
+      enableLoadMore: true,
+      enableRefresh: true,
       showCompleteIcon: true,
       showUpdateTime: true,
       completeDuration: 450,
@@ -145,7 +147,10 @@ export function registerScrollListPage(
           }
         });
     },
+    onEnableLoadMore(e: WechatMiniprogram.CustomEvent<{value:boolean}>) { this.setData({enableLoadMore: e.detail.value}); },
+    onEnableRefresh(e: WechatMiniprogram.CustomEvent<{value:boolean}>) { this.setData({enableRefresh: e.detail.value}); },
     onMore(e: WechatMiniprogram.BaseEvent) {
+      if (!this.data.enableLoadMore) return;
       void controllers
         .get(this)
         ?.[Number(e.currentTarget.dataset.index) || 0].loadMore();

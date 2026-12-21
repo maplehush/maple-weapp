@@ -15,7 +15,7 @@ Form 展台有四个编号分组。pages 目录不使用原生 picker / switch /
 
 自定义 TabBar 监听 reclick：当前页面若提供 onTabReclick() 则交给页面处理，否则调用 wx.pageScrollTo 回顶；切换路由期间忽略重复点击。保留字符串 value="0" / "1"，与 TabbarItem 的 String 属性一致。
 
-ScrollList 展台：header 内 Navbar 关闭 auto-back-top，由列表自动承接；外置毛玻璃及多 Tab 顶栏手动选择当前列表实例回顶。多 Tab 的 enable-back-to-top 仅对当前可见实例开启。
+PagingList 展台：header 内 Navbar 关闭 auto-back-top，由列表自动承接；外置毛玻璃及多 Tab 顶栏手动选择当前列表实例回顶。多 Tab 的 enable-back-to-top 仅对当前可见实例开启。
 
 iOS 状态栏回顶、Android 标题手势、左右操作区隔离与原生 Tab 重复点击需在微信真机验收。
 

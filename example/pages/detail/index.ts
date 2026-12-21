@@ -22,8 +22,14 @@ import {
 
 
 
+
 Page({
   ...choiceDemoMethods,
+  onProviderMode() { this.setData({theme: this.data.theme === 'dark' ? 'light' : 'dark'}); },
+  onProviderColor() { this.setData({themeVars: {...this.data.themeVars, '--m-primary-color': '#7c3aed'}}); },
+  onProviderOpen() { this.setData({providerPopup: true}); },
+  onProviderVisible(e: WechatMiniprogram.CustomEvent<{visible:boolean}>) { this.setData({providerPopup: e.detail.visible}); },
+  onProviderClose() { this.setData({providerPopup: false}); },
   onCodeSize(e:WechatMiniprogram.CustomEvent<{value:string}>){this.setData({codeSize:e.detail.value});},
   onCodeCustomSize(e:WechatMiniprogram.CustomEvent<{value:boolean}>){this.setData({codeCustomSize:e.detail.value});},
   ...sideDemoMethods,
@@ -68,7 +74,9 @@ Page({
   onKeyboardConfirm(e:WechatMiniprogram.CustomEvent<{value:string}>){Toast.show({context:this,message:'确认：'+e.detail.value});},
   onKeyboardOverlay(e:WechatMiniprogram.CustomEvent<{value:boolean}>){this.setData({keyboardOverlay:e.detail.value});},
 
-  onScrollListScene(e:WechatMiniprogram.BaseEvent){const scene=e.currentTarget.dataset.scene;if(['viewport','embedded','states','header-offset'].includes(scene))wx.navigateTo({url:`/pages/scroll-list/${scene}/index`});},
+  onReachBottom(){Toast.show({context:this,message:'已到达底部'});},
+  onReachRight(){Toast.show({context:this,message:'已到达右侧'});},
+  onPagingListScene(e:WechatMiniprogram.BaseEvent){const scene=e.currentTarget.dataset.scene;if(['viewport','embedded','states','header-offset'].includes(scene))wx.navigateTo({url:`/pages/paging-list/${scene}/index`});},
   onDropdownValue(e: WechatMiniprogram.CustomEvent<{value:string|number}>) { const key=e.currentTarget.dataset.key; if(['dropdownCategory','dropdownSort'].includes(key))this.setData({[key]:e.detail.value}); },
   onDropdownFilter(e: WechatMiniprogram.CustomEvent<{value:boolean}>) { const key=e.currentTarget.dataset.key;if(['dropdownStock','dropdownFree'].includes(key))this.setData({[key]:e.detail.value}); },
   onDropdownReset(){this.setData({dropdownStock:false,dropdownFree:false});},
@@ -298,7 +306,11 @@ Page({
     albumNine: DEMO_ASSETS.albumMany.slice(0, 9).map(url => ({ url, thumb: url })),
     albumTwelve: DEMO_ASSETS.albumMany.map(url => ({ url, thumb: url })),
 
-    scrollListDemos:[
+    providerPopup: false,
+    verticalItems: Array.from({length: 12}, (_, id) => ({id, title: `列表项目 ${id + 1}`, desc: '默认纵向滚动，底部无指示条'})),
+    horizontalCards: ['🍎','🍊','🍋','🍇','🍓','🍒'].map((emoji,id)=>({id,emoji,name:`水果 ${id+1}`})),
+    horizontalTags: ['推荐','数码','家居','运动','美食','旅行','阅读'],
+    pagingListDemos:[
       {id:'viewport',title:'全屏三段式',desc:'固定头尾与独立列表视口'},
       {id:'embedded',title:'多 Tab 独立滚动',desc:'切换 Tab 保留滚动位置'},
       {id:'states',title:'七态演练',desc:'骨架、空态、错误与分页重试'},

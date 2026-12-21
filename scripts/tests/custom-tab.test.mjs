@@ -182,7 +182,7 @@ test("custom tab reclick delegates to the current page or falls back to page scr
 test("external list nav selects only the current embedded list and the main viewport list", () => {
   for (const scene of ["embedded", "header-offset"]) {
     const r = appRuntime();
-    r.load("example/pages/scroll-list/shared.ts").registerScrollListPage(scene);
+    r.load("example/pages/paging-list/shared.ts").registerPagingListPage(scene);
     const spec = r.pageSpecs[0],
       { owner } = r.instance(spec),
       selected = [],

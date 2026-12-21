@@ -734,7 +734,7 @@
         <span class="brand-logo" id="brand-svg"></span>
         <span class="brand-name">maple-weapp</span>
       </button>
-      <span class="badge-ver">v1.0.0</span>
+      <span class="badge-ver">v2.1.0</span>
       <span class="badge-domain"><span class="dot"></span>ui.maplehush.cn</span>
     </div>
 
@@ -769,7 +769,7 @@
         <div>
           <div class="hero-pill">
             <span data-icon="sparkles"></span>
-            <span>v1.0.0 正式发布 · 56.2 KB · 纯原生零依赖</span>
+            <span>v2.1.0 正式发布 · 56.2 KB · 纯原生零依赖</span>
           </div>
           <h1 class="hero-title">
             轻量、现代、可深度定制的<br /><span class="accent">微信小程序组件库</span>
@@ -811,7 +811,7 @@
               <path d="M80 42L87 72L112 68L93 87L103 108L80 98L57 108L67 87L48 68L73 72L80 42Z" fill="#FFFFFF" fill-opacity="0.24"/>
             </svg>
           </div>
-          <div class="hero-logo-caption">maple-weapp · v1.0.0</div>
+          <div class="hero-logo-caption">maple-weapp · v2.1.0</div>
         </div>
       </div>
 
@@ -1240,7 +1240,7 @@
       `,
       changelog: `
         <h1>更新日志 Changelog</h1>
-        <h2>v1.0.0 <span class="badge-ver">2026-12</span></h2>
+        <h2>v2.1.0 <span class="badge-ver">2026-12</span></h2>
         <p>🎉 <strong>全新架构正式版发布</strong>：独立仓库、npm 正式包（56.2 KB）与官方文档站同步上线。</p>
         <ul style="font-size:14px;color:var(--text-2);line-height:1.9;padding-left:20px;">
           <li>全面升级 <code>SuperComponent</code> 基座与 <code>controlled.ts</code> 受控/非受控通用 Behavior。</li>
@@ -1651,9 +1651,9 @@
       comp({
         id: 'cell', cat: 'display', en: 'Cell', zh: '单元格',
         desc: '圆角分组列表项，支持图标、右侧文案与箭头。',
-        wxml: `<m-cell-group inset><m-cell title="版本" value="v1.0.0" arrow /></m-cell-group>`,
+        wxml: `<m-cell-group inset><m-cell title="版本" value="v2.1.0" arrow /></m-cell-group>`,
         demo: (el) => {
-          el.innerHTML = `<div class="mp-sec"><span class="mp-num">01</span> 圆角分组</div><div class="m-cell-group"><button class="m-cell clickable" onclick="phoneToast('点击单元格')"><span>外观设置</span><span style="color:var(--m-text-2);font-size:12px;">默认蓝 ${svgIcon('chevron-right',14)}</span></button><div class="m-cell"><span>当前版本</span><span class="m-tag">v1.0.0</span></div></div>`;
+          el.innerHTML = `<div class="mp-sec"><span class="mp-num">01</span> 圆角分组</div><div class="m-cell-group"><button class="m-cell clickable" onclick="phoneToast('点击单元格')"><span>外观设置</span><span style="color:var(--m-text-2);font-size:12px;">默认蓝 ${svgIcon('chevron-right',14)}</span></button><div class="m-cell"><span>当前版本</span><span class="m-tag">v2.1.0</span></div></div>`;
         }
       }),
       comp({
@@ -1812,7 +1812,7 @@
         demo: (el) => {
           let loading = true;
           const render = () => {
-            el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><span style="font-size:12.5px;font-weight:600;">显示骨架屏</span><button class="m-switch ${loading?'checked':''}" id="sk-s"><span class="m-switch-thumb"></span></button></div><div style="padding:14px;background:var(--m-bg-card);border-radius:10px;border:1px solid var(--m-border);">${loading?`<div class="skeleton-bar" style="height:14px;width:55%;margin-bottom:8px;"></div><div class="skeleton-bar" style="height:12px;width:100%;margin-bottom:6px;"></div><div class="skeleton-bar" style="height:12px;width:75%;"></div>`:`<div style="font-size:14px;font-weight:700;margin-bottom:4px;">maple-weapp v1.0.0</div><div style="font-size:12.5px;color:var(--m-text-2);">内容已加载完成。</div>`}</div>`;
+            el.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><span style="font-size:12.5px;font-weight:600;">显示骨架屏</span><button class="m-switch ${loading?'checked':''}" id="sk-s"><span class="m-switch-thumb"></span></button></div><div style="padding:14px;background:var(--m-bg-card);border-radius:10px;border:1px solid var(--m-border);">${loading?`<div class="skeleton-bar" style="height:14px;width:55%;margin-bottom:8px;"></div><div class="skeleton-bar" style="height:12px;width:100%;margin-bottom:6px;"></div><div class="skeleton-bar" style="height:12px;width:75%;"></div>`:`<div style="font-size:14px;font-weight:700;margin-bottom:4px;">maple-weapp v2.1.0</div><div style="font-size:12.5px;color:var(--m-text-2);">内容已加载完成。</div>`}</div>`;
             el.querySelector('#sk-s').onclick = () => { loading = !loading; render(); };
           };
           render();
@@ -1934,7 +1934,7 @@
       { title: '快速上手 Quick Start', sub: '3 步快速接入与构建 npm', tag: '指南', run: () => { switchView('guide'); renderGuide('quickstart'); } },
       { title: '主题定制 Theming', sub: '三级 CSS Token 体系', tag: '指南', run: () => { switchView('guide'); renderGuide('theming'); } },
       { title: '图标体系 Icons', sub: 'Lucide 子集与三轨渲染', tag: '指南', run: () => { switchView('guide'); renderGuide('icons'); } },
-      { title: '更新日志 Changelog', sub: 'v1.0.0 正式版发布说明', tag: '指南', run: () => { switchView('guide'); renderGuide('changelog'); } },
+      { title: '更新日志 Changelog', sub: 'v2.1.0 正式版发布说明', tag: '指南', run: () => { switchView('guide'); renderGuide('changelog'); } },
       { title: '主题工坊 Theme Studio', sub: '可视化调试 m-config-provider', tag: '工坊', run: () => switchView('studio') }
     ];
 

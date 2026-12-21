@@ -614,25 +614,6 @@ const additionalDocs = [
       '<m-tabbar default-value="home">\n  <m-tabbar-item value="home" icon="layout-grid" label="首页" />\n</m-tabbar>',
   },
   {
-    dir: 'pull-refresh',
-    title: 'PullRefresh 下拉刷新',
-    desc: '原生滚动与下拉刷新容器。宿主处理 refresh 后更新 loading。可通过组件实例的 scrollToTop() 平滑回顶。',
-    usage:
-      '<m-pull-refresh loading="{{loading}}" bind:refresh="onRefresh" bind:scroll-to-lower="onLoadMore">\n  <view>列表内容</view>\n</m-pull-refresh>',
-    props: [
-      ['height', '`String`', '滚动容器高度，如 `100vh`'],
-      ['offset-top', '`Number`', '顶部偏移（px）'],
-      ['threshold', '`Number`', '下拉刷新阈值（px）'],
-      ['lower-threshold', '`Number`', '触底事件阈值（px）'],
-      ['loading', '`Boolean`', '外部控制的刷新状态'],
-    ],
-    events: [
-      ['bind:refresh', '—', '触发下拉刷新'],
-      ['bind:scroll', '`{ scrollTop: number }`', '滚动时触发'],
-      ['bind:scroll-to-lower', '—', '滚动到下方阈值时触发'],
-    ],
-  },
-  {
     dir: 'page-sheet',
     title: 'PageSheet 原生层叠页抽屉',
     desc: '基于微信原生 page-container 的底部抽屉，同一页只挂载一个实例。在 close 回调中将外部 visible 设为 false。Skyline 如需底层页面缩放，可结合 wx://cupertino-modal 路由。',
@@ -690,7 +671,7 @@ const groups = [
   ['数据展示', 'cell cell-group badge avatar divider progress collapse collapse-item swiper'],
   ['导航组件', 'navbar tabs segmented tabbar tabbar-item back-top'],
   ['反馈组件', 'popup dialog toast action-sheet notice-bar privacy-popup page-sheet'],
-  ['状态与列表', 'skeleton empty loading load-more pull-refresh'],
+  ['状态与列表', 'skeleton empty loading load-more'],
 ];
 
 const cell = (value) =>

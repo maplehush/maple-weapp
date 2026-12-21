@@ -5,7 +5,7 @@
     <!-- 组件库名片与统计 -->
     <view class="us-card mine-hero">
       <view class="us-card__title">maple-weapp</view>
-      <view class="us-card__sub">零业务耦合 · 纯原生 TS + Sass 微信小程序 UI 库</view>
+      <view class="us-card__sub">{{stats.componentCount}} 套组件（{{nativeCount}} 个原生组件） · 纯原生 TS + Sass</view>
       <view class="us-stats">
         <view class="us-stat">
           <view class="us-stat__num mine-hero__metric-value">{{stats.groupCount}}</view>
@@ -13,10 +13,10 @@
         </view>
         <view class="us-stat">
           <view class="us-stat__num mine-hero__metric-value">{{stats.componentCount}}</view>
-          <view class="us-stat__label">已收录组件</view>
+          <view class="us-stat__label">组件套数</view>
         </view>
         <view class="us-stat">
-          <view class="us-stat__num mine-hero__metric-value">v2.0.0</view>
+          <view class="us-stat__num mine-hero__metric-value">v2.1.0</view>
           <view class="us-stat__label">发包基线</view>
         </view>
       </view>

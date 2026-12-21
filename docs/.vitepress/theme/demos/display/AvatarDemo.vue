@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress';
 import { ref } from 'vue';
+import AvatarGroupDemo from './AvatarGroupDemo.vue';
 
 const square = ref(false);
 const group = [
@@ -31,6 +32,7 @@ const group = [
   <button type="button" class="mp-btn mp-btn--default mp-btn--sm" :aria-pressed="square" @click="square = !square">
     {{ square ? '切换圆形头像' : '切换方形头像' }}
   </button>
+  <AvatarGroupDemo />
 </template>
 
 <style scoped>

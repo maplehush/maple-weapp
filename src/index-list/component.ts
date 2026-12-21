@@ -19,17 +19,6 @@ export function registerIndexList() {
   const states = new WeakMap<object, State>();
   return SuperComponent({
     externalClasses: ["m-class", "m-class-sticky", "m-class-sidebar"],
-    relations: {
-      "../indexes-anchor/index": {
-        type: "descendant",
-        linked() {
-          this.refreshAnchors();
-        },
-        unlinked() {
-          this.refreshAnchors();
-        },
-      },
-    },
     properties: {
       groups: { type: Array, value: [] as MIndexListGroup[] },
       sticky: { type: Boolean, value: true },
@@ -173,13 +162,8 @@ export function registerIndexList() {
         const version = ++state.version;
         wx.nextTick(() => {
           if (states.get(this) !== state || version !== state.version) return;
-          const children = this.getRelationNodes("../indexes-anchor/index");
           const scroll = state.scroll;
-          const measured = this.data.renderGroups.length
-            ? this.$allRect(".m-index-list__group")
-            : Promise.all(
-                children.map((child) => child.$rect(".m-indexes-anchor-group")),
-              );
+          const measured = this.$allRect(".m-index-list__group");
           void Promise.all([this.$rect(".m-index-list__scroll"), measured])
             .then(([container, rects]) => {
               if (
@@ -196,11 +180,7 @@ export function registerIndexList() {
                 rect
                   ? [
                       {
-                        index: this.data.renderGroups.length
-                          ? this.data.renderGroups[i]?.index
-                          : String(
-                              (children[i].data as { index: string }).index,
-                            ),
+                        index: this.data.renderGroups[i]?.index,
                         top: Math.max(0, rect.top - container.top + scroll),
                       },
                     ]

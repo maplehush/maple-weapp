@@ -157,16 +157,16 @@ test("navbar isolates side actions and leaves the status area untargeted; scroll
   for (const side of ["left", "right"])
     assert.match(nav, new RegExp(`class="m-navbar__${side}" catchtap="noop"`));
   assert.equal((nav.match(/bindtap="onBarTap"/g) ?? []).length, 1);
-  const list = readFileSync("src/scroll-list/index.wxml", "utf8");
+  const list = readFileSync("src/paging-list/index.wxml", "utf8");
   assert.match(list, /enable-back-to-top="{{enableBackToTop}}"/);
   assert.match(list, /bind:back-top="onHeaderBackTop"/);
-  const example = readFileSync("example/pages/scroll-list/shared.wxml", "utf8");
+  const example = readFileSync("example/pages/paging-list/shared.wxml", "utf8");
   assert.match(example, /enable-back-to-top="{{activeTab === index}}"/);
   assert.match(example, /bind:back-top="onNavBackTop"/);
 });
 
 test("header gesture delegates to the existing scroll method and its enhanced/fallback/page paths", () => {
-  const r = runtime("scroll-list"),
+  const r = runtime("paging-list"),
     { x } = r;
   r.spec.lifetimes.attached.call(x);
   assert.equal(x.data.enableBackToTop, true);

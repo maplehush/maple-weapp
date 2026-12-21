@@ -1,284 +1,46 @@
+<wxs src="./index.wxs" module="scrollHandler" />
+
 <view
-  class="m-scroll-list m-scroll-list--{{mode}} m-class"
-  style="{{customStyle}}"
+  class="m-scroll-list m-scroll-list--{{isHorizontal ? 'horizontal' : 'vertical'}} m-class"
+  style="width: {{computedWidth}}; {{customStyle}}"
 >
-  <!-- 顶部固定区（viewport / embedded 模式） -->
-  <view
-    wx:if="{{mode !== 'page'}}"
-    class="m-scroll-list__header m-class-header"
-    bind:back-top="onHeaderBackTop"
+  <scroll-view
+    class="m-scroll-list__view"
+    style="{{computedHeight ? 'height:' + computedHeight + ';' : ''}}"
+    scroll-x="{{isHorizontal}}"
+    scroll-y="{{!isHorizontal}}"
+    scroll-left="{{innerScrollLeft}}"
+    scroll-top="{{innerScrollTop}}"
+    scroll-with-animation="{{scrollWithAnimation}}"
+    enhanced="{{true}}"
+    bounces="{{bounces}}"
+    show-scrollbar="{{showScrollbar}}"
+    upper-threshold="{{upperThreshold}}"
+    lower-threshold="{{lowerThreshold}}"
+    data-direction="{{direction}}"
+    data-show-indicator="{{showIndicatorBar}}"
+    data-container-width="{{containerWidth}}"
+    data-track-width="{{indicatorWidth}}"
+    data-bar-width="{{indicatorBarWidth}}"
+    bindscroll="{{scrollHandler.onScroll}}"
+    bindscrolltoupper="onScrollToUpper"
+    bindscrolltolower="onScrollToLower"
   >
-    <slot name="header" />
-  </view>
-
-  <!-- 中部主体滚动区 -->
-  <view class="m-scroll-list__main m-class-body">
-    <!-- 刷新结果顶部轻提示条 -->
-    <view
-      wx:if="{{bannerVisible && bannerMessage}}"
-      class="m-scroll-list__banner {{bannerActive ? 'm-scroll-list__banner--active' : ''}}"
-      style="{{resolvedHeaderOffset > 0 ? 'top:' + (resolvedHeaderOffset + (isPulling || innerTriggered ? 78 : 8)) + 'px;' : ''}}"
-    >
-      <text class="m-scroll-list__banner-text">{{bannerMessage}}</text>
+    <view class="m-scroll-list__content m-class-content">
+      <slot />
     </view>
+  </scroll-view>
 
-    <!-- 毛玻璃透底模式（headerOffset > 0）专用悬浮刷新胶囊：精准显示在顶栏正下方 -->
+  <!-- 仅横向模式且 indicator=true 时渲染；纵向模式恒不渲染 -->
+  <view wx:if="{{showIndicatorBar}}" class="m-scroll-list__indicator m-class-footer">
     <view
-      wx:if="{{refreshable && resolvedHeaderOffset > 0 && mode !== 'page'}}"
-      class="m-scroll-list__float-refresher m-scroll-list__refresher--{{refresherVariant}} m-scroll-list__refresher--{{refresherStatus}} {{isPulling || innerTriggered ? 'm-scroll-list__float-refresher--show' : ''}}"
-      style="top: {{resolvedHeaderOffset + 10}}px;"
+      class="m-scroll-list__indicator-track"
+      style="width: {{indicatorWidth}}rpx; {{indicatorColor ? 'background-color:' + indicatorColor + ';' : ''}}"
     >
-      <slot wx:if="{{useCustomRefresher}}" name="refresher" />
-      <view wx:else class="m-scroll-list__refresher-inner">
-        <view
-          wx:if="{{refresherVariant !== 'dots' && !(refresherStatus === 'complete' && !showCompleteIcon)}}"
-          class="m-scroll-list__stage"
-        >
-          <view class="m-scroll-list__layer m-scroll-list__layer--arrow">
-            <view
-              class="{{refresherVariant === 'arc' ? 'm-scroll-list__arc' : 'm-scroll-list__arrow'}}"
-            />
-          </view>
-          <view class="m-scroll-list__layer m-scroll-list__layer--spinner">
-            <view class="m-scroll-list__spinner" />
-          </view>
-          <view
-            wx:if="{{showCompleteIcon}}"
-            class="m-scroll-list__layer m-scroll-list__layer--check"
-          >
-            <view class="m-scroll-list__check" />
-          </view>
-        </view>
-        <view
-          wx:elif="{{refresherVariant === 'dots' && refresherStatus === 'complete' && showCompleteIcon}}"
-          class="m-scroll-list__check"
-        />
-        <view
-          wx:elif="{{refresherVariant === 'dots'}}"
-          class="m-scroll-list__dots"
-        >
-          <view class="m-scroll-list__dot" />
-          <view class="m-scroll-list__dot" />
-          <view class="m-scroll-list__dot" />
-        </view>
-        <view class="m-scroll-list__meta">
-          <text class="m-scroll-list__status-text">{{statusText}}</text>
-          <text
-            wx:if="{{refresherVariant === 'detailed' && showUpdateTime && lastUpdateText}}"
-            class="m-scroll-list__time-text"
-            >{{lastUpdateText}}</text
-          >
-        </view>
-      </view>
-    </view>
-
-    <!-- viewport / embedded 模式：原生 enhanced scroll-view -->
-    <scroll-view
-      wx:if="{{mode !== 'page'}}"
-      id="m-scroll-list-view"
-      class="m-scroll-list__scroll"
-      scroll-y="{{true}}"
-      enhanced="{{true}}"
-      bounces="{{true}}"
-      enable-back-to-top="{{enableBackToTop}}"
-      show-scrollbar="{{showScrollbar}}"
-      scroll-with-animation="{{fallbackAnimated}}"
-      scroll-top="{{fallbackScrollTop}}"
-      lower-threshold="{{lowerThreshold}}"
-      cache-extent="{{cacheExtent}}"
-      refresher-enabled="{{refreshable}}"
-      refresher-threshold="{{resolvedThreshold}}"
-      refresher-default-style="none"
-      refresher-background="{{refresherBackground}}"
-      refresher-triggered="{{innerTriggered}}"
-      bindrefresherpulling="onRefresherPulling"
-      bindrefresherrefresh="onRefresherRefresh"
-      bindrefresherrestore="onRefresherRestore"
-      bindrefresherabort="onRefresherAbort"
-      bindscrolltolower="onScrollToLower"
-      bindscroll="onScroll"
-    >
-      <!-- 原生自定义下拉刷新头（scroll-view 直接子节点，显式 px 高度防 iOS 塌陷） -->
       <view
-        slot="refresher"
-        class="m-scroll-list__refresher m-scroll-list__refresher--{{refresherVariant}} m-scroll-list__refresher--{{refresherStatus}} m-class-refresher"
-        style="height: {{resolvedThreshold}}px;"
-      >
-        <block wx:if="{{refreshable && resolvedHeaderOffset === 0}}">
-          <slot wx:if="{{useCustomRefresher}}" name="refresher" />
-          <view wx:else class="m-scroll-list__refresher-inner">
-            <!-- 风格 1：detailed（默认：阻尼翻转箭头 + 旋转环 + 主题色对勾 + 更新时间） -->
-            <block wx:if="{{refresherVariant === 'detailed'}}">
-              <view
-                wx:if="{{!(refresherStatus === 'complete' && !showCompleteIcon)}}"
-                class="m-scroll-list__stage"
-              >
-                <view class="m-scroll-list__layer m-scroll-list__layer--arrow">
-                  <view class="m-scroll-list__arrow" />
-                </view>
-                <view
-                  class="m-scroll-list__layer m-scroll-list__layer--spinner"
-                >
-                  <view class="m-scroll-list__spinner" />
-                </view>
-                <view
-                  wx:if="{{showCompleteIcon}}"
-                  class="m-scroll-list__layer m-scroll-list__layer--check"
-                >
-                  <view class="m-scroll-list__check" />
-                </view>
-              </view>
-
-              <view class="m-scroll-list__meta">
-                <text class="m-scroll-list__status-text">{{statusText}}</text>
-                <text
-                  wx:if="{{showUpdateTime && lastUpdateText}}"
-                  class="m-scroll-list__time-text"
-                  >{{lastUpdateText}}</text
-                >
-              </view>
-            </block>
-
-            <!-- 风格 2：arc（极简圆弧） -->
-            <block wx:elif="{{refresherVariant === 'arc'}}">
-              <view class="m-scroll-list__stage">
-                <view class="m-scroll-list__layer m-scroll-list__layer--arrow">
-                  <view class="m-scroll-list__arc" />
-                </view>
-                <view
-                  class="m-scroll-list__layer m-scroll-list__layer--spinner"
-                >
-                  <view class="m-scroll-list__spinner" />
-                </view>
-                <view
-                  wx:if="{{showCompleteIcon}}"
-                  class="m-scroll-list__layer m-scroll-list__layer--check"
-                >
-                  <view class="m-scroll-list__check" />
-                </view>
-              </view>
-              <text class="m-scroll-list__status-text">{{statusText}}</text>
-            </block>
-
-            <!-- 风格 3：dots（三点脉冲） -->
-            <block wx:else>
-              <view
-                wx:if="{{refresherStatus === 'complete' && showCompleteIcon}}"
-                class="m-scroll-list__check"
-              />
-              <view wx:else class="m-scroll-list__dots">
-                <view class="m-scroll-list__dot" />
-                <view class="m-scroll-list__dot" />
-                <view class="m-scroll-list__dot" />
-              </view>
-              <text class="m-scroll-list__status-text">{{statusText}}</text>
-            </block>
-          </view>
-        </block>
-      </view>
-
-      <!-- 内容容器 -->
-      <view
-        class="m-scroll-list__content {{reloading ? 'm-scroll-list__content--reloading' : ''}}"
-        style="{{resolvedHeaderOffset > 0 ? 'padding-top:' + resolvedHeaderOffset + 'px;' : ''}}"
-      >
-        <block wx:if="{{skeleton}}">
-          <slot name="skeleton" />
-        </block>
-
-        <block wx:elif="{{empty}}">
-          <slot wx:if="{{useCustomEmpty}}" name="empty" />
-          <m-empty
-            wx:else
-            preset="{{emptyPreset}}"
-            title="{{emptyTitle || null}}"
-            description="{{emptyDescription || null}}"
-            action-text="{{emptyActionText}}"
-            bind:action="onEmptyAction"
-          />
-        </block>
-
-        <block wx:else>
-          <slot />
-
-          <view
-            wx:if="{{loadable && !(loadStatus === 'no-more' && minCountToShowNoMore > 0 && count > 0 && count < minCountToShowNoMore)}}"
-            class="m-scroll-list__load-more"
-            bindtap="{{useCustomLoadMore ? 'onLoadMoreTap' : ''}}"
-          >
-            <slot wx:if="{{useCustomLoadMore}}" name="load-more" />
-            <m-load-more
-              wx:else
-              status="{{loadStatus}}"
-              idle-text="{{idleText}}"
-              loading-text="{{loadingText}}"
-              no-more-text="{{noMoreText}}"
-              error-text="{{errorText}}"
-              bind:retry="onRetry"
-              bind:load="onLoadMoreTap"
-            />
-          </view>
-        </block>
-      </view>
-    </scroll-view>
-
-    <!-- page 模式：委托页面原生滚动 -->
-    <view
-      wx:else
-      class="m-scroll-list__content {{reloading ? 'm-scroll-list__content--reloading' : ''}}"
-    >
-      <block wx:if="{{skeleton}}">
-        <slot name="skeleton" />
-      </block>
-      <block wx:elif="{{empty}}">
-        <slot wx:if="{{useCustomEmpty}}" name="empty" />
-        <m-empty
-          wx:else
-          preset="{{emptyPreset}}"
-          title="{{emptyTitle || null}}"
-          description="{{emptyDescription || null}}"
-          action-text="{{emptyActionText}}"
-          bind:action="onEmptyAction"
-        />
-      </block>
-      <block wx:else>
-        <slot />
-        <view
-          wx:if="{{loadable && !(loadStatus === 'no-more' && minCountToShowNoMore > 0 && count > 0 && count < minCountToShowNoMore)}}"
-          class="m-scroll-list__load-more"
-          bindtap="{{useCustomLoadMore ? 'onLoadMoreTap' : ''}}"
-        >
-          <slot wx:if="{{useCustomLoadMore}}" name="load-more" />
-          <m-load-more
-            wx:else
-            status="{{loadStatus}}"
-            idle-text="{{idleText}}"
-            loading-text="{{loadingText}}"
-            no-more-text="{{noMoreText}}"
-            error-text="{{errorText}}"
-            bind:retry="onRetry"
-            bind:load="onLoadMoreTap"
-          />
-        </view>
-      </block>
-    </view>
-
-    <!-- 内置回顶部悬浮钮 -->
-    <view wx:if="{{backTop}}" class="m-scroll-list__back-top">
-      <m-back-top
-        visible="{{showBackTop}}"
-        fixed="{{mode === 'page'}}"
-        auto-scroll="{{false}}"
-        bind:click="onBackTopClick"
+        class="m-scroll-list__indicator-bar"
+        style="width: {{indicatorBarWidth}}rpx; {{indicatorActiveColor ? 'background-color:' + indicatorActiveColor + ';' : ''}}"
       />
     </view>
-  </view>
-
-  <!-- 底部固定区（viewport / embedded 模式） -->
-  <view
-    wx:if="{{mode !== 'page'}}"
-    class="m-scroll-list__footer m-class-footer"
-  >
-    <slot name="footer" />
   </view>
 </view>

@@ -9,7 +9,7 @@
     class="ud-page {{comp === 'navbar' ? 'ud-page--navbar' : ''}} {{comp === 'sticky' ? 'ud-page--sticky' : ''}}"
   >
     <!-- 无框极简头部 -->
-    <view wx:if="{{comp !== 'scroll-list'}}" class="ud-header">
+    <view wx:if="{{comp !== 'paging-list'}}" class="ud-header">
       <view class="ud-header__top">
         <view class="ud-header__title">{{title}}</view>
         <view class="ud-header__tag">{{tag}}</view>
@@ -30,13 +30,74 @@
       <m-notify id="m-notify" />
     </block>
     <block wx:elif="{{comp === 'result'}}"><demo-block title="通用结果页"><view class="result-tabs"><m-button wx:for="{{resultPresets}}" wx:key="value" size="small" color="{{resultCurrent.value === item.value ? 'primary' : 'default'}}" variant="{{resultCurrent.value === item.value ? 'solid' : 'outlined'}}" data-status="{{item.value}}" bind:click="onResultStatus">{{item.label}}</m-button></view><m-cell title="自定义图标"><m-switch slot="right" value="{{resultCustomIcon}}" bind:change="onResultCustom" /></m-cell><m-cell title="自定义 PNG 插画"><m-switch slot="right" value="{{resultCustomImage}}" bind:change="onResultImage" /></m-cell><m-result id="result-preview" image="{{resultCustomImage ? customResultImage : ''}}" status="{{resultCurrent.status}}" icon="{{resultCustomIcon ? 'sparkles' : ''}}" title="{{resultCurrent.title}}" description="{{resultCurrent.description}}" primary-button-text="主要操作" secondary-button-text="返回" bind:primary-click="onResultPrimary" bind:secondary-click="onResultSecondary" /></demo-block></block>
-    <block wx:if="{{comp === 'scroll-list'}}"
+    <block wx:if="{{comp === 'config-provider'}}">
+      <demo-block first title="全局主题与 Token 覆写">
+        <text>当前模式：{{theme}}。本页根节点使用 ConfigProvider 注入主题。</text>
+        <m-button bind:click="onProviderMode">切换深浅色</m-button>
+        <m-button bind:click="onProviderColor">覆写主题色为紫色</m-button>
+        <m-button bind:click="onProviderOpen">查看 root-portal 弹层主题</m-button>
+      </demo-block>
+      <m-popup visible="{{providerPopup}}" placement="bottom" bind:visible-change="onProviderVisible">
+        <view style="padding: 48rpx; background: var(--m-bg-container); color: var(--m-text-primary);">
+          <text>弹层位于 root-portal，继承页面主题与自定义主题色。</text>
+          <m-button bind:click="onProviderClose">关闭弹层</m-button>
+        </view>
+      </m-popup>
+    </block>
+    <block wx:if="{{comp === 'scroll-list'}}">
+<!-- 示例 1：纵向滚动（默认） -->
+<demo-block first index="01" title="纵向滚动（默认）">
+  <view class="demo-vertical-card">
+    <m-scroll-list height="360rpx" indicator="{{true}}" bind:bottom="onReachBottom">
+      <view
+        wx:for="{{verticalItems}}"
+        wx:key="id"
+        class="demo-v-item {{index === verticalItems.length - 1 ? 'demo-v-item--last' : ''}}"
+      >
+        <text class="demo-v-item__title">{{item.title}}</text>
+        <text class="demo-v-item__desc">{{item.desc}}</text>
+      </view>
+    </m-scroll-list>
+  </view>
+</demo-block>
+
+<!-- 示例 2：横向滚动（带联动指示条） -->
+<demo-block index="02" title="横向滚动（带联动指示条）">
+  <m-scroll-list
+    direction="horizontal"
+    indicator="{{true}}"
+    indicator-width="{{84}}"
+    indicator-bar-width="{{32}}"
+    m-class-content="demo-horizontal-row"
+    bind:right="onReachRight"
+  >
+    <view wx:for="{{horizontalCards}}" wx:key="id" class="demo-h-card">
+      <view class="demo-h-card__icon">{{item.emoji}}</view>
+      <text class="demo-h-card__name">{{item.name}}</text>
+    </view>
+  </m-scroll-list>
+</demo-block>
+
+<!-- 示例 3：横向滚动（隐藏指示条） -->
+<demo-block index="03" title="横向滚动（隐藏指示条）">
+  <m-scroll-list
+    direction="horizontal"
+    indicator="{{false}}"
+    m-class-content="demo-horizontal-row"
+  >
+    <view wx:for="{{horizontalTags}}" wx:key="*this" class="demo-h-tag">
+      {{item}}
+    </view>
+  </m-scroll-list>
+</demo-block>
+    </block>
+    <block wx:if="{{comp === 'paging-list'}}"
       ><view class="sl-entry">
         <!-- 顶部标题区 -->
         <view class="sl-entry__head">
           <view class="sl-entry__title-row">
-            <text class="sl-entry__title">ScrollList 滚动列表</text>
-            <text class="sl-entry__tag">m-scroll-list</text>
+            <text class="sl-entry__title">PagingList 分页列表</text>
+            <text class="sl-entry__tag">m-paging-list</text>
           </view>
           <text class="sl-entry__desc"
             >三种布局模式、常驻分层下拉刷新与二维分页切片控制器</text
@@ -46,13 +107,13 @@
         <!-- 2×2 场景入口卡片网格 -->
         <view class="sl-entry__grid">
           <view
-            wx:for="{{scrollListDemos}}"
+            wx:for="{{pagingListDemos}}"
             wx:key="id"
             class="sl-entry__card"
             hover-class="sl-entry__card--hover"
             hover-stay-time="70"
             data-scene="{{item.id}}"
-            bindtap="onScrollListScene"
+            bindtap="onPagingListScene"
           >
             <view class="sl-entry__card-top">
               <text class="sl-entry__card-index">0{{index + 1}}</text>
@@ -1346,30 +1407,7 @@
 
     <!-- ==================== Input 输入框 ==================== -->
     <block wx:elif="{{comp === 'form'}}"><include src="./form-demo.wxml" /></block>
-    <block wx:elif="{{comp === 'avatar-group'}}">
-      <demo-block index="01" title="头像组" first="{{true}}">
-        <m-avatar-group
-          max="{{avatarMax}}"
-          cascading="{{avatarCascading}}"
-          bind:more-click="onAvatarMore"
-        >
-          <m-avatar src="{{demoAvatarUrl}}" alt="A" /><m-avatar src="{{demoAvatarUrl2}}" alt="B" /><m-avatar alt="C" /><m-avatar
-            alt="D"
-          /><m-avatar alt="E" />
-        </m-avatar-group>
-        <view class="ud-row">
-          <m-button size="small" bind:click="onAvatarDirection"
-            >切换叠放方向</m-button
-          >
-          <m-stepper
-            value="{{avatarMax}}"
-            min="{{2}}"
-            max="{{5}}"
-            bind:change="onAvatarMaxChange"
-          />
-        </view>
-      </demo-block>
-    </block>
+
     <block wx:elif="{{comp === 'input'}}">
       <demo-block first index="01" title="四种形态与默认留白">
         <m-input
@@ -1860,7 +1898,7 @@
               is-link="{{true}}"
               bind:click="onButtonTap"
             />
-            <m-cell title="关于组件库" value="v1.0.0" />
+            <m-cell title="关于组件库" value="v2.1.0" />
           </m-cell-group>
         </view>
       </demo-block>

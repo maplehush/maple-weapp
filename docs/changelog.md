@@ -6,6 +6,14 @@ title: 更新日志
 
 记录 `maple-weapp` 的组件能力与文档站改进。
 
+## v2.1.0 · 2026-12-21
+
+- 原分页容器更名为 PagingList，新增支持纵向、横向滚动与 WXS 联动指示条的轻量 ScrollList。
+- 清理旧 Indexes / IndexesAnchor 组件，统一使用 IndexList。
+- 分类入口对齐为 68 套组件（80 个原生组件），补齐 ConfigProvider 独立入口，合并 Avatar / AvatarGroup 演示与 API。
+- 统一由 PagingList 承接仅下拉刷新场景，完善 ScrollList 示例的分组标题、圆角卡片与留白。
+- 规范子组件文档标题、父子清单顺序及文档站和展台的统计展示。
+
 ## v2.0.0 · 2026-12-21
 
 ### 主要更新

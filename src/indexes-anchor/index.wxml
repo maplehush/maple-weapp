@@ -1,7 +1,0 @@
-<view id="m-anchor-{{index}}" class="m-indexes-anchor-group"
-  ><view
-    class="m-indexes-anchor {{sticky ? 'm-indexes-anchor--sticky' : ''}} m-class"
-    style="{{customStyle}}"
-    ><slot name="title">{{index}}</slot></view
-  ><slot
-/></view>

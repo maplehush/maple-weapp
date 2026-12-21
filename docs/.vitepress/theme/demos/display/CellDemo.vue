@@ -14,7 +14,7 @@ const toast = inject(demoToastKey);
     </button>
     <div class="mp-cell">
       <span>当前版本</span>
-      <span class="mp-tag">v2.0.0</span>
+      <span class="mp-tag">v2.1.0</span>
     </div>
   </div>
 </template>

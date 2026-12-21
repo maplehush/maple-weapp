@@ -27,12 +27,13 @@ export async function auditDemoAssets(root) {
         throw new Error(`PNG 尺寸不正确: ${file}`);
     } else {
       const size = jpegSize(data);
-      const expected = file.startsWith("avatar-")
-        ? [200, 200]
-        : Number(file.match(/scene-(\d)/)[1]) <= 3
-          ? [640, 420]
-          : [640, 640];
-      if (!size || size.width !== expected[0] || size.height !== expected[1])
+      const expected = Number(file.match(/scene-(\d)/)?.[1]) <= 3
+        ? [640, 420]
+        : [640, 640];
+      const validSize = size && (file.startsWith("avatar-")
+        ? size.width === size.height && [200, 256].includes(size.width)
+        : size.width === expected[0] && size.height === expected[1]);
+      if (!validSize)
         throw new Error(`图片格式或尺寸不正确: ${file}`);
     }
     totalBytes += data.length;

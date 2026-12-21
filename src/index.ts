@@ -86,11 +86,11 @@ export {
 } from "./common/utils/list-controller";
 
 export type {
-  MScrollListMode,
-  MScrollListRefresherVariant,
-  MScrollListRefresherStatus,
-  MScrollListLoadStatus,
-} from "./scroll-list/index";
+  MPagingListMode,
+  MPagingListRefresherVariant,
+  MPagingListRefresherStatus,
+  MPagingListLoadStatus,
+} from "./paging-list/index";
 
 export type { MKeyboardLayout, MKeyboardType } from "./keyboard/index";
 export type { MAlbumUrlItem } from "./album/index";
@@ -117,3 +117,5 @@ export type { MIndexListGroup } from "./index-list/index";
 export type { MCodeInputSize } from "./code-input/index";
 
 export type { MNavbarBackTopTrigger } from "./navbar/index";
+
+export type { MScrollListDirection } from "./scroll-list/index";

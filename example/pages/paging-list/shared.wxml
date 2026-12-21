@@ -1,7 +1,9 @@
 <m-config-provider theme="{{theme}}" theme-vars="{{themeVars}}">
-  <m-scroll-list
+  <m-paging-list
     id="main-list"
     wx:if="{{scene !== 'embedded'}}"
+    refreshable="{{enableRefresh}}"
+    loadable="{{enableLoadMore}}"
     mode="viewport"
     header-offset="{{scene === 'header-offset' ? headerHeight : 0}}"
     skeleton="{{feeds[0].skeleton}}"
@@ -31,7 +33,7 @@
         placeholder="{{false}}" /><include src="./toolbar.wxml"
     /></view>
     <view slot="footer" class="sl-demo-footer"
-      >已加载 {{feeds[0].totalCount}} 条 · 下拉刷新 / 上拉加载</view
+      >已加载 {{feeds[0].totalCount}} 条 · {{enableLoadMore ? '下拉刷新 / 上拉加载' : '仅下拉刷新（分页已关闭）'}}</view
     >
     <view slot="skeleton" class="sl-demo-skeleton"
       ><m-skeleton rows="{{6}}" loading="{{true}}"
@@ -48,7 +50,7 @@
       ><view wx:for="{{chunk}}" wx:key="id" class="sl-demo-row"
         ><text>{{item.title}}</text><m-icon name="chevron-right" /></view
     ></block>
-  </m-scroll-list>
+  </m-paging-list>
   <view wx:else class="sl-demo-embedded"
     ><m-navbar
       auto-back-top="{{false}}"
@@ -57,7 +59,7 @@
       show-back="{{true}}"
       fixed="{{false}}"
       placeholder="{{false}}"
-    /><view class="sl-demo-tabs"
+    /><include src="./toolbar.wxml" /><view class="sl-demo-tabs"
       ><view
         data-index="0"
         bindtap="onTab"
@@ -76,9 +78,11 @@
         wx:for-item="feed"
         hidden="{{activeTab !== index}}"
         class="sl-demo-feed"
-        ><m-scroll-list
+        ><m-paging-list
           id="embedded-list-{{index}}"
           enable-back-to-top="{{activeTab === index}}"
+          refreshable="{{enableRefresh}}"
+          loadable="{{enableLoadMore}}"
           mode="embedded"
           skeleton="{{feed.skeleton}}"
           empty="{{feed.empty}}"
@@ -103,7 +107,7 @@
             ><view wx:for="{{chunk}}" wx:key="id" class="sl-demo-row"
               >{{item.title}}</view
             ></block
-          ></m-scroll-list
+          ></m-paging-list
         ></view
       ></view
     ></view

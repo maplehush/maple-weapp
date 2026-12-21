@@ -4,6 +4,7 @@ import {
   detachTabTheme,
   showNativeTab,
 } from "../../utils/tab-page";
+import { COMPONENT_COUNT } from "../shared/component-stats";
 import { getCatalogStats } from "../shared/registry";
 import { PRIMARY_PRESETS, setPreviewTheme } from "../../utils/theme";
 
@@ -12,6 +13,7 @@ Page({
     ...getInitialThemeData(),
     presets: PRIMARY_PRESETS,
     stats: getCatalogStats(),
+    nativeCount: COMPONENT_COUNT,
   },
 
   onLoad() {

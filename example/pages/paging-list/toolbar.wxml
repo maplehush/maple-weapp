@@ -1,4 +1,8 @@
 <view class="sl-toolbar">
+  <view class="sl-switch-row">
+    <view class="sl-switch-cell"><text class="sl-switch-cell__label">下拉刷新</text><m-switch size="small" value="{{enableRefresh}}" bind:change="onEnableRefresh" /></view>
+    <view class="sl-switch-cell"><text class="sl-switch-cell__label">上拉分页（关闭后仅刷新）</text><m-switch size="small" value="{{enableLoadMore}}" bind:change="onEnableLoadMore" /></view>
+  </view>
   <!-- 七态演练专属：4 列等宽状态切换网格（其他页面可省略此块） -->
   <view wx:if="{{scene === 'states'}}" class="sl-state-grid">
     <m-button
