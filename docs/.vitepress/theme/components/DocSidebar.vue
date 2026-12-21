@@ -95,7 +95,7 @@ function isActive(link?: string) {
         }"
       >
         <span>更新日志</span>
-        <span class="m-ver-pill">v1.0.0</span>
+        <span class="m-ver-pill">v2.0.0</span>
       </a>
     </div>
 

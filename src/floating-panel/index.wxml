@@ -17,9 +17,8 @@
     bindtouchend="{{panelWxs.onTouchEnd}}"
     bindtouchcancel="{{panelWxs.onTouchCancel}}"
   >
-    <slot name="header">
-      <view class="m-floating-panel__bar" />
-    </slot>
+    <view class="m-floating-panel__bar" />
+    <slot name="header" />
   </view>
 
   <!-- 内容滚动区 -->

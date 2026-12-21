@@ -12,6 +12,52 @@
 > - 受微信原生 `<page-container>` 机制限制，**同一页面内同时只能存在一个 `<m-page-sheet>` 实例**；若需多弹层共存请使用 `<m-popup>`。
 > - 如需 1:1 复刻 iOS `pageSheet` 底层页面真实缩小压叠效果，请在小程序中**开启 Skyline 渲染引擎**并配合原生 `wx://cupertino-modal` 路由使用。
 
+## 关于 iOS 层叠缩放效果
+
+- **WebView 模式**：原生 `page-container` 提供圆角、跟手下滑关闭与返回拦截，不会自动缩放底层页面；需要底层微缩效果时，可按下面的 `page-scale` 示例给宿主页面容器添加缩放类名。
+- **Skyline 模式**：原生 iOS 风格层叠缩放应通过 `wx://cupertino-modal` 路由实现；路由弹出的页面与当前 WebView 抽屉是两种使用方式，需要按项目的 Skyline 配置接入。
+
+### 可选 page-scale 示例（宿主页面按需使用）
+
+将 `m-page-sheet` 放在缩放容器外部，避免 fixed、原生弹层的定位受到父级 transform 影响。关闭时在 after-leave 中移除缩放类，保证退场期间底层页面持续微缩。
+
+```xml
+<view class="page-shell {{pageScaled ? 'page-shell--scaled' : ''}}">
+  <m-button bind:click="onOpenSheet">打开半屏页</m-button>
+  <!-- 宿主页面其他内容 -->
+</view>
+<m-page-sheet visible="{{sheetVisible}}" bind:close="onCloseSheet" bind:after-leave="onSheetAfterLeave">
+  <view>半屏页内容</view>
+</m-page-sheet>
+```
+
+```ts
+Page({
+  data: { sheetVisible: false, pageScaled: false },
+  onOpenSheet() { this.setData({ sheetVisible: true, pageScaled: true }); },
+  onCloseSheet() { this.setData({ sheetVisible: false }); },
+  onSheetAfterLeave() {
+    if (!this.data.sheetVisible) this.setData({ pageScaled: false });
+  },
+});
+```
+
+```scss
+/* 在宿主页面最外层容器上绑定类名 */
+.page-shell {
+  min-height: 100vh;
+  background-color: var(--m-bg-page);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.28s ease;
+  transform-origin: center top;
+
+  &--scaled {
+    transform: scale(0.94);
+    border-radius: 24rpx;
+    overflow: hidden;
+  }
+}
+```
+
 ## 引入
 
 ```json

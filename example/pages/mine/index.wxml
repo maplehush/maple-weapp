@@ -16,7 +16,7 @@
           <view class="us-stat__label">已收录组件</view>
         </view>
         <view class="us-stat">
-          <view class="us-stat__num mine-hero__metric-value">v1.0.0</view>
+          <view class="us-stat__num mine-hero__metric-value">v2.0.0</view>
           <view class="us-stat__label">发包基线</view>
         </view>
       </view>

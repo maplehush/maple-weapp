@@ -25,7 +25,7 @@ SuperComponent({
       anchors: [100, 360, 600],
       height: 100,
       maxHeight: 600,
-      headerHeight: 30,
+      headerHeight: 24,
       safeBottom: 0,
       contentDraggable: false,
       revision: 0,

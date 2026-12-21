@@ -1,6 +1,6 @@
 {
   "name": "maple-weapp",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "纯原生微信小程序 UI 组件库（TypeScript + 三级 CSS Token + 暗黑模式 + 零运行时依赖）",
   "miniprogram": "dist",
   "main": "dist/index.js",

@@ -23,7 +23,7 @@ const visible = ref(true);
       v-for="item in names"
       :key="item"
       type="button"
-      class="mp-btn mp-btn--sm"
+      class="mp-btn mp-btn--sm demo-transition-btn"
       :class="item === name ? 'mp-btn--primary' : 'mp-btn--default'"
       :aria-pressed="item === name"
       @click="name = item"
@@ -104,11 +104,15 @@ const visible = ref(true);
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 8px;
 }
-.transition-grid button {
+.transition-grid .demo-transition-btn {
   width: 100%;
   min-width: 0;
+  height: 30px;
   padding: 0 6px;
-  font-size: 12px;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .demo-fade-down-enter-from,
 .demo-fade-down-leave-to {

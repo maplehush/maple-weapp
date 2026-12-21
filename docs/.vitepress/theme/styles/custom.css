@@ -746,3 +746,88 @@ html.dark {
     border-radius: 8px;
   }
 }
+
+/* ==========================================================================
+   1. 中小屏左右 100% 撑满，超宽屏（>= 1800px）才居中限宽 1720px
+   ========================================================================== */
+:root {
+  --m-shell-max-width: 100%;
+}
+
+@media (min-width: 1800px) {
+  :root {
+    --m-shell-max-width: 1720px;
+  }
+}
+
+.m-topbar-inner,
+.m-workspace {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--m-shell-max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ==========================================================================
+   2. 极简细滚动条（消除 Windows 原生粗灰滚动条割裂感）
+   ========================================================================== */
+.m-sidebar-list,
+.m-doc-col,
+.m-toc-col,
+.m-sim-shell,
+.m-phone-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.m-sidebar-list:hover,
+.m-doc-col:hover,
+.m-toc-col:hover,
+.m-sim-shell:hover,
+.m-phone-scroll:hover {
+  scrollbar-color: rgba(140, 140, 150, 0.32) transparent;
+}
+
+.m-sidebar-list::-webkit-scrollbar,
+.m-doc-col::-webkit-scrollbar,
+.m-toc-col::-webkit-scrollbar,
+.m-sim-shell::-webkit-scrollbar,
+.m-phone-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.m-sidebar-list::-webkit-scrollbar-track,
+.m-doc-col::-webkit-scrollbar-track,
+.m-toc-col::-webkit-scrollbar-track,
+.m-sim-shell::-webkit-scrollbar-track,
+.m-phone-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.m-sidebar-list::-webkit-scrollbar-thumb,
+.m-doc-col::-webkit-scrollbar-thumb,
+.m-toc-col::-webkit-scrollbar-thumb,
+.m-sim-shell::-webkit-scrollbar-thumb,
+.m-phone-scroll::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 999px;
+}
+
+.m-sidebar-list:hover::-webkit-scrollbar-thumb,
+.m-doc-col:hover::-webkit-scrollbar-thumb,
+.m-toc-col:hover::-webkit-scrollbar-thumb,
+.m-sim-shell:hover::-webkit-scrollbar-thumb,
+.m-phone-scroll:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(140, 140, 150, 0.34);
+}
+
+/* ==========================================================================
+   3. API 表格第一列属性名强制单行不折行（避免 destroy-on-hide 被硬拆两行）
+   ========================================================================== */
+.m-doc-article table th:first-child,
+.m-doc-article table td:first-child {
+  white-space: nowrap;
+  min-width: 120px;
+}

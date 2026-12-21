@@ -76,7 +76,7 @@
 
 ## 光标颜色
 
-原生光标默认跟随主题上下文，浅色使用 `#1D2129`，深色使用 `#F2F3F5`。可用 `cursor-color` 传入原生支持的实际颜色值。
+组件默认按主题解析光标色：浅色 `#1D2129`、深色 `#F2F3F5`，并向原生组件传入 `cursor-color`。实际显示受渲染引擎和微信客户端限制。
 
 `error-message` 显示在边框外部下方，并随 `status` 使用错误或警示颜色。
 
@@ -97,4 +97,10 @@
 `bind:keyboardheightchange` 原样传出原生 detail（height、duration）。视觉聚焦共用 800ms 兜底与键盘接管逻辑；功能操作区拦截冒泡，避免误触发外层聚焦高亮。
 
 
-原生光标默认跟随文本色。支持 --m-textarea-caret-color、cursorColor 属性，以及全局主题/customStyle 中的文本色变量；cursorColor 显式值优先。
+组件支持 --m-textarea-caret-color、cursorColor 属性及全局主题/customStyle 中的文本色变量；cursorColor 显式值优先。
+
+## 平台差异提示
+
+> 在微信小程序 **WebView 渲染模式**下，iOS 真机的原生 `<textarea>` 光标可能保持微信绿（`#07C160`）；CSS `caret-color` 不能保证覆盖原生光标。H5 模拟器的光标效果不能作为真机效果保证。需要自定义原生光标色时，应按 Skyline 的 `cursor-color` 能力接入，并在目标微信客户端和基础库版本验证。
+
+组件仍保留 `cursor-color` 参数和 CSS 光标色设置；它们表达期望样式，不会改变原生平台本身的限制。参见[微信 textarea 组件文档](https://developers.weixin.qq.com/miniprogram/dev/component/textarea.html)。
