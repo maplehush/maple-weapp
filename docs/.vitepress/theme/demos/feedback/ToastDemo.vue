@@ -1,251 +1,142 @@
 <script setup lang="ts">
-import { useData } from 'vitepress';
-import { computed, inject, onUnmounted, ref } from 'vue';
+import { ref, inject, onBeforeUnmount } from 'vue';
 import { demoScreenKey } from '../context';
-
-type Kind = 'info' | 'success' | 'warning' | 'error' | 'loading' | 'text';
 const screen = inject(demoScreenKey);
-const screenElement = computed(() => screen?.value);
-const { isDark } = useData();
-const position = ref<'top' | 'center'>('top');
-const surface = ref<'auto' | 'dark' | 'light'>('auto');
-const current = ref<{
-  title: string;
-  kind: Kind;
-  custom: boolean;
-  block: boolean;
-}>();
-const icons: Record<Kind, string> = {
-  info: 'info',
+type Kind = 'info' | 'success' | 'warning' | 'loading';
+const current = ref<{ kind: Kind; title: string; description: string }>();
+const icons = {
+  info: '',
   success: 'circle-check',
   warning: 'circle-alert',
-  error: 'circle-x',
   loading: 'loader-circle',
-  text: '',
 };
-const titles: Record<Kind, string> = {
-  info: '这是一条常规提示',
-  success: '操作成功',
-  warning: '请检查输入内容',
-  error: '操作失败，请重试',
-  loading: '加载中…',
-  text: '操作已完成',
-};
-const resolvedSurface = computed(() =>
-  surface.value === 'auto'
-    ? position.value === 'center' || isDark.value
-      ? 'dark'
-      : 'light'
-    : surface.value,
-);
-const column = computed(
-  () => position.value === 'center' && current.value?.kind !== 'text',
-);
 let timer: ReturnType<typeof setTimeout> | undefined;
-function show(kind: Kind, custom = false) {
+function show(kind: Kind) {
   clearTimeout(timer);
   current.value = {
-    title: custom ? '自定义主题色' : titles[kind],
     kind,
-    custom,
-    block: kind === 'loading',
+    title: {
+      info: '这是一条文字提示',
+      success: '保存成功',
+      warning: '请检查输入内容',
+      loading: '加载中…',
+    }[kind],
+    description: kind === 'success' ? '内容已同步至云端' : '',
   };
-  timer = setTimeout(
-    () => {
-      current.value = undefined;
-    },
-    kind === 'loading' ? 1500 : 2200,
-  );
+  timer = setTimeout(() => (current.value = undefined), kind === 'loading' ? 1500 : 2000);
 }
-onUnmounted(() => clearTimeout(timer));
+onBeforeUnmount(() => clearTimeout(timer));
 </script>
 <template>
-  <h3 class="mp-sec">位置与表面质感</h3>
-  <div class="mp-wrap-row">
-    <button
-      v-for="item in ['top', 'center'] as const"
-      :key="item"
-      type="button"
-      class="mp-btn mp-btn--sm"
-      :class="position === item ? 'mp-btn--primary' : 'mp-btn--default'"
-      :aria-pressed="position === item"
-      @click="position = item"
-    >
-      {{ item }}
-    </button>
-  </div>
-  <div class="mp-wrap-row toast-controls">
-    <button
-      v-for="item in ['auto', 'dark', 'light'] as const"
-      :key="item"
-      type="button"
-      class="mp-btn mp-btn--sm"
-      :class="surface === item ? 'mp-btn--primary' : 'mp-btn--default'"
-      :aria-pressed="surface === item"
-      @click="surface = item"
-    >
-      {{ item }}
-    </button>
-  </div>
-  <h3 class="mp-sec">语义提示与自定义样式</h3>
+  <h3 class="m-demo-section-title">命令式调用</h3>
   <div class="mp-cell-group">
     <button
       v-for="item in [
-        'info',
-        'success',
-        'warning',
-        'error',
-        'loading',
-        'text',
-      ] as Kind[]"
-      :key="item"
+        { kind: 'info', label: '文字提示' },
+        { kind: 'success', label: '成功提示' },
+        { kind: 'warning', label: '警告提示' },
+        { kind: 'loading', label: '加载中提示' },
+      ] as { kind: Kind; label: string }[]"
+      :key="item.kind"
       type="button"
       class="mp-cell is-clickable"
-      @click="show(item)"
+      @click="show(item.kind)"
     >
-      {{ item === 'text' ? '纯文字提示' : item }}
-    </button>
-    <button
-      type="button"
-      class="mp-cell is-clickable"
-      @click="show('text', true)"
-    >
-      自定义样式
+      <span>{{ item.label }}</span
+      ><span>›</span>
     </button>
   </div>
-  <Teleport v-if="screenElement" :to="screenElement">
-    <div v-if="current?.block" class="toast-demo-blocker" @touchmove.prevent />
-    <Transition :name="position === 'center' ? 'toast-zoom' : 'toast-drop'">
-      <div
-        v-if="current"
-        class="toast-demo-host"
-        :class="position"
-        :aria-busy="current.block"
-      >
-        <div
-          class="toast-demo-card"
-          :class="[
-            resolvedSurface,
-            current.kind,
-            { column, custom: current.custom },
-          ]"
-          role="status"
-        >
-          <span
+  <Teleport v-if="screen" :to="screen"
+    ><div
+      v-if="current?.kind === 'loading'"
+      class="toast-blocker"
+      @wheel.prevent
+      @touchmove.prevent
+    />
+    <Transition name="toast"
+      ><div v-if="current" class="toast-host">
+        <div class="toast-card" :class="{ multiline: current.description }" role="status">
+          <i
             v-if="icons[current.kind]"
-            class="m-icon-glyph toast-demo-icon"
             :class="[
-              `m-icon-${icons[current.kind]}`,
+              'm-icon-glyph',
+              'm-icon-' + icons[current.kind],
+              current.kind,
               { 'mp-spin': current.kind === 'loading' },
             ]"
             aria-hidden="true"
           />
-          <span>{{ current.title }}</span>
+          <div>
+            <strong>{{ current.title }}</strong>
+            <p v-if="current.description">{{ current.description }}</p>
+          </div>
         </div>
-      </div>
-    </Transition>
-  </Teleport>
+      </div></Transition
+    ></Teleport
+  >
 </template>
 <style scoped>
-.toast-controls {
-  margin-top: 8px;
-}
-.toast-demo-host {
+.toast-host {
   position: absolute;
-  inset: 86px 12px auto;
-  z-index: 35;
+  top: 86px;
+  left: 12px;
+  right: 12px;
+  z-index: 61;
   display: flex;
   justify-content: center;
   pointer-events: none;
 }
-.toast-demo-host.center {
-  inset: 0;
-  align-items: center;
-}
-.toast-demo-blocker {
-  position: absolute;
-  inset: 0;
-  z-index: 34;
-  touch-action: none;
-}
-.toast-demo-card {
-  display: inline-flex;
+.toast-card {
+  display: flex;
   align-items: center;
   gap: 8px;
   max-width: 100%;
-  padding: 9px 14px;
+  padding: 12px 18px;
   border-radius: 99px;
+  background: var(--m-bg-glass);
+  backdrop-filter: blur(16px);
   border: 1px solid var(--m-border-color);
+  box-shadow: var(--m-shadow-popup);
+  color: var(--m-text-primary);
   font-size: 13px;
-  font-weight: 600;
-  box-shadow: 0 6px 16px rgb(15 23 42 / 12%);
 }
-.light {
-  background: #fff;
-  color: #1d2129;
+.toast-card.multiline {
+  border-radius: 16px;
 }
-.dark {
-  background: rgb(20 22 26 / 88%);
-  color: #fff;
-  border-color: rgb(255 255 255 / 10%);
-  backdrop-filter: blur(12px);
+.toast-card strong {
+  font-weight: 500;
 }
-.column {
-  flex-direction: column;
-  min-width: 112px;
-  max-width: 210px;
-  padding: 18px;
-  border-radius: 14px;
+.toast-card p {
+  font-size: 11px;
+  color: var(--m-text-secondary);
+  margin-top: 4px;
 }
-.toast-demo-icon {
-  color: var(--m-primary-color);
+.toast-card i {
+  font-size: 20px;
 }
-.success .toast-demo-icon {
+.success {
   color: var(--m-success-color);
 }
-.warning .toast-demo-icon {
+.warning {
   color: var(--m-warning-color);
 }
-.error .toast-demo-icon {
-  color: var(--m-danger-color);
+.loading {
+  color: var(--m-primary-color);
 }
-.column .toast-demo-icon {
-  font-size: 26px;
+.toast-blocker {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
 }
-.dark.loading .toast-demo-icon,
-.dark.info .toast-demo-icon {
-  color: #fff;
+.toast-enter-active,
+.toast-leave-active {
+  transition:
+    opacity 220ms,
+    transform 220ms var(--m-motion-ease-out);
 }
-.custom {
-  color: #fff;
-  background: var(--m-primary-color);
-  border-color: transparent;
-  border-radius: 10px;
-}
-.toast-zoom-enter-active,
-.toast-zoom-leave-active,
-.toast-drop-enter-active,
-.toast-drop-leave-active {
-  transition: opacity 220ms ease;
-}
-.toast-zoom-enter-active .toast-demo-card,
-.toast-zoom-leave-active .toast-demo-card,
-.toast-drop-enter-active .toast-demo-card,
-.toast-drop-leave-active .toast-demo-card {
-  transition: transform 220ms var(--m-motion-ease-out);
-}
-.toast-zoom-enter-from,
-.toast-zoom-leave-to,
-.toast-drop-enter-from,
-.toast-drop-leave-to {
+.toast-enter-from,
+.toast-leave-to {
   opacity: 0;
-}
-.toast-zoom-enter-from .toast-demo-card,
-.toast-zoom-leave-to .toast-demo-card {
-  transform: scale(0.85);
-}
-.toast-drop-enter-from .toast-demo-card,
-.toast-drop-leave-to .toast-demo-card {
-  transform: translateY(-14px);
+  transform: translateY(-12px);
 }
 </style>

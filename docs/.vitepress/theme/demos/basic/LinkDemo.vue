@@ -1,45 +1,41 @@
 <script setup lang="ts">
-import { inject } from "vue";
-import { demoToastKey } from "../context";
+import { inject } from 'vue';
+import { demoToastKey } from '../context';
 const toast = inject(demoToastKey);
+const themes = [
+  { theme: 'primary', label: '主色链接' },
+  { theme: 'default', label: '默认链接' },
+  { theme: 'danger', label: '危险链接' },
+  { theme: 'success', label: '成功链接' },
+];
 </script>
 <template>
-  <h3 class="mp-sec">语义主题</h3>
-  <div class="mp-wrap-row">
+  <h3 class="m-demo-section-title">主题颜色</h3>
+  <div class="mp-card mp-wrap-row">
     <button
-      v-for="theme in ['primary', 'default', 'success', 'warning', 'danger']"
-      :key="theme"
+      v-for="item in themes"
+      :key="item.theme"
       type="button"
       class="link"
-      :class="theme"
-      @click="toast?.('点击链接：' + theme)"
+      :class="item.theme"
+      @click="toast?.(item.label)"
     >
-      {{ theme }}
+      {{ item.label }}
     </button>
   </div>
-  <h3 class="mp-sec">尺寸与下划线</h3>
-  <div class="mp-wrap-row">
-    <button
-      v-for="size in ['small', 'medium', 'large']"
-      :key="size"
-      type="button"
-      class="link primary"
-      :class="size"
-      @click="toast?.('点击：' + size)"
-    >
-      {{ size }}
+  <h3 class="m-demo-section-title">下划线与图标</h3>
+  <div class="mp-card mp-wrap-row">
+    <button type="button" class="link primary underline" @click="toast?.('带下划线链接')">
+      带下划线链接</button
+    ><button type="button" class="link primary" @click="toast?.('查看详情')">
+      查看详情<i class="m-icon-glyph m-icon-chevron-right" aria-hidden="true" />
     </button>
   </div>
-  <h3 class="mp-sec">图标与禁用</h3>
-  <button
-    type="button"
-    class="link primary underline"
-    @click="toast?.('小程序端支持原生路由跳转')"
-  >
-    <i class="m-icon-glyph m-icon-link" />查看文档<i
-      class="m-icon-glyph m-icon-external-link"
-    /></button
-  ><button type="button" class="link" disabled>禁用链接</button>
+  <h3 class="m-demo-section-title">禁用状态</h3>
+  <div class="mp-card mp-wrap-row">
+    <button type="button" class="link primary" disabled>禁用链接</button
+    ><button type="button" class="link default" disabled>默认禁用链接</button>
+  </div>
 </template>
 <style scoped>
 .link {
@@ -55,26 +51,18 @@ const toast = inject(demoToastKey);
 .default {
   color: var(--m-text-primary);
 }
-.success {
-  color: var(--m-success-color);
-}
-.warning {
-  color: var(--m-warning-color);
-}
 .danger {
   color: var(--m-danger-color);
 }
-.small {
-  font-size: 12px;
-}
-.large {
-  font-size: 16px;
+.success {
+  color: var(--m-success-color);
 }
 .underline {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 .link:disabled {
-  color: var(--m-disabled-text);
+  opacity: 0.4;
+  cursor: not-allowed;
 }
 </style>

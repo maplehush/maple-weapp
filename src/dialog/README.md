@@ -1,39 +1,109 @@
 # Dialog 确认框
 
-## Batch 1 动画
-
-遮罩使用 fade（240ms），内容使用 dialog-bounce（300ms），沿用 Transition 双帧状态机。关闭请求保留既有事件和 Promise 结果时机，Portal 在完整退场后卸载，随后派发 after-leave。
-
-## 阶段 A 新能力
-
-新增 `overlay-blur`（Boolean，默认 `false`），函数调用同样支持 `Dialog.confirm({ overlayBlur: false })`。遮罩采用全局模糊变量，卡片采用提亮浮层与微投影；保留现有 Portal、Promise 与事件逻辑。
-
-
-外部样式类见 External Classes 表。
-
-iOS 极简风格模态确认框，支持 `Dialog.confirm()` / `Dialog.alert()` 命令式调用（自动定位当前页面实例）。
+用于重要操作前的二次确认或信息告知，支持组件式与命令式调用，兼容警示危险操作态。
 
 ## 引入
 
 ```json
 {
   "usingComponents": {
-    "m-dialog": "maple-weapp/dialog/index"
+    "m-dialog": "maple-weapp/dialog/index",
+    "m-cell-group": "maple-weapp/cell-group/index",
+    "m-cell": "maple-weapp/cell/index"
   }
 }
 ```
 
-## 使用
+## 代码演示
+
+### 基础与警示确认框
+
+通过 `visible` 控制显隐，通过 `confirm-theme="danger"` 突出危险操作按钮。
 
 ```xml
-<m-dialog id="m-dialog" theme="{{theme}}" theme-vars="{{themeVars}}" />
+<m-cell-group inset="{{true}}">
+  <m-cell
+    title="基础确认框"
+    is-link="{{true}}"
+    bind:click="onOpenBase"
+  />
+  <m-cell
+    title="单按钮提示框"
+    is-link="{{true}}"
+    bind:click="onOpenAlert"
+  />
+  <m-cell
+    title="危险警示确认框"
+    is-link="{{true}}"
+    bind:click="onOpenDanger"
+  />
+</m-cell-group>
+
+<m-dialog
+  visible="{{visible}}"
+  title="{{dialogTitle}}"
+  content="{{dialogContent}}"
+  confirm-text="{{confirmText}}"
+  show-cancel="{{showCancel}}"
+  confirm-theme="{{confirmTheme}}"
+  bind:confirm="onConfirm"
+  bind:cancel="onCancel"
+/>
 ```
 
 ```ts
-const ok = await Dialog.confirm({ title: '确认删除', content: '删除后不可恢复', confirmTheme: 'danger' });
+Page({
+  data: {
+    visible: false,
+    dialogTitle: '确认操作',
+    dialogContent: '是否应用当前配置？',
+    confirmText: '确认',
+    confirmTheme: 'primary',
+    showCancel: true,
+  },
+  onOpenBase() {
+    this.setData({
+      visible: true,
+      dialogTitle: '确认操作',
+      dialogContent: '是否应用当前配置？',
+      confirmText: '确认',
+      confirmTheme: 'primary',
+      showCancel: true,
+    });
+  },
+  onOpenAlert() {
+    this.setData({
+      visible: true,
+      dialogTitle: '信息提示',
+      dialogContent: '内容已更新完成。',
+      confirmText: '确认',
+      confirmTheme: 'primary',
+      showCancel: false,
+    });
+  },
+  onOpenDanger() {
+    this.setData({
+      visible: true,
+      dialogTitle: '确认删除',
+      dialogContent: '删除后该记录将无法恢复，请谨慎操作。',
+      confirmText: '确认删除',
+      confirmTheme: 'danger',
+      showCancel: true,
+    });
+  },
+  onConfirm() {
+    this.setData({ visible: false });
+    wx.showToast({ title: '已确认（演示）', icon: 'none' });
+  },
+  onCancel() {
+    this.setData({ visible: false });
+  },
+});
 ```
 
-## 属性（Props）
+## API
+
+### 属性（Props）
 
 | 属性                   | 类型               | 默认值         | 说明                            |
 | ---------------------- | ------------------ | -------------- | ------------------------------- |
@@ -52,7 +122,7 @@ const ok = await Dialog.confirm({ title: '确认删除', content: '删除后不�
 | close-on-overlay-click | `Boolean`          | `false`        | 是否允许点击遮罩关闭            |
 | custom-style           | `String`           | `''`           | 根节点内联样式                  |
 
-## 事件（Events）
+### 事件（Events）
 
 | 事件名              | 参数                   | 说明               |
 | ------------------- | ---------------------- | ------------------ |
@@ -60,13 +130,13 @@ const ok = await Dialog.confirm({ title: '确认删除', content: '删除后不�
 | bind:cancel         | `{ trigger }`          | 取消时触发         |
 | bind:visible-change | `{ visible, trigger }` | 请求更新显隐时触发 |
 
-## 插槽与外部样式类
+### 插槽与外部样式类
 
 - 插槽：`top`、`content`、`默认插槽`
 
 外部样式类见 External Classes 表。
 
-## External Classes
+### External Classes
 
 | 类名 | 说明 |
 | :--- | :--- |
@@ -77,9 +147,23 @@ const ok = await Dialog.confirm({ title: '确认删除', content: '删除后不�
 | `m-class-overlay` | 遮罩区域 |
 | `m-class-body` | 正文区域 |
 
-## CSS Variables
+### CSS Variables
 
 | 变量名                     | 默认值                   | 说明           |
 | -------------------------- | ------------------------ | -------------- |
 | `--m-dialog-confirm-color` | `var(--m-primary-color)` | 主确认按钮色   |
 | `--m-dialog-danger-color`  | `var(--m-danger-color)`   | 危险确认按钮色 |
+
+
+### 使用说明
+
+支持`overlay-blur`（Boolean，默认 `false`），函数调用同样支持 `Dialog.confirm({ overlayBlur: false })`。遮罩采用全局模糊变量，卡片采用提亮浮层与微投影；保留现有 Portal、Promise 与事件逻辑。
+
+
+外部样式类见 External Classes 表。
+
+iOS 极简风格模态确认框，支持 `Dialog.confirm()` / `Dialog.alert()` 命令式调用（自动定位当前页面实例）。
+
+### 组件行为说明
+
+遮罩使用 fade（240ms），内容使用 dialog-bounce（300ms），沿用 Transition 双帧状态机。关闭请求保留既有事件和 Promise 结果时机，Portal 在完整退场后卸载，随后派发 after-leave。

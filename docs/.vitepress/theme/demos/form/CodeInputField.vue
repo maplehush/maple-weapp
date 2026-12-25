@@ -347,9 +347,9 @@ defineExpose({ blur });
     &--active {
       border-color: var(
         --m-code-input-active-border,
-        var(--m-primary-color, #2563eb)
+        var(--m-primary-color, #1677ff)
       );
-      box-shadow: 0 0 0 2px var(--m-primary-color-light, rgb(37 99 235 / 14%));
+      box-shadow: 0 0 0 2px var(--m-primary-color-light, rgb(22 119 255 / 14%));
     }
   }
 
@@ -365,9 +365,9 @@ defineExpose({ blur });
       background-color: var(--m-bg-container, #ffffff);
       border-color: var(
         --m-code-input-active-border,
-        var(--m-primary-color, #2563eb)
+        var(--m-primary-color, #1677ff)
       );
-      box-shadow: 0 0 0 2px var(--m-primary-color-light, rgb(37 99 235 / 14%));
+      box-shadow: 0 0 0 2px var(--m-primary-color-light, rgb(22 119 255 / 14%));
     }
   }
 
@@ -381,7 +381,7 @@ defineExpose({ blur });
     &--active {
       border-bottom-color: var(
         --m-code-input-active-border,
-        var(--m-primary-color, #2563eb)
+        var(--m-primary-color, #1677ff)
       );
     }
   }
@@ -442,7 +442,7 @@ defineExpose({ blur });
     border-radius: 1px;
     background-color: var(
       --m-code-input-cursor-color,
-      var(--m-primary-color, #2563eb)
+      var(--m-primary-color, #1677ff)
     );
     animation: m-code-blink 1s infinite steps(1);
   }

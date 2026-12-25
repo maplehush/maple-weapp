@@ -1,10 +1,6 @@
 # Tabbar 底部导航栏
 
-## 阶段 B · 统一毛玻璃与选中态
-
-底栏使用全局毛玻璃和边框变量。新增 `m-class-active`，用于已有选中值时的底栏容器。由于 TabbarItem 为独立 isolated 组件，单项选中样式请将 `m-class-active` 传给 `<m-tabbar-item>`；该类仅在选中项上生效，不修改隔离模式。图标和文字颜色平滑过渡。
-
-配合 `<m-tabbar-item>` 使用的毛玻璃底部标签栏，自动适配 iPhone 底部安全区。
+配合 `<m-tabbar-item>` 使用的底部标签栏，支持毛玻璃表面、徽标提示与 iPhone 底部安全区自动适配。
 
 ## 引入
 
@@ -17,16 +13,76 @@
 }
 ```
 
-## 使用
+## 代码演示
+
+### 基础用法
+
+通过 `value` 绑定当前选中项的标识，点击切换时触发 `bind:change`。
 
 ```xml
-<m-tabbar value="{{active}}" bind:change="onChange">
-  <m-tabbar-item value="home" icon="layout-grid" label="组件" />
-  <m-tabbar-item value="mine" icon="sliders-horizontal" label="我的" />
+<m-tabbar
+  value="{{active}}"
+  fixed="{{false}}"
+  bind:change="onChange"
+>
+  <m-tabbar-item
+    value="home"
+    icon="home"
+    label="首页"
+  />
+  <m-tabbar-item
+    value="grid"
+    icon="layout-grid"
+    label="组件"
+  />
+  <m-tabbar-item
+    value="mine"
+    icon="user"
+    label="我的"
+  />
 </m-tabbar>
 ```
 
-## 属性（Props）
+### 徽标提示
+
+通过 `dot` 显示小红点，或通过 `badge` 显示数字角标。
+
+```xml
+<m-tabbar
+  value="{{active}}"
+  fixed="{{false}}"
+  bind:change="onChange"
+>
+  <m-tabbar-item
+    value="home"
+    icon="home"
+    label="首页"
+  />
+  <m-tabbar-item
+    value="msg"
+    icon="mail"
+    label="消息"
+    badge="9"
+  />
+  <m-tabbar-item
+    value="mine"
+    icon="user"
+    label="我的"
+    dot="{{true}}"
+  />
+</m-tabbar>
+```
+
+```ts
+Page({
+  data: { active:'home' },
+  onChange(e: WechatMiniprogram.CustomEvent<{value:string}>) { this.setData({active:e.detail.value}); },
+});
+```
+
+## API
+
+### 属性（Props）
 
 | 属性                   | 类型             | 默认值 | 说明               |
 | ---------------------- | ---------------- | ------ | ------------------ |
@@ -38,42 +94,40 @@
 | safe-area-inset-bottom | `Boolean`        | `true` | 是否适配底部安全区 |
 | custom-style           | `String`         | `''`   | 根节点内联样式     |
 
-## 事件（Events）
+### 事件（Events）
 
 | 事件名      | 参数                | 说明             |
 | ----------- | ------------------- | ---------------- |
 | bind:change | `{ value: string }` | 切换底栏项时触发 |
 
-## 插槽与外部样式类
+### 插槽与外部样式类
 
 - 插槽：`默认插槽`
 
 外部样式类见 External Classes 表。
 
-## External Classes
+### External Classes
 
 | 类名 | 说明 |
 | :--- | :--- |
 | `m-class` | 根节点 |
 | `m-class-active` | 激活项 / 可操作节点 |
 
-## CSS Variables
+### CSS Variables
 
 无单独列出的组件变量。
 
-## 标签项别名与徽标
+### 标签项别名与徽标
 
 TabbarItem 新增 name（默认 null），非 null 时优先于原 value；旧 value 接口继续可用。dot 默认为 false，badge 默认为空字符串，可设数字或 99+ 等文案。禁用项不会触发切换。Tabbar 的 value / default-value 与 change 事件保持不变。独立展台包含基础、徽标、自定义主色及禁用四组嵌入式演示。
 
 
-## 再次点击当前项
+### 使用说明
 
-`bind:reclick` 在已激活项再次点击时派发 `{ value, index }`，不修改值、不触发 change。index 为实际子项顺序（从 0 开始），name 别名继续优先于 value。change 也补充 index，原受控/非受控行为不变；禁用项不派发事件。
+配合 `<m-tabbar-item>` 使用的毛玻璃底部标签栏，自动适配 iPhone 底部安全区。
 
-```xml
-<m-tabbar value="{{active}}" bind:change="onChange" bind:reclick="onReclick">
-  <m-tabbar-item value="home" icon="house" label="首页" />
-</m-tabbar>
-```
+### 组件行为说明
 
-可在 reclick 处理函数中判断滚动位置，滚动时回顶、已在顶部时刷新。组件只派发事件，不自动刷新业务数据。
+底栏使用全局毛玻璃和边框变量。支持`m-class-active`，用于已有选中值时的底栏容器。由于 TabbarItem 为独立 isolated 组件，单项选中样式请将 `m-class-active` 传给 `<m-tabbar-item>`；该类仅在选中项上生效，不修改隔离模式。图标和文字颜色平滑过渡。
+
+如需自定义单项选中态样式，请将 `m-class-active` 传给对应的 `<m-tabbar-item>`。

@@ -1,32 +1,31 @@
 <script setup lang="ts">
-import { computed, inject, nextTick, ref } from "vue";
-import type { MShareSheetOption } from "../../../../../src/share-sheet/types";
-import { isImagePath } from "../../../../../src/common/utils/validator";
-import { withBase } from "vitepress";
-import { demoScreenKey } from "../context";
+import { computed, inject, nextTick, ref } from 'vue';
+import type { MShareSheetOption } from '../../../../../src/share-sheet/types';
+import { isImagePath } from '../../../../../src/common/utils/validator';
+import { withBase } from 'vitepress';
+import { demoScreenKey } from '../context';
 const screen = inject(demoScreenKey),
   target = computed(() => screen?.value),
   visible = ref(false),
   multi = ref(false),
-  message = ref(""),
+  message = ref(''),
   dialog = ref<HTMLElement>();
 let previous: HTMLElement | undefined;
 const primary: MShareSheetOption[] = [
   {
-    name: "微信好友",
-    icon: "message-circle",
-    openType: "share",
-    color: "#fff",
-    bgColor: "#07c160",
+    name: '微信好友',
+    icon: 'message-circle',
+    openType: 'share',
+    color: '#fff',
+    bgColor: '#07c160',
   },
-  { name: "复制链接", icon: "link" },
-  { name: "保存图片", icon: "download" },
-  { name: "图片图标", icon: withBase("/images/stroll-fab.png") },
-  { name: "暂不可用", icon: "share-2", disabled: true },
+  { name: '朋友圈', icon: 'share-2', color: '#fff', bgColor: '#07c160' },
+  { name: '复制链接', icon: 'link' },
+  { name: '生成海报', icon: 'image' },
 ];
 const secondary: MShareSheetOption[] = [
-  { name: "收藏", icon: "heart" },
-  { name: "更多", icon: "ellipsis" },
+  { name: '收藏', icon: 'heart' },
+  { name: '更多', icon: 'ellipsis' },
 ];
 const rows = computed(() => (multi.value ? [primary, secondary] : [primary]));
 async function open(value: boolean) {
@@ -43,28 +42,25 @@ function close() {
 function select(option: MShareSheetOption) {
   if (option.disabled) return;
   message.value =
-    option.openType === "share"
-      ? "H5 仅模拟选择；请在小程序真机验证微信转发"
+    option.openType === 'share'
+      ? 'H5 仅模拟选择；请在小程序真机验证微信转发'
       : `选择：${option.name}`;
   close();
 }
 function keydown(e: KeyboardEvent) {
-  if (e.key === "Escape") {
+  if (e.key === 'Escape') {
     e.stopPropagation();
     close();
   }
-  if (e.key !== "Tab") return;
+  if (e.key !== 'Tab') return;
   const items = Array.from(
-    dialog.value?.querySelectorAll<HTMLButtonElement>(
-      "button:not(:disabled)",
-    ) || [],
+    dialog.value?.querySelectorAll<HTMLButtonElement>('button:not(:disabled)') || [],
   );
   const first = items[0],
     last = items.at(-1);
   if (
     e.shiftKey &&
-    (document.activeElement === first ||
-      document.activeElement === dialog.value)
+    (document.activeElement === first || document.activeElement === dialog.value)
   ) {
     e.preventDefault();
     last?.focus();
@@ -75,16 +71,12 @@ function keydown(e: KeyboardEvent) {
 }
 </script>
 <template>
-  <h3 class="mp-sec">横向滚动分享菜单</h3>
-  <div class="mp-wrap-row">
-    <button class="mp-btn mp-btn--primary" @click="open(false)">
-      单行分享面板</button
-    ><button class="mp-btn mp-btn--default" @click="open(true)">
-      多行分享面板
-    </button>
-  </div>
+  <h3 class="m-demo-section-title">基础分享面板</h3>
+  <button type="button" class="mp-cell is-clickable" @click="open(false)">
+    <span>唤起分享面板</span><span>›</span>
+  </button>
   <p class="mp-desc" role="status">
-    {{ message || "微信转发由小程序原生按钮触发，H5 仅展示交互。" }}
+    {{ message || '微信转发由小程序原生按钮触发，H5 仅展示交互。' }}
   </p>
   <Teleport :to="target || 'body'" :disabled="!target"
     ><div
@@ -104,7 +96,7 @@ function keydown(e: KeyboardEvent) {
         @keydown="keydown"
       >
         <header>
-          <h3>分享给朋友</h3>
+          <h3>立即分享给好友</h3>
           <p>选择分享方式</p>
         </header>
         <div class="share-rows">
@@ -122,10 +114,7 @@ function keydown(e: KeyboardEvent) {
                   backgroundColor: option.bgColor,
                   color: option.color,
                 }"
-                ><img
-                  v-if="isImagePath(option.icon)"
-                  :src="option.icon"
-                  alt="" /><i
+                ><img v-if="isImagePath(option.icon)" :src="option.icon" alt="" /><i
                   v-else
                   :class="`m-icon-glyph m-icon-${option.icon}`"
                   aria-hidden="true" /></span

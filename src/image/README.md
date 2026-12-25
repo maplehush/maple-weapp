@@ -1,10 +1,6 @@
 # Image 图片
 
-## 阶段 C 升级
-
-加载占位使用透明双阶流光，与 Skeleton 保持 1.6 秒周期；失败占位使用一级透明填充和占位图标。保留 mesh 占位属性、圆角、懒加载和 load/error 事件。
-
-增强版图片组件，内置主题色三光斑弥散流光占位、渐显淡入与裂图兜底。
+增强型图片组件，内置弥散流光加载占位、圆角裁切、失败兜底与懒加载能力。
 
 ## 引入
 
@@ -16,13 +12,40 @@
 }
 ```
 
-## 使用
+图片示例引用项目演示资源，业务接入时可替换为自己的图片地址。
+
+## 代码演示
+
+### 裁剪模式与圆角
+
+通过 `mode` 设置裁剪方式，通过 `radius` 设置圆角。
 
 ```xml
-<m-image src="{{url}}" radius="20rpx" placeholder="mesh" mode="aspectFill" />
+<m-image
+  src="/assets/demo/scene-1.jpg"
+  width="180rpx"
+  height="180rpx"
+  radius="16rpx"
+  mode="aspectFill"
+/>
+<m-image
+  src="/assets/demo/scene-1.jpg"
+  width="180rpx"
+  height="180rpx"
+  radius="999rpx"
+  mode="aspectFill"
+/>
+<m-image
+  src="/assets/demo/missing.jpg"
+  width="180rpx"
+  height="180rpx"
+  radius="16rpx"
+/>
 ```
 
-## 属性（Props）
+## API
+
+### 属性（Props）
 
 | 属性         | 类型               | 默认值         | 说明                             |
 | ------------ | ------------------ | -------------- | -------------------------------- |
@@ -36,52 +59,36 @@
 | placeholder  | `String`           | `'mesh'`       | 加载占位：`mesh`（流光）/ `none` |
 | custom-style | `String`           | `''`           | 根节点内联样式                   |
 
-## 事件（Events）
+### 事件（Events）
 
 | 事件名     | 参数     | 说明               |
 | ---------- | -------- | ------------------ |
 | bind:load  | `detail` | 图片加载完成时触发 |
 | bind:error | `detail` | 图片加载失败时触发 |
 
-## 插槽与外部样式类
+### 插槽与外部样式类
 
 - 无插槽。
 
 外部样式类见 External Classes 表。
 
-## External Classes
+### External Classes
 
 | 类名      | 说明   |
 | :-------- | :----- |
 | `m-class` | 根节点 |
 
-## CSS Variables
+### CSS Variables
 
 | 变量名         | 默认值               | 说明 |
 | -------------- | -------------------- | ---- |
 | `--m-image-bg` | `var(--m-bg-subtle)` | 底色 |
 
-## 原生大图预览
 
-```xml
-<m-image src="{{url}}" width="100%" height="220rpx" preview="{{true}}" preview-urls="{{urls}}" />
-```
+### 使用说明
 
-| 属性         | 类型            | 默认值   | 说明                                       |
-| ------------ | --------------- | -------- | ------------------------------------------ |
-| preview      | Boolean         | false    | 加载成功后，点击打开原生大图预览           |
-| preview-urls | String[]        | []       | 画廊列表；为空时预览当前图片               |
-| width        | String / Number | 空字符串 | 自定义宽度，数值补 rpx；未传入则填满父容器 |
-| height       | String / Number | 空字符串 | 自定义高度，数值补 rpx；未传入则填满父容器 |
-| show-loading | Boolean         | true     | 显示加载占位，仍受 placeholder 控制        |
-| show-error   | Boolean         | true     | 显示加载失败兜底                           |
+增强版图片组件，内置主题色三光斑弥散流光占位、渐显淡入与裂图兜底。
 
-点击派发 click，detail 为 { src }。加载中或加载失败时不会打开预览。当前 src 不在传入列表时，会被补到预览列表首位。
+### 组件行为说明
 
-## 原生能力示例
-
-```xml
-<m-image src="{{url}}" show-menu-by-longpress="{{true}}" webp="{{true}}" fade-show="{{true}}" lazy-load="{{false}}" />
-```
-
-`mode` 原样透传，支持原生全部裁剪与缩放模式。长按菜单由微信客户端控制，需在真机中验证。
+加载占位使用透明双阶流光，与 Skeleton 保持 1.6 秒周期；失败占位使用一级透明填充和占位图标。保留 mesh 占位属性、圆角、懒加载和 load/error 事件。

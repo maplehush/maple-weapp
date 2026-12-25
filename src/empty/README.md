@@ -1,21 +1,47 @@
 # Empty 空状态
 
-提供空列表、无搜索结果、网络异常与加载失败四套语义预设，并支持紧凑卡片布局。
+用于列表无数据、搜索无结果或网络异常时的友好占位引导。
 
 ## 引入
 
 ```json
-{ "usingComponents": { "m-empty": "maple-weapp/empty/index" } }
+{
+  "usingComponents": {
+    "m-empty": "maple-weapp/empty/index",
+    "m-button": "maple-weapp/button/index"
+  }
+}
 ```
 
-## 使用
+## 代码演示
+
+### 基础空状态与操作按钮
+
+通过 `description` 自定义提示文案，通过默认插槽放置重试或跳转按钮。
 
 ```xml
-<m-empty preset="network" action-text="重新加载" bind:action="onRetry" />
-<m-empty compact="{{true}}" preset="search" title="暂无匹配组件" description="试试输入 button、form 或 toast" />
+<m-empty description="暂无相关数据">
+  <m-button
+    color="primary"
+    size="small"
+    bind:click="onReload"
+  >
+    重新加载
+  </m-button>
+</m-empty>
 ```
 
-## Props
+```ts
+Page({
+  onReload() {
+    wx.showToast({ title: '已重新加载示例', icon: 'none' });
+  },
+});
+```
+
+## API
+
+### 属性（Props）
 
 | 属性         | 类型          | 默认值   | 说明                               |
 | ------------ | ------------- | -------- | ---------------------------------- |
@@ -34,30 +60,18 @@
 | network | wifi-off     | 网络连接异常   | 请检查网络设置后重新加载     |
 | error   | circle-alert | 加载失败       | 服务开了一点小差，请稍后重试 |
 
-## Events
+### 事件（Events）
 
 action 在内置操作按钮被点击时派发。
 
-## Slots 与 External Classes
+### Slots 与 External Classes
 
 默认插槽可放置自定义按钮。m-class 为根节点，m-class-icon 为图标容器，m-class-content 为标题和描述。
 
-## CSS Variables
+### CSS Variables
 
 --m-empty-padding 调整普通布局内边距，默认 72rpx 40rpx。compact 布局内边距为 40rpx 24rpx，背景和虚线使用全局语义变量。
 
-## 自定义图片与底部扩展
+### 组件行为说明
 
-image 默认为空，设置后优先于预设图标；image-size 默认 180rpx，支持字符串或数值（数值补 rpx）。默认插槽可组合按钮和底部描述。
-
-```xml
-<m-empty image="{{imageUrl}}" image-size="180rpx" title="暂无收藏内容"><m-button>去探索内容</m-button><text>或查看帮助文档</text></m-empty>
-```
-
-
-自定义插画示例改用内嵌 Base64 SVG，不发起网络请求；保留原有预设与按钮交互。
-
-
-视觉收敛为图标/图片、标题、描述、操作四段；操作区上间距 40rpx。compact 保留紧凑内边距，去除装饰底色与虚线边框。支持 image / action 具名插槽，原有默认底部插槽与 preset、imageSize、显式空文案仍兼容。
-
-默认图片/图标直接渲染，不依赖 slot 内部回退内容。自定义 image 具名插槽请开启 use-image-slot；Result 自定义 icon 具名插槽请开启 use-icon-slot。图标提供显式颜色兜底，iOS 展台自定义插画使用本地 PNG。
+提供空列表、无搜索结果、网络异常与加载失败四套语义预设，并支持紧凑卡片布局。

@@ -1,25 +1,18 @@
 <script setup lang="ts">
 import { ref, useId } from 'vue';
 const list = [
+  { q: '什么是 maple-weapp？', a: '一套纯原生、零依赖的微信小程序 UI 组件库。' },
   {
-    q: '为什么选择纯原生架构？',
-    a: '直接使用微信小程序原生组件与 glass-easel，无第三方运行时依赖。',
-  },
-  {
-    q: '支持 TypeScript 严格模式吗？',
-    a: '全量源码 strict TS 编写，发包附带完整 .d.ts 类型声明。',
-  },
-  {
-    q: '如何定制品牌主题色？',
-    a: '在 app.wxss 覆写 --m-primary-color 或使用 <m-config-provider>。',
+    q: '支持深色模式吗？',
+    a: '完整内置 Light / Dark 双语义变量与 theme-vars 换肤能力。',
   },
 ];
-const active = ref<number | null>(0);
+const active = ref<number | null>(null);
 const id = useId();
 </script>
 
 <template>
-  <h3 class="mp-sec">手风琴互斥展开</h3>
+  <h3 class="m-demo-section-title">基础与手风琴模式</h3>
   <div class="mp-cell-group">
     <div v-for="(item, i) in list" :key="item.q" class="collapse-item">
       <button

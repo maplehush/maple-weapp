@@ -1,81 +1,58 @@
 <script setup lang="ts">
 import { withBase } from 'vitepress';
-import { onMounted, ref } from 'vue';
-
-const picture = withBase('/logo.svg');
-const brokenSrc = 'data:image/png;base64,AA==';
-const simulateError = ref(false);
-const state = ref<'loading' | 'loaded' | 'error'>('loading');
-const image = ref<HTMLImageElement>();
-
-onMounted(() => {
-  if (image.value?.complete) state.value = image.value.naturalWidth ? 'loaded' : 'error';
-});
-
-function switchSource() {
-  state.value = 'loading';
-  simulateError.value = !simulateError.value;
-}
 </script>
-
 <template>
-  <h3 class="mp-sec">圆角展示与加载失败兜底</h3>
-  <div class="image-preview">
-    <img
-      v-if="state !== 'error'"
-      :key="Number(simulateError)"
-      ref="image"
-      :src="simulateError ? brokenSrc : picture"
-      :class="{ loaded: state === 'loaded' }"
-      alt="Maple 枫叶"
-      @load="state = 'loaded'"
-      @error="state = 'error'"
-    />
-    <div v-if="state !== 'loaded'" class="image-status" role="status">
-      <span class="m-icon-glyph m-icon-image" aria-hidden="true" />
-      {{ state === 'error' ? '图片加载失败' : '图片加载中' }}
+  <h3 class="m-demo-section-title">裁剪模式与圆角</h3>
+  <div class="mp-card image-grid">
+    <div>
+      <img :src="withBase('/images/demos/scene-1.jpg')" alt="圆角裁剪示例" /><small
+        >aspectFill</small
+      >
+    </div>
+    <div>
+      <img
+        class="round"
+        :src="withBase('/images/demos/scene-1.jpg')"
+        alt="圆形裁剪示例"
+      /><small>圆形</small>
+    </div>
+    <div>
+      <div class="fallback" role="img" aria-label="图片加载失败">
+        <i class="m-icon-glyph m-icon-image" aria-hidden="true" />
+      </div>
+      <small>加载失败</small>
     </div>
   </div>
-  <button type="button" class="mp-btn mp-btn--default mp-btn--sm" @click="switchSource">
-    {{ simulateError ? '重试加载' : '模拟加载失败' }}
-  </button>
 </template>
-
 <style scoped>
-.image-preview {
-  position: relative;
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+img,
+.fallback {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  object-fit: cover;
+}
+.round {
+  border-radius: 50%;
+}
+.fallback {
   display: grid;
   place-items: center;
-  width: 100%;
-  height: 136px;
-  margin-bottom: 10px;
-  overflow: hidden;
-  border: 1px solid var(--m-border-color);
-  border-radius: 10px;
-  background: var(--m-bg-subtle);
+  background: var(--m-fill-color-1);
+  color: var(--m-text-placeholder);
+  font-size: 24px;
 }
-.image-preview img {
-  width: 84px;
-  height: 84px;
-  border-radius: 10px;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-.image-preview img.loaded {
-  opacity: 1;
-}
-.image-status {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  place-content: center;
-  align-items: center;
-  gap: 5px;
+small {
+  display: block;
+  text-align: center;
+  margin-top: 8px;
+  font-size: 10px;
   color: var(--m-text-secondary);
-  font-size: 12px;
-}
-.image-status .m-icon-glyph {
-  font-size: 22px;
 }
 </style>

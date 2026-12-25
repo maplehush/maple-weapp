@@ -1,69 +1,48 @@
-<script setup lang="ts">
-import { ref } from 'vue';
-const count = ref(8);
-</script>
-
 <template>
-  <h3 class="mp-sec">红点与数字徽标</h3>
-  <div class="mp-card" style="display: flex; gap: 22px; margin-bottom: 10px">
-    <div
-      style="
-        position: relative;
-        width: 38px;
-        height: 38px;
-        border-radius: 9px;
-        background: var(--m-bg-subtle);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      "
+  <h3 class="m-demo-section-title">小红点与数字角标</h3>
+  <div class="mp-card badges">
+    <span v-for="value in ['dot', '8', '99+', 'NEW']" :key="value" class="badge-box"
+      ><i class="badge" :class="{ dot: value === 'dot' }">{{
+        value === 'dot' ? '' : value
+      }}</i></span
     >
-      <span class="m-icon-glyph m-icon-info" aria-hidden="true" />
-      <span
-        style="
-          position: absolute;
-          top: -3px;
-          right: -3px;
-          width: 9px;
-          height: 9px;
-          border-radius: 50%;
-          background: #ef4444;
-        "
-      />
-    </div>
-    <div
-      style="
-        position: relative;
-        width: 38px;
-        height: 38px;
-        border-radius: 9px;
-        background: var(--m-bg-subtle);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      "
-    >
-      <span class="m-icon-glyph m-icon-user" aria-hidden="true" />
-      <span
-        role="status"
-        style="
-          position: absolute;
-          top: -6px;
-          right: -8px;
-          padding: 1px 6px;
-          border-radius: 99px;
-          background: #ef4444;
-          color: #fff;
-          font-size: 10px;
-          font-weight: 700;
-        "
-      >
-        {{ count > 99 ? '99+' : count }}
-      </span>
-    </div>
-  </div>
-  <div style="display: flex; gap: 8px">
-    <button type="button" class="mp-btn mp-btn--primary mp-btn--sm" @click="count++">+1 计数</button>
-    <button type="button" class="mp-btn mp-btn--default mp-btn--sm" @click="count = 100">设为 99+</button>
   </div>
 </template>
+<style scoped>
+.badges {
+  display: flex;
+  justify-content: space-around;
+  padding: 28px 12px;
+}
+.badge-box {
+  position: relative;
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--m-primary-color-light);
+}
+.badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translate(50%, -50%);
+  min-width: 17px;
+  padding: 1px 4px;
+  background: var(--m-danger-color);
+  border: 2px solid var(--m-bg-container);
+  border-radius: 99px;
+  color: white;
+  font-size: 10px;
+  line-height: 14px;
+  text-align: center;
+  font-style: normal;
+  box-sizing: border-box;
+}
+.badge.dot {
+  width: 9px;
+  height: 9px;
+  min-width: 0;
+  padding: 0;
+}
+</style>

@@ -1,18 +1,21 @@
 <script setup lang="ts">
-import { inject, onUnmounted, ref } from "vue";
+import { inject, onUnmounted, ref } from 'vue';
+import { withBase } from 'vitepress';
 
-import { demoToastKey } from "../context";
+import { demoToastKey } from '../context';
 
+import SelectorSheet from './SelectorSheet.vue';
+const choosing = ref(false);
 const toast = inject(demoToastKey);
-const max = 6;
-const maxSelectCount = ref(2);
+const max = 4;
+const maxSelectCount = ref(1);
 const maxSize = ref(2);
 const deletableWhenUploading = ref(false);
 const retryable = ref(true);
-const colors = ["#2563eb", "#c2410c", "#047857", "#6d28d9"];
+const colors = ['#1677ff', '#c2410c', '#047857', '#6d28d9'];
 const files = ref([
   { id: 1, color: colors[0], progress: 100, failed: false },
-  { id: 2, color: colors[1], progress: 0, failed: true },
+  { id: 2, color: colors[1], progress: 100, failed: false },
 ]);
 const timers = new Map<number, ReturnType<typeof setInterval>>();
 let nextId = 3;
@@ -40,7 +43,7 @@ function startUpload(id: number) {
       current.progress = Math.min(100, current.progress + 20);
       if (current.progress === 100) {
         stopUpload(id);
-        toast?.("示例图片上传完成", "success");
+        toast?.('示例图片上传完成', 'success');
       }
     }, 180),
   );
@@ -50,7 +53,7 @@ function addFiles(oversize = false) {
   if (count <= 0) return;
   const size = oversize ? 3 : 1;
   if (maxSize.value > 0 && size > maxSize.value) {
-    toast?.(`文件为 ${size} MB，超过 ${maxSize.value} MB 上限`, "error");
+    toast?.(`文件为 ${size} MB，超过 ${maxSize.value} MB 上限`, 'error');
     return;
   }
   for (let i = 0; i < (oversize ? 1 : count); i++) {
@@ -71,10 +74,7 @@ function retry(id: number) {
 
 function removeFile(id: number) {
   const file = files.value.find((item) => item.id === id);
-  if (
-    !file ||
-    (!file.failed && file.progress < 100 && !deletableWhenUploading.value)
-  )
+  if (!file || (!file.failed && file.progress < 100 && !deletableWhenUploading.value))
     return;
   stopUpload(id);
   files.value = files.value.filter((item) => item.id !== id);
@@ -84,39 +84,7 @@ onUnmounted(() => timers.forEach((timer) => clearInterval(timer)));
 </script>
 
 <template>
-  <h3 class="mp-sec">模拟图片上传（{{ files.length }} / {{ max }}）</h3>
-  <div class="upload-controls">
-    <label
-      >单次选择
-      <select v-model.number="maxSelectCount">
-        <option :value="1">1 张</option>
-        <option :value="2">2 张</option>
-        <option :value="0">不限</option>
-      </select></label
-    >
-    <label
-      >大小上限
-      <select v-model.number="maxSize">
-        <option :value="2">2 MB</option>
-        <option :value="0">不限</option>
-      </select></label
-    >
-    <label
-      ><input
-        v-model="deletableWhenUploading"
-        type="checkbox"
-      />上传中可删除</label
-    >
-    <label><input v-model="retryable" type="checkbox" />失败可重试</label>
-    <button
-      type="button"
-      class="mp-btn mp-btn--default mp-btn--sm"
-      :disabled="files.length >= max"
-      @click="addFiles(true)"
-    >
-      模拟选择 3 MB 图片
-    </button>
-  </div>
+  <h3 class="m-demo-section-title">基础多图上传</h3>
   <div class="upload-grid">
     <div
       v-for="file in files"
@@ -124,7 +92,13 @@ onUnmounted(() => timers.forEach((timer) => clearInterval(timer)));
       class="upload-tile"
       :style="{ backgroundColor: file.color }"
     >
-      <span class="m-icon-glyph m-icon-image tile-icon" aria-hidden="true" />
+      <img
+        class="upload-image"
+        :src="
+          withBase(file.id % 2 ? '/images/stroll-fab.png' : '/images/share-cover.png')
+        "
+        :alt="'示例图片 ' + file.id"
+      />
       <button
         v-if="file.failed"
         type="button"
@@ -133,7 +107,7 @@ onUnmounted(() => timers.forEach((timer) => clearInterval(timer)));
         :aria-label="`重试图片 ${file.id}`"
         @click="retry(file.id)"
       >
-        {{ retryable ? "点击重试" : "上传失败" }}
+        {{ retryable ? '点击重试' : '上传失败' }}
       </button>
       <div
         v-else-if="file.progress < 100"
@@ -158,12 +132,43 @@ onUnmounted(() => timers.forEach((timer) => clearInterval(timer)));
       v-if="files.length < max"
       type="button"
       class="upload-tile add-tile"
-      @click="addFiles()"
+      @click="choosing = true"
     >
       <span aria-hidden="true">+</span>
       添加图片
     </button>
   </div>
+  <SelectorSheet
+    :visible="choosing"
+    title="选择示例图片"
+    @cancel="choosing = false"
+    @confirm="
+      choosing = false;
+      addFiles();
+    "
+    ><div class="mp-card">
+      <p>本地模拟选择 1 张图片，展示上传进度和失败重试。</p>
+      <button
+        type="button"
+        class="mp-cell is-clickable"
+        @click="
+          choosing = false;
+          addFiles();
+        "
+      >
+        <span>从相册选择示例图片</span><span>›</span></button
+      ><button
+        type="button"
+        class="mp-cell is-clickable"
+        @click="
+          choosing = false;
+          addFiles(true);
+        "
+      >
+        <span>选择超过 2 MB 的文件</span><span>›</span>
+      </button>
+    </div></SelectorSheet
+  >
 </template>
 
 <style scoped>
@@ -231,5 +236,15 @@ onUnmounted(() => timers.forEach((timer) => clearInterval(timer)));
 }
 .add-tile span {
   font-size: 20px;
+}
+</style>
+
+<style scoped>
+.upload-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 </style>

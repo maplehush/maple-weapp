@@ -1,25 +1,46 @@
 # Stepper 步进器
 
-## 形态与几何图标
-
-支持 `variant="filled | outlined | joined"`（默认 `filled`）与 `shape="square | circle"`（默认 `square`）。加减按钮使用居中的几何线条。保留 small、min/max、步长、受控值、disable-input。`m-class-active` 作用于当前可操作的加减按钮。
-
-```xml
-<m-stepper variant="outlined" min="0" max="10" />
-```
-
-数值步进输入，支持边界、小数步长和受控模式。
+由加减按钮与输入框组成，常用于商品数量增减或数值微调。
 
 ## 引入
 
 ```json
-{ "usingComponents": { "m-stepper": "maple-weapp/stepper/index" } }
+{
+  "usingComponents": {
+    "m-stepper": "maple-weapp/stepper/index"
+  }
+}
 ```
 
 ## 代码演示
 
+### 基础用法
+
+通过 `min`、`max`、`step` 限制数值范围与步长。
+
 ```xml
-<m-stepper />
+<m-stepper
+  value="{{count}}"
+  min="{{1}}"
+  max="{{10}}"
+  step="{{1}}"
+  bind:change="onChange"
+/>
+```
+
+### 禁用状态
+
+设置 `disabled` 禁止加减与手动输入。
+
+```xml
+<m-stepper
+  value="{{2}}"
+  disabled="{{true}}"
+/>
+```
+
+```ts
+Page({ data:{count:1}, onChange(e:WechatMiniprogram.CustomEvent<{value:number}>) {this.setData({count:e.detail.value});} });
 ```
 
 ## API
@@ -48,7 +69,7 @@
 
 无。
 
-## External Classes
+### External Classes
 
 | 类名 | 说明 |
 | :--- | :--- |
@@ -56,15 +77,7 @@
 | `m-class-content` | 数值输入区域 |
 | `m-class-active` | 激活项 / 可操作节点 |
 
-## 连体与圆形示例
-
-```xml
-<m-stepper variant="joined" />
-<m-stepper shape="circle" custom-style="--m-stepper-btn-bg: transparent; --m-stepper-plus-bg: var(--m-primary-color); --m-stepper-plus-color: #fff;" />
-<m-stepper variant="joined" custom-style="--m-stepper-border-color: #059669; --m-stepper-btn-color: #059669; --m-stepper-bg: #ecfdf5;" />
-```
-
-## CSS Variables
+### CSS Variables
 
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
@@ -83,3 +96,7 @@
 | --m-stepper-bg | bg-container | 连体整体背景 |
 
 语义默认值引用同名的 `--m-*` 主题变量。禁用状态使用统一 disabled Token。
+
+### 组件行为说明
+
+Stepper 步进器组件，具体能力见下方演示与 API。

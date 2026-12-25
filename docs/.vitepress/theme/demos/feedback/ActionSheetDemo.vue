@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useDemoOverlay } from "./use-demo-overlay";
-import { computed, ref } from "vue";
+import { useDemoOverlay } from './use-demo-overlay';
+import { computed, ref } from 'vue';
 
 interface SheetAction {
   name: string;
@@ -9,28 +9,28 @@ interface SheetAction {
   disabled?: boolean;
 }
 
-type SheetKind = "basic" | "desc" | "status";
+type SheetKind = 'basic' | 'desc' | 'status';
 
 const visible = ref(false);
-const kind = ref<SheetKind>("basic");
-const lastLog = ref("点击下方按钮体验动作面板");
+const kind = ref<SheetKind>('basic');
+const lastLog = ref('点击下方按钮体验动作面板');
 
 const description = computed(() =>
-  kind.value === "desc" ? "请选择对该条目执行的操作，危险操作需谨慎确认" : "",
+  kind.value === 'desc' ? '请选择对该条目执行的操作，危险操作需谨慎确认' : '',
 );
 
 const actions = computed<SheetAction[]>(() => {
-  if (kind.value === "status") {
+  if (kind.value === 'status') {
     return [
-      { name: "设为置顶", subname: "在列表顶部固定展示" },
-      { name: "暂不可用选项", disabled: true },
-      { name: "删除此项", danger: true },
+      { name: '设为置顶', subname: '在列表顶部固定展示' },
+      { name: '暂不可用选项', disabled: true },
+      { name: '删除此项', danger: true },
     ];
   }
   return [
-    { name: "复制链接" },
-    { name: "保存到相册", subname: "原图无损导出" },
-    { name: "举报内容", danger: true },
+    { name: '复制链接' },
+    { name: '保存到相册', subname: '原图无损导出' },
+    { name: '删除此项', danger: true },
   ];
 });
 
@@ -48,35 +48,24 @@ function onSelect(item: SheetAction) {
 function onCancel() {
   if (!visible.value) return;
   visible.value = false;
-  lastLog.value = "已取消选择";
+  lastLog.value = '已取消选择';
 }
 
-const { screen, panel, afterLeave, onKeydown } = useDemoOverlay(
-  visible,
-  onCancel,
-);
+const { screen, panel, afterLeave, onKeydown } = useDemoOverlay(visible, onCancel);
 </script>
 
 <template>
   <div class="m-demo-page">
     <div class="m-demo-status">{{ lastLog }}</div>
 
-    <div class="m-demo-section">
-      <div class="m-demo-title">动作面板形态</div>
-      <button type="button" class="m-demo-cell" @click="open('basic')">
-        <span>基础菜单（含副标题与警示项）</span>
-        <span class="m-demo-arrow" aria-hidden="true">›</span>
-      </button>
-      <button type="button" class="m-demo-cell" @click="open('desc')">
-        <span>带顶部描述信息</span>
-        <span class="m-demo-arrow" aria-hidden="true">›</span>
-      </button>
-      <button type="button" class="m-demo-cell" @click="open('status')">
-        <span>包含禁用态与危险操作</span>
-        <span class="m-demo-arrow" aria-hidden="true">›</span>
+    <h3 class="m-demo-section-title">基础与危险操作</h3>
+    <div class="mp-cell-group">
+      <button type="button" class="mp-cell is-clickable" @click="open('basic')">
+        <span>基础动作面板</span><span>›</span></button
+      ><button type="button" class="mp-cell is-clickable" @click="open('desc')">
+        <span>带描述与危险项</span><span>›</span>
       </button>
     </div>
-
     <Teleport v-if="screen" :to="screen">
       <Transition name="m-fade">
         <div v-if="visible" class="m-h5-mask" @click="onCancel" />
@@ -114,11 +103,7 @@ const { screen, panel, afterLeave, onKeydown } = useDemoOverlay(
           </button>
 
           <div class="m-h5-actionsheet__gap" />
-          <button
-            type="button"
-            class="m-h5-actionsheet__cancel"
-            @click="onCancel"
-          >
+          <button type="button" class="m-h5-actionsheet__cancel" @click="onCancel">
             取消
           </button>
         </div>

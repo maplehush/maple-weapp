@@ -1,11 +1,16 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from "vue";
-import { INDEX_GROUPS } from "../../../../../example/pages/shared/experience";
-const groups = INDEX_GROUPS;
+import { ref, onMounted, onUnmounted } from 'vue';
+const groups = [
+  { index: 'A', items: [{ label: '阿坝' }, { label: '安庆' }, { label: '安顺' }] },
+  { index: 'B', items: [{ label: '北京' }, { label: '保定' }, { label: '包头' }] },
+  { index: 'C', items: [{ label: '成都' }, { label: '长沙' }, { label: '重庆' }] },
+  { index: 'H', items: [{ label: '杭州' }, { label: '合肥' }, { label: '海口' }] },
+  { index: 'S', items: [{ label: '上海' }, { label: '苏州' }, { label: '深圳' }] },
+];
 
 const sticky = ref(true),
   tail = ref(0);
-const active = ref("A"),
+const active = ref('A'),
   tip = ref(false),
   scroll = ref<HTMLElement>();
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -15,10 +20,9 @@ function select(index: string) {
   clearTimeout(timer);
   active.value = index;
   tip.value = true;
-  const target = scroll.value?.querySelector<HTMLElement>(
-    `[data-anchor="${index}"]`,
-  );
-  if (target && scroll.value) scroll.value.scrollTop = target.offsetTop;
+  const target = scroll.value?.querySelector<HTMLElement>(`[data-anchor="${index}"]`);
+  if (target && scroll.value)
+    scroll.value.scrollTo({ top: target.offsetTop, behavior: 'smooth' });
 }
 function end() {
   dragging = false;
@@ -44,18 +48,14 @@ function move(e: PointerEvent) {
 }
 function sync() {
   if (!scroll.value || dragging) return;
-  const nodes = [
-    ...scroll.value.querySelectorAll<HTMLElement>("[data-anchor]"),
-  ];
-  const node = nodes
-    .filter((el) => el.offsetTop <= scroll.value!.scrollTop + 1)
-    .pop();
+  const nodes = [...scroll.value.querySelectorAll<HTMLElement>('[data-anchor]')];
+  const node = nodes.filter((el) => el.offsetTop <= scroll.value!.scrollTop + 1).pop();
   if (node) active.value = node.dataset.anchor!;
 }
 let observer: ResizeObserver | undefined;
 function measure() {
   const el = scroll.value,
-    last = el?.querySelector<HTMLElement>("section:last-of-type");
+    last = el?.querySelector<HTMLElement>('section:last-of-type');
   if (el && last) tail.value = Math.max(0, el.clientHeight - last.offsetHeight);
 }
 onMounted(() => {
@@ -69,20 +69,14 @@ onUnmounted(() => {
 });
 </script>
 <template>
-  <h3 class="mp-sec">IndexList 城市索引 A–H</h3>
-  <label class="mp-cell"
-    >常驻一级标题<input v-model="sticky" type="checkbox"
-  /></label>
-  <div class="m-index-list" style="height: 480px">
+  <h3 class="m-demo-section-title">基础用法</h3>
+
+  <div class="m-index-list" style="height: 320px">
     <div v-if="sticky" class="m-index-list__sticky" aria-live="polite">
       {{ active }}
     </div>
     <div ref="scroll" class="m-index-list__scroll city-scroll" @scroll="sync">
-      <section
-        v-for="group in groups"
-        :key="group.index"
-        :data-anchor="group.index"
-      >
+      <section v-for="group in groups" :key="group.index" :data-anchor="group.index">
         <h4 class="m-index-list-anchor">
           {{ group.index }}
         </h4>

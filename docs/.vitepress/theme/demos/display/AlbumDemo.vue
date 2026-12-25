@@ -1,27 +1,27 @@
 <script setup lang="ts">
-import { computed, inject, nextTick, ref } from "vue";
-import { withBase } from "vitepress";
-import { albumLayout } from "../../../../../src/common/utils/album";
-import { demoScreenKey } from "../context";
+import { computed, inject, nextTick, ref } from 'vue';
+import { withBase } from 'vitepress';
+import { albumLayout } from '../../../../../src/common/utils/album';
+import { demoScreenKey } from '../context';
 const screen = inject(demoScreenKey),
   preview = ref(true),
   four = ref(true),
   column = ref(3),
-  max = ref(9),
+  max = ref(6),
   broken = ref(false),
   active = ref(-1),
   selected = ref(0),
   panel = ref<HTMLElement>();
 const pictures = [
-  withBase("/images/stroll-fab.png"),
-  withBase("/images/share-cover.png"),
+  withBase('/images/stroll-fab.png'),
+  withBase('/images/share-cover.png'),
 ];
-const photos = Array.from({ length: 12 }, (_, i) => ({
-  url: pictures[i % 2],
-  thumb: pictures[i % 2],
+const photos = Array.from({ length: 9 }, (_, i) => ({
+  url: withBase(`/images/demos/scene-${(i % 6) + 1}.jpg`),
+  thumb: withBase(`/images/demos/scene-${(i % 6) + 1}.jpg`),
 }));
-const counts = [1, 4, 9, 12],
-  titles = ["单图自适应", "四图田字格", "九宫格", "十二图折叠 +3"];
+const counts = [9],
+  titles = ['多图自适应网格'];
 const layouts = computed(() =>
   counts.map((count) =>
     albumLayout(photos.slice(0, count), column.value, max.value, four.value),
@@ -53,26 +53,8 @@ function loaded(e: Event, group: number) {
 }
 </script>
 <template>
-  <div class="album-controls">
-    <label><input v-model="preview" type="checkbox" />点击预览</label
-    ><label><input v-model="four" type="checkbox" />四图田字格</label
-    ><label
-      >列数<select v-model.number="column" aria-label="列数">
-        <option :value="2">2</option>
-        <option :value="3">3</option>
-        <option :value="4">4</option>
-      </select></label
-    ><label
-      >最大张数<input
-        v-model.number="max"
-        aria-label="最大张数"
-        type="number"
-        min="1"
-        max="12" /></label
-    ><label><input v-model="broken" type="checkbox" />模拟首图失败</label>
-  </div>
   <section v-for="(model, group) in layouts" :key="group">
-    <h3 class="mp-sec">{{ titles[group] }}</h3>
+    <h3 class="m-demo-section-title">{{ titles[group] }}</h3>
     <div class="m-album">
       <button
         v-if="model.isSingle"
@@ -89,9 +71,7 @@ function loaded(e: Event, group: number) {
         <span
           v-if="broken || failures.has(model.displayList[0].key)"
           class="m-album__fallback"
-          ><i
-            class="m-icon-glyph m-icon-image"
-            aria-label="图片加载失败" /></span
+          ><i class="m-icon-glyph m-icon-image" aria-label="图片加载失败" /></span
         ><img
           v-else
           class="m-album__single-img"
@@ -124,9 +104,7 @@ function loaded(e: Event, group: number) {
           <span
             v-if="(broken && index === 0) || failures.has(item.key)"
             class="m-album__fallback"
-            ><i
-              class="m-icon-glyph m-icon-image"
-              aria-label="图片加载失败" /></span
+            ><i class="m-icon-glyph m-icon-image" aria-label="图片加载失败" /></span
           ><img
             v-else
             class="m-album__img"
@@ -135,9 +113,7 @@ function loaded(e: Event, group: number) {
             loading="lazy"
             @error="fail(item.key)"
           /><span
-            v-if="
-              model.remainCount > 0 && index === model.displayList.length - 1
-            "
+            v-if="model.remainCount > 0 && index === model.displayList.length - 1"
             class="m-album__more"
             >+{{ model.remainCount }}</span
           >
@@ -160,9 +136,7 @@ function loaded(e: Event, group: number) {
     >
       <header>
         <span>{{ selected + 1 }} / {{ counts[active] }}</span
-        ><button type="button" aria-label="关闭图片预览" @click="close">
-          ×
-        </button>
+        ><button type="button" aria-label="关闭图片预览" @click="close">×</button>
       </header>
       <img :src="photos[selected].url" :alt="`高清图 ${selected + 1}`" />
       <footer>
@@ -246,7 +220,7 @@ function loaded(e: Event, group: number) {
   gap: 12px;
   font-size: 12px;
 }
-.album-controls input[type="number"] {
+.album-controls input[type='number'] {
   width: 45px;
 }
 .m-album__cell,

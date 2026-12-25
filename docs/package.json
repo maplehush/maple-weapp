@@ -6,10 +6,14 @@
   "scripts": {
     "sync": "node scripts/sync-docs.mjs && node ../scripts/check-h5-demos.mjs",
     "dev": "npm run sync && vitepress dev . --port 5173",
-    "build": "npm run test:search && npm run sync && vitepress build .",
+    "build": "npm run test:search && npm run sync && npm run audit:docs && npm run audit:scenarios && npm run audit:all && vitepress build . && npm run audit:rendered",
+    "audit:docs": "node scripts/audit-docs-phase1.mjs",
+    "audit:scenarios": "node scripts/audit-docs-phase2.mjs",
     "preview": "vitepress preview . --port 4173",
     "typecheck": "npm run sync && vue-tsc --noEmit",
-    "test:search": "node --test scripts/tests/component-search.test.mjs"
+    "test:search": "node --test scripts/tests/component-search.test.mjs",
+    "audit:all": "node scripts/verify-phase3-docs.mjs",
+    "audit:rendered": "node scripts/verify-rendered-scenes.mjs"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

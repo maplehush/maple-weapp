@@ -61,3 +61,7 @@ PageSheet、Dialog、ActionSheet、PrivacyPopup 的 H5 演示仅在手机视口�
 ```
 
 组件 API 文档见各个 [组件源码目录](./src/)。Lucide 字体的许可见 [第三方声明](./src/icon/LICENSE)。
+
+## 版本发布
+
+提交、推送、合并 main、打标签、创建 GitHub Release 和发布 npm 的完整步骤，见 [发布流程指南](./RELEASING.md)。

@@ -1,142 +1,62 @@
 <script setup lang="ts">
-import { nextTick, onMounted, ref } from 'vue';
-const demos = [
-  { title: '默认两行自适应', min: 2, max: 0, variant: 'outlined' },
-  { title: '一行起步', min: 1, max: 0, variant: 'outlined' },
-  { title: '最多四行内部滚动', min: 2, max: 4, variant: 'outlined' },
-  ...['outlined', 'filled', 'borderless', 'underlined'].map((variant) => ({
-    title: variant,
-    min: 1,
-    max: 0,
-    variant,
-  })),
-];
-const values = ref(demos.map(() => ''));
-const fields: HTMLTextAreaElement[] = [];
-function resize(index: number) {
-  const field = fields[index];
-  if (!field) return;
-  field.style.height = '0px';
-  const min = demos[index].min * 22;
-  const max = demos[index].max ? demos[index].max * 22 : Infinity;
-  field.style.height = Math.max(min, Math.min(field.scrollHeight, max)) + 'px';
+import { ref } from 'vue';
+const remark = ref(''),
+  content = ref('');
+function resize(e: Event) {
+  const element = e.target as HTMLTextAreaElement;
+  element.style.height = 'auto';
+  element.style.height = Math.max(80, element.scrollHeight) + 'px';
 }
-function capture(element: unknown, index: number) {
-  if (element instanceof HTMLTextAreaElement) fields[index] = element;
-}
-onMounted(async () => {
-  await nextTick();
-  demos.forEach((_, index) => resize(index));
-});
 </script>
 <template>
-  <template v-for="(demo, index) in demos" :key="demo.title + index">
-    <h3 class="mp-sec">{{ demo.title }}</h3>
-    <div class="textarea-control" :class="demo.variant">
-      <textarea
-        :ref="(el) => capture(el, index)"
-        v-model="values[index]"
-        :aria-label="demo.title"
-        maxlength="140"
-        :rows="demo.min"
-        placeholder="请输入内容…"
-        @input="resize(index)"
-      />
-      <div
-        class="textarea-count"
-        :class="{
-          'with-grip': demo.variant === 'outlined' || demo.variant === 'filled',
-        }"
-      >
-        {{ values[index].length }} / 140
-      </div>
-      <div
-        v-if="demo.variant === 'outlined' || demo.variant === 'filled'"
-        class="textarea-grip"
-        aria-hidden="true"
-      />
-    </div>
-  </template>
+  <h3 class="m-demo-section-title">基础与字数统计</h3>
+  <div class="mp-card">
+    <textarea
+      v-model="remark"
+      maxlength="200"
+      placeholder="请输入反馈意见..."
+      aria-label="反馈意见"
+    />
+    <p class="count">{{ remark.length }} / 200</p>
+  </div>
+  <h3 class="m-demo-section-title">自动增高与禁用</h3>
+  <div class="mp-card">
+    <textarea
+      v-model="content"
+      class="auto-height"
+      rows="3"
+      placeholder="输入多行自动增高"
+      aria-label="自动增高文本"
+      @input="resize"
+    />
+  </div>
+  <div class="mp-card">
+    <textarea value="当前内容不可编辑" disabled aria-label="禁用文本" />
+  </div>
 </template>
 <style scoped>
-.textarea-control {
-  position: relative;
-  padding: 10px 12px;
-  border: 1px solid var(--m-border-level-2-color);
-  border-radius: 9px;
-  background: var(--m-bg-container);
-  transition:
-    border-color 150ms,
-    box-shadow 150ms;
-}
-.textarea-control textarea {
+textarea {
   display: block;
+  box-sizing: border-box;
+  min-height: 80px;
   width: 100%;
-  border: 0;
   padding: 0;
-  font-size: 14px;
-  line-height: 22px;
   background: transparent;
   resize: none;
-  outline: none;
+  color: var(--m-text-primary);
+  font-size: 13px;
+  line-height: 22px;
 }
-.textarea-control:focus-within {
-  border-color: var(--m-primary-color);
-  box-shadow: 0 0 0 2px var(--m-primary-focus-ring);
+.auto-height {
+  overflow: hidden;
 }
-.filled {
-  background: var(--m-fill-color-1);
-  border-color: transparent;
-}
-.filled:focus-within {
-  background: var(--m-bg-container);
-}
-.borderless,
-.borderless:focus-within {
-  border-color: transparent;
-  background: transparent;
-  box-shadow: none;
-}
-.underlined,
-.underlined:focus-within {
-  border-width: 0 0 1px;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-.textarea-count {
-  margin-top: 4px;
+.count {
   text-align: right;
-  color: var(--m-text-placeholder);
   font-size: 11px;
+  color: var(--m-text-secondary);
+  padding-top: 8px;
 }
-.with-grip {
-  padding-right: 12px;
-}
-.textarea-grip {
-  position: absolute;
-  right: 6px;
-  bottom: 6px;
-  width: 8px;
-  height: 8px;
-  pointer-events: none;
-  background: linear-gradient(
-    135deg,
-    transparent 0%,
-    transparent 40%,
-    var(--m-border-level-2-color) 40%,
-    var(--m-border-level-2-color) 52%,
-    transparent 52%,
-    transparent 72%,
-    var(--m-border-level-2-color) 72%,
-    var(--m-border-level-2-color) 84%,
-    transparent 84%
-  );
-}
-.textarea-control.disabled {
-  background: var(--m-disabled-bg);
-  border-color: var(--m-disabled-border);
+textarea:disabled {
   color: var(--m-disabled-text);
-  box-shadow: none;
 }
 </style>

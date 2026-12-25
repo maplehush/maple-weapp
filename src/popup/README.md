@@ -1,25 +1,107 @@
 # Popup 弹出层
 
-基于 root-portal 的受控弹出层，支持五向进出场、标题操作栏、透明海报和底部居中关闭按钮。
+通用的模态弹层容器，内置 `<root-portal>` 层级穿透，支持上下左右及居中五种弹出方向与底部安全区适配。
 
-## 引入与使用
+## 引入
 
 ```json
-{ "usingComponents": { "m-popup": "maple-weapp/popup/index" } }
+{
+  "usingComponents": {
+    "m-popup": "maple-weapp/popup/index",
+    "m-button": "maple-weapp/button/index",
+    "m-cell-group": "maple-weapp/cell-group/index",
+    "m-cell": "maple-weapp/cell/index"
+  }
+}
 ```
+
+## 代码演示
+
+### 弹出位置
+
+通过 `placement` 设置弹出方向，支持 `bottom`、`top`、`left`、`right`、`center`。
 
 ```xml
-<m-popup visible="{{visible}}" placement="bottom" title="筛选" cancel-text="取消" confirm-text="确定" bind:visible-change="onVisibleChange" bind:confirm="onConfirm">
-  <view style="padding: 32rpx;">筛选内容</view>
-</m-popup>
-<m-popup visible="{{posterVisible}}" placement="center" transparent="{{true}}" show-close="{{true}}" close-btn-position="bottom-center" bind:visible-change="onPosterVisibleChange">
-  <view>活动海报</view>
+<m-cell-group inset="{{true}}">
+  <m-cell
+    title="底部弹出"
+    is-link="{{true}}"
+    bind:click="onOpenBottom"
+  />
+  <m-cell
+    title="居中弹出"
+    is-link="{{true}}"
+    bind:click="onOpenCenter"
+  />
+  <m-cell
+    title="顶部弹出"
+    is-link="{{true}}"
+    bind:click="onOpenTop"
+  />
+  <m-cell
+    title="右侧弹出"
+    is-link="{{true}}"
+    bind:click="onOpenRight"
+  />
+</m-cell-group>
+
+<m-popup
+  visible="{{visible}}"
+  placement="{{placement}}"
+  show-handle="{{placement === 'bottom'}}"
+  bind:visible-change="onVisibleChange"
+>
+  <view class="popup-demo-body">
+    弹层内容区域
+    <m-button
+      color="primary"
+      bind:click="onClose"
+    >
+      关闭弹层
+    </m-button>
+  </view>
 </m-popup>
 ```
 
-宿主在 visible-change 中更新 visible；confirm 仅通知，业务完成后自行关闭。
+```ts
+Page({
+  data: { visible: false, placement: 'bottom' },
+  onOpenBottom() {
+    this.setData({ visible: true, placement: 'bottom' });
+  },
+  onOpenCenter() {
+    this.setData({ visible: true, placement: 'center' });
+  },
+  onOpenTop() {
+    this.setData({ visible: true, placement: 'top' });
+  },
+  onOpenRight() {
+    this.setData({ visible: true, placement: 'right' });
+  },
+  onClose() {
+    this.setData({ visible: false });
+  },
+  onVisibleChange(e: WechatMiniprogram.CustomEvent<{ visible: boolean }>) {
+    this.setData({ visible: e.detail.visible });
+  },
+});
+```
 
-## 属性（Props）
+```css
+.popup-demo-body {
+  min-height: 400rpx;
+  padding: 48rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 48rpx;
+}
+```
+
+## API
+
+### 属性（Props）
 
 | 属性 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
@@ -43,7 +125,7 @@
 | theme-vars | Object 或 String | {} | CSS 变量对象或声明串 |
 | custom-style | String | 空 | 根节点内联样式 |
 
-## 事件（Events）
+### 事件（Events）
 
 | 事件 | detail | 说明 |
 | --- | --- | --- |
@@ -55,7 +137,7 @@
 
 一次显示周期内重复关闭请求会去重；重新显示后可再次触发。
 
-## 插槽（Slots）
+### 插槽（Slots）
 
 | 插槽 | 说明 |
 | --- | --- |
@@ -63,7 +145,7 @@
 | header | 未配置 title / cancel-text / confirm-text 时显示 |
 | close | 替换 center + bottom-center 的关闭按钮内容 |
 
-## 外部样式类
+### 外部样式类
 
 | 类名 | 说明 |
 | --- | --- |
@@ -71,13 +153,13 @@
 | m-class-content | 内容面板 |
 | m-class-overlay | 遮罩 |
 
-## 主题与动效
+### 主题与动效
 
 --m-popup-bg 覆盖面板背景，默认使用 --m-bg-elevated；--m-popup-overlay-bg 覆盖遮罩背景，默认使用 --m-bg-overlay。阴影使用 --m-shadow-popup，模糊使用 --m-overlay-blur。Portal 内显式传 theme / theme-vars，支持深浅色与品牌变量。
 
 遮罩 fade 为 240ms；面板通过 m-transition 使用 300ms 五向动画：slide-up / slide-down / slide-left / slide-right / dialog-bounce。居中卡片和底部关闭按钮共用同一动画容器，一同弹性进入和退出。退出后卸载 Portal，快速重开会取消旧退出任务。左右面板仅内侧圆角，round=false 关闭圆角。
 
-## 背景触摸穿透
+### 背景触摸穿透
 
 lock-scroll 默认 true，保持原有锁屏行为。overlay=false 且 lock-scroll=false 时，弹层外部不拦截页面点击和滚动，面板内部仍阻止滚动穿透。Keyboard 默认使用此组合；开启 overlay 后遮罩继续拦截背景操作。
 
@@ -89,3 +171,7 @@ lock-scroll 默认 true，保持原有锁屏行为。overlay=false 且 lock-scro
 Popup 新增 enterDuration（默认 280ms）、leaveDuration（默认 220ms），支持 before-enter、enter、after-enter、before-leave、leave、after-leave 生命周期事件。默认继承 ConfigProvider 的 Portal 主题，可通过 theme / themeVars 显式覆盖。
 
 closeable / close-position 是 show-close / close-btn-position 的兼容别名，新位置非空时优先。close-position 的有效默认值为 top-right；bottom-center 将关闭按钮放在圆角内容区外，使用深色半透明圆形背景与白边。use-close-slot=true 时使用 close 具名插槽。
+
+### 组件行为说明
+
+基于 root-portal 的受控弹出层，支持五向进出场、标题操作栏、透明海报和底部居中关闭按钮。

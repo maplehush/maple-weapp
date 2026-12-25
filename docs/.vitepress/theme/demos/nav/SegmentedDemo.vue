@@ -1,103 +1,86 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-const groups = [
-  { labels: ['云端展厅', '原生实验室'], size: 'md', primary: false },
-  { labels: ['日视图', '周视图', '月视图'], size: 'md', primary: false },
-  {
-    labels: ['全部', '待处理', '进行中', '已完成'],
-    size: 'md',
-    primary: false,
-  },
-  { labels: ['全部', '待处理', '进行中', '已完成'], size: 'md', primary: true },
-  { labels: ['选项 A', '选项 B', '选项 C'], size: 'sm', primary: false },
-  { labels: ['选项 A', '选项 B', '选项 C'], size: 'md', primary: false },
-  { labels: ['选项 A', '选项 B', '选项 C'], size: 'lg', primary: false },
-];
-const active = ref([0, 0, 0, 0, 0, 1, 2]);
-function select(group: number, index: number) {
-  active.value[group] = index;
-  if (group === 2 || group === 3) {
-    active.value[2] = index;
-    active.value[3] = index;
-  }
-}
+const active = ref([0, 0, 0]);
+const labels = ['日', '周', '月'];
 </script>
 <template>
-  <template v-for="(group, n) in groups" :key="n">
-    <h3 v-if="[0, 2, 4].includes(n)" class="mp-sec">
-      {{ n === 0 ? '两项与三项' : n === 2 ? '四项与主色滑块' : '尺寸阶梯' }}
-    </h3>
-    <div
-      class="segment"
-      :class="[group.size, { primary: group.primary }]"
-      :style="{ '--segment-count': group.labels.length }"
-      role="group"
-      :aria-label="`分段示例 ${n + 1}`"
-    >
-      <div class="segment-track" aria-hidden="true">
-        <div
-          class="segment-slider"
-          :style="{ transform: `translateX(${active[n] * 100}%)` }"
-        />
-      </div>
-      <button
-        v-for="(option, i) in group.labels"
-        :key="option"
+  <h3 class="m-demo-section-title">基础用法</h3>
+  <div class="mp-card center">
+    <div class="segment inline" role="group" aria-label="基础分段">
+      <i :style="{ transform: `translateX(${active[0] * 100}%)` }" /><button
+        v-for="(label, index) in labels"
+        :key="label"
         type="button"
-        :aria-pressed="active[n] === i"
-        @click="select(n, i)"
+        :aria-pressed="active[0] === index"
+        @click="active[0] = index"
       >
-        {{ option }}
+        {{ label }}
       </button>
     </div>
-  </template>
+  </div>
+  <h3 class="m-demo-section-title">通栏与禁用</h3>
+  <div class="mp-card">
+    <div
+      v-for="g in [1, 2]"
+      :key="g"
+      class="segment"
+      :class="{ disabled: g === 2 }"
+      role="group"
+      :aria-label="g === 2 ? '禁用分段' : '通栏分段'"
+    >
+      <i :style="{ transform: `translateX(${active[g] * 100}%)` }" /><button
+        v-for="(label, index) in labels"
+        :key="label"
+        type="button"
+        :disabled="g === 2"
+        :aria-pressed="active[g] === index"
+        @click="active[g] = index"
+      >
+        {{ label }}
+      </button>
+    </div>
+  </div>
 </template>
 <style scoped>
+.center {
+  text-align: center;
+}
 .segment {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(var(--segment-count), minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   padding: 3px;
-  margin-bottom: 10px;
-  border: 1px solid var(--m-border-color);
   border-radius: 99px;
   background: var(--m-fill-color-2);
+  margin: 8px 0;
 }
-.segment-track {
+.segment.inline {
+  display: inline-grid;
+  width: 180px;
+}
+.segment i {
   position: absolute;
-  inset: 3px;
-  pointer-events: none;
-}
-.segment-slider {
-  width: calc(100% / var(--segment-count));
-  height: 100%;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 3);
   border-radius: 99px;
   background: var(--m-bg-container);
-  box-shadow: 0 1px 3px rgb(0 0 0 / 8%);
+  box-shadow: 0 1px 3px #0001;
   transition: transform 240ms var(--m-motion-ease-out);
-}
-.primary .segment-slider {
-  background: var(--m-primary-color);
 }
 .segment button {
   position: relative;
-  min-height: 30px;
-  padding-inline: 2px;
+  z-index: 1;
+  padding: 8px;
   color: var(--m-text-secondary);
-  font-size: 12px;
-  font-weight: 600;
-}
-.sm button {
-  min-height: 26px;
-}
-.lg button {
-  min-height: 32px;
-  font-size: 14px;
-}
-.primary button[aria-pressed='true'] {
-  color: white;
+  font-size: 13px;
 }
 .segment button[aria-pressed='true'] {
-  font-weight: 700;
+  color: var(--m-primary-color);
+  font-weight: 600;
+}
+.segment.disabled {
+  opacity: 0.45;
 }
 </style>

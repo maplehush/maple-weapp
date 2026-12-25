@@ -1,28 +1,101 @@
 # FloatingPanel 浮动吸附面板
 
-WXS 阻尼拖拽、多档高度吸附，内部 scroll-view 可独立滚动。
+停靠在页面底部的可拖拽半屏面板，内置 WXS 阻尼拖拽与多档高度吸附，支持内容区独立滚动。
+
+## 引入
+
+```json
+{
+  "usingComponents": {
+    "m-floating-panel": "maple-weapp/floating-panel/index"
+  }
+}
+```
+
+## 代码演示
+
+### 基础三档吸附
+
+H5 手机预览为适应画布使用 80 / 220 / 360px；原生用法使用 120 / 360 / 580px，下面示例可直接用于小程序。
+
+通过 `anchors` 配置吸附高度档位（单位 `px`），拖动顶部把手即可在各档位间平滑吸附。
 
 ```xml
-<m-floating-panel id="panel" anchors="{{[120, 360, 580]}}" bind:height-change="onHeight">
-  <view>列表内容</view>
+<m-floating-panel
+  id="panel"
+  anchors="{{[120, 360, 580]}}"
+  bind:height-change="onHeightChange"
+>
+  <view class="panel-list">
+    <view
+      wx:for="{{items}}"
+      wx:key="id"
+      class="panel-item"
+    >
+      {{item.title}}
+    </view>
+  </view>
 </m-floating-panel>
 ```
 
-| 属性                | 默认值        | 说明                                                           |
-| ------------------- | ------------- | -------------------------------------------------------------- |
-| anchors             | [100,360,600] | 正有限数字 px，自动排序、去重，最小 48px；全部非法则回退默认值 |
-| height              | 0             | 初始或外部高度，0 取最低档；合法中间高度可精确设置             |
-| contentDraggable    | false         | 内容区参与面板拖动                                             |
-| showHeader          | true          | 显示拖拽把手，支持 header 插槽                                 |
-| zIndex              | 100           | 层级                                                           |
-| safeAreaInsetBottom | true          | 底部安全区                                                     |
+### 允许内容区拖动
 
-`this.selectComponent('#panel').setHeight(360)` 平滑设置高度，限制在档位范围内；非法数值忽略，相同高度不重复发事件。
-事件 height-change 携带 `{height}`，仅用户松手或命令式改变时触发，外部属性同步不回发事件。
-默认插槽为内容，外部类 m-class / m-class-header / m-class-content，支持 customStyle。
+设置 `content-draggable="{{true}}"` 后，用户不仅可以通过顶部把手，也可以直接在内容区域上下拖拽面板。
 
-超出上下限采用 0.25 阻尼，慢速拖动按最近档位吸附，快速释放根据最近一段速度预测档位；停顿后释放不保留旧惯性。取消或多指中断恢复原高度。外部 height、anchors 或配置变化会中断旧拖动，避免旧结束事件覆盖新状态。
-内容区拖动关闭时仅滚动列表；开启时，未到最高档向上展开，到最高档正常滚动；列表顶部向下收起。横向手势保留给内容。建议有复杂轮播、地图等交互时保持 contentDraggable=false。
-可滚动高度随可见高度更新，避免低档时内容底部被裁掉而无法滚达；安全区计入总高度。使用 fixed 定位，挂载在页面顶层；设置档位时应考虑当前屏幕和导航栏高度。拖动仅在视图层修改样式，实际流畅度需真机验证。
+```xml
+<m-floating-panel
+  anchors="{{[120, 360, 580]}}"
+  content-draggable="{{true}}"
+>
+  <view class="panel-content">拖动内容区域即可展开或收起面板</view>
+</m-floating-panel>
+```
 
-顶部默认短杠为 72rpx × 8rpx，拖拽热区高 48rpx。短杠独立渲染；header 插槽用于追加自定义头部，showHeader=false 时整体隐藏。手势和内容高度继续使用实际测得的头部尺寸。
+
+示例内容数据与高度回调：
+
+```ts
+Page({
+  data: {
+    items: Array.from({ length: 20 }, (_, id) => ({
+      id,
+      title: `内容列表 ${id + 1}`,
+    })),
+    panelHeight: 120,
+  },
+  onHeightChange(
+    e: WechatMiniprogram.CustomEvent<{ height: number }>,
+  ) {
+    this.setData({ panelHeight: e.detail.height });
+  },
+});
+```
+
+## API
+
+### 属性（Props）
+
+| 属性 | 类型 | 默认值 | 说明 |
+| :--- | :--- | :--- | :--- |
+| anchors | `Number[]` | `[100, 360, 600]` | 吸附档位高度数组（单位 `px`，自动排序去重，最小 `48px`） |
+| height | `Number` | `0` | 当前高度（`0` 默认取最低档） |
+| content-draggable | `Boolean` | `false` | 是否允许拖动内容区带动面板 |
+| show-header | `Boolean` | `true` | 是否显示顶部拖拽把手栏 |
+| z-index | `Number` | `100` | 面板层级 |
+| safe-area-inset-bottom | `Boolean` | `true` | 是否开启底部安全区适配 |
+
+### 事件（Events）
+
+| 事件名 | 说明 | 回调参数 |
+| :--- | :--- | :--- |
+| bind:height-change | 松手吸附或命令式设置高度后触发 | `{ height }` |
+
+### 方法（Methods）
+
+| 方法名 | 说明 | 参数 |
+| :--- | :--- | :--- |
+| setHeight | 设置指定高度（限制在最小、最大档位范围内，支持中间高度） | `height: number` |
+
+默认插槽为内容，header 插槽追加自定义头部。外部类为 m-class、m-class-header、m-class-content；支持 custom-style。最高档时内容正常滚动；开启内容拖动后，未到最高档向上展开，列表顶部向下收起。复杂轮播或地图场景建议保持 content-draggable=false。
+
+慢速释放吸附最近档位，快速释放根据速度预测档位；取消手势恢复原高度。原生 WXS 流畅度需真机验证，H5 使用 Pointer Events 模拟。

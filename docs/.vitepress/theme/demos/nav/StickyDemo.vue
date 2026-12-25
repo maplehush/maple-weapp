@@ -1,87 +1,48 @@
 <script setup lang="ts">
-import { inject, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
-import { demoScreenKey } from "../context";
-const screen = inject(demoScreenKey);
-const viewportPadding = ref(0);
-const offset = ref(8),
-  disabled = ref(false),
-  fixed = ref(false),
-  sentinel = ref<HTMLElement>();
-let observer: IntersectionObserver | undefined;
-let version = 0;
-let alive = true;
-async function observe() {
-  const current = ++version;
-  observer?.disconnect();
-  fixed.value = false;
-  if (disabled.value) return;
-  await nextTick();
-  if (!alive || current !== version) return;
-  const root = screen?.value?.querySelector<HTMLElement>(".mp-body");
-  if (!root || !sentinel.value) return;
-  viewportPadding.value = parseFloat(getComputedStyle(root).paddingTop) || 0;
-  observer = new IntersectionObserver(
-    (entries) => {
-      if (!alive || current !== version) return;
-      const entry = entries[0];
-      fixed.value =
-        entry.intersectionRatio === 0 &&
-        entry.boundingClientRect.top <=
-          root.getBoundingClientRect().top + offset.value;
-    },
-    { root, rootMargin: `-${offset.value}px 0px 0px 0px`, threshold: [0, 1] },
-  );
-  observer.observe(sentinel.value);
-}
-onMounted(observe);
-watch([offset, disabled], observe);
-onUnmounted(() => {
-  alive = false;
-  version++;
-  observer?.disconnect();
-});
+import { ref } from 'vue';
+const fixed = ref(false);
 </script>
 <template>
-  <h3 class="mp-sec">原生 CSS 吸顶</h3>
-  <label class="mp-cell"
-    ><span>禁用吸顶</span><input v-model="disabled" type="checkbox" /></label
-  ><label class="mp-cell"
-    >offset-top：{{ offset }}px<input
-      v-model.number="offset"
-      type="range"
-      min="0"
-      max="40"
-  /></label>
-  <div ref="sentinel" class="sticky-sentinel" />
+  <h3 class="m-demo-section-title">基础吸顶</h3>
   <div
-    class="sticky-banner"
-    :style="{
-      position: disabled ? 'static' : 'sticky',
-      top: disabled ? 'auto' : `${offset - viewportPadding}px`,
-    }"
-    role="status"
+    class="sticky-box"
+    tabindex="0"
+    aria-label="吸顶示例"
+    @scroll="fixed = ($event.target as HTMLElement).scrollTop >= 64"
   >
-    {{ fixed ? "已吸顶" : "继续上滑" }} · {{ offset }}px
+    <p>向下滚动查看吸顶效果</p>
+    <div class="sticky-title" role="status">
+      {{ fixed ? '已吸顶' : '未吸顶 · 继续向下滚动' }}
+    </div>
+    <div v-for="n in 20" :key="n" class="mp-cell">内容 {{ n }}</div>
   </div>
-  <div v-for="i in 24" :key="i" class="sticky-row">长列表内容 #{{ i }}</div>
 </template>
 <style scoped>
-.sticky-sentinel {
-  height: 1px;
-  margin-bottom: -1px;
-}
-.sticky-banner {
-  z-index: 5;
-  padding: 16px;
-  background: var(--m-primary-color);
-  color: white;
-  border-radius: 8px;
-  font-size: 13px;
-}
-.sticky-row {
-  padding: 26px 12px;
-  border-bottom: 1px solid var(--m-border-color);
+.sticky-box {
+  height: 240px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 12px;
   background: var(--m-bg-container);
-  font-size: 13px;
+  position: relative;
+}
+.sticky-box p {
+  height: 64px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  box-sizing: border-box;
+  font-size: 12px;
+  color: var(--m-text-secondary);
+}
+.sticky-title {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 14px 12px;
+  background: var(--m-primary-color);
+  color: #fff;
+  font-size: 12px;
 }
 </style>

@@ -1,96 +1,45 @@
 <script setup lang="ts">
-import { inject, onUnmounted, ref } from 'vue';
-import { demoToastKey } from '../context';
-
-const toast = inject(demoToastKey);
-const s1 = ref(true);
-const s2 = ref(false);
-const asyncVal = ref(false);
-const asyncLoading = ref(false);
-let timer: ReturnType<typeof setTimeout> | undefined;
-
-const toggleAsync = () => {
-  if (asyncLoading.value) return;
-  asyncLoading.value = true;
-  timer = setTimeout(() => {
-    asyncVal.value = !asyncVal.value;
-    asyncLoading.value = false;
-    toast?.(asyncVal.value ? '已异步开启' : '已异步关闭', 'success');
-  }, 900);
-};
-onUnmounted(() => clearTimeout(timer));
+import { ref } from 'vue';
+const checked = ref(true);
 </script>
-
 <template>
-  <h3 class="mp-sec">基础与禁用</h3>
-  <div class="mp-cell-group">
-    <div class="mp-cell">
-      <span>默认开启</span>
-      <button
-        type="button"
-        class="mp-switch"
-        :class="{ 'is-checked': s1 }"
-        role="switch"
-        aria-label="默认开启"
-        :aria-checked="s1"
-        @click="s1 = !s1"
-      >
-        <span class="mp-switch__thumb" />
-      </button>
-    </div>
-    <div class="mp-cell">
-      <span>默认关闭</span>
-      <button
-        type="button"
-        class="mp-switch"
-        :class="{ 'is-checked': s2 }"
-        role="switch"
-        aria-label="默认关闭"
-        :aria-checked="s2"
-        @click="s2 = !s2"
-      >
-        <span class="mp-switch__thumb" />
-      </button>
-    </div>
-    <div class="mp-cell">
-      <span>禁用状态</span>
-      <button
-        type="button"
-        class="mp-switch is-checked is-disabled"
-        role="switch"
-        aria-label="禁用状态"
-        aria-checked="true"
-        disabled
-      >
-        <span class="mp-switch__thumb" />
-      </button>
-    </div>
-  </div>
-
-  <h3 class="mp-sec">异步控制 (loading)</h3>
-  <div class="mp-cell-group">
-    <div class="mp-cell">
-      <span>点击模拟异步请求</span>
-      <button
-        type="button"
-        class="mp-switch"
-        :class="{ 'is-checked': asyncVal }"
-        role="switch"
-        aria-label="异步开关"
-        :aria-checked="asyncVal"
-        :aria-busy="asyncLoading"
-        :disabled="asyncLoading"
-        @click="toggleAsync"
-      >
-        <span class="mp-switch__thumb">
-          <span
-            v-if="asyncLoading"
-            class="m-icon-glyph m-icon-loader-circle mp-spin"
-            aria-hidden="true"
-            style="font-size: 11px; color: var(--m-primary-color)"
-          />
-        </span>
-      </button>
-    </div>
+  <h3 class="m-demo-section-title">基础开关</h3>
+  <label class="mp-cell"
+    ><span>开启消息通知</span><DemoSwitch v-model="checked" aria-label="开启消息通知"
+  /></label>
+  <h3 class="m-demo-section-title">禁用与加载状态</h3>
+  <div class="mp-card switch-states">
+    <DemoSwitch :model-value="true" disabled aria-label="禁用开启态" /><button
+      type="button"
+      role="switch"
+      aria-checked="true"
+      aria-busy="true"
+      aria-label="加载中开关"
+      disabled
+      class="m-demo-switch is-checked loading-switch"
+    >
+      <span class="m-demo-switch__thumb"><i class="mp-spin" /></span>
+    </button>
   </div>
 </template>
+<style scoped>
+.switch-states {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+.loading-switch {
+  opacity: 1;
+}
+.loading-switch .m-demo-switch__thumb {
+  display: grid;
+  place-items: center;
+}
+.loading-switch i {
+  width: 10px;
+  height: 10px;
+  border: 1.5px solid var(--m-border-color);
+  border-top-color: var(--m-primary-color);
+  border-radius: 50%;
+}
+</style>

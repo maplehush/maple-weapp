@@ -1,253 +1,176 @@
 <script setup lang="ts">
-import { nextTick, onUnmounted, ref } from "vue";
-const offsets = ref([0, 0, 0]),
-  disabled = ref(false),
-  confirmation = ref(false),
-  deleted = ref(false),
-  message = ref(""),
-  dragging = ref(-1);
-let gesture: {
-    index: number;
-    x: number;
-    y: number;
-    start: number;
-    direction: string;
-    pointer: number;
-    el: HTMLElement;
-    left: number;
-    right: number;
-  } | null = null,
-  suppressUntil = 0;
-function start(e: PointerEvent, index: number) {
-  if (disabled.value || index === 2 || gesture) return;
-  const wrapper = e.currentTarget as HTMLElement;
+import { ref, inject, onBeforeUnmount } from 'vue';
+import { demoToastKey } from '../context';
+const toast = inject(demoToastKey),
+  offset = ref(0),
+  dragging = ref(false),
+  deleted = ref(false);
+let gesture:
+  | {
+      x: number;
+      y: number;
+      start: number;
+      direction: string;
+      pointer: number;
+      el: HTMLElement;
+    }
+  | undefined;
+let suppressUntil = 0;
+function start(e: PointerEvent) {
+  if (e.button !== 0 || (e.target as HTMLElement).closest('.swipe-actions')) return;
   gesture = {
-    index,
     x: e.clientX,
     y: e.clientY,
-    start: offsets.value[index],
-    direction: "",
+    start: offset.value,
+    direction: '',
     pointer: e.pointerId,
-    el: wrapper,
-    left: wrapper.querySelector<HTMLElement>(".swipe-left")?.offsetWidth || 0,
-    right: wrapper.querySelector<HTMLElement>(".swipe-right")?.offsetWidth || 0,
+    el: e.currentTarget as HTMLElement,
   };
 }
 function move(e: PointerEvent) {
-  if (!gesture || gesture.pointer !== e.pointerId) return;
-  const g = gesture,
-    dx = e.clientX - g.x,
-    dy = e.clientY - g.y;
-  if (!g.direction) {
-    if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
-    g.direction = Math.abs(dx) > Math.abs(dy) ? "horizontal" : "vertical";
+  if (!gesture || e.pointerId !== gesture.pointer) return;
+  const dx = e.clientX - gesture.x,
+    dy = e.clientY - gesture.y;
+  if (!gesture.direction) {
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) return;
+    gesture.direction = Math.abs(dx) > Math.abs(dy) ? 'horizontal' : 'vertical';
   }
-  if (g.direction !== "horizontal") return;
-  if (!g.el.hasPointerCapture(e.pointerId)) g.el.setPointerCapture(e.pointerId);
-  dragging.value = g.index;
-  offsets.value[g.index] = Math.max(-g.right, Math.min(g.left, g.start + dx));
+  if (gesture.direction !== 'horizontal') return;
+  gesture.el.setPointerCapture(e.pointerId);
+  dragging.value = true;
+  offset.value = Math.max(-160, Math.min(0, gesture.start + dx));
   e.preventDefault();
 }
 function finish(e: PointerEvent, cancel = false) {
   if (!gesture) return;
-  if (!cancel) move(e);
-  const g = gesture;
-  if (cancel) offsets.value[g.index] = g.start;
-  else if (g.direction === "horizontal") {
-    const offset = offsets.value[g.index];
-    offsets.value[g.index] =
-      offset > g.left * 0.35 ? g.left : -offset > g.right * 0.35 ? -g.right : 0;
-  }
-  if (g.direction === "horizontal") suppressUntil = Date.now() + 350;
-  gesture = null;
-  dragging.value = -1;
-  if (g.el.hasPointerCapture(g.pointer)) g.el.releasePointerCapture(g.pointer);
+  const current = gesture;
+  if (cancel) offset.value = current.start;
+  else if (current.direction === 'horizontal')
+    offset.value = offset.value < -56 ? -160 : 0;
+  if (current.direction === 'horizontal') suppressUntil = Date.now() + 350;
+  if (current.el.hasPointerCapture(current.pointer))
+    current.el.releasePointerCapture(current.pointer);
+  gesture = undefined;
+  dragging.value = false;
 }
-function click(index: number, position: string) {
-  if (index === 2 || disabled.value || Date.now() < suppressUntil) return;
-  if (index === 1 && position === "right") {
-    confirmation.value = true;
-    return;
-  }
-  if (position !== "cell" || offsets.value[index] === 0)
-    message.value =
-      position === "left"
-        ? "已收藏"
-        : position === "right"
-          ? "已删除"
-          : "点击主体";
-  offsets.value[index] = 0;
+function toggle() {
+  if (Date.now() < suppressUntil) return;
+  offset.value = offset.value ? 0 : -160;
 }
-function disable() {
-  dragging.value = -1;
-  if (gesture) {
-    offsets.value[gesture.index] = 0;
-    gesture = null;
-  }
-  offsets.value = [0, 0, 0];
+function favorite() {
+  if (Date.now() < suppressUntil) return;
+  offset.value = 0;
+  toast?.('已收藏', 'success');
 }
-async function confirm() {
+function remove() {
+  if (Date.now() < suppressUntil) return;
+  offset.value = 0;
   deleted.value = true;
-  confirmation.value = false;
-  offsets.value[1] = 0;
-  message.value = "已删除";
-  await nextTick();
+  toast?.('已删除（演示）');
 }
-onUnmounted(() => {
-  gesture = null;
+function reset() {
+  offset.value = 0;
+  deleted.value = false;
+}
+onBeforeUnmount(() => {
+  gesture = undefined;
 });
 </script>
 <template>
-  <label class="mp-cell"
-    ><span>禁用交互</span
-    ><input v-model="disabled" type="checkbox" @change="disable"
-  /></label>
-  <template
-    v-for="(title, index) in ['右滑收藏 / 左滑删除', '异步确认删除', '禁用态']"
-    :key="title"
-    ><h3 class="mp-sec">{{ title }}</h3>
-    <p v-if="index === 1 && deleted" class="swipe-deleted">已删除</p>
+  <h3 class="m-demo-section-title">左滑删除与收藏</h3>
+  <div v-if="!deleted" class="swipe-cell">
     <div
-      v-else
-      class="swipe-cell"
-      :class="{ disabled: disabled || index === 2 }"
+      class="swipe-wrapper"
+      :class="{ dragging }"
+      :style="{ transform: `translateX(${offset}px)` }"
+      @pointerdown="start"
+      @pointermove="move"
+      @pointerup="finish"
+      @pointercancel="finish($event, true)"
     >
-      <div
-        class="swipe-wrapper"
-        :class="{ dragging: dragging === index }"
-        :style="{ transform: `translate3d(${offsets[index]}px,0,0)` }"
-        @pointerdown="(e) => start(e, index)"
-        @pointermove="move"
-        @pointerup="(e) => finish(e)"
-        @pointercancel="(e) => finish(e, true)"
+      <button
+        type="button"
+        class="swipe-body"
+        aria-label="展开或收起快捷操作"
+        :aria-expanded="offset < 0"
+        @click="toggle"
       >
-        <button
-          v-if="index === 0"
-          class="swipe-left"
-          type="button"
-          :disabled="disabled"
-          @click="click(index, 'left')"
-        >
-          收藏</button
-        ><button
-          class="swipe-body"
-          type="button"
-          :disabled="disabled || index === 2"
-          @click="click(index, 'cell')"
-        >
-          {{
-            index === 0
-              ? "左右滑动此行"
-              : index === 1
-                ? "左滑后点击删除"
-                : "禁用手势与操作"
-          }}</button
-        ><button
-          class="swipe-right"
-          type="button"
-          :disabled="disabled || index === 2"
-          @click="click(index, 'right')"
-        >
-          删除
-        </button>
+        <span>左滑查看快捷操作</span><small>向左滑动</small>
+      </button>
+      <div class="swipe-actions">
+        <button type="button" class="favorite" @click="favorite">收藏</button
+        ><button type="button" class="delete" @click="remove">删除</button>
       </div>
-    </div></template
-  >
-  <p class="swipe-result">{{ message }}</p>
-  <div
-    v-if="confirmation"
-    class="swipe-confirm"
-    @keydown.esc="confirmation = false"
-  >
-    <section role="alertdialog" aria-label="确认删除" aria-modal="true">
-      <strong>确认删除</strong>
-      <p>删除后不可恢复，是否继续？</p>
-      <div class="mp-wrap-row">
-        <button
-          type="button"
-          class="mp-btn mp-btn--default"
-          @click="confirmation = false"
-        >
-          取消</button
-        ><button type="button" class="mp-btn mp-btn--primary" @click="confirm">
-          确认删除
-        </button>
-      </div>
-    </section>
+    </div>
   </div>
+  <div v-else class="mp-card">
+    <p role="status">该示例条目已删除</p>
+    <button type="button" class="reset" @click="reset">重置</button>
+  </div>
+  <p class="swipe-hint">向左拖动，或点击列表项展开操作。</p>
 </template>
 <style scoped>
 .swipe-cell {
-  position: relative;
   overflow: hidden;
-  border-radius: 8px;
-  width: 100%;
+  position: relative;
+  border-radius: 12px;
   touch-action: pan-y;
   user-select: none;
 }
 .swipe-wrapper {
   position: relative;
   width: 100%;
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 220ms var(--m-motion-ease-out);
 }
 .swipe-wrapper.dragging {
   transition: none;
 }
 .swipe-body {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  padding: 18px 12px;
-  text-align: left;
-  background: var(--m-bg-container);
-  font-size: 13px;
-}
-.swipe-left,
-.swipe-right {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  padding: 0 20px;
-  color: white;
-  background: var(--m-danger-color);
-  font-size: 13px;
-  white-space: nowrap;
-}
-.swipe-left {
-  left: 0;
-  transform: translateX(-100%);
-  background: var(--m-primary-color);
-}
-.swipe-right {
-  right: 0;
-  transform: translateX(100%);
-}
-.disabled {
-  opacity: 0.6;
-}
-.swipe-result,
-.swipe-deleted {
-  font-size: 12px;
-  margin-top: 20px;
-  color: var(--m-text-secondary);
-}
-.swipe-confirm {
-  position: absolute;
-  inset: 0;
-  z-index: 60;
-  background: var(--m-bg-overlay);
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-.swipe-confirm section {
-  padding: 24px;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 58px;
+  padding: 18px 12px;
   background: var(--m-bg-container);
-  border-radius: 12px;
-  font-size: 14px;
+  font-size: 12px;
+  text-align: left;
 }
-.swipe-confirm p {
-  margin: 16px 0;
+.swipe-body small {
+  font-size: 10px;
+  color: var(--m-text-secondary);
+  flex: none;
+}
+.swipe-actions {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  width: 160px;
+}
+.swipe-actions button {
+  width: 80px;
+  height: 100%;
+  color: #fff;
+  font-size: 13px;
+}
+.favorite {
+  background: var(--m-primary-color);
+}
+.delete {
+  background: var(--m-danger-color);
+}
+.swipe-hint,
+.mp-card p {
+  font-size: 11px;
+  color: var(--m-text-secondary);
+  margin-top: 14px;
+}
+.reset {
+  font-size: 12px;
+  color: var(--m-primary-color);
+  margin-top: 10px;
 }
 </style>

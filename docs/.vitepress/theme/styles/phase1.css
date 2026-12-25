@@ -1,0 +1,149 @@
+/* ==========================================================================
+   1. 1920px 满宽容器 + 自适应手机预览模型
+   ========================================================================== */
+:root {
+  --m-shell-max-width: 100%;
+  --m-sidebar-width: 248px;
+  --m-toc-width: 168px;
+  --m-preview-col-width: clamp(380px, 23vw, 460px);
+  --m-phone-width: clamp(328px, 20vw, 390px);
+  --m-phone-height: min(clamp(640px, calc(100dvh - 148px), 812px), calc(100dvh - 170px));
+}
+
+@media (min-width: 2200px) {
+  :root {
+    --m-shell-max-width: 2160px;
+  }
+}
+
+.m-nav-inner,
+.m-topbar-inner,
+.m-doc-shell,
+.m-workspace {
+  width: 100%;
+  max-width: var(--m-shell-max-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 中间正文区保持舒适阅读宽度 */
+.m-doc-article {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+/* 右侧预览栏与手机机身自适应 */
+.m-sim-slot {
+  width: var(--m-preview-col-width);
+  flex-shrink: 0;
+}
+
+.m-iphone-frame {
+  width: var(--m-phone-width);
+  height: var(--m-phone-height);
+  margin: 0 auto;
+}
+:root {
+  /* VitePress 官方品牌色变量 */
+  --vp-c-brand-1: #1677ff;
+  --vp-c-brand-2: #4096ff;
+  --vp-c-brand-3: #0958d9;
+  --vp-c-brand-soft: rgb(22 119 255 / 12%);
+
+  /* Maple 文档站与 H5 预览器主色 Token */
+  --m-primary-color: #1677ff;
+  --m-primary-hover: #4096ff;
+  --m-primary-active: #0958d9;
+  --m-primary-rgb: 22 119 255;
+  --m-primary-soft: rgb(22 119 255 / 10%);
+}
+.m-iphone-screen *,
+.m-iphone-screen *::before,
+.m-iphone-screen *::after {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 鼠标点击不显示浏览器默认蓝色焦点框，保留键盘 Tab 无障碍焦点 */
+.m-iphone-screen :focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+/* 统一的 H5 预览区 Switch 样式（替代原生 checkbox） */
+.m-demo-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 40px;
+  height: 22px;
+  padding: 2px;
+  border-radius: 999px;
+  background-color: #d9dde5;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  flex-shrink: 0;
+}
+
+.m-demo-switch.is-checked {
+  background-color: var(--m-primary-color, #1677ff);
+}
+
+.m-demo-switch__thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 16%);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m-demo-switch.is-checked .m-demo-switch__thumb {
+  transform: translateX(18px);
+}
+.m-iphone-screen :is(.m-demo-section-title, .mp-sec) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 16px 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--m-text-primary, #1f2329);
+}
+
+.m-iphone-screen :is(.m-demo-section-title, .mp-sec)::before {
+  content: '';
+  width: 3px;
+  height: 13px;
+  border-radius: 999px;
+  background-color: var(--m-primary-color, #1677ff);
+  flex-shrink: 0;
+}
+.m-demo-switch { box-sizing:border-box; }
+.m-demo-switch:disabled { opacity:.45; cursor:not-allowed; }
+.m-demo-switch:focus-visible { outline:2px solid var(--m-primary-color); outline-offset:3px; }
+.m-iphone-screen label:has(> .m-demo-switch) { display:inline-flex; align-items:center; gap:6px; }
+.m-sim-shell { padding:0; height:auto; min-height:0; overflow:visible; }
+.m-sim-toolbar { width:var(--m-phone-width); max-width:100%; flex-shrink:0; }
+.m-iphone-frame { max-width:100%; }
+.m-doc-article pre code { white-space:pre-wrap; overflow-wrap:anywhere; }
+@media (min-width:1081px) {
+  .m-sidebar-shell { flex:0 0 var(--m-sidebar-width); }
+  .m-sidebar { width:var(--m-sidebar-width); }
+  .m-sim-slot { box-sizing:border-box; flex:0 0 var(--m-preview-col-width); padding:16px; }
+}
+@media (min-width:1441px) { .m-toc-col { width:var(--m-toc-width); } }
+@media (max-width:1080px) {
+  .m-mobile-preview .m-iphone-frame { width:min(var(--m-phone-width), calc(100vw - 40px)); height:min(812px, calc(100dvh - 150px)); }
+  .m-mobile-preview .m-sim-toolbar { width:min(var(--m-phone-width), calc(100vw - 40px)); }
+}
+
+.m-iphone-screen.mp-screen { --m-primary-color-hover:var(--m-primary-hover); --m-primary-color-active:var(--m-primary-active); --m-primary-color-light:rgb(var(--m-primary-rgb) / 10%); }
+.m-iphone-screen .mp-sec { color:var(--m-text-primary); }
+.m-iphone-screen button[role="checkbox"] { width:100%; text-align:left; }
+
+.m-iphone-screen :is(button.mp-cell,button.m-demo-cell) { width:100%; box-sizing:border-box; text-align:left; border-radius:10px; background:var(--m-bg-container); }
+.m-iphone-screen .mp-cell-group { overflow:hidden; border-radius:12px; background:var(--m-bg-container); }
+.m-iphone-screen .mp-cell-group > button { border-radius:0; }
+.m-iphone-screen :is(button,label):focus-within:not(:has(:focus-visible)):not(:focus-visible) { outline:none; box-shadow:none; }

@@ -1,6 +1,6 @@
 :root {
-  --m-doc-primary: #2563eb;
-  --m-doc-primary-rgb: 37, 99, 235;
+  --m-doc-primary: #1677ff;
+  --m-doc-primary-rgb: 22, 119, 255;
   --m-doc-bg: #ffffff;
   --m-doc-bg-soft: #f7f8fa;
   --m-doc-border: #ebedf0;
@@ -754,9 +754,9 @@ html.dark {
   --m-shell-max-width: 100%;
 }
 
-@media (min-width: 1800px) {
+@media (min-width: 2200px) {
   :root {
-    --m-shell-max-width: 1720px;
+    --m-shell-max-width: 2160px;
   }
 }
 

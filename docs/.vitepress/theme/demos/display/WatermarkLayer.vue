@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { computed, inject, onMounted, onBeforeUnmount, ref, watch } from "vue";
+import { computed, inject, onMounted, onBeforeUnmount, ref, watch } from 'vue';
 import {
   watermarkConfig,
   watermarkOpacity,
   prepareWatermark,
   paintWatermarkText,
-} from "../../../../../src/common/utils/watermark";
-import { demoScreenKey } from "../context";
+} from '../../../../../src/common/utils/watermark';
+import { demoScreenKey } from '../context';
 const props = withDefaults(
   defineProps<{
     content: string | string[];
@@ -14,21 +14,28 @@ const props = withDefaults(
     rotate?: number;
     fullPage?: boolean;
     opacity?: number;
+    fontColor?: string;
   }>(),
-  { image: "", rotate: -22, fullPage: false, opacity: 1 },
+  {
+    image: '',
+    rotate: -22,
+    fullPage: false,
+    opacity: 1,
+    fontColor: 'rgba(128,128,128,.3)',
+  },
 );
 const emit = defineEmits<{ error: [code: string] }>();
 const screen = inject(demoScreenKey),
   target = computed(() => screen?.value),
-  background = ref(""),
-  size = ref("160px 104px");
+  background = ref(''),
+  size = ref('160px 104px');
 let revision = 0,
   cleanup: (() => void) | undefined;
 function render() {
   const rev = ++revision;
   cleanup?.();
   cleanup = undefined;
-  background.value = "";
+  background.value = '';
   const cfg = watermarkConfig(
     {
       content: props.content,
@@ -38,28 +45,28 @@ function render() {
       gapY: 40,
       rotate: props.rotate,
       fontSize: 14,
-      fontColor: "rgba(128,128,128,.3)",
+      fontColor: props.fontColor,
     },
     window.devicePixelRatio,
   );
   if (!props.image && !cfg.lines.length) return;
   try {
-    const canvas = document.createElement("canvas");
+    const canvas = document.createElement('canvas');
     canvas.width = Math.ceil(cfg.tileW * cfg.dpr);
     canvas.height = Math.ceil(cfg.tileH * cfg.dpr);
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext('2d');
     if (!ctx) {
-      emit("error", "context-unavailable");
+      emit('error', 'context-unavailable');
       return;
     }
     prepareWatermark(ctx, cfg);
     const commit = () => {
       if (rev !== revision) return;
       try {
-        background.value = canvas.toDataURL("image/png");
+        background.value = canvas.toDataURL('image/png');
         size.value = `${cfg.tileW}px ${cfg.tileH}px`;
       } catch {
-        emit("error", "export-failed");
+        emit('error', 'export-failed');
       }
     };
     if (props.image) {
@@ -68,20 +75,14 @@ function render() {
         img.onload = null;
         img.onerror = null;
       };
-      img.crossOrigin = "anonymous";
+      img.crossOrigin = 'anonymous';
       img.onload = () => {
         if (rev !== revision) return;
-        ctx.drawImage(
-          img,
-          -cfg.width / 2,
-          -cfg.height / 2,
-          cfg.width,
-          cfg.height,
-        );
+        ctx.drawImage(img, -cfg.width / 2, -cfg.height / 2, cfg.width, cfg.height);
         commit();
       };
       img.onerror = () => {
-        if (rev === revision) emit("error", "image-load-failed");
+        if (rev === revision) emit('error', 'image-load-failed');
       };
       img.src = props.image;
     } else {
@@ -89,13 +90,13 @@ function render() {
       commit();
     }
   } catch {
-    emit("error", "render-failed");
+    emit('error', 'render-failed');
   }
 }
 onMounted(render);
-watch(() => [props.content, props.image, props.rotate], render, {
+watch(() => [props.content, props.image, props.rotate, props.fontColor], render, {
   deep: true,
-  flush: "post",
+  flush: 'post',
 });
 onBeforeUnmount(() => {
   revision++;

@@ -1,77 +1,77 @@
 <script setup lang="ts">
-import { ref, onBeforeUnmount } from "vue";
-const type = ref("primary"),
-  message = ref(""),
-  persistent = ref(false),
-  duration = ref(2500);
+import { ref, inject, onBeforeUnmount } from 'vue';
+import { demoScreenKey } from '../context';
+const screen = inject(demoScreenKey),
+  type = ref('primary'),
+  message = ref('');
+const labels: Record<string, string> = {
+  primary: '主要通知',
+  success: '成功通知',
+  warning: '警告通知',
+  danger: '危险通知',
+};
 let timer: ReturnType<typeof setTimeout> | undefined;
-function clear() {
-  clearTimeout(timer);
-  message.value = "";
-}
 function show(value: string) {
-  clear();
+  clearTimeout(timer);
   type.value = value;
-  message.value = "这是一条消息通知";
-  const delay = Number(duration.value);
-  if (!persistent.value && Number.isFinite(delay) && delay > 0)
-    timer = setTimeout(clear, Math.min(delay, 60000));
+  message.value = labels[value];
+  timer = setTimeout(() => (message.value = ''), 2500);
 }
-onBeforeUnmount(clear);
+onBeforeUnmount(() => clearTimeout(timer));
 </script>
 <template>
-  <div class="notify-demo">
-    <label
-      >通知时长（ms）<input
-        v-model.number="duration"
-        aria-label="通知时长"
-        type="number"
-        min="0"
-        step="500" /></label
-    ><label><input v-model="persistent" type="checkbox" />常驻通知</label
-    ><button
+  <h3 class="m-demo-section-title">不同语义类型</h3>
+  <div class="mp-cell-group">
+    <button
       v-for="value in ['primary', 'success', 'warning', 'danger']"
       :key="value"
+      type="button"
+      class="mp-cell is-clickable"
       @click="show(value)"
     >
-      {{ value }}
+      <span>{{ labels[value] }}</span
+      ><span>›</span>
     </button>
-    <div v-if="message" class="banner" :class="type" role="status">
-      {{ message }}<button aria-label="关闭通知" @click="clear">×</button>
-    </div>
   </div>
+  <Teleport v-if="screen" :to="screen"
+    ><Transition name="notify"
+      ><div v-if="message" :key="type" class="notify-banner" :class="type" role="status">
+        {{ message }}
+      </div></Transition
+    ></Teleport
+  >
 </template>
 <style scoped>
-.notify-demo {
-  padding: 16px;
-  position: relative;
-  min-height: 180px;
-}
-.notify-demo > button {
-  padding: 10px;
-  border: 1px solid var(--m-border-color);
-  margin: 6px;
-  border-radius: 8px;
-}
-.banner {
+.notify-banner {
   position: absolute;
-  top: 0;
+  top: 82px;
   left: 0;
   right: 0;
-  padding: 12px;
-  color: white;
+  z-index: 55;
+  padding: 12px 16px;
   background: var(--m-primary-color);
-  display: flex;
-  justify-content: space-between;
-  z-index: 5;
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
 }
-.success {
+.notify-banner.success {
   background: var(--m-success-color);
 }
-.warning {
+.notify-banner.warning {
   background: var(--m-warning-color);
 }
-.danger {
+.notify-banner.danger {
   background: var(--m-danger-color);
+}
+.notify-enter-active,
+.notify-leave-active {
+  transition:
+    opacity 220ms,
+    transform 220ms var(--m-motion-ease-out);
+}
+.notify-enter-from,
+.notify-leave-to {
+  opacity: 0;
+  transform: translateY(-100%);
 }
 </style>

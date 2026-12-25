@@ -1,99 +1,56 @@
 <script setup lang="ts">
-import { computed, inject, ref } from 'vue';
-
+import { inject } from 'vue';
+import { withBase } from 'vitepress';
 import { demoToastKey } from '../context';
-
 const toast = inject(demoToastKey);
-const people = ['A', 'B', 'C', 'D', 'E'];
-const colors = ['#2563eb', '#c2410c', '#047857', '#6d28d9', '#be185d'];
-const max = ref(3);
-const leftUp = ref(false);
-const visible = computed(() => people.slice(0, max.value));
 </script>
-
 <template>
-  <h3 class="mp-sec">头像溢出与叠放</h3>
-  <div class="mp-card avatar-group-demo">
-    <span
-      v-for="(person, i) in visible"
-      :key="person"
-      class="group-avatar"
-      :style="{
-        background: colors[i],
-        zIndex: leftUp ? people.length - i : i + 1,
-      }"
-      >{{ person }}</span
-    >
-    <button
-      v-if="max < people.length"
+  <h3 class="m-demo-section-title">头像组（AvatarGroup）</h3>
+  <div class="mp-card avatar-group">
+    <img
+      v-for="index in 2"
+      :key="index"
+      :src="withBase('/images/demos/avatar-' + index + '.jpg')"
+      :alt="'成员 ' + index"
+    /><span class="letter">A</span
+    ><button
       type="button"
-      class="group-avatar overflow-avatar"
-      :style="{ zIndex: leftUp ? 0 : people.length + 1 }"
-      :aria-label="`查看其余 ${people.length - max} 位成员`"
-      @click="toast?.(`还有 ${people.length - max} 位成员`)"
+      aria-label="查看其余 2 位成员"
+      @click="toast?.('还有 2 位成员')"
     >
-      +{{ people.length - max }}
+      +2
     </button>
   </div>
-  <div class="mp-cell">
-    <span>最多显示</span>
-    <div class="mp-wrap-row">
-      <button
-        type="button"
-        class="mp-btn mp-btn--default mp-btn--sm"
-        aria-label="减少可见头像"
-        :disabled="max <= 2"
-        @click="max--"
-      >
-        −
-      </button>
-      <output aria-label="可见头像上限">{{ max }}</output>
-      <button
-        type="button"
-        class="mp-btn mp-btn--default mp-btn--sm"
-        aria-label="增加可见头像"
-        :disabled="max >= 5"
-        @click="max++"
-      >
-        +
-      </button>
-    </div>
-  </div>
-  <button
-    type="button"
-    class="mp-btn mp-btn--default mp-btn--sm"
-    :aria-pressed="leftUp"
-    @click="leftUp = !leftUp"
-  >
-    {{ leftUp ? 'left-up' : 'right-up' }}
-  </button>
 </template>
-
 <style scoped>
-.avatar-group-demo {
+.avatar-group {
   display: flex;
   align-items: center;
-  padding: 18px;
-  margin-bottom: 12px;
+  padding: 20px;
 }
-.group-avatar {
-  display: grid;
-  flex: none;
-  position: relative;
-  place-items: center;
-  width: 44px;
-  height: 44px;
+.avatar-group > * {
+  width: 36px;
+  height: 36px;
+  object-fit: cover;
   border-radius: 50%;
   box-shadow: 0 0 0 2px var(--m-bg-container);
-  color: white;
-  font-size: 14px;
-  font-weight: 600;
+  position: relative;
 }
-.group-avatar + .group-avatar {
+.avatar-group > * + * {
   margin-left: -8px;
 }
-.overflow-avatar {
-  color: var(--m-primary-color);
+.avatar-group span,
+.avatar-group button {
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+}
+.letter {
+  background: var(--m-primary-color);
+  color: #fff;
+}
+.avatar-group button {
   background: var(--m-primary-color-light);
+  color: var(--m-primary-color);
 }
 </style>

@@ -1,48 +1,87 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-
-const variant = ref<'outlined' | 'filled' | 'solid'>('outlined');
-const presets = [
-  { name: 'blue', c: '#1677ff', bg: '#e6f4ff', bd: '#91caff' },
-  { name: 'cyan', c: '#0891b2', bg: '#ecfeff', bd: '#67e8f9' },
-  { name: 'green', c: '#00a870', bg: '#e8fbf3', bd: '#7ce6be' },
-  { name: 'orange', c: '#fa541c', bg: '#fff2e8', bd: '#ffbb96' },
-  { name: 'red', c: '#e11d48', bg: '#fff1f2', bd: '#fda4af' },
-  { name: 'purple', c: '#722ed1', bg: '#f9f0ff', bd: '#d3adf7' },
-  { name: 'magenta', c: '#eb2f96', bg: '#fff0f6', bd: '#ffadd2' },
+const visible = ref([true, true]);
+const tags = [
+  { text: '浅底标签', kind: 'filled', color: 'primary' },
+  { text: '实心标签', kind: 'solid', color: 'primary' },
+  { text: '描边标签', kind: 'outlined', color: 'primary' },
+  { text: '成功', kind: 'filled', color: 'success' },
+  { text: '警告', kind: 'filled', color: 'warning' },
+  { text: '危险', kind: 'filled', color: 'danger' },
 ];
 </script>
-
 <template>
-  <div class="mp-sec"><span class="num">01</span> 切换形态 (variant)</div>
-  <div style="display: flex; gap: 6px; margin-bottom: 12px">
-    <button
-      v-for="v in ['outlined', 'filled', 'solid'] as const"
-      :key="v"
-      type="button"
-      class="mp-btn mp-btn--sm"
-      :class="variant === v ? 'mp-btn--primary' : 'mp-btn--default'"
-      :aria-pressed="variant === v"
-      style="flex: 1"
-      @click="variant = v"
-    >
-      {{ v }}
-    </button>
-  </div>
-
-  <div class="mp-sec"><span class="num">02</span> 7 组精选预设色</div>
-  <div style="display: flex; flex-wrap: wrap; gap: 8px">
+  <h3 class="m-demo-section-title">语义色与形态</h3>
+  <div class="mp-card mp-wrap-row">
     <span
-      v-for="p in presets"
-      :key="p.name"
-      class="mp-tag"
-      :style="{
-        color: variant === 'solid' ? '#fff' : `var(--m-preset-${p.name})`,
-        background: `var(--m-preset-${p.name}${variant === 'solid' ? '' : '-bg'})`,
-        border: `1px solid ${variant === 'filled' ? 'transparent' : `var(--m-preset-${p.name}${variant === 'solid' ? '' : '-border'})`}`,
-      }"
+      v-for="tag in tags"
+      :key="tag.text"
+      class="tag"
+      :class="[tag.kind, tag.color]"
+      >{{ tag.text }}</span
     >
-      {{ p.name }}
-    </span>
+  </div>
+  <h3 class="m-demo-section-title">可关闭标签</h3>
+  <div class="mp-card mp-wrap-row">
+    <span
+      v-for="(shown, index) in visible"
+      v-show="shown"
+      :key="index"
+      class="tag filled primary"
+      >可关闭标签 {{ index + 1
+      }}<button
+        type="button"
+        :aria-label="'关闭标签 ' + (index + 1)"
+        @click="visible[index] = false"
+      >
+        ×
+      </button></span
+    ><button type="button" class="reset" @click="visible = [true, true]">重置</button>
   </div>
 </template>
+<style scoped>
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  font-size: 11px;
+}
+.primary {
+  --tag-color: var(--m-primary-color);
+  --tag-bg: var(--m-primary-color-light);
+}
+.success {
+  --tag-color: var(--m-success-color);
+  --tag-bg: rgb(var(--m-success-rgb)/12%);
+}
+.warning {
+  --tag-color: var(--m-warning-color);
+  --tag-bg: rgb(var(--m-warning-rgb)/12%);
+}
+.danger {
+  --tag-color: var(--m-danger-color);
+  --tag-bg: rgb(var(--m-danger-rgb)/12%);
+}
+.filled {
+  color: var(--tag-color);
+  background: var(--tag-bg);
+}
+.solid {
+  color: #fff;
+  background: var(--tag-color);
+}
+.outlined {
+  color: var(--tag-color);
+  border-color: var(--tag-color);
+}
+.tag button {
+  font-size: 14px;
+}
+.reset {
+  font-size: 11px;
+  color: var(--m-primary-color);
+}
+</style>

@@ -1,88 +1,71 @@
 <script setup lang="ts">
-import { inject, ref } from 'vue';
-import { demoToastKey } from '../context';
-const toast = inject(demoToastKey);
-const closed = ref(false);
-const messages = [
-  { theme: 'info', text: 'maple-weapp 基于纯原生 TS + Sass，零运行时依赖。' },
-  { theme: 'warning', text: '当前处于本地开发模式，可关闭本条通知。' },
-  { theme: 'danger', text: '网络连接已断开，请检查网络设置后重试。' },
-  { theme: 'success', text: '内容已加载，可以继续操作。' },
-];
+import { ref } from 'vue';
+const visible = ref(true);
 </script>
 <template>
-  <h3 class="mp-sec">语义色阶</h3>
-  <template v-for="message in messages" :key="message.theme">
-    <div
-      v-if="message.theme !== 'warning' || !closed"
-      class="notice"
-      :class="message.theme"
-    >
-      <span
-        class="m-icon-glyph"
-        :class="message.theme === 'danger' ? 'm-icon-wifi-off' : 'm-icon-info'"
-        aria-hidden="true"
-      />
-      <span>{{ message.text }}</span>
-      <button
-        v-if="message.theme === 'warning'"
-        type="button"
-        aria-label="关闭通告"
-        @click="closed = true"
+  <h3 class="m-demo-section-title">滚动通告与可关闭</h3>
+  <div class="notice info">
+    <i class="m-icon-glyph m-icon-info" aria-hidden="true" />
+    <div class="notice-window">
+      <span class="notice-marquee"
+        >maple-weapp v2.1.0 正式发布，现已包含 68 套组件（80 个原生组件）。</span
       >
-        <span class="m-icon-glyph m-icon-x" aria-hidden="true" />
-      </button>
     </div>
-  </template>
-  <h3 class="mp-sec">跳转与多行折行</h3>
-  <button
-    class="notice info notice-link"
-    type="button"
-    @click="toast?.('已触发通告栏操作')"
-  >
-    查看组件设计与交互说明
-    <span class="m-icon-glyph m-icon-chevron-right" aria-hidden="true" />
-  </button>
-  <div class="notice warning">较长的通告会自动折行，便于完整阅读提示内容。</div>
+  </div>
+  <div v-if="visible" class="notice warning">
+    <i class="m-icon-glyph m-icon-circle-alert" aria-hidden="true" /><span
+      >系统将于今晚 23:00 进行例行维护，请提前保存数据。</span
+    ><button type="button" aria-label="关闭维护通告" @click="visible = false">×</button>
+  </div>
 </template>
 <style scoped>
 .notice {
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 9px 12px;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  margin-bottom: 10px;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 10px;
   font-size: 12px;
   line-height: 1.5;
+  margin-bottom: 14px;
 }
-.notice > span:not(.m-icon-glyph) {
+.notice > i,
+.notice > button {
+  flex: none;
+}
+.notice > span {
   flex: 1;
 }
-.notice-link {
-  width: 100%;
-  justify-content: space-between;
-  text-align: left;
-}
 .info {
-  color: var(--m-primary-color);
   background: var(--m-primary-color-light);
-  border-color: var(--m-primary-color-border);
+  color: var(--m-primary-color);
 }
 .warning {
+  background: rgb(var(--m-warning-rgb) / 12%);
   color: var(--m-warning-color);
-  background: var(--m-warning-bg);
-  border-color: var(--m-warning-border);
 }
-.danger {
-  color: var(--m-danger-color);
-  background: var(--m-danger-bg);
-  border-color: var(--m-danger-border);
+.notice-window {
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
 }
-.success {
-  color: var(--m-success-color);
-  background: var(--m-success-bg);
-  border-color: var(--m-success-border);
+.notice-marquee {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marquee 14s linear infinite;
+}
+@keyframes marquee {
+  0%,
+  15% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notice-marquee {
+    animation: none;
+  }
 }
 </style>

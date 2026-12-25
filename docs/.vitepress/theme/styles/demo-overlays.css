@@ -43,7 +43,7 @@
 }
 
 .m-demo-cell:hover {
-  border-color: var(--vp-c-brand-1, #2563eb);
+  border-color: var(--vp-c-brand-1, #1677ff);
 }
 
 .m-demo-arrow {
@@ -197,7 +197,7 @@
 }
 
 .m-h5-dialog__btn--primary {
-  color: var(--vp-c-brand-1, #2563eb);
+  color: var(--vp-c-brand-1, #1677ff);
   font-weight: 600;
 }
 
@@ -267,8 +267,8 @@
   width: 36px;
   height: 36px;
   border-radius: 10px;
-  background: rgb(37 99 235 / 12%);
-  color: var(--vp-c-brand-1, #2563eb);
+  background: rgb(22 119 255 / 12%);
+  color: var(--vp-c-brand-1, #1677ff);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -293,7 +293,7 @@
   border: 0;
   padding: 0;
   background: transparent;
-  color: var(--vp-c-brand-1, #2563eb);
+  color: var(--vp-c-brand-1, #1677ff);
   font-size: 13px;
   cursor: pointer;
 }
@@ -303,8 +303,8 @@
   padding: 6px 10px;
   border-radius: 8px;
   font-size: 11px;
-  color: var(--vp-c-brand-1, #2563eb);
-  background: rgb(37 99 235 / 10%);
+  color: var(--vp-c-brand-1, #1677ff);
+  background: rgb(22 119 255 / 10%);
 }
 
 .m-h5-privacy__actions {
@@ -329,7 +329,7 @@
 
 .m-h5-btn--primary {
   width: 100%;
-  background: var(--vp-c-brand-1, #2563eb);
+  background: var(--vp-c-brand-1, #1677ff);
   color: #ffffff;
 }
 
@@ -399,10 +399,10 @@
   overscroll-behavior: contain;
 }
 .m-h5-privacy__badge {
-  background: rgb(var(--m-primary-rgb, 37 99 235) / 12%);
+  background: rgb(var(--m-primary-rgb, 22 119 255) / 12%);
 }
 .m-h5-privacy__hint {
-  background: rgb(var(--m-primary-rgb, 37 99 235) / 10%);
+  background: rgb(var(--m-primary-rgb, 22 119 255) / 10%);
 }
 @media (prefers-reduced-motion: reduce) {
   .m-fade-enter-active,
