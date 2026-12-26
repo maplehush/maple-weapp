@@ -22,16 +22,8 @@
 
 ```xml
 <m-cell-group inset="{{true}}">
-  <m-cell
-    title="基础动作面板"
-    is-link="{{true}}"
-    bind:click="onOpenBase"
-  />
-  <m-cell
-    title="带描述与危险项"
-    is-link="{{true}}"
-    bind:click="onOpenDanger"
-  />
+  <m-cell title="基础动作面板" is-link="{{true}}" bind:click="onOpenBase" />
+  <m-cell title="带描述与危险项" is-link="{{true}}" bind:click="onOpenDanger" />
 </m-cell-group>
 
 <m-action-sheet

@@ -20,14 +20,8 @@
 
 ```xml
 <m-load-more status="loading" />
-<m-load-more
-  status="no-more"
-  no-more-text="没有更多内容了"
-/>
-<m-load-more
-  status="error"
-  bind:retry="onRetry"
-/>
+<m-load-more status="no-more" no-more-text="没有更多内容了" />
+<m-load-more status="error" bind:retry="onRetry" />
 ```
 
 ```ts

@@ -65,17 +65,8 @@
 通过 `error-message` 展示错误提示，通过 `disabled` 禁用输入。
 
 ```xml
-<m-input
-  label="邮箱"
-  value="invalid-email"
-  status="error"
-  error-message="请输入正确的邮箱格式"
-/>
-<m-input
-  label="邀请码"
-  value="MAPLE2026"
-  disabled="{{true}}"
-/>
+<m-input label="邮箱" value="invalid-email" status="error" error-message="请输入正确的邮箱格式" />
+<m-input label="邀请码" value="MAPLE2026" disabled="{{true}}" />
 ```
 
 ```ts

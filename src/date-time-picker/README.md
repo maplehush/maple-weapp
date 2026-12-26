@@ -20,12 +20,7 @@
 设置 `mode="date"` 弹出年月日滚轮选择器。
 
 ```xml
-<m-cell
-  title="选择日期"
-  value="{{dateText}}"
-  is-link="{{true}}"
-  bind:click="onOpenDate"
-/>
+<m-cell title="选择日期" value="{{dateText}}" is-link="{{true}}" bind:click="onOpenDate" />
 
 <m-date-time-picker
   visible="{{visible}}"

@@ -21,17 +21,8 @@
 纵向模式需指定 `height`，即使设置 `indicator="{{true}}"` 也不会显示底部指示条。
 
 ```xml
-<m-scroll-list
-  height="360rpx"
-  bind:bottom="onReachBottom"
->
-  <view
-    wx:for="{{list}}"
-    wx:key="id"
-    class="item"
-  >
-    {{item.title}}
-  </view>
+<m-scroll-list height="360rpx" bind:bottom="onReachBottom">
+  <view wx:for="{{list}}" wx:key="id" class="item">{{item.title}}</view>
 </m-scroll-list>
 ```
 
@@ -47,13 +38,7 @@
   indicator-bar-width="{{32}}"
   bind:right="onReachRight"
 >
-  <view
-    wx:for="{{cards}}"
-    wx:key="id"
-    class="card"
-  >
-    {{item.name}}
-  </view>
+  <view wx:for="{{cards}}" wx:key="id" class="card">{{item.name}}</view>
 </m-scroll-list>
 ```
 
@@ -62,17 +47,8 @@
 设置 `indicator="{{false}}"` 隐藏底部指示条，适合横向标签栏场景。
 
 ```xml
-<m-scroll-list
-  direction="horizontal"
-  indicator="{{false}}"
->
-  <view
-    wx:for="{{tags}}"
-    wx:key="*this"
-    class="tag"
-  >
-    {{item}}
-  </view>
+<m-scroll-list direction="horizontal" indicator="{{false}}">
+  <view wx:for="{{tags}}" wx:key="*this" class="tag">{{item}}</view>
 </m-scroll-list>
 ```
 

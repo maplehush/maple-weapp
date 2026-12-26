@@ -20,12 +20,7 @@
 单独使用 `<m-checkbox>` 实现协议勾选等二选一场景。
 
 ```xml
-<m-checkbox
-  value="{{agree}}"
-  bind:change="onAgreeChange"
->
-  我已阅读并同意用户协议
-</m-checkbox>
+<m-checkbox value="{{agree}}" bind:change="onAgreeChange">我已阅读并同意用户协议</m-checkbox>
 ```
 
 ### 复选框组
@@ -33,26 +28,11 @@
 配合 `<m-checkbox-group>` 管理多选数组状态。
 
 ```xml
-<m-checkbox-group
-  value="{{selected}}"
-  bind:change="onGroupChange"
->
-  <m-checkbox
-    name="native"
-    label="纯原生零依赖"
-  />
-  <m-checkbox
-    name="token"
-    label="三级 CSS Token"
-  />
-  <m-checkbox
-    name="icon"
-    label="Lucide 按需子集图标"
-  />
-  <m-checkbox
-    name="mode"
-    label="受控 / 非受控双模式"
-  />
+<m-checkbox-group value="{{selected}}" bind:change="onGroupChange">
+  <m-checkbox name="native" label="纯原生零依赖" />
+  <m-checkbox name="token" label="三级 CSS Token" />
+  <m-checkbox name="icon" label="Lucide 按需子集图标" />
+  <m-checkbox name="mode" label="受控 / 非受控双模式" />
 </m-checkbox-group>
 ```
 
@@ -61,11 +41,7 @@
 通过 `shape="round"` 切换为圆形复选框。
 
 ```xml
-<m-checkbox
-  value="{{true}}"
-  shape="round"
-  label="圆形复选框"
-/>
+<m-checkbox value="{{true}}" shape="round" label="圆形复选框" />
 ```
 
 ### 禁用状态
@@ -73,16 +49,8 @@
 通过 `disabled` 禁止勾选或取消操作。
 
 ```xml
-<m-checkbox
-  value="{{true}}"
-  disabled="{{true}}"
-  label="禁用已选"
-/>
-<m-checkbox
-  value="{{false}}"
-  disabled="{{true}}"
-  label="禁用未选"
-/>
+<m-checkbox value="{{true}}" disabled="{{true}}" label="禁用已选" />
+<m-checkbox value="{{false}}" disabled="{{true}}" label="禁用未选" />
 ```
 
 

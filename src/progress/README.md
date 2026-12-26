@@ -20,14 +20,8 @@
 
 ```xml
 <m-progress percentage="{{65}}" />
-<m-progress
-  percentage="{{100}}"
-  status="success"
-/>
-<m-progress
-  percentage="{{40}}"
-  status="error"
-/>
+<m-progress percentage="{{100}}" status="success" />
+<m-progress percentage="{{40}}" status="error" />
 ```
 
 ## API

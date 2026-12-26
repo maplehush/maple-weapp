@@ -19,10 +19,7 @@
 通过 `value` 控制开关状态，点击触发 `bind:change`。
 
 ```xml
-<m-switch
-  value="{{checked}}"
-  bind:change="onChange"
-/>
+<m-switch value="{{checked}}" bind:change="onChange" />
 ```
 
 ### 禁用与加载状态
@@ -30,14 +27,8 @@
 设置 `disabled` 禁用点击，设置 `loading` 展示异步切换加载指示器。
 
 ```xml
-<m-switch
-  value="{{true}}"
-  disabled="{{true}}"
-/>
-<m-switch
-  value="{{true}}"
-  loading="{{true}}"
-/>
+<m-switch value="{{true}}" disabled="{{true}}" />
+<m-switch value="{{true}}" loading="{{true}}" />
 ```
 
 ```ts

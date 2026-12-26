@@ -22,11 +22,7 @@
 
 ```xml
 <m-cell-group inset="{{true}}">
-  <m-cell
-    title="唤起分享面板"
-    is-link="{{true}}"
-    bind:click="onOpenShare"
-  />
+  <m-cell title="唤起分享面板" is-link="{{true}}" bind:click="onOpenShare" />
 </m-cell-group>
 
 <m-share-sheet

@@ -30,21 +30,9 @@
 通过 `size` 和 `color` 自定义图标大小与颜色，支持 `spin` 旋转动画。
 
 ```xml
-<m-icon
-  name="star"
-  size="48rpx"
-  color="#1677ff"
-/>
-<m-icon
-  name="sparkles"
-  size="48rpx"
-  color="#fa541c"
-/>
-<m-icon
-  name="loader-circle"
-  size="48rpx"
-  spin="{{true}}"
-/>
+<m-icon name="star" size="48rpx" color="#1677ff" />
+<m-icon name="sparkles" size="48rpx" color="#fa541c" />
+<m-icon name="loader-circle" size="48rpx" spin="{{true}}" />
 ```
 
 当前字体子集使用 `house` 表示首页，橙色示例使用 `sparkles`；可用名称以图标子集清单为准。

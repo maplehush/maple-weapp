@@ -20,26 +20,10 @@
 通过 `value` 绑定当前选中项的标识，点击切换时触发 `bind:change`。
 
 ```xml
-<m-tabbar
-  value="{{active}}"
-  fixed="{{false}}"
-  bind:change="onChange"
->
-  <m-tabbar-item
-    value="home"
-    icon="home"
-    label="首页"
-  />
-  <m-tabbar-item
-    value="grid"
-    icon="layout-grid"
-    label="组件"
-  />
-  <m-tabbar-item
-    value="mine"
-    icon="user"
-    label="我的"
-  />
+<m-tabbar value="{{active}}" fixed="{{false}}" bind:change="onChange">
+  <m-tabbar-item value="home" icon="home" label="首页" />
+  <m-tabbar-item value="grid" icon="layout-grid" label="组件" />
+  <m-tabbar-item value="mine" icon="user" label="我的" />
 </m-tabbar>
 ```
 
@@ -48,28 +32,10 @@
 通过 `dot` 显示小红点，或通过 `badge` 显示数字角标。
 
 ```xml
-<m-tabbar
-  value="{{active}}"
-  fixed="{{false}}"
-  bind:change="onChange"
->
-  <m-tabbar-item
-    value="home"
-    icon="home"
-    label="首页"
-  />
-  <m-tabbar-item
-    value="msg"
-    icon="mail"
-    label="消息"
-    badge="9"
-  />
-  <m-tabbar-item
-    value="mine"
-    icon="user"
-    label="我的"
-    dot="{{true}}"
-  />
+<m-tabbar value="{{active}}" fixed="{{false}}" bind:change="onChange">
+  <m-tabbar-item value="home" icon="home" label="首页" />
+  <m-tabbar-item value="msg" icon="mail" label="消息" badge="9" />
+  <m-tabbar-item value="mine" icon="user" label="我的" dot="{{true}}" />
 </m-tabbar>
 ```
 

@@ -21,13 +21,7 @@
 
 ```xml
 <m-empty description="暂无相关数据">
-  <m-button
-    color="primary"
-    size="small"
-    bind:click="onReload"
-  >
-    重新加载
-  </m-button>
+  <m-button color="primary" size="small" bind:click="onReload">重新加载</m-button>
 </m-empty>
 ```
 

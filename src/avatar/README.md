@@ -20,19 +20,9 @@
 支持图片地址 `src`、文字头像及 `circle` / `round` 形状切换。
 
 ```xml
-<m-avatar
-  src="/assets/demo/avatar-1.jpg"
-  size="88rpx"
-/>
-<m-avatar
-  src="/assets/demo/avatar-2.jpg"
-  shape="round"
-  size="88rpx"
-/>
-<m-avatar
-  size="88rpx"
-  alt="M"
-/>
+<m-avatar src="/assets/demo/avatar-1.jpg" size="88rpx" />
+<m-avatar src="/assets/demo/avatar-2.jpg" shape="round" size="88rpx" />
+<m-avatar size="88rpx" alt="M" />
 ```
 
 ### 头像组（AvatarGroup）
@@ -40,10 +30,7 @@
 通过 `max` 限制最大展示数量，超出部分自动折叠为 `+N`。
 
 ```xml
-<m-avatar-group
-  max="{{3}}"
-  size="72rpx"
->
+<m-avatar-group max="{{3}}" size="72rpx">
   <m-avatar src="/assets/demo/avatar-1.jpg" />
   <m-avatar src="/assets/demo/avatar-2.jpg" />
   <m-avatar alt="A" />
@@ -147,12 +134,7 @@ max 为正整数时限制显示数量，0 表示全部显示。size 支持 small
 ```
 
 ```xml
-<m-avatar-group
-  max="{{3}}"
-  size="large"
-  cascading="right-up"
-  bind:more-click="onMore"
->
+<m-avatar-group max="{{3}}" size="large" cascading="right-up" bind:more-click="onMore">
   <m-avatar alt="A" />
   <m-avatar alt="B" />
   <m-avatar alt="C" />

@@ -46,12 +46,7 @@
 </m-row>
 <m-row gutter="{{16}}">
   <m-col span="{{8}}">span: 8</m-col>
-  <m-col
-    span="{{8}}"
-    offset="{{8}}"
-  >
-    offset: 8
-  </m-col>
+  <m-col span="{{8}}" offset="{{8}}">offset: 8</m-col>
 </m-row>
 ```
 

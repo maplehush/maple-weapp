@@ -19,11 +19,7 @@
 包裹需要保护的内容区域，设置 `content` 即可覆盖水印。
 
 ```xml
-<m-watermark
-  content="maple-weapp"
-  rotate="{{-22}}"
-  font-color="rgba(128,128,128,0.14)"
->
+<m-watermark content="maple-weapp" rotate="{{-22}}" font-color="rgba(128,128,128,0.14)">
   <view class="watermark-card">受水印保护的敏感内容区域</view>
 </m-watermark>
 ```

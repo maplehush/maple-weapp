@@ -19,22 +19,10 @@
 通过 `theme` 设置链接语义色。
 
 ```xml
-<m-link
-  theme="primary"
-  content="主色链接"
-/>
-<m-link
-  theme="default"
-  content="默认链接"
-/>
-<m-link
-  theme="danger"
-  content="危险链接"
-/>
-<m-link
-  theme="success"
-  content="成功链接"
-/>
+<m-link theme="primary" content="主色链接" />
+<m-link theme="default" content="默认链接" />
+<m-link theme="danger" content="危险链接" />
+<m-link theme="success" content="成功链接" />
 ```
 
 ### 下划线与图标
@@ -42,16 +30,8 @@
 通过 `underline` 显示下划线，通过 `prefix-icon` / `suffix-icon` 添加图标。
 
 ```xml
-<m-link
-  theme="primary"
-  content="带下划线链接"
-  underline="{{true}}"
-/>
-<m-link
-  theme="primary"
-  content="查看详情"
-  suffix-icon="chevron-right"
-/>
+<m-link theme="primary" content="带下划线链接" underline="{{true}}" />
+<m-link theme="primary" content="查看详情" suffix-icon="chevron-right" />
 ```
 
 ### 禁用状态
@@ -59,16 +39,8 @@
 设置 `disabled` 禁止点击。
 
 ```xml
-<m-link
-  theme="primary"
-  content="禁用链接"
-  disabled="{{true}}"
-/>
-<m-link
-  theme="default"
-  content="默认禁用链接"
-  disabled="{{true}}"
-/>
+<m-link theme="primary" content="禁用链接" disabled="{{true}}" />
+<m-link theme="default" content="默认禁用链接" disabled="{{true}}" />
 ```
 
 ## API

@@ -20,30 +20,12 @@
 
 ```xml
 <m-text text="默认文本" />
-<m-text
-  type="primary"
-  text="主色文本"
-/>
-<m-text
-  type="secondary"
-  text="次要文本"
-/>
-<m-text
-  type="muted"
-  text="弱化文本"
-/>
-<m-text
-  type="success"
-  text="成功文本"
-/>
-<m-text
-  type="warning"
-  text="警告文本"
-/>
-<m-text
-  type="danger"
-  text="危险文本"
-/>
+<m-text type="primary" text="主色文本" />
+<m-text type="secondary" text="次要文本" />
+<m-text type="muted" text="弱化文本" />
+<m-text type="success" text="成功文本" />
+<m-text type="warning" text="警告文本" />
+<m-text type="danger" text="危险文本" />
 ```
 
 ### 金额格式化
@@ -51,10 +33,7 @@
 设置 `mode="price"` 自动格式化千分位，配合 `split-decimal` 实现整数与小数同基线大小字排布。
 
 ```xml
-<m-text
-  mode="price"
-  text="1234567.89"
-/>
+<m-text mode="price" text="1234567.89" />
 <m-text
   mode="price"
   text="1234567.89"
@@ -69,17 +48,8 @@
 设置 `mode="phone"` 或 `mode="name"` 并开启 `encrypt` 进行视觉脱敏，`call` 支持点击拨号。
 
 ```xml
-<m-text
-  mode="phone"
-  text="13800138000"
-  encrypt="{{true}}"
-  call="{{true}}"
-/>
-<m-text
-  mode="name"
-  text="张小明"
-  encrypt="{{true}}"
-/>
+<m-text mode="phone" text="13800138000" encrypt="{{true}}" call="{{true}}" />
+<m-text mode="name" text="张小明" encrypt="{{true}}" />
 ```
 
 ### 多行省略与复制
@@ -87,14 +57,8 @@
 通过 `lines` 控制最大显示行数，通过 `copyable` 开启点击复制。
 
 ```xml
-<m-text
-  lines="{{2}}"
-  text="这是一段较长的说明文本，超出两行后将自动截断并展示省略号。"
-/>
-<m-text
-  text="点击复制这段订单号：MH20261221"
-  copyable="{{true}}"
-/>
+<m-text lines="{{2}}" text="这是一段较长的说明文本，超出两行后将自动截断并展示省略号。" />
+<m-text text="点击复制这段订单号：MH20261221" copyable="{{true}}" />
 ```
 
 ## API

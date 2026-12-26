@@ -22,21 +22,9 @@
 
 ```xml
 <m-cell-group inset="{{true}}">
-  <m-cell
-    title="基础确认框"
-    is-link="{{true}}"
-    bind:click="onOpenBase"
-  />
-  <m-cell
-    title="单按钮提示框"
-    is-link="{{true}}"
-    bind:click="onOpenAlert"
-  />
-  <m-cell
-    title="危险警示确认框"
-    is-link="{{true}}"
-    bind:click="onOpenDanger"
-  />
+  <m-cell title="基础确认框" is-link="{{true}}" bind:click="onOpenBase" />
+  <m-cell title="单按钮提示框" is-link="{{true}}" bind:click="onOpenAlert" />
+  <m-cell title="危险警示确认框" is-link="{{true}}" bind:click="onOpenDanger" />
 </m-cell-group>
 
 <m-dialog

@@ -26,9 +26,7 @@
   <m-step-item title="商家发货" />
   <m-step-item title="确认收货" />
 </m-steps>
-<m-button bind:click="onNext">
-  {{current === 2 ? '重新开始' : '下一步'}}
-</m-button>
+<m-button bind:click="onNext">{{current === 2 ? '重新开始' : '下一步'}}</m-button>
 ```
 
 ### 垂直步骤条
@@ -36,22 +34,10 @@
 设置 `layout="vertical"` 展示物流或审批时间线。
 
 ```xml
-<m-steps
-  current="{{1}}"
-  layout="vertical"
->
-  <m-step-item
-    title="订单已签收"
-    content="2026-12-21 10:30"
-  />
-  <m-step-item
-    title="正在派件中"
-    content="2026-12-21 08:15"
-  />
-  <m-step-item
-    title="包裹已揽收"
-    content="2026-12-20 19:00"
-  />
+<m-steps current="{{1}}" layout="vertical">
+  <m-step-item title="订单已签收" content="2026-12-21 10:30" />
+  <m-step-item title="正在派件中" content="2026-12-21 08:15" />
+  <m-step-item title="包裹已揽收" content="2026-12-20 19:00" />
 </m-steps>
 ```
 

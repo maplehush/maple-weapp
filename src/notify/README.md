@@ -29,26 +29,10 @@
 />
 
 <m-cell-group inset="{{true}}">
-  <m-cell
-    title="主要通知"
-    is-link="{{true}}"
-    bind:click="onShowPrimary"
-  />
-  <m-cell
-    title="成功通知"
-    is-link="{{true}}"
-    bind:click="onShowSuccess"
-  />
-  <m-cell
-    title="警告通知"
-    is-link="{{true}}"
-    bind:click="onShowWarning"
-  />
-  <m-cell
-    title="危险通知"
-    is-link="{{true}}"
-    bind:click="onShowDanger"
-  />
+  <m-cell title="主要通知" is-link="{{true}}" bind:click="onShowPrimary" />
+  <m-cell title="成功通知" is-link="{{true}}" bind:click="onShowSuccess" />
+  <m-cell title="警告通知" is-link="{{true}}" bind:click="onShowWarning" />
+  <m-cell title="危险通知" is-link="{{true}}" bind:click="onShowDanger" />
 </m-cell-group>
 ```
 

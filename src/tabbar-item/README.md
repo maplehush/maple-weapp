@@ -19,11 +19,7 @@
 
 ```xml
 <m-tabbar default-value="home">
-  <m-tabbar-item
-    value="home"
-    icon="layout-grid"
-    label="首页"
-  />
+  <m-tabbar-item value="home" icon="layout-grid" label="首页" />
 </m-tabbar>
 ```
 

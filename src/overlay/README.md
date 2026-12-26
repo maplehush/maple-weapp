@@ -20,17 +20,9 @@
 通过 `visible` 控制显隐，点击遮罩触发 `bind:click`。
 
 ```xml
-<m-button
-  color="primary"
-  bind:click="onOpen"
->
-  显示遮罩层
-</m-button>
+<m-button color="primary" bind:click="onOpen">显示遮罩层</m-button>
 
-<m-overlay
-  visible="{{visible}}"
-  bind:click="onClose"
-/>
+<m-overlay visible="{{visible}}" bind:click="onClose" />
 ```
 
 ```ts

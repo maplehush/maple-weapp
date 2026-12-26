@@ -19,11 +19,7 @@
 设置 `allow-half` 支持 0.5 分精细打分。
 
 ```xml
-<m-rate
-  value="{{score}}"
-  allow-half="{{true}}"
-  bind:change="onChange"
-/>
+<m-rate value="{{score}}" allow-half="{{true}}" bind:change="onChange" />
 ```
 
 ### 只读与禁用
@@ -31,11 +27,7 @@
 设置 `readonly` 仅用于分数展示，不可点击修改。
 
 ```xml
-<m-rate
-  value="{{4.5}}"
-  allow-half="{{true}}"
-  readonly="{{true}}"
-/>
+<m-rate value="{{4.5}}" allow-half="{{true}}" readonly="{{true}}" />
 ```
 
 ```ts

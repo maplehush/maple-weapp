@@ -20,21 +20,9 @@
 设置 `accordion="{{true}}"` 每次仅允许展开一个面板。
 
 ```xml
-<m-collapse
-  value="{{activeNames}}"
-  accordion="{{true}}"
-  bind:change="onChange"
->
-  <m-collapse-item
-    name="1"
-    title="什么是 maple-weapp？"
-  >
-    一套纯原生、零依赖的微信小程序 UI 组件库。
-  </m-collapse-item>
-  <m-collapse-item
-    name="2"
-    title="支持深色模式吗？"
-  >
+<m-collapse value="{{activeNames}}" accordion="{{true}}" bind:change="onChange">
+  <m-collapse-item name="1" title="什么是 maple-weapp？">一套纯原生、零依赖的微信小程序 UI 组件库。</m-collapse-item>
+  <m-collapse-item name="2" title="支持深色模式吗？">
     完整内置 Light / Dark 双语义变量与 theme-vars 换肤能力。
   </m-collapse-item>
 </m-collapse>

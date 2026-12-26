@@ -20,42 +20,12 @@
 通过 `color` 设置语义色，`variant` 切换 `filled`（浅底）、`solid`（实心）、`outlined`（描边）。
 
 ```xml
-<m-tag
-  color="primary"
-  variant="filled"
->
-  浅底标签
-</m-tag>
-<m-tag
-  color="primary"
-  variant="solid"
->
-  实心标签
-</m-tag>
-<m-tag
-  color="primary"
-  variant="outlined"
->
-  描边标签
-</m-tag>
-<m-tag
-  color="success"
-  variant="filled"
->
-  成功
-</m-tag>
-<m-tag
-  color="warning"
-  variant="filled"
->
-  警告
-</m-tag>
-<m-tag
-  color="danger"
-  variant="filled"
->
-  危险
-</m-tag>
+<m-tag color="primary" variant="filled">浅底标签</m-tag>
+<m-tag color="primary" variant="solid">实心标签</m-tag>
+<m-tag color="primary" variant="outlined">描边标签</m-tag>
+<m-tag color="success" variant="filled">成功</m-tag>
+<m-tag color="warning" variant="filled">警告</m-tag>
+<m-tag color="danger" variant="filled">危险</m-tag>
 ```
 
 ### 可关闭标签
@@ -83,14 +53,7 @@
 >
   可关闭标签 2
 </m-tag>
-<m-button
-  variant="text"
-  color="primary"
-  size="small"
-  bind:click="onReset"
->
-  重置
-</m-button>
+<m-button variant="text" color="primary" size="small" bind:click="onReset">重置</m-button>
 ```
 
 ```ts

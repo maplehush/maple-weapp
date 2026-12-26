@@ -20,19 +20,8 @@
 通过 `theme` 设置状态图标，通过插槽配置底部操作按钮。
 
 ```xml
-<m-result
-  theme="success"
-  title="提交成功"
-  description="我们将在 1 个工作日内完成审核并通知您。"
->
-  <m-button
-    slot="actions"
-    bind:click="onReturn"
-    color="primary"
-    size="small"
-  >
-    返回首页
-  </m-button>
+<m-result theme="success" title="提交成功" description="我们将在 1 个工作日内完成审核并通知您。">
+  <m-button slot="actions" bind:click="onReturn" color="primary" size="small">返回首页</m-button>
 </m-result>
 ```
 

@@ -21,41 +21,14 @@
 通过 `right` 插槽放置右侧操作按钮，组件自动测量插槽宽度。
 
 ```xml
-<m-swipe-cell
-  id="demoSwipe"
-  wx:if="{{!deleted}}"
-  bind:click="onCellClick"
->
-  <m-cell
-    title="左滑查看快捷操作"
-    value="向左滑动"
-  />
-  <view
-    slot="right"
-    class="swipe-actions"
-  >
-    <view
-      class="swipe-btn swipe-btn--primary"
-      catchtap="onFavorite"
-    >
-      收藏
-    </view>
-    <view
-      class="swipe-btn swipe-btn--danger"
-      catchtap="onDelete"
-    >
-      删除
-    </view>
+<m-swipe-cell id="demoSwipe" wx:if="{{!deleted}}" bind:click="onCellClick">
+  <m-cell title="左滑查看快捷操作" value="向左滑动" />
+  <view slot="right" class="swipe-actions">
+    <view class="swipe-btn swipe-btn--primary" catchtap="onFavorite">收藏</view>
+    <view class="swipe-btn swipe-btn--danger" catchtap="onDelete">删除</view>
   </view>
 </m-swipe-cell>
-<m-button
-  wx:if="{{deleted}}"
-  variant="text"
-  color="primary"
-  bind:click="onReset"
->
-  重置
-</m-button>
+<m-button wx:if="{{deleted}}" variant="text" color="primary" bind:click="onReset">重置</m-button>
 ```
 
 ```css

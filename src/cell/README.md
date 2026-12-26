@@ -22,10 +22,7 @@
 
 ```xml
 <m-cell-group inset="{{true}}">
-  <m-cell
-    title="单元格"
-    value="内容"
-  />
+  <m-cell title="单元格" value="内容" />
   <m-cell
     title="带说明与箭头"
     description="辅助说明文案"
@@ -41,16 +38,9 @@
 
 ```xml
 <m-cell-group inset="{{true}}">
-  <m-cell
-    title="账号安全"
-    icon="shield-check"
-    is-link="{{true}}"
-  />
+  <m-cell title="账号安全" icon="shield-check" is-link="{{true}}" />
   <m-cell title="消息提醒">
-    <m-switch
-      value="{{notifications}}"
-      bind:change="onNotificationChange"
-    />
+    <m-switch value="{{notifications}}" bind:change="onNotificationChange" />
   </m-cell>
 </m-cell-group>
 ```

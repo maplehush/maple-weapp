@@ -29,36 +29,11 @@
 通过 `variant` 设置按钮视觉形态，支持 `solid`（实心）、`outlined`（描边）、`dashed`（虚线）、`filled`（浅底）、`text`（文字）。
 
 ```xml
-<m-button
-  color="primary"
-  variant="solid"
->
-  实心按钮
-</m-button>
-<m-button
-  color="primary"
-  variant="outlined"
->
-  描边按钮
-</m-button>
-<m-button
-  color="primary"
-  variant="dashed"
->
-  虚线按钮
-</m-button>
-<m-button
-  color="primary"
-  variant="filled"
->
-  浅底按钮
-</m-button>
-<m-button
-  color="primary"
-  variant="text"
->
-  文字按钮
-</m-button>
+<m-button color="primary" variant="solid">实心按钮</m-button>
+<m-button color="primary" variant="outlined">描边按钮</m-button>
+<m-button color="primary" variant="dashed">虚线按钮</m-button>
+<m-button color="primary" variant="filled">浅底按钮</m-button>
+<m-button color="primary" variant="text">文字按钮</m-button>
 ```
 
 ### 尺寸与形状
@@ -66,31 +41,10 @@
 通过 `size`（`small` / `medium` / `large`）和 `shape`（`rectangle` / `round` / `circle`）控制规格，`block` 可设为通栏按钮。
 
 ```xml
-<m-button
-  color="primary"
-  size="small"
->
-  小号
-</m-button>
-<m-button
-  color="primary"
-  size="medium"
->
-  中号
-</m-button>
-<m-button
-  color="primary"
-  size="large"
->
-  大号
-</m-button>
-<m-button
-  color="primary"
-  shape="round"
-  block="{{true}}"
->
-  通栏胶囊按钮
-</m-button>
+<m-button color="primary" size="small">小号</m-button>
+<m-button color="primary" size="medium">中号</m-button>
+<m-button color="primary" size="large">大号</m-button>
+<m-button color="primary" shape="round" block="{{true}}">通栏胶囊按钮</m-button>
 ```
 
 ### 禁用与加载状态
@@ -98,24 +52,9 @@
 设置 `disabled` 禁用按钮；设置 `loading` 展示加载指示器并自动拦截重复点击。
 
 ```xml
-<m-button
-  color="primary"
-  disabled="{{true}}"
->
-  禁用态
-</m-button>
-<m-button
-  color="primary"
-  variant="outlined"
-  disabled="{{true}}"
->
-  描边禁用
-</m-button>
-<m-button
-  color="primary"
-  loading="{{loading}}"
-  bind:click="onLoadClick"
->
+<m-button color="primary" disabled="{{true}}">禁用态</m-button>
+<m-button color="primary" variant="outlined" disabled="{{true}}">描边禁用</m-button>
+<m-button color="primary" loading="{{loading}}" bind:click="onLoadClick">
   {{loading ? '加载中' : '点击加载'}}
 </m-button>
 ```

@@ -19,11 +19,7 @@
 将页面 `onPageScroll` 监听到的 `scrollTop` 传入组件即可自动控制显隐。
 
 ```xml
-<m-back-top
-  scroll-top="{{scrollTop}}"
-  visibility-height="{{200}}"
-  text="顶部"
-/>
+<m-back-top scroll-top="{{scrollTop}}" visibility-height="{{200}}" text="顶部" />
 ```
 
 ```ts

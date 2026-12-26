@@ -20,16 +20,8 @@
 通过 `loading` 控制展示骨架屏或默认插槽中的真实内容。
 
 ```xml
-<m-switch
-  value="{{loading}}"
-  bind:change="onLoadingChange"
-/>
-<m-skeleton
-  loading="{{loading}}"
-  avatar="{{true}}"
-  rows="{{3}}"
-  animated="{{true}}"
->
+<m-switch value="{{loading}}" bind:change="onLoadingChange" />
+<m-skeleton loading="{{loading}}" avatar="{{true}}" rows="{{3}}" animated="{{true}}">
   <view class="real-card">数据加载完成后的真实内容</view>
 </m-skeleton>
 ```

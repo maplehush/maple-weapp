@@ -28,14 +28,8 @@
 
 ```xml
 <m-divider content="居中文本" />
-<m-divider
-  content="左侧文本"
-  align="left"
-/>
-<m-divider
-  content="已经到底了"
-  dashed="{{true}}"
-/>
+<m-divider content="左侧文本" align="left" />
+<m-divider content="已经到底了" dashed="{{true}}" />
 ```
 
 ## API

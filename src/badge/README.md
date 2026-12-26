@@ -25,10 +25,7 @@
 <m-badge count="{{8}}">
   <view class="badge-box" />
 </m-badge>
-<m-badge
-  count="{{128}}"
-  max-count="{{99}}"
->
+<m-badge count="{{128}}" max-count="{{99}}">
   <view class="badge-box" />
 </m-badge>
 <m-badge count="NEW"><view class="badge-box" /></m-badge>

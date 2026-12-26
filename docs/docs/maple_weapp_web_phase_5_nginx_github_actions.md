@@ -216,7 +216,7 @@ jobs:
         run: |
           rsync -avz --delete-after \
             -e "ssh -p ${{ secrets.DEPLOY_PORT }}" \
-            docs/.vitepress/dist/ \
+            docs/dist/ \
             "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:${{ secrets.DEPLOY_PATH }}/"
 ```
 

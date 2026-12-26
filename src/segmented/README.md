@@ -32,20 +32,10 @@
 默认通栏显示；`inline` 用于自适应宽度。组件没有整体 `disabled` 属性，示例使用业务遮罩阻止交互。
 
 ```xml
-<m-segmented
-  value="{{mode}}"
-  options="{{options}}"
-  bind:change="onChange"
-/>
+<m-segmented value="{{mode}}" options="{{options}}" bind:change="onChange" />
 <view style="position: relative; opacity: 0.45">
-  <m-segmented
-    value="day"
-    options="{{options}}"
-  />
-  <view
-    style="position: absolute; inset: 0"
-    catchtap="noop"
-  />
+  <m-segmented value="day" options="{{options}}" />
+  <view style="position: absolute; inset: 0" catchtap="noop" />
 </view>
 ```
 

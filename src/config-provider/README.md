@@ -22,10 +22,7 @@
 通过 `theme` 属性切换 `light` 与 `dark` 主题。
 
 ```xml
-<m-switch
-  value="{{theme === 'dark'}}"
-  bind:change="onThemeChange"
-/>
+<m-switch value="{{theme === 'dark'}}" bind:change="onThemeChange" />
 <m-config-provider theme="{{theme}}">
   <view class="demo-card">
     <m-button color="primary">主题按钮</m-button>

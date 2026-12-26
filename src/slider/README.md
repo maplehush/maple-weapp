@@ -19,12 +19,7 @@
 拖动滑块实时选择数值。
 
 ```xml
-<m-slider
-  value="{{progress}}"
-  min="{{0}}"
-  max="{{100}}"
-  bind:change="onChange"
-/>
+<m-slider value="{{progress}}" min="{{0}}" max="{{100}}" bind:change="onChange" />
 ```
 
 ### 指定步长与禁用
@@ -32,15 +27,8 @@
 通过 `step` 设置每次跳变步长，通过 `disabled` 禁止拖动。
 
 ```xml
-<m-slider
-  value="{{stepped}}"
-  step="{{10}}"
-  bind:change="onStepChange"
-/>
-<m-slider
-  value="{{60}}"
-  disabled="{{true}}"
-/>
+<m-slider value="{{stepped}}" step="{{10}}" bind:change="onStepChange" />
+<m-slider value="{{60}}" disabled="{{true}}" />
 ```
 
 ```ts

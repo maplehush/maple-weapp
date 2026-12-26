@@ -39,10 +39,7 @@
   auto-height="{{true}}"
   bind:change="onContentChange"
 />
-<m-textarea
-  value="当前内容不可编辑"
-  disabled="{{true}}"
-/>
+<m-textarea value="当前内容不可编辑" disabled="{{true}}" />
 ```
 
 ```ts

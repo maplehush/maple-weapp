@@ -2,6 +2,10 @@ import generatedMenu from './components-menu.json';
 import { defineConfigWithTheme } from 'vitepress';
 import type { DefaultTheme } from 'vitepress';
 
+// Default deployment: https://static.maplehush.cn/ui/weapp/; DOCS_BASE=/ builds for a dedicated domain.
+const docsBasePath = (process.env.DOCS_BASE ?? '/ui/weapp/').replace(/^\/+|\/+$/g, '');
+const docsBase = docsBasePath ? `/${docsBasePath}/` : '/';
+
 const componentsSidebar: DefaultTheme.SidebarItem[] = generatedMenu;
 
 export default defineConfigWithTheme<DefaultTheme.Config & { miniProgramQr?: string }>({
@@ -9,6 +13,8 @@ export default defineConfigWithTheme<DefaultTheme.Config & { miniProgramQr?: str
   title: 'maple-weapp',
   description: '轻量、现代、可深度定制的纯原生微信小程序 UI 组件库',
   cleanUrls: true,
+  outDir: 'dist',
+  base: docsBase,
   markdown: {
     config(md) {
       // Mark API type columns by the actual header, rather than assuming a column number.
@@ -45,7 +51,7 @@ export default defineConfigWithTheme<DefaultTheme.Config & { miniProgramQr?: str
   },
 
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${docsBase}logo.svg` }],
     ['meta', { name: 'theme-color', content: '#1677ff' }],
   ],
 

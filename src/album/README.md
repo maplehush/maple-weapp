@@ -19,11 +19,7 @@
 传入 `urls` 图片数组，超出 `max-count` 自动展示 `+N` 蒙层。
 
 ```xml
-<m-album
-  urls="{{images}}"
-  max-count="{{6}}"
-  gap="{{12}}"
-/>
+<m-album urls="{{images}}" max-count="{{6}}" gap="{{12}}" />
 ```
 
 ```ts

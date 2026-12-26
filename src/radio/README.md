@@ -20,22 +20,10 @@
 通过 `<m-radio-group>` 统一管理选中项 `value`。
 
 ```xml
-<m-radio-group
-  value="{{selected}}"
-  bind:change="onChange"
->
-  <m-radio
-    name="a"
-    label="标准配送（免运费）"
-  />
-  <m-radio
-    name="b"
-    label="次日达特快"
-  />
-  <m-radio
-    name="c"
-    label="门店自提"
-  />
+<m-radio-group value="{{selected}}" bind:change="onChange">
+  <m-radio name="a" label="标准配送（免运费）" />
+  <m-radio name="b" label="次日达特快" />
+  <m-radio name="c" label="门店自提" />
 </m-radio-group>
 ```
 
@@ -45,16 +33,8 @@
 
 ```xml
 <m-radio-group value="a">
-  <m-radio
-    name="a"
-    label="禁用已选"
-    disabled="{{true}}"
-  />
-  <m-radio
-    name="b"
-    label="禁用未选"
-    disabled="{{true}}"
-  />
+  <m-radio name="a" label="禁用已选" disabled="{{true}}" />
+  <m-radio name="b" label="禁用未选" disabled="{{true}}" />
 </m-radio-group>
 ```
 

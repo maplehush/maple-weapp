@@ -23,26 +23,10 @@
 
 ```xml
 <m-cell-group inset="{{true}}">
-  <m-cell
-    title="底部弹出"
-    is-link="{{true}}"
-    bind:click="onOpenBottom"
-  />
-  <m-cell
-    title="居中弹出"
-    is-link="{{true}}"
-    bind:click="onOpenCenter"
-  />
-  <m-cell
-    title="顶部弹出"
-    is-link="{{true}}"
-    bind:click="onOpenTop"
-  />
-  <m-cell
-    title="右侧弹出"
-    is-link="{{true}}"
-    bind:click="onOpenRight"
-  />
+  <m-cell title="底部弹出" is-link="{{true}}" bind:click="onOpenBottom" />
+  <m-cell title="居中弹出" is-link="{{true}}" bind:click="onOpenCenter" />
+  <m-cell title="顶部弹出" is-link="{{true}}" bind:click="onOpenTop" />
+  <m-cell title="右侧弹出" is-link="{{true}}" bind:click="onOpenRight" />
 </m-cell-group>
 
 <m-popup
@@ -53,12 +37,7 @@
 >
   <view class="popup-demo-body">
     弹层内容区域
-    <m-button
-      color="primary"
-      bind:click="onClose"
-    >
-      关闭弹层
-    </m-button>
+    <m-button color="primary" bind:click="onClose">关闭弹层</m-button>
   </view>
 </m-popup>
 ```

@@ -18,14 +18,8 @@
 ### 基础用法
 
 ```xml
-<m-checkbox-group
-  value="{{selected}}"
-  bind:change="onChange"
->
-  <m-checkbox
-    name="news"
-    label="订阅消息"
-  />
+<m-checkbox-group value="{{selected}}" bind:change="onChange">
+  <m-checkbox name="news" label="订阅消息" />
 </m-checkbox-group>
 ```
 

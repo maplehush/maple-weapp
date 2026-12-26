@@ -18,18 +18,9 @@
 ### 基础用法
 
 ```xml
-<m-radio-group
-  value="{{mode}}"
-  bind:change="onChange"
->
-  <m-radio
-    name="light"
-    label="浅色"
-  />
-  <m-radio
-    name="dark"
-    label="深色"
-  />
+<m-radio-group value="{{mode}}" bind:change="onChange">
+  <m-radio name="light" label="浅色" />
+  <m-radio name="dark" label="深色" />
 </m-radio-group>
 ```
 
@@ -45,19 +36,9 @@
 | shape        | String | circle   | circle / square                      |
 
 ```xml
-<m-radio-group
-  option-type="button"
-  button-style="solid"
-  default-value="a"
->
-  <m-radio
-    name="a"
-    label="选项 A"
-  />
-  <m-radio
-    name="b"
-    label="选项 B"
-  />
+<m-radio-group option-type="button" button-style="solid" default-value="a">
+  <m-radio name="a" label="选项 A" />
+  <m-radio name="b" label="选项 B" />
 </m-radio-group>
 ```
 

@@ -20,12 +20,7 @@
 通过 `visible` 控制键盘弹出，监听 `bind:input` 与 `bind:delete`。
 
 ```xml
-<m-cell
-  title="弹出数字键盘"
-  value="{{val}}"
-  is-link="{{true}}"
-  bind:click="onOpen"
-/>
+<m-cell title="弹出数字键盘" value="{{val}}" is-link="{{true}}" bind:click="onOpen" />
 
 <m-keyboard
   visible="{{visible}}"

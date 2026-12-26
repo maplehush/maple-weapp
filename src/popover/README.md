@@ -27,12 +27,7 @@
   content="这是一条气泡提示"
   bind:visible-change="onVisibleChange"
 >
-  <m-button
-    color="primary"
-    size="small"
-  >
-    深色顶部气泡
-  </m-button>
+  <m-button color="primary" size="small">深色顶部气泡</m-button>
 </m-popover>
 <m-popover
   visible="{{lightVisible}}"
@@ -41,12 +36,7 @@
   content="这是一条气泡提示"
   bind:visible-change="onLightVisibleChange"
 >
-  <m-button
-    color="primary"
-    size="small"
-  >
-    浅色底部气泡
-  </m-button>
+  <m-button color="primary" size="small">浅色底部气泡</m-button>
 </m-popover>
 ```
 

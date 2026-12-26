@@ -24,26 +24,10 @@
 <m-toast id="m-toast" />
 
 <m-cell-group inset="{{true}}">
-  <m-cell
-    title="文字提示"
-    is-link="{{true}}"
-    bind:click="onShowInfo"
-  />
-  <m-cell
-    title="成功提示"
-    is-link="{{true}}"
-    bind:click="onShowSuccess"
-  />
-  <m-cell
-    title="警告提示"
-    is-link="{{true}}"
-    bind:click="onShowWarning"
-  />
-  <m-cell
-    title="加载中提示"
-    is-link="{{true}}"
-    bind:click="onShowLoading"
-  />
+  <m-cell title="文字提示" is-link="{{true}}" bind:click="onShowInfo" />
+  <m-cell title="成功提示" is-link="{{true}}" bind:click="onShowSuccess" />
+  <m-cell title="警告提示" is-link="{{true}}" bind:click="onShowWarning" />
+  <m-cell title="加载中提示" is-link="{{true}}" bind:click="onShowLoading" />
 </m-cell-group>
 ```
 

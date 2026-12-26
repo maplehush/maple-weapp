@@ -22,11 +22,7 @@
 
 ```xml
 <m-cell-group inset="{{true}}">
-  <m-cell
-    title="预览隐私授权弹窗"
-    is-link="{{true}}"
-    bind:click="onOpenPrivacy"
-  />
+  <m-cell title="预览隐私授权弹窗" is-link="{{true}}" bind:click="onOpenPrivacy" />
 </m-cell-group>
 
 <m-privacy-popup

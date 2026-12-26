@@ -26,11 +26,7 @@
     options="{{categoryOptions}}"
     bind:change="onCategoryChange"
   />
-  <m-dropdown-item
-    value="{{sort}}"
-    options="{{sortOptions}}"
-    bind:change="onSortChange"
-  />
+  <m-dropdown-item value="{{sort}}" options="{{sortOptions}}" bind:change="onSortChange" />
 </m-dropdown-menu>
 ```
 

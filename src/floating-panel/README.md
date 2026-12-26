@@ -27,13 +27,7 @@ H5 手机预览为适应画布使用 80 / 220 / 360px；原生用法使用 120 /
   bind:height-change="onHeightChange"
 >
   <view class="panel-list">
-    <view
-      wx:for="{{items}}"
-      wx:key="id"
-      class="panel-item"
-    >
-      {{item.title}}
-    </view>
+    <view wx:for="{{items}}" wx:key="id" class="panel-item">{{item.title}}</view>
   </view>
 </m-floating-panel>
 ```
@@ -43,10 +37,7 @@ H5 手机预览为适应画布使用 80 / 220 / 360px；原生用法使用 120 /
 设置 `content-draggable="{{true}}"` 后，用户不仅可以通过顶部把手，也可以直接在内容区域上下拖拽面板。
 
 ```xml
-<m-floating-panel
-  anchors="{{[120, 360, 580]}}"
-  content-draggable="{{true}}"
->
+<m-floating-panel anchors="{{[120, 360, 580]}}" content-draggable="{{true}}">
   <view class="panel-content">拖动内容区域即可展开或收起面板</view>
 </m-floating-panel>
 ```

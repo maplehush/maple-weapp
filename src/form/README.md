@@ -22,16 +22,8 @@
 通过 `model` 与 `rules` 绑定表单数据与校验规则，调用 `validate()` 触发全量校验。
 
 ```xml
-<m-form
-  id="demoForm"
-  model="{{formData}}"
-  rules="{{rules}}"
->
-  <m-form-item
-    label="用户名"
-    name="username"
-    required="{{true}}"
-  >
+<m-form id="demoForm" model="{{formData}}" rules="{{rules}}">
+  <m-form-item label="用户名" name="username" required="{{true}}">
     <m-input
       value="{{formData.username}}"
       data-field="username"
@@ -39,11 +31,7 @@
       bind:change="onFieldChange"
     />
   </m-form-item>
-  <m-form-item
-    label="手机号"
-    name="phone"
-    required="{{true}}"
-  >
+  <m-form-item label="手机号" name="phone" required="{{true}}">
     <m-input
       value="{{formData.phone}}"
       data-field="phone"
@@ -54,13 +42,7 @@
   </m-form-item>
 </m-form>
 
-<m-button
-  color="primary"
-  block="{{true}}"
-  bind:click="onSubmit"
->
-  提交表单
-</m-button>
+<m-button color="primary" block="{{true}}" bind:click="onSubmit">提交表单</m-button>
 ```
 
 ```ts

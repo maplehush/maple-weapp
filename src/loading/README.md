@@ -28,11 +28,7 @@
 通过 `layout="vertical"` 切换上下排布，通过 `color` 自定义主题色。
 
 ```xml
-<m-loading
-  text="正在努力加载..."
-  layout="vertical"
-  color="#1677ff"
-/>
+<m-loading text="正在努力加载..." layout="vertical" color="#1677ff" />
 ```
 
 ## API

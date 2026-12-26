@@ -24,7 +24,7 @@ for (const { items } of componentCatalog) {
     const source = await readFile(path.join(root, 'src', id, 'README.md'), 'utf8');
     const generated = await readFile(path.join(root, 'docs/components', `${id}.md`), 'utf8');
     const html = await readFile(
-      path.join(root, 'docs/.vitepress/dist/components', `${id}.html`),
+      path.join(root, 'docs/dist/components', `${id}.html`),
       'utf8',
     );
     const titles = (markdown) =>

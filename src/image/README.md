@@ -35,12 +35,7 @@
   radius="999rpx"
   mode="aspectFill"
 />
-<m-image
-  src="/assets/demo/missing.jpg"
-  width="180rpx"
-  height="180rpx"
-  radius="16rpx"
-/>
+<m-image src="/assets/demo/missing.jpg" width="180rpx" height="180rpx" radius="16rpx" />
 ```
 
 ## API

@@ -20,12 +20,7 @@
 传入树形 `options` 数据，选至末级节点自动触发 `bind:finish`。
 
 ```xml
-<m-cell
-  title="所在地区"
-  value="{{areaText}}"
-  is-link="{{true}}"
-  bind:click="onOpenArea"
-/>
+<m-cell title="所在地区" value="{{areaText}}" is-link="{{true}}" bind:click="onOpenArea" />
 
 <m-cascader
   visible="{{visible}}"

@@ -20,40 +20,12 @@
 通过 `visible` 控制显隐，通过 `name` 选择内置过渡效果（`fade` / `fade-up` / `zoom` / `slide-up`）。
 
 ```xml
-<m-button
-  color="primary"
-  data-name="fade"
-  bind:click="onPlay"
->
-  Fade
-</m-button>
-<m-button
-  color="primary"
-  data-name="fade-up"
-  bind:click="onPlay"
->
-  FadeUp
-</m-button>
-<m-button
-  color="primary"
-  data-name="zoom"
-  bind:click="onPlay"
->
-  Zoom
-</m-button>
-<m-button
-  color="primary"
-  data-name="slide-up"
-  bind:click="onPlay"
->
-  SlideUp
-</m-button>
+<m-button color="primary" data-name="fade" bind:click="onPlay">Fade</m-button>
+<m-button color="primary" data-name="fade-up" bind:click="onPlay">FadeUp</m-button>
+<m-button color="primary" data-name="zoom" bind:click="onPlay">Zoom</m-button>
+<m-button color="primary" data-name="slide-up" bind:click="onPlay">SlideUp</m-button>
 
-<m-transition
-  visible="{{visible}}"
-  name="{{animation}}"
-  duration="{{260}}"
->
+<m-transition visible="{{visible}}" name="{{animation}}" duration="{{260}}">
   <view class="transition-box">平滑过渡内容</view>
 </m-transition>
 ```

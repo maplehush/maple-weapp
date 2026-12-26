@@ -20,31 +20,11 @@
 通过 `column` 设置列数，支持图标与徽标。
 
 ```xml
-<m-grid
-  column="{{4}}"
-  border="{{false}}"
->
-  <m-grid-item
-    icon="house"
-    bind:click="onGridClick"
-    text="首页"
-  />
-  <m-grid-item
-    icon="search"
-    bind:click="onGridClick"
-    text="搜索"
-  />
-  <m-grid-item
-    icon="bell"
-    bind:click="onGridClick"
-    text="消息"
-    badge="3"
-  />
-  <m-grid-item
-    icon="settings"
-    bind:click="onGridClick"
-    text="设置"
-  />
+<m-grid column="{{4}}" border="{{false}}">
+  <m-grid-item icon="house" bind:click="onGridClick" text="首页" />
+  <m-grid-item icon="search" bind:click="onGridClick" text="搜索" />
+  <m-grid-item icon="bell" bind:click="onGridClick" text="消息" badge="3" />
+  <m-grid-item icon="settings" bind:click="onGridClick" text="设置" />
 </m-grid>
 ```
 

@@ -29,13 +29,7 @@
     bind:refresh="onRefresh"
     bind:load="onLoadMore"
   >
-    <view
-      wx:for="{{list}}"
-      wx:key="id"
-      class="list-item"
-    >
-      {{item.title}}
-    </view>
+    <view wx:for="{{list}}" wx:key="id" class="list-item">{{item.title}}</view>
   </m-paging-list>
 </view>
 ```

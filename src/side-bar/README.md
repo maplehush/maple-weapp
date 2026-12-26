@@ -20,28 +20,11 @@
 搭配 `<m-side-bar-item>` 使用，支持徽标与禁用态。
 
 ```xml
-<m-side-bar
-  value="{{active}}"
-  bind:change="onChange"
->
-  <m-side-bar-item
-    value="0"
-    label="推荐"
-  />
-  <m-side-bar-item
-    value="1"
-    label="数码"
-    badge="5"
-  />
-  <m-side-bar-item
-    value="2"
-    label="家居"
-  />
-  <m-side-bar-item
-    value="3"
-    label="已售罄"
-    disabled="{{true}}"
-  />
+<m-side-bar value="{{active}}" bind:change="onChange">
+  <m-side-bar-item value="0" label="推荐" />
+  <m-side-bar-item value="1" label="数码" badge="5" />
+  <m-side-bar-item value="2" label="家居" />
+  <m-side-bar-item value="3" label="已售罄" disabled="{{true}}" />
 </m-side-bar>
 ```
 

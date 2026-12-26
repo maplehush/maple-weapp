@@ -56,14 +56,8 @@
   show-back="{{true}}"
 >
   <view slot="right">
-    <m-icon
-      name="search"
-      size="36rpx"
-    />
-    <m-icon
-      name="ellipsis"
-      size="36rpx"
-    />
+    <m-icon name="search" size="36rpx" />
+    <m-icon name="ellipsis" size="36rpx" />
   </view>
 </m-navbar>
 ```

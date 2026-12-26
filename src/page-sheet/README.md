@@ -22,26 +22,11 @@
 
 ```xml
 <m-cell-group inset="{{true}}">
-  <m-cell
-    title="打开层叠页抽屉"
-    is-link="{{true}}"
-    bind:click="onOpen"
-  />
+  <m-cell title="打开层叠页抽屉" is-link="{{true}}" bind:click="onOpen" />
 </m-cell-group>
 
-<m-page-sheet
-  visible="{{visible}}"
-  title="服务协议与说明"
-  height="85vh"
-  bind:close="onClose"
->
-  <view
-    wx:for="{{paragraphs}}"
-    wx:key="*this"
-    class="sheet-body"
-  >
-    {{item}}
-  </view>
+<m-page-sheet visible="{{visible}}" title="服务协议与说明" height="85vh" bind:close="onClose">
+  <view wx:for="{{paragraphs}}" wx:key="*this" class="sheet-body">{{item}}</view>
 </m-page-sheet>
 ```
 

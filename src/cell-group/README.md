@@ -19,10 +19,7 @@ inset 默认外边距为 0，与外层布局和标题对齐。使用 --m-cell-gr
 
 ```xml
 <m-cell-group>
-  <m-cell
-    title="偏好设置"
-    is-link="{{true}}"
-  />
+  <m-cell title="偏好设置" is-link="{{true}}" />
 </m-cell-group>
 ```
 

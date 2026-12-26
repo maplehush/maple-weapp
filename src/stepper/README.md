@@ -33,10 +33,7 @@
 设置 `disabled` 禁止加减与手动输入。
 
 ```xml
-<m-stepper
-  value="{{2}}"
-  disabled="{{true}}"
-/>
+<m-stepper value="{{2}}" disabled="{{true}}" />
 ```
 
 ```ts

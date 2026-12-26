@@ -19,12 +19,7 @@
 传入 `options` 数组并通过 `value` 控制当前激活项。
 
 ```xml
-<m-tabs
-  variant="line"
-  value="{{active}}"
-  options="{{tabs}}"
-  bind:change="onChange"
-/>
+<m-tabs variant="line" value="{{active}}" options="{{tabs}}" bind:change="onChange" />
 ```
 
 ### 横向滚动与禁用项

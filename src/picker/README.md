@@ -20,12 +20,7 @@
 传入一维选项数组即可快速构建单列选择器。
 
 ```xml
-<m-cell
-  title="选择城市"
-  value="{{cityLabel}}"
-  is-link="{{true}}"
-  bind:click="onOpenCity"
-/>
+<m-cell title="选择城市" value="{{cityLabel}}" is-link="{{true}}" bind:click="onOpenCity" />
 
 <m-picker
   visible="{{cityVisible}}"

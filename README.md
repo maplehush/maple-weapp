@@ -6,6 +6,8 @@
 
 纯原生微信小程序 UI 组件库，提供 **68 套组件（80 个原生组件）**。组件源码在 `src/`，独立展台在 `example/`，构建产物在 `dist/`。
 
+[在线组件文档](https://static.maplehush.cn/ui/weapp/)
+
 ## 开发与展台
 
 ```sh
@@ -32,7 +34,7 @@ npm run docs:install
 npm run docs:dev
 ```
 
-访问 [本地文档站](http://localhost:5173/)。修改组件说明后可运行 `npm run docs:sync`。生产构建使用 `npm run docs:build`，使用 `npm run docs:preview` 预览构建结果。
+访问 [本地文档站](http://localhost:5173/)。修改组件说明后可运行 `npm run docs:sync`。生产构建使用 `npm run docs:build`，产物输出到 `docs/dist/`，使用 `npm run docs:preview` 预览构建结果；部署时上传 `docs/dist/` 的内容。
 
 首页采用 Bento 交互卡片，组件总览为 `/components/overview`，日志为 `/changelog`；`/components/` 与 `/guide/changelog` 保留兼容。侧栏、总览与 ⌘K / Ctrl+K 搜索共用自动生成的组件目录，配套组件归入主演示分类，数量随源码同步。搜索支持中英文、模糊匹配与方向键 / Enter / ESC 操作。
 
@@ -65,3 +67,5 @@ PageSheet、Dialog、ActionSheet、PrivacyPopup 的 H5 演示仅在手机视口�
 ## 版本发布
 
 提交、推送、合并 main、打标签、创建 GitHub Release 和发布 npm 的完整步骤，见 [发布流程指南](./RELEASING.md)。
+
+文档站默认部署在 `https://static.maplehush.cn/ui/weapp/`。运行 `npm run docs:build` 后，将 `docs/dist/` **里面的全部文件和目录**上传到服务器 `/ui/weapp/` 对应目录，保持 `index.html`、`assets/`、`components/` 等同级。部署到独立域名根目录时使用 `DOCS_BASE=/ npm run docs:build`，并以同样的环境变量运行预览：`DOCS_BASE=/ npm run docs:preview`。重新发布时同时更新 HTML 和带哈希的静态资源，避免旧页面请求已移除的资源。
